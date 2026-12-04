@@ -264,10 +264,10 @@
     ask: '관리자 대시보드 맨 위에 오늘 매출, 주문 수, 방문자 수 지표 카드를 3개 나란히 놓고, 어제 대비 증감률을 초록/빨강 화살표로 보여 줘.',
     rel: ['count-up', 'card', 'progress-ring'],
     demo: {
-      html: '<div class="kp"><div class="kc2"><span>오늘 매출</span><b>₩4.2M</b><em class="up">▲ 12.4%</em><svg viewBox="0 0 60 18"><path d="M0 14 L10 12 L20 13 L30 8 L40 9 L50 4 L60 2"/></svg></div><div class="kc2"><span>방문자</span><b>8,341</b><em class="dn2">▼ 3.1%</em><svg viewBox="0 0 60 18" class="r"><path d="M0 4 L10 6 L20 5 L30 9 L40 8 L50 12 L60 13"/></svg></div></div>',
+      html: '<div class="kp"><div class="kc2"><span>오늘 매출</span><b>₩4.2M</b><em class="up">▲ 12.4%</em><svg viewBox="0 0 60 18" preserveAspectRatio="none"><path d="M0 14 L10 12 L20 13 L30 8 L40 9 L50 4 L60 2"/></svg></div><div class="kc2"><span>방문자</span><b>8,341</b><em class="dn2">▼ 3.1%</em><svg viewBox="0 0 60 18" preserveAspectRatio="none" class="r"><path d="M0 4 L10 6 L20 5 L30 9 L40 8 L50 12 L60 13"/></svg></div></div>',
       css: '$ .kp{display:flex;gap:8px}$ .kc2{width:128px;background:#fff;border-radius:12px;padding:10px;box-shadow:0 2px 8px rgba(30,40,70,.07);display:flex;flex-direction:column;gap:1px}' +
         '$ .kc2 span{font-size:10px;color:var(--mut);font-weight:600}$ .kc2 b{font-size:18px;letter-spacing:-.02em}$ .kc2 em{font-style:normal;font-size:10px;font-weight:700}$ .up{color:#0ca678}$ .dn2{color:var(--red)}' +
-        '$ svg{width:100%;height:20px;margin-top:4px}$ path{fill:none;stroke:#0ca678;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:spk 1.2s .2s ease-out forwards}$ .r path{stroke:var(--red)}@keyframes spk{to{stroke-dashoffset:0}}',
+        '$ svg{width:100%;height:20px;margin-top:4px}$ svg{clip-path:inset(0 100% 0 0);animation:spk 1.2s .2s ease-out forwards}$ path{fill:none;stroke:#0ca678;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}$ .r path{stroke:var(--red)}@keyframes spk{to{clip-path:inset(0 0 0 0)}}',
       play: async S => { await S.w(3000); },
     },
   });

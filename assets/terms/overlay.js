@@ -224,7 +224,7 @@
         '$ .tt2::after,$ .tt3::after{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top-color:#2b3038}$ .tt2.on,$ .tt3.on{opacity:1;transform:none}' +
         '$ .ib2{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--bg2)}$ .ib2 .ic{width:14px;height:14px}',
       play: async S => {
-        const place = (tip, el) => { const p = S.pt(el, .5, 0); const t = S.q(tip); t.style.left = (p.x - t.offsetWidth / 2) + 'px'; t.style.top = (p.y - t.offsetHeight - 8) + 'px'; };
+        const place = (tip, el) => { const p0 = S.pt(el, .5, 0), o = S.pt('.scr', 0, 0); const p = { x: p0.x - o.x, y: p0.y - o.y }; const t = S.q(tip); t.style.left = Math.max(6, p.x - t.offsetWidth / 2) + 'px'; t.style.top = (p.y - t.offsetHeight - 8) + 'px'; };
         place('.tt2', '.if'); place('.tt3', '.sh');
         await S.to('.if'); S.on('.tt2'); await S.w(1300);
         S.off('.tt2'); await S.to('.sh'); S.on('.tt3'); await S.w(1200);

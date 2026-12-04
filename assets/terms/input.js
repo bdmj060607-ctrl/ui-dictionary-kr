@@ -13,15 +13,15 @@
     ask: '회원가입 화면의 이름 텍스트 필드에 라벨을 위에 두고, 포커스되면 테두리가 파란색으로 바뀌게 해 줘.',
     rel: ['placeholder', 'floating-label', 'textarea', 'validation'],
     demo: {
-      html: '<div class="scr">' + lab('이메일') + '<div class="fld"><span class="tx"></span><span class="ph">이메일 주소 입력</span></div>' + lab('<span style="display:block;margin-top:10px">비밀번호</span>') + '<div class="fld"><span class="ph">8자 이상</span></div></div>',
+      html: '<div class="scr">' + lab('이메일') + '<div class="fld f1"><span class="tx"></span><span class="ph">이메일 주소 입력</span></div>' + lab('<span style="display:block;margin-top:10px">비밀번호</span>') + '<div class="fld"><span class="ph">8자 이상</span></div></div>',
       css: BASE + '$ .tx:not(:empty)+.ph{display:none}',
       play: async S => {
-        await S.tap('.fld');
-        S.on('.fld'); S.on('.tx', 'caret');
+        await S.tap('.f1');
+        S.on('.f1'); S.on('.tx', 'caret');
         await S.w(300);
         await S.type('.tx', 'hello@example.com', 75);
         await S.w(700);
-        S.off('.fld'); S.off('.tx', 'caret');
+        S.off('.f1'); S.off('.tx', 'caret');
         S.hide();
       },
     },

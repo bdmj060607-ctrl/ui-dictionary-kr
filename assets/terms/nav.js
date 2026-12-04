@@ -105,13 +105,13 @@
     ask: '모바일 화면에서는 상단 메뉴를 햄버거 메뉴로 접고, 누르면 아이콘이 X로 바뀌면서 메뉴가 펼쳐지게 해 줘.',
     rel: ['drawer', 'kebab', 'gnb'],
     demo: {
-      html: '<div class="scr" style="padding:0"><div class="hd"><b class="hb"><i></i><i></i><i></i></b><span class="t3">마켓</span>' + I.cart + '</div><div class="mnu"><span>신상품</span><span>베스트</span><span>할인</span><span>브랜드</span></div><div class="bd">' + H.lines([90, 70, 80, 60]) + '</div></div>',
+      html: '<div class="scr" style="padding:0;height:168px"><div class="hd"><b class="hb"><i></i><i></i><i></i></b><span class="t3">마켓</span>' + I.cart + '</div><div class="mnu"><span>신상품</span><span>베스트</span><span>할인</span><span>브랜드</span></div><div class="bd">' + H.lines([90, 70, 80, 60]) + '</div></div>',
       css: '$ .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#4e5968;position:relative;z-index:2;background:#fff}' +
         '$ .hd .t3{flex:1;color:var(--ink)}' +
         '$ .hb{width:30px;height:30px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 6px;border-radius:8px;transition:transform .12s,background .2s}' +
         '$ .hb i{display:block;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s,opacity .2s}' +
         '$ .hb.on i:nth-child(1){transform:translateY(6px) rotate(45deg)}$ .hb.on i:nth-child(2){opacity:0}$ .hb.on i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}' +
-        '$ .mnu{max-height:0;transition:max-height .35s;padding:0 14px;overflow:hidden;background:#fff;border-bottom:1px solid var(--ln)}$ .mnu.on{max-height:130px}' +
+        '$ .mnu{position:absolute;left:0;right:0;top:54px;z-index:3;max-height:0;transition:max-height .35s;padding:0 14px;overflow:hidden;background:#fff;box-shadow:0 10px 16px rgba(0,0,0,.08)}$ .mnu.on{max-height:130px}' +
         '$ .mnu span{display:block;padding:6px 0;font-weight:700;font-size:12px}' +
         '$ .bd{padding:4px 14px 14px}',
       play: async S => {
