@@ -11,6 +11,10 @@
     more: '가장 중요한 행동에는 진한 색의 primary button을 써요. 덜 중요한 행동에는 연한 secondary button을 써요. 사용자를 행동으로 이끄는 버튼은 CTA(call to action)라고도 해요.',
     ask: '팝업 하단에 버튼 두 개를 나란히 둬. ‘취소’는 회색 secondary button, ‘삭제’는 빨간 primary button으로 해 줘.',
     rel: ['outline-button', 'text-button', 'sticky-cta', 'disabled'],
+    parts: [
+      ['.b1', 'Primary button', '주요 버튼', 1, 0],
+      ['.b2', 'Secondary button', '보조 버튼', 0, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="t1">구독을 시작할까요?</div><div class="t2">첫 달은 무료예요</div><div class="hstack mt12"><button class="btn gr grow b2">나중에</button><button class="btn grow b1">시작하기</button></div><div class="lbl"><span class="l2">보조 버튼</span><span class="l1">주요 버튼</span></div></div>',
       css: '$ .btn{height:38px}$ .lbl{display:flex;margin-top:6px;font-size:10px;font-weight:700;color:var(--b)}$ .lbl span{flex:1;text-align:center;opacity:0;transition:opacity .25s}$ .lbl span.on{opacity:1}',
@@ -21,6 +25,10 @@
         await S.tap('.b2', { hold: 220 });
         S.off('.lbl span');
         await S.w(400); S.hide();
+      },
+      live: S => {
+        S.on('.lbl span');
+        S.pressable('.btn');
       },
     },
   });
@@ -34,6 +42,10 @@
     more: '배경 없이 테두리만 있는 버튼이에요. primary button보다 덜 눈에 띄어요. 사진 위에 놓는 투명 버튼은 ghost button이라고 해요.',
     ask: '‘자세히 보기’ 버튼을 회색 outline button으로 바꿔 줘. 마우스를 올리면 배경을 채워 줘.',
     rel: ['button', 'text-button', 'hover'],
+    parts: [
+      ['.ob', 'Outline button', '테두리 버튼', 0, 0],
+      ['.gh', 'Ghost button', '고스트 버튼', 1, 0],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr"><div class="hero"><b>겨울 신상 컬렉션</b><span class="gh">둘러보기</span></div><div class="hstack mt12"><button class="btn out ob">자세히 보기</button><button class="btn">구매하기</button></div></div>',
@@ -47,6 +59,10 @@
         await S.toXY(S._px + 40, S._py + 40, 400); S.off('.ob');
         await S.w(300); S.hide();
       },
+      live: S => {
+        S.hoverable('.ob'); S.hoverable('.gh');
+        S.pressable('.btn, .gh');
+      },
     },
   });
 
@@ -59,6 +75,10 @@
     more: '배경과 테두리 없이 글자만 있는 버튼이에요. ‘전체 보기’, ‘건너뛰기’처럼 덜 중요한 행동에 써요. 다른 페이지로 이동하는 밑줄 글자는 text link라고 해요.',
     ask: '섹션 제목 오른쪽에 ‘전체 보기 ›’ text button을 넣어 줘.',
     rel: ['button', 'outline-button', 'link'],
+    parts: [
+      ['.tb', 'Text button', '텍스트 버튼', 1, 0],
+      ['.tb2:last-child', 'Text button (subtle)', '흐린 텍스트 버튼', 1, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="between"><span class="t1">인기 상품</span><span class="tb">전체 보기 ›</span></div><div class="hstack mt8"><div class="th c1" style="flex:1;height:60px"></div><div class="th c3" style="flex:1;height:60px"></div><div class="th c4" style="flex:1;height:60px"></div></div><div class="between mt12 sm"><span class="tb2">비밀번호 찾기</span><span class="tb2">건너뛰기</span></div></div>',
       css: '$ .tb,$ .tb2{color:var(--b);font-weight:700;font-size:11px;padding:4px 6px;border-radius:6px;transition:background .15s,transform .12s}$ .tb2{color:var(--mut)}$ .pressed{background:var(--b2)}',
@@ -66,6 +86,9 @@
         await S.tap('.tb', { hold: 220 }); await S.w(500);
         await S.tap('.tb2:last-child', { hold: 220 }); await S.w(300);
         S.hide();
+      },
+      live: S => {
+        S.pressable('.tb, .tb2');
       },
     },
   });
@@ -79,6 +102,11 @@
     more: '글자 없이 아이콘 하나로 된 버튼이에요. 공유, 검색, 닫기처럼 잘 알려진 동작에 써요. 뜻이 애매하면 tooltip을 함께 둬요. 누르는 영역은 약 44px로 넉넉하게 잡아요.',
     ask: '상단 바 오른쪽에 공유와 북마크 icon button을 넣어 줘. 누르면 회색 원 배경을 잠깐 보여 줘.',
     rel: ['toggle-button', 'tooltip', 'app-bar'],
+    parts: [
+      ['.hstack .ib:nth-child(2)', 'Icon button', '아이콘 버튼', .5, 0],
+      ['.between > .ib', 'Back button', '뒤로 버튼', 0, 0],
+      ['.hstack .ib:nth-child(3)', 'Touch target', '누르는 영역 (44px 안팎)', 1, 1],
+    ],
     demo: {
       html: '<div class="scr"><div class="between"><span class="ib">' + I.chevL + '</span><span class="hstack"><span class="ib">' + I.search + '</span><span class="ib">' + I.share + '</span><span class="ib">' + I.moreV + '</span></span></div><div class="th c2 mt8" style="width:100%;height:80px"></div></div>',
       css: '$ .ib{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#333;transition:background .15s,transform .12s}$ .ib .ic{width:18px;height:18px}$ .ib.pressed{background:var(--bg2)}',
@@ -86,6 +114,9 @@
         for (const n of [1, 2, 3]) { await S.tap('.hstack .ib:nth-child(' + n + ')', { hold: 230 }); await S.w(250); }
         await S.tap('.between > .ib', { hold: 230 });
         await S.w(300); S.hide();
+      },
+      live: S => {
+        S.pressable('.ib');
       },
     },
   });
@@ -99,6 +130,10 @@
     more: '누를 때마다 켜짐과 꺼짐이 바뀌는 아이콘 버튼이에요. 켜지면 아이콘이 채워져요. 켜질 때 살짝 커졌다 돌아오는 작은 애니메이션을 micro-interaction이라고 해요.',
     ask: '상품 카드에 하트 like button을 넣어 줘. 누르면 빨갛게 채우고 살짝 튀는 애니메이션을 보여 줘. 옆의 숫자는 1 올려 줘.',
     rel: ['icon-button', 'double-tap', 'toggle'],
+    parts: [
+      ['.h', 'Icon toggle', '켜고 끄는 아이콘', 0, 0],
+      ['.n', 'Count', '개수', 1, 1],
+    ],
     demo: {
       html: '<div class="scr" style="width:200px"><div class="th c1" style="width:100%;height:90px"></div><div class="between mt8"><div><div class="t3">니트 베스트</div><div class="sm mut">32,000원</div></div><span class="lk"><span class="h">' + I.heart + '</span><b class="n">128</b></span></div></div>',
       css: '$ .lk{display:flex;flex-direction:column;align-items:center;font-size:9px;color:var(--mut)}$ .h{position:relative;display:grid;place-items:center;width:30px;height:30px}' +
@@ -110,6 +145,13 @@
         await S.w(1200);
         await S.tap('.h', { nopress: true }); S.off('.lk'); S.txt('.n', '128');
         await S.w(500); S.hide();
+      },
+      live: S => {
+        S.onTap('.h', () => {
+          const on = !S.q('.lk').classList.contains('on');
+          S.q('.lk').classList.toggle('on', on);
+          S.txt('.n', on ? '129' : '128');
+        });
       },
     },
   });
@@ -123,6 +165,11 @@
     more: '두 부분으로 된 버튼이에요. 왼쪽은 기본 동작을 바로 실행해요. 오른쪽 ▾를 누르면 다른 동작 목록이 나와요. GitHub의 ‘Merge pull request ▾’ 버튼이 예예요.',
     ask: '‘저장’ 버튼을 split button으로 바꿔 줘. 오른쪽 ▾를 누르면 ‘다른 이름으로 저장’과 ‘PDF로 내보내기’ 메뉴를 보여 줘.',
     rel: ['dropdown-menu', 'button'],
+    parts: [
+      ['.m', 'Primary action', '기본 동작', 0, 0],
+      ['.ar', 'Dropdown trigger', '펼치기 버튼', 1, 0],
+      ['.dd', 'Menu', '메뉴', 1, 0],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr" style="height:160px"><div class="spb"><span class="m">' + I.check + '저장</span><span class="ar">' + I.chevD + '</span></div><div class="dd"><span>다른 이름으로 저장</span><span>PDF로 내보내기</span><span>사본 만들기</span></div></div>',
@@ -139,6 +186,13 @@
         await S.tap('.dd span:nth-child(2)'); S.off('.dd');
         await S.w(400); S.hide();
       },
+      live: S => {
+        S.pressable('.spb span');
+        S.onTap('.ar', () => S.tg('.dd'));
+        S.hoverable('.dd span', 'hv');
+        S.onTap('.dd span', () => S.off('.dd'));
+        S.root.addEventListener('click', () => S.off('.dd'));
+      },
     },
   });
 
@@ -151,6 +205,10 @@
     more: '누른 뒤 처리 중이면 버튼 글자 대신 spinner를 보여 줘요. 처리 중에는 다시 누를 수 없어요. 끝나면 체크 표시로 바꿔요.',
     ask: '‘결제하기’를 loading button으로 만들어 줘. 누르면 버튼 안에 spinner를 보여 주고 다시 누를 수 없게 해 줘. 완료되면 체크 표시로 바꿔 줘.',
     rel: ['spinner', 'button', 'success-check'],
+    parts: [
+      ['.pay', 'Button', '버튼', 1, 0],
+      ['.pay .spin', 'Spinner', '처리 중 표시', 1, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="between"><span class="t2">총 결제 금액</span><b>48,000원</b></div><button class="btn full mt12 pay">48,000원 결제하기</button></div>',
       css: '$ .pay{height:40px;transition:background .3s,width .3s}$ .pay.ok{background:var(--grn)}$ .pay .ic{width:16px;height:16px;stroke-width:3}',
@@ -161,6 +219,16 @@
         await S.w(1500);
         S.on('.pay', 'ok'); S.q('.pay').innerHTML = I.check + '결제 완료';
         await S.w(1000);
+      },
+      live: S => {
+        let busy = false;
+        S.onTap('.pay', b => {
+          if (busy) return;
+          busy = true;
+          b.innerHTML = '<div class="spin"></div>처리 중';
+          setTimeout(() => { b.classList.add('ok'); b.innerHTML = I.check + '결제 완료'; }, 1500);
+          setTimeout(() => { b.classList.remove('ok'); b.textContent = '48,000원 결제하기'; busy = false; }, 3500);
+        });
       },
     },
   });
@@ -174,6 +242,11 @@
     more: '가장 중요한 버튼을 화면 아래에 고정해요. 스크롤해도 언제든 누를 수 있어요. 버튼 위에 흰 그라데이션을 깔아 내용을 자연스럽게 가려요.',
     ask: '상품 상세 화면에 sticky bottom CTA를 넣어 줘. 버튼은 ‘장바구니’와 ‘바로 구매’야. 버튼 영역 위쪽에 흰 그라데이션을 깔아 줘.',
     rel: ['sticky-header', 'button', 'fab'],
+    parts: [
+      ['.cta .btn', 'Sticky CTA button', '고정 버튼', 1, 0],
+      ['.cta', 'Fade overlay', '위쪽 흐림 배경', 0, 0],
+      ['.ct', 'Scrolling content', '스크롤되는 내용', 1, 0],
+    ],
     demo: {
       html: '<div class="phone"><div class="ct"><div class="th c4" style="width:100%;height:70px"></div><div class="t3 mt8">한라봉 선물세트</div><div class="sm mut">29,900원</div>' + H.lines([90, 80, 85, 70, 90, 60, 80, 75]) + '</div><div class="cta"><span class="ib">' + I.heart + '</span><button class="btn grow">구매하기</button></div></div>',
       css: '$ .ct{padding:10px}$ .cta{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 8px;display:flex;gap:6px;background:linear-gradient(rgba(255,255,255,0),#fff 35%)}' +
@@ -189,6 +262,11 @@
         await S.drag(0, 50, 800, t => ct.style.transform = 'translateY(' + (-70 + 70 * t) + 'px)', 'out');
         S.hide();
       },
+      live: S => {
+        let y = 0;
+        S.scrollable('.phone', dy => { y = Math.max(-90, Math.min(0, y - dy)); S.q('.ct').style.transform = 'translateY(' + y + 'px)'; });
+        S.pressable('.cta .btn, .cta .ib');
+      },
     },
   });
 
@@ -201,6 +279,11 @@
     more: '화면 오른쪽 아래에 떠 있는 동그란 버튼이에요. 그 화면의 가장 중요한 행동(글쓰기 등)에 써요. 누르면 작은 버튼 여러 개가 펼쳐지는 형태는 speed dial이라고 해요.',
     ask: '게시판 목록 오른쪽 아래에 글쓰기 floating action button을 넣어 줘. 누르면 + 아이콘을 X로 돌려 줘. 위로 ‘사진’, ‘글’ 작은 버튼을 펼쳐 줘(speed dial).',
     rel: ['back-to-top', 'sticky-cta', 'icon-button'],
+    parts: [
+      ['.fb', 'Floating action button', '떠 있는 버튼', 0, 0],
+      ['.sd .s1 i', 'Speed dial action', '펼쳐진 작은 버튼', 1, 0],
+      ['.sd .s1 em', 'Action label', '라벨', 0, 0],
+    ],
     demo: {
       html: '<div class="phone"><div class="ct">' + H.rows([['오늘 점심 메뉴', '', 'c1'], ['산책 코스 추천', '', 'c2'], ['주말 계획', '', 'c3'], ['책 리뷰', '', 'c4']]) + '</div><div class="dim"></div><div class="sd"><span class="s s2"><em>글쓰기</em><i>' + I.edit + '</i></span><span class="s s1"><em>사진</em><i>' + I.image + '</i></span></div><span class="fb">' + I.plus + '</span></div>',
       css: '$ .ct{padding:14px 8px}$ .row{padding:5px 6px}$ .th{width:22px;height:22px}' +
@@ -217,6 +300,10 @@
         S.off('.fb'); S.off('.sd'); S.off('.dim');
         await S.w(400); S.hide();
       },
+      live: S => {
+        S.onTap('.fb', () => { S.tg('.fb'); S.tg('.sd'); S.tg('.dim'); });
+        S.onTap('.s', () => { S.off('.fb'); S.off('.sd'); S.off('.dim'); });
+      },
     },
   });
 
@@ -229,6 +316,10 @@
     more: '누른 위치에서 원이 퍼지는 터치 반응이에요. Material Design의 대표적인 피드백이에요.',
     ask: '목록 항목과 버튼에 ripple effect를 넣어 줘. 누른 위치에서 연한 회색 원이 퍼지게 해 줘.',
     rel: ['button', 'press-state'],
+    parts: [
+      ['.it:nth-child(1)', 'List item', '목록 항목', 1, 0],
+      ['.it:nth-child(1) .ic', 'Leading icon', '앞 아이콘', 0, 0],
+    ],
     demo: {
       html: '<div class="scr" style="padding:6px"><div class="it">' + I.bell + '<span>알림 설정</span></div><div class="it">' + I.lock + '<span>개인정보 보호</span></div><div class="it">' + I.globe + '<span>언어</span></div></div>',
       css: '$ .it{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;font-weight:600}$ .it .ic{color:var(--mut)}' +
@@ -246,6 +337,16 @@
         }
         S.hide();
       },
+      live: S => {
+        S.qa('.it').forEach(it => {
+          it.style.cursor = 'pointer';
+          it.addEventListener('pointerdown', e => {
+            const r = it.getBoundingClientRect(), d = document.createElement('i');
+            d.className = 'rp'; d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px';
+            it.appendChild(d); setTimeout(() => d.remove(), 700);
+          });
+        });
+      },
     },
   });
 
@@ -258,6 +359,11 @@
     more: '누르면 옆의 값을 클립보드에 복사해요. 계좌번호, 쿠폰 코드, 링크 옆에 둬요. 복사하면 아이콘이 잠깐 체크로 바뀌어요.',
     ask: '쿠폰 코드 옆에 copy button을 넣어 줘. 누르면 아이콘을 2초 동안 체크 표시와 ‘복사됨’으로 바꿔 줘.',
     rel: ['toast', 'icon-button'],
+    parts: [
+      ['.cp', 'Copy button', '복사 버튼', 1, 0],
+      ['.cd b', 'Value to copy', '복사할 값', 0, 0],
+      ['.cd', 'Code box', '코드 상자', 0, 1],
+    ],
     demo: {
       html: '<div class="scr"><div class="t2">쿠폰 코드</div><div class="cd"><b>WINTER-2026</b><span class="cp">' + I.copy + '<em>복사</em></span></div></div>',
       css: '$ .cd{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding:10px 10px 10px 12px;border-radius:10px;background:var(--bg2);border:1.5px dashed #c4cad1}$ .cd b{font-size:14px;letter-spacing:.04em}' +
@@ -268,6 +374,13 @@
         await S.w(1500);
         S.off('.cp'); S.q('.cp').innerHTML = I.copy + '<em>복사</em>';
         await S.w(300); S.hide();
+      },
+      live: S => {
+        let t;
+        S.onTap('.cp', b => {
+          b.classList.add('on'); b.innerHTML = I.check + '<em>복사됨</em>';
+          clearTimeout(t); t = setTimeout(() => { b.classList.remove('on'); b.innerHTML = I.copy + '<em>복사</em>'; }, 2000);
+        });
       },
     },
   });
@@ -281,6 +394,11 @@
     more: '손잡이를 끝까지 밀어야 실행돼요. 송금처럼 실수하면 곤란한 행동에 써요. 중간에 놓으면 손잡이가 처음 자리로 돌아가요.',
     ask: '송금 확인 버튼을 slide to confirm으로 바꿔 줘. 끝까지 밀었을 때만 송금해 줘. 중간에 놓으면 손잡이를 처음 자리로 돌려 줘.',
     rel: ['swipe-action', 'slider', 'alert-dialog'],
+    parts: [
+      ['.kn', 'Handle', '손잡이', 1, 0],
+      ['.sl', 'Track', '트랙', 1, 1],
+      ['.lb3', 'Label', '안내 문구', .5, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="t2">김하늘님에게</div><div class="big">50,000원</div><div class="sl mt12"><i class="fl"></i><span class="lb3">밀어서 보내기 ›››</span><span class="kn">' + I.arrowR + '</span></div></div>',
       css: '$ .sl{position:relative;height:44px;border-radius:22px;background:var(--b2);overflow:hidden}$ .fl{position:absolute;left:0;top:0;bottom:0;border-radius:22px;background:var(--b);width:44px}' +
@@ -300,6 +418,28 @@
         S.q('.lb3').innerHTML = '<span style="color:#fff">보냈어요</span>';
         await S.w(1000); S.hide();
       },
+      live: S => {
+        const kn = S.q('.kn'), fl = S.q('.fl'), sl = S.q('.sl'), W = sl.offsetWidth - 44;
+        let x0 = 0, done = false;
+        const set = x => { kn.style.transform = 'translateX(' + x + 'px)'; fl.style.width = (44 + x) + 'px'; S.css('.lb3', { opacity: 1 - x / W }); };
+        kn.style.touchAction = 'none'; kn.style.cursor = 'grab';
+        S.grab(kn, (x, y, ph) => {
+          if (done) return;
+          if (ph === 'down') { x0 = x; return; }
+          const v = Math.max(0, Math.min(W, x - x0));
+          set(v);
+          if (ph === 'up') {
+            if (v >= W - 2) {
+              done = true; kn.innerHTML = I.check; S.css('.lb3', { opacity: 1 });
+              S.q('.lb3').innerHTML = '<span style="color:#fff">보냈어요</span>';
+              setTimeout(() => { done = false; kn.innerHTML = I.arrowR; S.q('.lb3').textContent = '밀어서 보내기 ›››'; set(0); }, 2000);
+            } else {
+              kn.style.transition = fl.style.transition = 'all .25s'; set(0);
+              setTimeout(() => { kn.style.transition = fl.style.transition = ''; }, 260);
+            }
+          }
+        });
+      },
     },
   });
 
@@ -312,6 +452,10 @@
     more: '문장 안에서 다른 페이지로 이동하는 글자예요. 보통 파란색이나 밑줄로 구분해요. 마우스를 올리면 밑줄이 생기거나 진해져요.',
     ask: '약관 안내 문장의 ‘이용약관’과 ‘개인정보 처리방침’을 text link로 만들어 줘. 마우스를 올리면 밑줄을 보여 줘.',
     rel: ['text-button', 'breadcrumb'],
+    parts: [
+      ['.a1', 'Text link', '글자 링크', 1, 0],
+      ['.tx', 'Body text', '본문', 0, 0],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr"><p class="tx">가입하면 <a class="a1">이용약관</a>과 <a class="a2">개인정보 처리방침</a>에 동의하는 것으로 간주돼요. 자세한 내용은 <a class="a3">고객센터</a>에서 확인하세요.</p></div>',
@@ -321,6 +465,10 @@
         await S.to('.a3', { y: .7 }); S.on('.a3'); await S.w(300);
         await S.tap('.a3', { nopress: true }); S.on('.a3', 'vis');
         await S.w(600); S.hide();
+      },
+      live: S => {
+        S.hoverable('a');
+        S.onTap('a', a => a.classList.add('vis'));
       },
     },
   });

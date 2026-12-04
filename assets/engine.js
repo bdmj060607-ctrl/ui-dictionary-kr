@@ -43,6 +43,59 @@
       if (this.def.live) this._off = this.def.live(this) || null;
     }
 
+    /* 직접 조작용: 누르면 fn(el, i, e) */
+    onTap(s, fn) {
+      this.qa(s).forEach((el, i) => {
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', e => { e.stopPropagation(); fn(el, i, e); });
+      });
+    }
+    /* 직접 조작용: 누르는 동안 pressed 클래스 */
+    pressable(s) {
+      this.qa(s).forEach(el => {
+        el.style.cursor = 'pointer';
+        el.addEventListener('pointerdown', () => el.classList.add('pressed'));
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => el.addEventListener(t, () => el.classList.remove('pressed')));
+      });
+    }
+    /* 직접 조작용: 마우스를 올린 동안 cls 클래스 */
+    hoverable(s, cls) {
+      this.qa(s).forEach(el => {
+        el.addEventListener('pointerenter', () => el.classList.add(cls || 'on'));
+        el.addEventListener('pointerleave', () => el.classList.remove(cls || 'on'));
+      });
+    }
+    /* 직접 조작용: 휠이나 끌기로 세로 값 바꾸기. fn(dy) */
+    scrollable(s, fn) {
+      const el = this.q(s);
+      el.style.touchAction = 'none';
+      el.addEventListener('wheel', e => { e.preventDefault(); fn(e.deltaY * .4); }, { passive: false });
+      let last = 0;
+      this.grab(el, (x, y, ph) => { if (ph !== 'down') fn(last - y); last = y; });
+    }
+
+    /* 직접 조작용: 예시 속 가짜 입력칸(box)에 진짜 입력칸을 넣는다. tx 자리를 바꾸고, .ph 는 placeholder 로 옮긴다 */
+    input(box, tx, o) {
+      o = o || {};
+      box = this.q(box);
+      const old = tx ? box.querySelector(tx) : null;
+      const inp = document.createElement(o.area ? 'textarea' : 'input');
+      inp.className = 'lv-in';
+      if (o.type) inp.type = o.type;
+      inp.value = old ? old.textContent.replace(/●/g, '') : '';
+      const ph = box.querySelector('.ph');
+      if (ph) { inp.placeholder = ph.textContent; ph.remove(); }
+      if (o.ph) inp.placeholder = o.ph;
+      if (old) old.replaceWith(inp); else box.insertBefore(inp, box.firstChild && box.firstChild.nodeType === 1 && box.firstChild.matches('.ic') ? box.firstChild.nextSibling : box.firstChild);
+      box.style.cursor = 'text';
+      box.addEventListener('click', () => inp.focus());
+      inp.addEventListener('focus', () => box.classList.add(o.cls || 'on'));
+      inp.addEventListener('blur', () => { if (!o.keep) box.classList.remove(o.cls || 'on'); if (o.blur) o.blur(inp.value, inp); });
+      if (o.on) inp.addEventListener('input', () => o.on(inp.value, inp));
+      if (o.enter) inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); o.enter(inp.value, inp); } });
+      return inp;
+    }
+
     /* el 을 누른 채 움직이는 동안 fn(x, y, phase) 를 부른다. x, y 는 root 기준 좌표 */
     grab(el, fn) {
       el = this.q(el);
