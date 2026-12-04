@@ -11,6 +11,12 @@
     more: '관련 정보를 한 덩어리로 묶은 상자예요. 보통 둥근 모서리와 옅은 그림자가 있어요. 카드 전체를 누르면 상세 화면으로 가요.',
     ask: '여행지 목록을 card 형태로 바꿔 줘. 위에는 사진, 아래에는 제목과 가격을 넣어 줘. 모서리는 16px로 둥글게 하고 옅은 그림자를 줘.',
     rel: ['list', 'grid-view', 'hover', 'skeleton'],
+    parts: [
+      ['.cd:nth-child(1)', 'Card', '카드', 0, 0],
+      ['.cd:nth-child(1) .im', 'Media', '사진', 1, 0],
+      ['.cd:nth-child(1) .tx b', 'Title', '제목', 1, 0],
+      ['.cd:nth-child(1) .tx span', 'Supporting text', '보조 설명', 1, 1],
+    ],
     demo: {
       mouse: true,
       html: '<div class="cs"><div class="cd c1x"><div class="im c3"></div><div class="tx"><b>제주 한 달 살기</b><span>4박부터 · 320,000원</span></div></div><div class="cd"><div class="im c2"></div><div class="tx"><b>강릉 바다 숙소</b><span>2박부터 · 180,000원</span></div></div></div>',
@@ -21,6 +27,10 @@
         S.off('.cd'); await S.to('.cd:nth-child(2)'); S.on('.cd:nth-child(2)'); await S.w(800);
         await S.tap('.cd:nth-child(2)', { nopress: true });
         S.off('.cd'); await S.toXY(S._px, S._py + 60, 300); S.hide();
+      },
+      live: S => {
+        S.hoverable('.cd');
+        S.pressable('.cd');
       },
     },
   });
@@ -34,6 +44,13 @@
     more: '같은 형식의 항목을 세로로 줄지어 놓아요. 한 줄은 list item, row, cell이라고 해요. 왼쪽에 아이콘, 가운데에 제목, 오른쪽에 화살표나 스위치를 두는 구조가 흔해요.',
     ask: '설정 화면을 list view로 만들어 줘. 항목마다 왼쪽에 아이콘, 가운데에 제목, 오른쪽에 › 화살표를 넣어 줘. 항목 사이에 divider를 넣어 줘.',
     rel: ['card', 'divider', 'swipe-action', 'grid-view'],
+    parts: [
+      ['.li:nth-child(1) .ld', 'Leading icon', '앞 요소', 0, 0],
+      ['.li:nth-child(1) .grow b', 'Primary text', '제목', 1, 0],
+      ['.li:nth-child(1) .grow span', 'Secondary text', '보조 설명', 1, 1],
+      ['.li:nth-child(3) em', 'Trailing meta', '뒤쪽 값', .5, 0],
+      ['.li:nth-child(1) > .ic', 'Chevron', '이동 표시', 1, 0],
+    ],
     demo: {
       html: '<div class="scr" style="padding:4px 12px"><div class="li"><span class="ld c3">' + I.bell + '</span><div class="grow"><b>알림</b><span>푸시, 이메일</span></div>' + I.chevR + '</div><div class="li"><span class="ld c2">' + I.lock + '</span><div class="grow"><b>보안</b><span>비밀번호, 2단계 인증</span></div>' + I.chevR + '</div><div class="li"><span class="ld c4">' + I.globe + '</span><div class="grow"><b>언어</b></div><em>한국어</em>' + I.chevR + '</div></div><div class="ann"><span class="a1">리딩</span><span class="a2">본문</span><span class="a3">트레일링</span></div>',
       css: '$ .li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);transition:background .15s}$ .li:last-child{border:0}$ .li>.ic{width:14px;height:14px;color:#c4cad1}' +
@@ -50,6 +67,10 @@
         await S.tap(li, { nopress: true }); li.classList.add('hl'); await S.w(300); li.classList.remove('hl');
         S.hide();
       },
+      live: S => {
+        S.q('.ann').style.display = 'none';
+        S.onTap('.li', li => { li.classList.add('hl'); setTimeout(() => li.classList.remove('hl'), 250); });
+      },
     },
   });
 
@@ -62,6 +83,10 @@
     more: '항목을 여러 열로 나란히 배치해요. 사진 중심 내용에는 grid view가, 글 중심 내용에는 list view가 잘 맞아요. 두 보기를 아이콘으로 바꾸는 기능도 흔해요.',
     ask: '상품 목록 오른쪽 위에 보기 전환 아이콘을 넣어 줘. 누르면 list view와 2열 grid view를 바꿔 줘.',
     rel: ['list', 'card', 'masonry', 'bento'],
+    parts: [
+      ['.vt', 'View toggle', '보기 전환 버튼', 1, 0],
+      ['.gi:nth-child(1)', 'Grid item', '격자 항목', 0, 0],
+    ],
     demo: {
       html: '<div class="scr" style="height:180px"><div class="between"><b>전체 상품</b><span class="vt">' + I.grid + '</span></div><div class="gv"><div class="gi"><i class="c1"></i><b>베레모</b></div><div class="gi"><i class="c3"></i><b>머플러</b></div><div class="gi"><i class="c4"></i><b>니트 장갑</b></div><div class="gi"><i class="c2"></i><b>털모자</b></div></div></div>',
       css: '$ .vt{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--bg2)}$ .vt .ic{width:14px;height:14px}' +
@@ -79,6 +104,9 @@
         }
         S.hide();
       },
+      live: S => {
+        S.onTap('.vt', () => { S.tg('.gv'); S.q('.vt').innerHTML = S.q('.gv').classList.contains('on') ? I.list : I.grid; });
+      },
     },
   });
 
@@ -91,6 +119,11 @@
     more: '제목을 누르면 아래 내용이 펼쳐지고, 다시 누르면 접혀요. FAQ처럼 내용이 많을 때 써요. 하나만 펼치는 방식과 여러 개를 함께 펼치는 방식이 있어요.',
     ask: 'FAQ를 accordion으로 만들어 줘. 질문을 누르면 답을 부드럽게 펼치고 화살표를 위로 돌려 줘. 다른 질문을 펼치면 이전 질문은 접어 줘.',
     rel: ['tree', 'read-more', 'list'],
+    parts: [
+      ['.ac:nth-child(2) .q', 'Header', '질문 줄', 0, 0],
+      ['.ac:nth-child(2) .q .ic', 'Chevron', '펼침 화살표', 1, 0],
+      ['.ac:nth-child(2) .a', 'Panel', '펼쳐지는 내용', 1, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="t1">자주 묻는 질문</div><div class="ac"><div class="q">배송은 얼마나 걸리나요?' + I.chevD + '</div><div class="a"><p>보통 2~3일 안에 도착해요.</p></div></div><div class="ac"><div class="q">주문을 취소할 수 있나요?' + I.chevD + '</div><div class="a"><p>배송 시작 전까지 마이페이지에서 취소할 수 있어요.</p></div></div></div>',
       css: '$ .ac{border-bottom:1px solid var(--ln)}$ .ac:last-child{border:0}$ .q{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-weight:700;transition:transform .12s}$ .q .ic{width:14px;height:14px;color:var(--mut);transition:transform .3s}' +
@@ -100,6 +133,9 @@
         await S.tap('.ac:nth-child(3) .q'); S.off('.ac'); S.on('.ac:nth-child(3)'); await S.w(1200);
         await S.tap('.ac:nth-child(3) .q'); S.off('.ac'); await S.w(500);
         S.hide();
+      },
+      live: S => {
+        S.onTap('.ac .q', q => { const ac = q.parentNode, on = !ac.classList.contains('on'); S.off('.ac'); ac.classList.toggle('on', on); });
       },
     },
   });
@@ -134,6 +170,12 @@
     more: '여러 장의 내용을 한 자리에서 옆으로 넘겨 보여 줘요. 자동으로 넘어가거나 스와이프로 넘겨요. 아래 점으로 현재 위치를 알려요. 한국에서는 ‘롤링 배너’라고도 불러요.',
     ask: '메인 상단에 이벤트 배너 carousel을 넣어 줘. 3초마다 자동으로 넘겨 줘. 좌우 스와이프도 되게 해 줘. 아래에 page indicator dots를 넣어 줘.',
     rel: ['page-indicator', 'horizontal-scroll', 'hero', 'onboarding'],
+    parts: [
+      ['.vw', 'Viewport', '보이는 영역', 0, 0],
+      ['.sl2.a', 'Slide', '슬라이드', 1, 0],
+      ['.ar2.r', 'Next arrow', '다음 화살표', 1, 0],
+      ['.dts', 'Page dots', '쪽 점', 1, .5],
+    ],
     demo: {
       html: '<div class="scr wide" style="padding:10px"><div class="vw"><div class="tr"><div class="sl2 a"><b>겨울 세일</b><span>최대 50%</span></div><div class="sl2 b"><b>신규 회원 쿠폰</b><span>첫 구매 10%</span></div><div class="sl2 c"><b>무료 배송 주간</b><span>12/1 ~ 12/7</span></div></div><span class="ar2 l">' + I.chevL + '</span><span class="ar2 r">' + I.chevR + '</span></div><div class="dts"><i class="on"></i><i></i><i></i></div></div>',
       css: '$ .vw{position:relative;overflow:hidden;border-radius:12px}$ .tr{display:flex;transition:transform .5s cubic-bezier(.3,.8,.3,1)}' +
@@ -153,6 +195,16 @@
         await S.w(500);
       },
       rest: 300,
+      live: S => {
+        let i = 0;
+        const go = n => { i = (n + 3) % 3; S.css('.tr', { transform: 'translateX(' + (-100 * i) + '%)' }); S.qa('.dts i').forEach((d, k) => d.classList.toggle('on', k === i)); };
+        S.pressable('.ar2');
+        S.onTap('.ar2.r', () => go(i + 1)); S.onTap('.ar2.l', () => go(i - 1));
+        S.onTap('.dts i', (d, k) => go(k));
+        const vw = S.q('.vw'); vw.style.touchAction = 'pan-y';
+        let x0 = 0;
+        S.grab(vw, (x, y, ph) => { if (ph === 'down') x0 = x; if (ph === 'up' && Math.abs(x - x0) > 30) go(i + (x < x0 ? 1 : -1)); });
+      },
     },
   });
 
@@ -165,6 +217,11 @@
     more: '옆으로 밀어서 보는 한 줄 목록이에요. 다음 카드가 화면 오른쪽에서 일부 보여서 더 있다는 걸 알려 줘요. 손을 떼면 카드가 정해진 위치에 맞춰 멈추는 효과를 scroll snap이라고 해요.',
     ask: '홈의 ‘최근 본 상품’을 horizontal scroll list로 만들어 줘. 다음 카드가 살짝 보이게 해 줘. 손을 떼면 카드 단위로 scroll snap되게 해 줘.',
     rel: ['carousel', 'chip', 'card'],
+    parts: [
+      ['.vw', 'Scroll container', '옆으로 넘기는 영역', 1, 0],
+      ['.hc:nth-child(1)', 'Item', '항목', 0, 0],
+      ['.hc:nth-child(4)', 'Peeking item', '살짝 보이는 다음 항목', 1, 0],
+    ],
     demo: {
       html: '<div class="scr" style="padding:12px 0 12px 12px"><div class="t3">최근 본 상품</div><div class="vw"><div class="tr"><div class="hc"><i class="c1"></i>머그컵</div><div class="hc"><i class="c3"></i>러그</div><div class="hc"><i class="c4"></i>조명</div><div class="hc"><i class="c2"></i>화분</div><div class="hc"><i class="c5"></i>쿠션</div></div></div></div>',
       css: '$ .vw{overflow:hidden;margin-top:8px}$ .tr{display:flex;gap:8px}$ .hc{flex:none;width:82px;font-size:10px;font-weight:600}$ .hc i{display:block;height:82px;border-radius:10px;margin-bottom:4px}',
@@ -182,6 +239,19 @@
         await S.anim(600, t => tr.style.transform = 'translateX(' + (x * (1 - t)) + 'px)');
         S.hide();
       },
+      live: S => {
+        const tr = S.q('.tr'), vw = S.q('.vw');
+        const max = tr.scrollWidth - vw.offsetWidth + 12;
+        let x = 0, x0 = 0, s0 = 0;
+        vw.style.touchAction = 'pan-y'; vw.style.cursor = 'grab';
+        const set = v => { x = Math.max(-max, Math.min(0, v)); tr.style.transform = 'translateX(' + x + 'px)'; };
+        S.wheel(vw, e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) { set(x - (e.deltaX || e.deltaY)); } });
+        S.grab(vw, (px, py, ph) => {
+          if (ph === 'down') { x0 = px; s0 = x; tr.style.transition = 'none'; return; }
+          set(s0 + px - x0);
+          if (ph === 'up') { tr.style.transition = 'transform .3s cubic-bezier(.3,.8,.3,1)'; set(Math.round(x / 90) * 90); }
+        });
+      },
     },
   });
 
@@ -194,6 +264,11 @@
     more: '목록 항목을 옆으로 밀면 뒤에 숨은 ‘삭제’, ‘보관’ 버튼이 나와요. 끝까지 밀면 바로 실행되기도 해요. iOS 메일 앱이 대표적이에요.',
     ask: '알림 목록 항목에 swipe actions를 넣어 줘. 왼쪽으로 밀면 빨간 삭제 버튼을 보여 줘. 끝까지 밀면 바로 삭제해 줘.',
     rel: ['snackbar', 'swipe', 'list'],
+    parts: [
+      ['.sw3:first-child .fr2', 'List row', '목록 행', 0, 0],
+      ['.ar3', 'Secondary action', '보조 동작', 0, 0],
+      ['.dl', 'Destructive action', '삭제 동작', 1, 0],
+    ],
     demo: {
       html: '<div class="scr" style="padding:8px"><div class="sw3"><div class="bk2"><span class="ar3">' + I.box + '보관</span><span class="dl">' + I.trash + '삭제</span></div><div class="fr2">' + H.rows([['주문하신 상품이 출발했어요', '오전 10:24', 'c3']]) + '</div></div><div class="sw3 mt4"><div class="fr2">' + H.rows([['리뷰를 남기면 포인트 적립', '어제', 'c4']]) + '</div></div></div>',
       css: '$ .sw3{position:relative;border-radius:10px;overflow:hidden}$ .bk2{position:absolute;inset:0;display:flex;justify-content:flex-end}$ .bk2 span{width:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;font-size:9px;font-weight:700}' +
@@ -207,6 +282,21 @@
         S.css('.sw3:first-child', { transition: 'max-height .3s, opacity .3s', maxHeight: '0px', opacity: 0 });
         await S.w(900); S.hide();
       },
+      live: S => {
+        S.qa('.sw3').forEach(sw => {
+          const fr = sw.querySelector('.fr2');
+          if (!sw.querySelector('.bk2')) sw.insertAdjacentHTML('afterbegin', '<div class="bk2"><span class="ar3">' + I.box + '보관</span><span class="dl">' + I.trash + '삭제</span></div>');
+          let x0 = 0, open = 0;
+          fr.style.touchAction = 'pan-y'; fr.style.cursor = 'grab';
+          S.grab(fr, (x, y, ph) => {
+            if (ph === 'down') { x0 = x; fr.style.transition = 'none'; return; }
+            const v = Math.max(-140, Math.min(0, open + x - x0));
+            fr.style.transform = 'translateX(' + v + 'px)';
+            if (ph === 'up') { open = v < -56 ? -112 : 0; fr.style.transition = 'transform .25s'; fr.style.transform = 'translateX(' + open + 'px)'; }
+          });
+          sw.querySelectorAll('.bk2 span').forEach(b => { b.style.cursor = 'pointer'; b.addEventListener('click', () => { sw.style.transition = 'max-height .3s, opacity .3s'; sw.style.maxHeight = sw.offsetHeight + 'px'; requestAnimationFrame(() => { sw.style.maxHeight = '0px'; sw.style.opacity = 0; }); }); });
+        });
+      },
     },
   });
 
@@ -219,6 +309,10 @@
     more: '항목 옆의 손잡이(drag handle)를 잡고 끌어 순서를 바꿔요. 끄는 항목은 살짝 떠올라요. 다른 항목은 비켜서 자리를 내줘요.',
     ask: '즐겨찾기 목록에 drag-and-drop reordering을 넣어 줘. 항목 오른쪽에 drag handle을 둬. 끄는 항목은 살짝 떠오르게 해 줘.',
     rel: ['kanban', 'file-upload', 'list'],
+    parts: [
+      ['.di[data-i="1"] span', 'Drag handle', '끌기 손잡이', 1, 0],
+      ['.di[data-i="1"]', 'Draggable item', '옮길 항목', 0, 0],
+    ],
     demo: {
       html: '<div class="scr" style="padding:10px"><div class="dl2"><div class="di" data-i="0"><i class="c1"></i>출근 루틴<span>' + I.grip + '</span></div><div class="di" data-i="1"><i class="c3"></i>운동 기록<span>' + I.grip + '</span></div><div class="di" data-i="2"><i class="c2"></i>장보기<span>' + I.grip + '</span></div><div class="di" data-i="3"><i class="c4"></i>독서 메모<span>' + I.grip + '</span></div></div></div>',
       css: '$ .dl2{position:relative;height:148px}$ .di{position:absolute;left:0;right:0;height:34px;display:flex;align-items:center;gap:8px;padding:0 8px;border-radius:9px;background:var(--bg2);font-weight:600;transition:transform .25s,box-shadow .2s}' +
@@ -240,6 +334,24 @@
         d.style.transform = 'translateY(76px)'; d.classList.remove('up');
         await S.w(1000); S.hide();
       },
+      live: S => {
+        const ds = S.qa('.di');
+        let order = ds.slice();
+        const lay = skip => order.forEach((d, k) => { if (d !== skip) d.style.transform = 'translateY(' + k * 38 + 'px)'; });
+        ds.forEach(d => {
+          const h = d.querySelector('span'); h.style.cursor = 'grab'; h.style.touchAction = 'none';
+          let y0 = 0, start = 0;
+          S.grab(h, (x, y, ph) => {
+            if (ph === 'down') { y0 = y; start = order.indexOf(d) * 38; d.classList.add('up'); return; }
+            const ny = Math.max(0, Math.min(38 * (order.length - 1), start + y - y0));
+            d.style.transform = 'translateY(' + ny + 'px) scale(1.03)';
+            const k = Math.round(ny / 38);
+            order = order.filter(e => e !== d); order.splice(k, 0, d);
+            lay(d);
+            if (ph === 'up') { d.classList.remove('up'); lay(); }
+          });
+        });
+      },
     },
   });
 
@@ -252,6 +364,12 @@
     more: '데이터를 행(row)과 열(column)로 보여 주는 표예요. 열 머리글을 누르면 그 기준으로 정렬돼요. 화살표 아이콘으로 정렬 방향을 보여 줘요.',
     ask: '주문 목록을 sortable data table로 만들어 줘. ‘금액’ 열 머리글을 누르면 금액순으로 정렬해 줘. 정렬 방향은 ▲▼ 아이콘으로 보여 줘.',
     rel: ['pagination', 'filter-chip', 'list'],
+    parts: [
+      ['thead', 'Header row', '머리글 행', 0, 0],
+      ['.sh2', 'Sortable column header', '정렬할 수 있는 열 제목', 1, 0],
+      ['.ar4', 'Sort indicator', '정렬 표시', 1, 1],
+      ['tbody tr:nth-child(2)', 'Row', '행', 1, .5],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr wide" style="padding:8px"><table><thead><tr><th>상품</th><th>수량</th><th class="sh2">금액 <span class="ar4">↕</span></th></tr></thead><tbody></tbody></table></div>',
@@ -272,6 +390,15 @@
           await S.w(1100);
         }
         S.off('.sh2', 'hv'); S.hide();
+      },
+      live: S => {
+        let dir = 0;
+        S.hoverable('.sh2', 'hv');
+        S.onTap('.sh2', () => {
+          dir = dir === -1 ? 1 : -1;
+          S.on('.sh2'); S.txt('.ar4', dir < 0 ? '▼' : '▲');
+          S.rows.sort((a, b) => dir * (a[2] - b[2])); S.draw();
+        });
       },
     },
   });
@@ -312,6 +439,11 @@
     more: '폴더처럼 상위와 하위 항목을 들여쓰기로 보여 줘요. ▸를 누르면 하위 항목이 펼쳐져요. 파일 탐색기와 문서 목차에 써요.',
     ask: '사이드바의 문서 목록을 tree view로 만들어 줘. 폴더 옆 ▸를 누르면 하위 문서를 들여쓰기로 펼쳐 줘.',
     rel: ['accordion', 'breadcrumb', 'lnb'],
+    parts: [
+      ['.f1 em', 'Expand toggle', '펼침 화살표', 0, 0],
+      ['.f1', 'Parent node', '상위 항목', 1, 0],
+      ['.c1x .l2', 'Child node', '하위 항목', 1, 0],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr"><div class="nd f1"><em>' + I.chevR + '</em>' + I.folder + '디자인</div><div class="ch c1x"><div class="nd l2"><em></em>' + I.file + '로고.png</div><div class="nd l2 f2"><em>' + I.chevR + '</em>' + I.folder + '화면 시안</div><div class="ch c2x"><div class="nd l3"><em></em>' + I.file + '홈.fig</div><div class="nd l3"><em></em>' + I.file + '상세.fig</div></div></div><div class="nd"><em>' + I.chevR + '</em>' + I.folder + '개발</div></div>',
@@ -323,6 +455,10 @@
         await S.tap('.f2 em'); S.on('.f2', 'open'); S.on('.c2x'); await S.w(1100);
         await S.tap('.f1 em'); S.off('.f1', 'open'); S.off('.c1x'); S.off('.f2', 'open'); S.off('.c2x');
         await S.w(500); S.hide();
+      },
+      live: S => {
+        S.onTap('.f1', () => { const on = !S.q('.f1').classList.contains('open'); S.q('.f1').classList.toggle('open', on); S.q('.c1x').classList.toggle('on', on); });
+        S.onTap('.f2', () => { S.tg('.f2', 'open'); S.tg('.c2x'); });
       },
     },
   });
@@ -424,6 +560,11 @@
     more: '‘할 일 / 진행 중 / 완료’처럼 단계별 열을 둬요. 업무 카드를 끌어 다음 열로 옮겨요. Trello와 Jira가 대표적이에요.',
     ask: '업무 목록을 3열 kanban board로 보여 줘. 열은 ‘할 일 / 진행 중 / 완료’야. 카드를 끌어서 다른 열로 옮기게 해 줘.',
     rel: ['drag-drop', 'card'],
+    parts: [
+      ['.co:nth-child(1)', 'Column', '단계 열', .5, 1],
+      ['.co:nth-child(1) b', 'Column header', '열 이름', 1, .5],
+      ['.mv', 'Card', '업무 카드', 1, .5],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr wide" style="padding:8px"><div class="kb3"><div class="co"><b>할 일</b><div class="kc mv">로고 수정</div><div class="kc">문구 검토</div></div><div class="co"><b>진행 중</b><div class="kc">홈 화면</div></div><div class="co"><b>완료</b><div class="kc dn">회원가입</div></div></div></div>',
@@ -441,6 +582,23 @@
         ph.remove(); c.style.transform = ''; c.classList.remove('up');
         co2.appendChild(c);
         await S.w(1200); S.hide();
+      },
+      live: S => {
+        const cols = S.qa('.co');
+        S.qa('.kc').forEach(c => {
+          c.style.cursor = 'grab'; c.style.touchAction = 'none';
+          let x0, y0;
+          S.grab(c, (x, y, ph) => {
+            if (ph === 'down') { x0 = x; y0 = y; c.classList.add('up'); return; }
+            c.style.transform = 'translate(' + (x - x0) + 'px,' + (y - y0) + 'px) rotate(2deg)';
+            if (ph === 'up') {
+              c.classList.remove('up'); c.style.transform = '';
+              const R = S.root.getBoundingClientRect();
+              const tgt = cols.find(co => { const r = co.getBoundingClientRect(); return x + R.left >= r.left && x + R.left <= r.right; });
+              if (tgt && tgt !== c.parentNode) tgt.appendChild(c);
+            }
+          });
+        });
       },
     },
   });
@@ -526,7 +684,7 @@
         const sf = S.q('.sf'), inn = S.q('.sfi'), max = inn.offsetHeight - sf.offsetHeight;
         let y = 0, last = 0;
         const set = v => { y = Math.max(0, Math.min(max, v)); inn.style.transform = 'translateY(' + -y + 'px)'; sf.classList.toggle('top', y > 2); sf.classList.toggle('bot', y < max - 2); };
-        sf.addEventListener('wheel', e => { e.preventDefault(); set(y + e.deltaY * .4); }, { passive: false });
+        S.wheel(sf, e => { set(y + e.deltaY * .4); });
         S.grab(sf, (x, yy, ph) => { if (ph !== 'down') set(y - (yy - last)); last = yy; });
       },
     },

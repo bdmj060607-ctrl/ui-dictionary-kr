@@ -69,9 +69,19 @@
     scrollable(s, fn) {
       const el = this.q(s);
       el.style.touchAction = 'none';
-      el.addEventListener('wheel', e => { e.preventDefault(); fn(e.deltaY * .4); }, { passive: false });
+      this.wheel(el, e => fn(e.deltaY * .4));
       let last = 0;
       this.grab(el, (x, y, ph) => { if (ph !== 'down') fn(last - y); last = y; });
+    }
+
+    /* 직접 조작용: 휠. 예시 화면이 실제로 바뀔 때만 페이지 스크롤을 막는다 (끝에 닿으면 페이지가 스크롤된다) */
+    wheel(s, fn) {
+      const el = this.q(s);
+      el.addEventListener('wheel', e => {
+        const before = this.root.innerHTML;
+        fn(e);
+        if (this.root.innerHTML !== before) e.preventDefault();
+      }, { passive: false });
     }
 
     /* 직접 조작용: 예시 속 가짜 입력칸(box)에 진짜 입력칸을 넣는다. tx 자리를 바꾸고, .ph 는 placeholder 로 옮긴다 */

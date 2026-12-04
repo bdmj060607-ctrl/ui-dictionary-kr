@@ -15,8 +15,8 @@
     rel: ['placeholder', 'floating-label', 'textarea', 'validation'],
     parts: [
       ['.lb', 'Label', '라벨', 1, .5],
-      ['.f1', 'Input field', '입력칸', 1, 0],
-      ['.f1 .ph', 'Placeholder', '안내 글자', 1, 1],
+      ['.f1', 'Input field', '입력칸', 1, .5],
+      ['.f1 .ph, .f1 .lv-in', 'Placeholder', '안내 글자', .5, 1],
     ],
     demo: {
       html: '<div class="scr">' + lab('이메일') + '<div class="fld f1"><span class="tx"></span><span class="ph">이메일 주소 입력</span></div>' + lab('<span style="display:block;margin-top:10px">비밀번호</span>') + '<div class="fld"><span class="ph">8자 이상</span></div></div>',
@@ -47,7 +47,7 @@
     ask: '이름 입력칸의 placeholder text를 ‘예: 홍길동’으로 바꿔 줘. 글자색은 더 연한 회색으로 해 줘.',
     rel: ['text-field', 'helper-text', 'floating-label'],
     parts: [
-      ['.ph', 'Placeholder', '안내 글자', 1, 0],
+      ['.ph, .fld .lv-in', 'Placeholder', '안내 글자', .5, 1],
       ['.fld', 'Input field', '입력칸', 0, 0],
     ],
     demo: {
@@ -120,7 +120,7 @@
     ask: '리뷰 작성 칸을 auto-resizing textarea로 바꿔 줘. 내용이 길어지면 높이를 최대 5줄까지 늘려 줘.',
     rel: ['text-field', 'char-counter'],
     parts: [
-      ['.ta', 'Textarea', '여러 줄 입력칸', 1, 0],
+      ['.ta', 'Textarea', '여러 줄 입력칸', 1, .5],
       ['.lb', 'Label', '라벨', 1, .5],
     ],
     demo: {
@@ -633,7 +633,7 @@
             put(p);
             if (ph === 'up') { S.pos[i] = Math.round(p); cv[i].style.transition = 'transform .2s'; put(S.pos[i]); }
           });
-          cl.addEventListener('wheel', e => { e.preventDefault(); S.pos[i] = Math.max(0, Math.min(max[i], S.pos[i] + Math.sign(e.deltaY))); cv[i].style.transition = 'transform .15s'; put(S.pos[i]); }, { passive: false });
+          S.wheel(cl, e => { S.pos[i] = Math.max(0, Math.min(max[i], S.pos[i] + Math.sign(e.deltaY))); cv[i].style.transition = 'transform .15s'; put(S.pos[i]); });
         });
       },
     },

@@ -460,6 +460,15 @@
     setMode(stageMode);
   });
 
+  $('#dt').addEventListener('pointerdown', e => {
+    if (stageMode === 'live' || !e.target.closest('#dt-stage')) return;
+    const t = byId[curId];
+    if (!t || !t.demo.live) return;
+    stageMode = 'live';
+    try { localStorage.setItem('stageMode', stageMode); } catch (_) {}
+    setMode(stageMode);
+  });
+
   /* 구성 요소(Anatomy): 예시 위에 번호를 달고, 목록에 마우스를 올리면 그 부분을 테두리로 보여 준다 */
   let anatRaf = 0, anatHot = -1;
   function stopAnat() { cancelAnimationFrame(anatRaf); anatRaf = 0; }
@@ -480,9 +489,19 @@
         const m = marks[i];
         if (!el) { m.hidden = true; return; }
         const r = el.getBoundingClientRect();
-        m.hidden = false;
+        let L = B.left, T = B.top, R = B.right, D = B.bottom;
+        for (let a = el.parentElement; a && a !== box.parentNode; a = a.parentElement) {
+          if (getComputedStyle(a).overflow === 'visible') continue;
+          const c = a.getBoundingClientRect();
+          const cl = c.left + a.clientLeft, ct = c.top + a.clientTop;
+          L = Math.max(L, cl); T = Math.max(T, ct); R = Math.min(R, cl + a.clientWidth); D = Math.min(D, ct + a.clientHeight);
+        }
         const ax = p[3] == null ? 1 : p[3], ay = p[4] == null ? 0 : p[4];
-        m.style.transform = 'translate(' + Math.round(r.left - B.left + r.width * ax - 9) + 'px,' + Math.round(r.top - B.top + r.height * ay - 9) + 'px)';
+        const x = r.left - B.left + r.width * ax, y = r.top - B.top + r.height * ay;
+        const seen = (r.width || r.height) && (!el.checkVisibility || el.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+        m.hidden = !seen || r.bottom <= T + 1 || r.top >= D - 1 || r.right <= L + 1 || r.left >= R - 1 || x + B.left < L - 4 || y + B.top < T - 4 || x + B.left > R + 4 || y + B.top > D + 4;
+        if (m.hidden) { if (i === anatHot) ring.style.display = 'none'; return; }
+        m.style.transform = 'translate(' + Math.round(x - 7) + 'px,' + Math.round(y - 7) + 'px)';
         m.classList.toggle('hot', i === anatHot);
         if (i === anatHot) {
           ring.style.cssText = 'display:block;left:' + (r.left - B.left - 3) + 'px;top:' + (r.top - B.top - 3) + 'px;width:' + (r.width + 6) + 'px;height:' + (r.height + 6) + 'px';
@@ -509,7 +528,7 @@
       (t.demo.live ? '<div class="mode" role="group" aria-label="예시 보기 방식"><button type="button" data-mode="play">자동 재생</button><button type="button" data-mode="live">직접 해 보기</button></div>' : '') +
       '<div class="dt-wrap"><div class="stage dt-stage" id="dt-stage"></div><div class="anat" id="anat" aria-hidden="true"></div></div>' +
       (t.parts ? '<div class="dt-sec"><h4>구성 요소</h4><ol class="parts">' + t.parts.map((p, i) =>
-        '<li data-i="' + i + '"><span class="pn">' + (i + 1) + '</span><code>' + esc(p[1]) + '</code>' + (p[2] ? '<span class="pk">' + esc(p[2]) + '</span>' : '') + '</li>').join('') + '</ol></div>' : '') +
+        '<li data-i="' + i + '"><span class="pn">' + (i + 1) + '</span><code>' + esc(p[1]) + '</code>' + (p[2] ? '<span class="pk">' + esc(p[2]) + '</span>' : '') + copyBtn(p[1], 'sm') + '</li>').join('') + '</ol></div>' : '') +
       (t.more ? '<div class="dt-sec"><h4>설명</h4><p>' + esc(t.more) + '</p></div>' : '') +
       (t.aka.length ? '<div class="dt-sec"><h4>다른 이름</h4><div class="aka">' + t.aka.map(a => '<span>' + esc(a) + '</span>').join('') + '</div></div>' : '') +
       (t.ask ? '<div class="dt-sec"><h4>이렇게 요청해 보세요</h4><div class="ask"><p>' + esc(t.ask) + '</p>' + copyBtn(t.ask, 'copy') + '</div></div>' : '') +

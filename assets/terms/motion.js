@@ -11,6 +11,10 @@
     more: '한 요소는 여러 상태를 가져요: default, hover, pressed(active), focus, disabled. 요청할 때 바꿀 상태 이름을 정확히 말하면 결과가 정확해져요.',
     ask: 'primary button의 interaction states를 바꿔 줘. hover는 한 단계 진한 파랑으로 해 줘. pressed는 크기를 98%로 줄여 줘. disabled는 회색으로 해 줘.',
     rel: ['hover', 'focus-ring', 'disabled', 'ripple'],
+    parts: [
+      ['.bb2', 'Button', '버튼', 1, 0],
+      ['.st4', 'State name', '상태 이름', 1, .5],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr" style="text-align:center"><button class="btn bb2">구매하기</button><div class="st4">기본 (Default)</div></div>',
@@ -25,6 +29,16 @@
         S.on('.bb2', 'ds'); S.txt('.st4', '비활성 (Disabled)'); await S.w(900); S.off('.bb2', 'ds');
         S.txt('.st4', '기본 (Default)');
       },
+      live: S => {
+        const b = S.q('.bb2'), st = s => S.txt('.st4', s);
+        b.style.cursor = 'pointer';
+        b.addEventListener('pointerenter', () => { b.classList.add('hv'); st('호버 (Hover)'); });
+        b.addEventListener('pointerleave', () => { b.classList.remove('hv', 'pr'); st('기본 (Default)'); });
+        b.addEventListener('pointerdown', () => { b.classList.add('pr'); st('눌림 (Pressed)'); });
+        b.addEventListener('pointerup', () => { b.classList.remove('pr'); st('호버 (Hover)'); });
+        b.addEventListener('focus', () => { b.classList.add('fc'); st('포커스 (Focus)'); });
+        b.addEventListener('blur', () => { b.classList.remove('fc'); st('기본 (Default)'); });
+      },
     },
   });
 
@@ -37,6 +51,11 @@
     more: '마우스 포인터가 위에 있을 때만 생기는 변화예요. 카드가 떠오르거나, 이미지가 커지거나, 숨은 버튼이 나타나요. 터치 화면에는 hover가 없어요. 그래서 중요한 정보를 hover에만 두면 안 돼요.',
     ask: '상품 카드에 hover effect를 넣어 줘. 마우스를 올리면 이미지를 1.05배 키워 줘. 카드 아래에 ‘장바구니 담기’ 버튼을 보여 줘.',
     rel: ['press-state', 'card', 'tooltip'],
+    parts: [
+      ['.hc2', 'Hover target', '마우스를 올릴 카드', 0, 0],
+      ['.iw .im', 'Zooming image', '커지는 이미지', 1, 0],
+      ['.qa', 'Revealed action', '나타나는 버튼', 1, 0],
+    ],
     demo: {
       mouse: true,
       html: '<div class="hc2"><div class="iw"><div class="im c3"></div><span class="qa">장바구니 담기</span></div><div class="tx"><b>울 블렌드 코트</b><span>129,000원</span></div></div>',
@@ -47,6 +66,9 @@
       play: async S => {
         await S.to('.hc2', { x: .6, y: .4 }); S.on('.hc2'); await S.w(1600);
         await S.toXY(S._px + 120, S._py + 20, 500); S.off('.hc2'); await S.w(500); S.hide();
+      },
+      live: S => {
+        S.hoverable('.hc2');
       },
     },
   });
@@ -60,6 +82,10 @@
     more: '손가락을 떼지 않고 잠시 누르고 있는 동작이에요. 모바일에서 오른쪽 클릭 대신 써요. 길게 누르면 context menu나 미리보기가 열려요.',
     ask: '채팅 메시지에 long press를 넣어 줘. 길게 누르면 메시지를 살짝 키우고 위에 ‘답장·복사·삭제’ 메뉴를 열어 줘.',
     rel: ['context-menu', 'double-tap', 'swipe'],
+    parts: [
+      ['.tg4', 'Pressed message', '길게 누른 메시지', 0, 0],
+      ['.lpm', 'Context menu', '나타난 메뉴', 1, 0],
+    ],
     demo: {
       html: '<div class="phone"><div class="pg"><div class="yo">내일 몇 시에 만날까?</div><div class="me2 tg4">7시 강남역 어때?</div><div class="yo">좋아!</div></div><div class="dim"></div><div class="rg2"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12"/></svg></div><div class="lpm"><span>답장</span><span>복사</span><span class="rd">삭제</span></div></div>',
       css: '$ .pg{padding:18px 8px;display:flex;flex-direction:column;gap:5px}$ .yo,$ .me2{max-width:80%;padding:6px 9px;border-radius:12px;font-size:10px;width:fit-content}$ .yo{background:var(--bg2)}$ .me2{margin-left:auto;background:var(--b);color:#fff;transition:transform .25s;position:relative;z-index:6}' +
@@ -80,6 +106,29 @@
         S.off('.lpm'); S.off('.tg4'); S.off('.dim');
         await S.w(400); S.hide();
       },
+      live: S => {
+        const tg = S.q('.tg4'), ph = S.q('.phone');
+        let t, raf, t0;
+        S.qa('.pg > div').forEach(m => {
+          m.style.cursor = 'pointer';
+          m.addEventListener('pointerdown', e => {
+            const R = S.root.getBoundingClientRect(), r = m.getBoundingClientRect();
+            S.css('.rg2', { left: (e.clientX - R.left - 15) + 'px', top: (e.clientY - R.top - 15) + 'px', opacity: 1 });
+            t0 = performance.now();
+            const step = now => { const p = Math.min(1, (now - t0) / 600); S.css('.rg2 circle', { strokeDashoffset: 76 * (1 - p) }); if (p < 1) raf = requestAnimationFrame(step); };
+            raf = requestAnimationFrame(step);
+            t = setTimeout(() => {
+              S.css('.rg2', { opacity: 0 });
+              S.qa('.pg > div').forEach(x => x.classList.remove('on')); m.classList.add('on'); S.on('.dim');
+              S.css('.lpm', { top: (m.offsetTop + m.offsetHeight + 24) + 'px' }); S.on('.lpm');
+            }, 600);
+          });
+          ['pointerup', 'pointerleave'].forEach(ev => m.addEventListener(ev, () => { clearTimeout(t); cancelAnimationFrame(raf); S.css('.rg2', { opacity: 0 }); }));
+        });
+        S.q('.dim').style.pointerEvents = 'auto';
+        const close = () => { S.off('.lpm'); S.off('.dim'); S.qa('.pg > div').forEach(x => x.classList.remove('on')); };
+        S.onTap('.dim, .lpm span', close);
+      },
     },
   });
 
@@ -92,6 +141,11 @@
     more: '손가락을 대고 한 방향으로 빠르게 미는 동작이에요. 사진 넘기기, 카드 넘기기, 뒤로 가기에 써요.',
     ask: '추천 카드에 swipe gesture를 넣어 줘. 오른쪽으로 밀면 ‘관심 있음’, 왼쪽으로 밀면 ‘관심 없음’으로 처리해 줘. 처리된 카드는 화면 밖으로 날려 줘.',
     rel: ['swipe-action', 'carousel', 'long-press'],
+    parts: [
+      ['.top', 'Swipeable card', '넘길 카드', 0, 0],
+      ['.lk3', 'Like stamp', '좋아요 표시', 1, 0],
+      ['.b2x', 'Next card', '다음 카드', 1, 1],
+    ],
     demo: {
       html: '<div class="sp4"><div class="cd2 b3"></div><div class="cd2 b2x"></div><div class="cd2 top"><div class="ph3 c2"></div><b>북한산 둘레길</b><span>난이도 쉬움 · 2시간</span><i class="lk3">좋아요</i><i class="no2">별로</i></div></div>',
       css: '$ .sp4{position:relative;width:140px;height:170px}$ .cd2{position:absolute;inset:0;background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(30,40,70,.12);padding:8px;display:flex;flex-direction:column}' +
@@ -105,6 +159,30 @@
         await S.w(500); S.hide();
         await S.w(300);
       },
+      live: S => {
+        const T = [['북한산 둘레길', '난이도 쉬움 · 2시간', 'c2'], ['서울숲 산책', '난이도 쉬움 · 1시간', 'c3'], ['관악산 정상', '난이도 보통 · 3시간', 'c4'], ['남산 야경 코스', '난이도 쉬움 · 1시간', 'c5']];
+        let k = 0;
+        const c = S.q('.top');
+        c.style.touchAction = 'none'; c.style.cursor = 'grab';
+        let x0 = 0, y0 = 0;
+        S.grab(c, (x, y, ph) => {
+          if (ph === 'down') { x0 = x; y0 = y; c.style.transition = 'none'; return; }
+          const dx = x - x0;
+          c.style.transform = 'translate(' + dx + 'px,' + (y - y0) * .3 + 'px) rotate(' + dx / 10 + 'deg)';
+          S.css('.lk3', { opacity: Math.max(0, dx / 80) }); S.css('.no2', { opacity: Math.max(0, -dx / 80) });
+          if (ph === 'up') {
+            c.style.transition = 'transform .3s, opacity .3s';
+            if (Math.abs(dx) > 80) {
+              c.style.transform = 'translateX(' + Math.sign(dx) * 260 + 'px) rotate(' + Math.sign(dx) * 25 + 'deg)'; c.style.opacity = 0;
+              setTimeout(() => {
+                k = (k + 1) % T.length;
+                c.style.transition = 'none'; c.style.transform = ''; c.style.opacity = 1; S.css('.lk3,.no2', { opacity: 0 });
+                c.querySelector('.ph3').className = 'ph3 ' + T[k][2]; c.querySelector('b').textContent = T[k][0]; c.querySelector('span').textContent = T[k][1];
+              }, 320);
+            } else { c.style.transform = ''; S.css('.lk3,.no2', { opacity: 0 }); }
+          }
+        });
+      },
     },
   });
 
@@ -117,6 +195,10 @@
     more: '두 손가락을 벌리면 확대되고, 오므리면 축소돼요. 사진 뷰어와 지도에서 써요. double tap으로 확대하는 기능과 함께 쓰는 경우가 많아요.',
     ask: '상품 이미지 lightbox에 pinch to zoom을 넣어 줘. 최대 3배까지 확대되게 해 줘.',
     rel: ['lightbox', 'double-tap'],
+    parts: [
+      ['.map', 'Zoomable content', '확대할 내용', 1, 0],
+      ['.pn2', 'Map pin', '지도 핀', 1, 0],
+    ],
     demo: {
       html: '<div class="phone" style="background:#111"><div class="zm"><div class="map"><i class="pn2">' + I.pin + '</i></div></div><i class="f1x"></i><i class="f2x"></i></div>',
       css: '$ .zm{position:absolute;inset:0;overflow:hidden}$ .map{position:absolute;inset:0;background:linear-gradient(90deg,transparent 47%,#fff 47% 53%,transparent 53%),linear-gradient(0deg,transparent 30%,#ffe8a3 30% 36%,transparent 36%),linear-gradient(35deg,transparent 60%,#cfe8c4 60%),#e9eef3;transform-origin:50% 45%}' +
@@ -134,6 +216,18 @@
         S.css('.f1x,.f2x', { opacity: 0 });
         await S.w(400);
       },
+      live: S => {
+        const m = S.q('.map'), zm = S.q('.zm');
+        let s = 1;
+        const set = v => { s = Math.max(1, Math.min(3, v)); m.style.transition = 'transform .1s'; m.style.transform = 'scale(' + s + ')'; };
+        zm.style.touchAction = 'none';
+        S.wheel(zm, e => { set(s * (e.deltaY < 0 ? 1.1 : .9)); });
+        const pts = new Map(); let d0 = 0, s0 = 1;
+        zm.addEventListener('pointerdown', e => { zm.setPointerCapture(e.pointerId); pts.set(e.pointerId, e); if (pts.size === 2) { const [a, b] = [...pts.values()]; d0 = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); s0 = s; } });
+        zm.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, e); if (pts.size === 2) { const [a, b] = [...pts.values()]; set(s0 * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / d0); } });
+        ['pointerup', 'pointercancel'].forEach(t => zm.addEventListener(t, e => pts.delete(e.pointerId)));
+        zm.addEventListener('dblclick', () => set(s > 1.5 ? 1 : 2.5));
+      },
     },
   });
 
@@ -146,6 +240,12 @@
     more: '같은 곳을 빠르게 두 번 누르는 동작이에요. Instagram처럼 사진을 두 번 누르면 하트가 나타나며 좋아요가 눌려요. 사진과 지도에서는 확대에도 써요.',
     ask: '피드 사진에 double tap 좋아요를 넣어 줘. 두 번 누르면 가운데에 큰 하트를 보여 주고 사라지게 해 줘. 아래 like button도 함께 켜 줘.',
     rel: ['toggle-button', 'pinch-zoom', 'long-press'],
+    parts: [
+      ['.ph4', 'Photo', '사진', 1, 0],
+      ['.bh', 'Heart burst', '가운데 큰 하트', 1, 0],
+      ['.lk4', 'Like button', '좋아요 버튼', 0, 0],
+      ['.n4', 'Like count', '좋아요 수', 1, .5],
+    ],
     demo: {
       html: '<div class="scr" style="padding:8px;width:180px"><div class="ph4 c1"><span class="bh">' + I.heart + '</span></div><div class="hstack mt8"><span class="lk4">' + I.heart + '</span><b class="sm n4">좋아요 41개</b></div></div>',
       css: '$ .ph4{height:110px;border-radius:10px;display:grid;place-items:center}$ .bh{color:#fff;opacity:0;transform:scale(0)}$ .bh .ic{width:54px;height:54px;fill:#fff;stroke:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.2))}$ .bh.on{animation:bh .9s forwards}' +
@@ -156,6 +256,13 @@
         await S.tap(null); await S.w(10); await S.tap(null);
         S.on('.bh'); S.on('.lk4'); S.txt('.n4', '좋아요 42개');
         await S.w(1300); S.hide();
+      },
+      live: S => {
+        let on = false;
+        const set = v => { on = v; S.q('.lk4').classList.toggle('on', on); S.txt('.n4', '좋아요 ' + (on ? 42 : 41) + '개'); };
+        const ph = S.q('.ph4'); ph.style.cursor = 'pointer';
+        ph.addEventListener('dblclick', () => { S.off('.bh'); void S.q('.bh').offsetWidth; S.on('.bh'); set(true); });
+        S.onTap('.lk4', () => set(!on));
       },
     },
   });
@@ -169,6 +276,10 @@
     more: '목록 끝에서 더 당기면 살짝 늘어났다가 돌아와요. 끝에 닿았다는 신호예요. iOS에서는 rubber-band effect라고 해요.',
     ask: 'modal 안의 목록을 끝까지 스크롤해도 뒤 페이지가 스크롤되지 않게 막아 줘(overscroll-behavior: contain). 목록 끝에서는 overscroll bounce만 보여 줘.',
     rel: ['pull-to-refresh', 'easing'],
+    parts: [
+      ['.ct', 'Scroll content', '스크롤 내용', 1, 0],
+      ['.end', 'End of list', '목록 끝', 1, .5],
+    ],
     demo: {
       html: '<div class="phone"><div class="ct">' + H.rows([['1월', '', 'c1'], ['2월', '', 'c2'], ['3월', '', 'c3'], ['4월', '', 'c4'], ['5월', '', 'c5']]) + '<div class="end">마지막이에요</div></div></div>',
       css: '$ .ct{padding:16px 8px}$ .row{padding:6px}$ .th{width:22px;height:22px}$ .end{text-align:center;font-size:9px;color:var(--mut);padding:8px}',
@@ -178,6 +289,19 @@
         await S.drag(0, 40, 600, t => ct.style.transform = 'translateY(' + 30 * t + 'px)', 'out');
         await S.anim(500, t => ct.style.transform = 'translateY(' + 30 * (1 - t) + 'px)', t => 1 - Math.pow(1 - t, 3) * Math.cos(t * 4));
         await S.w(500); S.hide();
+      },
+      live: S => {
+        const ct = S.q('.ct'), ph = S.q('.phone');
+        const max = Math.max(0, ct.offsetHeight - ph.clientHeight + 10);
+        let y = 0, y0 = 0, s0 = 0;
+        ph.style.touchAction = 'none'; ph.style.cursor = 'grab';
+        const rubber = v => v > 0 ? v * .35 : v < -max ? -max + (v + max) * .35 : v;
+        S.grab(ph, (x, py, phs) => {
+          if (phs === 'down') { y0 = py; s0 = y; ct.style.transition = 'none'; return; }
+          const raw = s0 + py - y0;
+          ct.style.transform = 'translateY(' + rubber(raw) + 'px)';
+          if (phs === 'up') { y = Math.max(-max, Math.min(0, raw)); ct.style.transition = 'transform .45s cubic-bezier(.2,1.2,.4,1)'; ct.style.transform = 'translateY(' + y + 'px)'; }
+        });
       },
     },
   });
@@ -191,6 +315,11 @@
     more: '스크롤할 때 배경은 천천히, 앞의 요소는 빠르게 움직여요. 깊이감을 줘요. 너무 강하면 어지러울 수 있어요.',
     ask: '랜딩 페이지 hero section의 배경 이미지에 parallax scrolling을 넣어 줘. 배경은 스크롤 속도의 절반으로 움직이게 해 줘.',
     rel: ['hero', 'reveal', 'large-title'],
+    parts: [
+      ['.sky', 'Background layer (slowest)', '배경 층 (가장 느림)', .8, .2],
+      ['.mt2', 'Middle layer', '가운데 층', .9, .3],
+      ['.fg', 'Foreground layer (fastest)', '앞 층 (가장 빠름)', 1, .1],
+    ],
     demo: {
       html: '<div class="phone"><div class="sky"></div><div class="mt2"></div><div class="fg"><b>겨울 산행</b><span>지금 떠나 볼까요</span><div class="body">' + H.lines([90, 80, 85, 70, 92, 60]) + '</div></div></div>',
       css: '$ .sky{position:absolute;left:0;right:0;top:0;height:200px;background:linear-gradient(#89a7ff,#ffd5c2)}' +
@@ -203,6 +332,10 @@
         await S.to('.phone', { y: .35, d: 300 });
         await go(80, 0);
         S.hide();
+      },
+      live: S => {
+        let y = 0;
+        S.scrollable('.phone', dy => { y = Math.max(0, Math.min(90, y + dy)); S.css('.fg', { transform: 'translateY(' + -y + 'px)' }); S.css('.mt2', { transform: 'translateY(' + -y * .4 + 'px)' }); S.css('.sky', { transform: 'translateY(' + -y * .15 + 'px)' }); });
       },
     },
   });
@@ -519,7 +652,7 @@
         const vp = S.q('.vp3');
         let y = 0, last = 0;
         const set = v => { y = Math.max(0, Math.min(270, v)); S._stack(y); };
-        vp.addEventListener('wheel', e => { e.preventDefault(); set(y + e.deltaY * .5); }, { passive: false });
+        S.wheel(vp, e => { set(y + e.deltaY * .5); });
         S.grab(vp, (x, yy, ph) => { if (ph !== 'down') set(y - (yy - last)); last = yy; });
       },
     },
