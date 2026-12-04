@@ -31,7 +31,42 @@
     stop() {
       this.running = false;
       this.tok++;
+      this._ff = null;
       if (this._off) { this._off(); this._off = null; }
+    }
+
+    /* 대표 장면: play 를 시간 없이 빨리 돌려 at(ms, play 시작 기준) 순간의 화면에서 멈춘다.
+     * focus(선택자)에 맞는 요소만 진하게 두고 나머지는 흐리게 한다. */
+    async pose(at, focus) {
+      this.stop();
+      const my = this.tok;
+      this.render();
+      const root = this.root;
+      root.classList.add('no-tr', 'posed');
+      this.hide();
+      const ff = this._ff = { t: 0, at: at == null ? Infinity : at, my, log: [] };
+      try { await this.def.play(this); } catch (e) { if (e !== STOP) console.error('[pose]', this.def.id, e); }
+      if (this.tok !== my || this.root !== root) return false;
+      this._ff = null;
+      this.tok++; // 빨리 돌리다 남은 await 가 화면을 더 바꾸지 않게
+      this.hide();
+      if (focus) this.dimExcept(focus);
+      this.ffLog = ff.log;
+      return true;
+    }
+
+    /* focus 요소와 그 조상은 그대로, 나머지는 흐리게 */
+    dimExcept(focus) {
+      const keep = this.qa(focus);
+      if (!keep.length) return;
+      const walk = el => {
+        for (const c of el.children) {
+          if (c === this.p || keep.includes(c)) continue;
+          if (keep.some(k => c.contains(k))) walk(c);
+          else c.style.opacity = (parseFloat(getComputedStyle(c).opacity) || 0) * .3;
+        }
+      };
+      walk(this.root);
     }
 
     /* 직접 조작: 반복 재생을 멈추고, 같은 화면에 def.live(S) 가 이벤트를 단다 */
@@ -161,7 +196,17 @@
     }
 
     /* ---------- 기본 도구 ---------- */
+    /* 빨리 돌리기: 기다림 없이 시간만 더한다. at 을 넘으면 그 자리에서 멈춘다 */
+    _ffw(ms) {
+      const f = this._ff;
+      if (this.tok !== f.my) return Promise.reject(STOP);
+      if (f.t + ms > f.at) { f.t = f.at; return Promise.reject(STOP); }
+      f.log.push([f.t, ms]);
+      f.t += ms;
+      return Promise.resolve();
+    }
     w(ms) {
+      if (this._ff) return this._ffw(ms);
       const my = this.tok;
       return new Promise((res, rej) => setTimeout(() => (this.tok === my ? res() : rej(STOP)), ms));
     }
@@ -187,6 +232,15 @@
     anim(dur, fn, ease) {
       const f = EASE[ease || 'io'] || ease;
       const my = this.tok;
+      const ff = this._ff;
+      if (ff) {
+        if (this.tok !== ff.my) return Promise.reject(STOP);
+        const t = ff.t + dur > ff.at ? (ff.at - ff.t) / dur : 1;
+        fn(f(t), t);
+        if (t < 1) { ff.t = ff.at; return Promise.reject(STOP); }
+        ff.t += dur;
+        return Promise.resolve();
+      }
       return new Promise((res, rej) => {
         const t0 = performance.now();
         const step = now => {

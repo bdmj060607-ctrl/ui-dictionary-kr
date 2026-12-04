@@ -62,13 +62,6 @@ header.top .wrap { display: flex; align-items: flex-end; justify-content: space-
 h1 { margin: 0; font-size: 26px; font-weight: 750; letter-spacing: -0.035em; line-height: 1.2; }
 .tag { margin: 6px 0 0; color: var(--ink2); font-size: 15px; }
 .stats { margin: 0; color: var(--mut); font-size: 13px; font-variant-numeric: tabular-nums; }
-.side { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.motion-btn {
-  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 6px;
-  border: 1px solid var(--line); background: var(--card); color: var(--ink2); font-size: 13px; font-weight: 600; cursor: pointer;
-}
-.motion-btn:hover { border-color: var(--line2); color: var(--ink); }
-.motion-btn svg { width: 12px; height: 12px; }
 
 /* 검색 + 범주 (화면 위에 고정) */
 .bar-sticky {
@@ -156,13 +149,12 @@ section.sec { margin-top: 44px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 14px; }
 @media (max-width: 600px) { .grid { grid-template-columns: 1fr; gap: 12px; } }
 
-/* 카드: 그림자 대신 선 한 줄, 예시는 카드 아래에 붙인다 */
+/* 카드: 그림 위, 이름 아래. 그림자 대신 선 한 줄 */
 .card {
   display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
   overflow: hidden; text-decoration: none; transition: border-color .15s;
 }
-.card:hover { border-color: var(--line2); }
-.card:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.card:hover { border-color: var(--ink); }
 .card.sel { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
 .card.flash { animation: flash 2.4s ease-out; }
 @keyframes flash {
@@ -170,12 +162,18 @@ section.sec { margin-top: 44px; }
   15%, 45% { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
   100% { border-color: var(--line); box-shadow: none; }
 }
-.card-hd { padding: 15px 16px 14px; flex: 1; }
-.nm { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; }
-.nm h3 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.03em; }
+.card-hd { padding: 13px 16px 15px; flex: 1; }
+.card-hd h3 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.35; }
 .en { color: var(--mut); font: 12.5px var(--mono); letter-spacing: 0; }
-.ds { margin: 4px 0 0; color: var(--ink2); font-size: 14px; }
-.stage { position: relative; height: 210px; background: var(--stage); border-top: 1px solid var(--line); overflow: hidden; isolation: isolate; flex: none; }
+.card-hd .en { display: block; margin-top: 1px; }
+.ds { margin: 5px 0 0; color: var(--ink2); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stage { position: relative; height: 210px; background: var(--stage); overflow: hidden; isolation: isolate; flex: none; }
+.card .stage { border-bottom: 1px solid var(--line); }
+/* 대표 장면에서는 CSS 애니메이션을 끝난 모습으로 멈춘다 */
+.dm.posed *, .dm.posed *::before, .dm.posed *::after {
+  animation-duration: 0s !important; animation-delay: 0s !important;
+  animation-iteration-count: 1 !important; animation-fill-mode: both !important;
+}
 mark { background: color-mix(in srgb, var(--blue) 22%, transparent); color: inherit; border-radius: 2px; padding: 0 1px; }
 
 /* 빈 결과 */
