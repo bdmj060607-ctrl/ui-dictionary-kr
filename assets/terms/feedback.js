@@ -308,7 +308,7 @@
     ask: '알림 목록에 pull to refresh를 넣어 줘. 끌어내리면 위에 spinner를 보여 줘. 손을 놓으면 새 알림을 맨 위에 추가해 줘.',
     rel: ['infinite-scroll', 'spinner', 'overscroll'],
     parts: [
-      ['.sp2', 'Refresh indicator', '새로고침 표시', 1, 0],
+      ['.sp2', 'Refresh indicator', '새로고침 표시', 1, 0, S => { S.css('.sp2', { opacity: 1 }); S.css('.ct', { transform: 'translateY(44px)' }); }],
       ['.ct', 'List', '목록', 1, 0],
     ],
     demo: {
@@ -465,7 +465,7 @@
     rel: ['progress-bar', 'scrollspy', 'sticky-header'],
     parts: [
       ['.pb', 'Progress track', '진행 막대 자리', .9, 1],
-      ['.pb i', 'Progress fill', '읽은 만큼 채워진 부분', 1, 1],
+      ['.pb i', 'Progress fill', '읽은 만큼 채워진 부분', 1, 1, S => S.css('.pb i', { width: '40%' })],
     ],
     demo: {
       html: '<div class="phone"><div class="pb"><i></i></div><div class="ct"><div class="t3">겨울 여행지 5곳</div><div class="sm mut">5분 읽기</div><div class="th c3" style="width:100%;height:50px;margin-top:6px"></div>' + H.lines([95, 85, 90, 70, 92, 80, 88, 60, 90, 85, 75, 90, 66]) + '</div></div>',

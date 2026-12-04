@@ -41,10 +41,10 @@ console.log(TERMS.length,"terms; dup:",dup,"; broken rel:",bad);'
    - `ai`가 없으면 `en`을 쓰고, `en`의 `/`로 나뉜 다른 이름은 '다른 이름'에 자동으로 더한다.
    - 카드 예시는 `IntersectionObserver`로 화면에 보일 때만 `Scene`을 만들고 재생한다.
    - 검색: 이름·다른 이름·`find`(생김새 설명)·초성·영어 이름. 한/영 전환을 잊고 친 검색어는 `toKeys`/`toHangul`로 바꿔 다시 찾는다.
-   - 상세: `demo.live`가 있으면 '자동 재생 / 직접 해 보기' 전환(localStorage `stageMode`). `parts: [[선택자, 'English name', '한국어', ax, ay]]`가 있으면 '구성 요소' 목록과 예시 위 번호를 보여 준다. ax, ay는 요소 크기에 대한 번호 위치 비율이다.
+   - 상세: `demo.live`가 있으면 늘 직접 해 보기, 없으면 자동 재생. `parts: [[선택자, 'English name', '한국어', ax, ay, show]]`가 있으면 '구성 요소' 목록과 번호를 보여 준다. 번호는 예시 화면(`.scr`/`.phone`) 바깥 양옆에 세로로 놓고 선으로 잇는다. ax, ay는 선이 가리킬 점(요소 크기에 대한 비율). 화면에 없는 요소는 번호에 마우스를 올리면 보이게 바꾼다: 기본은 그 요소와 조상에 `on` 클래스를 붙여 보고, 안 되면 `show(S, el)` 함수를 준다(되돌리는 함수를 돌려줄 수 있음). 마우스를 떼면 class·style을 되돌린다.
    - 라우팅은 `#/<id>` 해시. 1100px 이상은 상세가 오른쪽 분할 보기, 그보다 좁으면 시트.
    - localStorage: `motion`(예시 멈춤 여부), `recent`(최근 본 용어 8개). 모두 try/catch로 감싼다.
-6. `assets/style.css`(사이트), `assets/demos.css`(예시 공통 부품: `.scr`, `.btn`, `.row`, `.t1` 등. 사이트 다크 모드와 상관없이 늘 밝게 유지).
+6. `assets/style.css`(사이트), `assets/demos.css`(예시 공통 부품: `.scr`, `.btn`, `.row`, `.t1` 등. 사이트 다크 모드와 상관없이 늘 밝게 유지). `style.css`의 사이트 규칙은 `.search-box .ac`, `header.top`처럼 범위를 좁힌다. 맨 클래스 이름(`.ac`, `.top`, `.sec` 등)만 쓰면 같은 이름을 쓰는 예시까지 깨진다.
 
 새 범주를 만들면 `_base.js`의 `CATS`, `index.html`의 `<script>` 태그, 위 점검 명령의 파일 목록을 함께 고친다.
 

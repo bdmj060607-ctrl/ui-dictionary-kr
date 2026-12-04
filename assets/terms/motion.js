@@ -93,7 +93,8 @@
         '$ .lpm{position:absolute;right:8px;width:90px;background:#fff;border-radius:10px;overflow:hidden;z-index:7;opacity:0;transform:scale(.8);transform-origin:top right;transition:all .2s}$ .lpm.on{opacity:1;transform:none}$ .lpm span{display:block;padding:6px 10px;font-size:10px;font-weight:600;border-top:1px solid var(--ln)}$ .lpm span:first-child{border:0}$ .rd{color:var(--red)}',
       play: async S => {
         await S.to('.tg4');
-        const p = S.pt('.tg4');
+        const p = S.pt('.tg4'), o = S.pt('.phone', 0, 0), ph = S.q('.phone');
+        p.x -= o.x + ph.clientLeft; p.y -= o.y + ph.clientTop;
         S.css('.rg2', { left: p.x - 15 + 'px', top: p.y - 15 + 'px', opacity: 1 });
         S.down();
         await S.anim(700, t => S.css('.rg2 circle', { strokeDashoffset: 76 * (1 - t) }), 'lin');
@@ -112,7 +113,7 @@
         S.qa('.pg > div').forEach(m => {
           m.style.cursor = 'pointer';
           m.addEventListener('pointerdown', e => {
-            const R = S.root.getBoundingClientRect(), r = m.getBoundingClientRect();
+            const ph = S.q('.phone'), R0 = ph.getBoundingClientRect(), R = { left: R0.left + ph.clientLeft, top: R0.top + ph.clientTop }, r = m.getBoundingClientRect();
             S.css('.rg2', { left: (e.clientX - R.left - 15) + 'px', top: (e.clientY - R.top - 15) + 'px', opacity: 1 });
             t0 = performance.now();
             const step = now => { const p = Math.min(1, (now - t0) / 600); S.css('.rg2 circle', { strokeDashoffset: 76 * (1 - p) }); if (p < 1) raf = requestAnimationFrame(step); };
@@ -143,7 +144,7 @@
     rel: ['swipe-action', 'carousel', 'long-press'],
     parts: [
       ['.top', 'Swipeable card', '넘길 카드', 0, 0],
-      ['.lk3', 'Like stamp', '좋아요 표시', 1, 0],
+      ['.lk3', 'Like stamp', '좋아요 표시', 1, 0, S => S.css('.lk3', { opacity: 1 })],
       ['.b2x', 'Next card', '다음 카드', 1, 1],
     ],
     demo: {
@@ -278,7 +279,7 @@
     rel: ['pull-to-refresh', 'easing'],
     parts: [
       ['.ct', 'Scroll content', '스크롤 내용', 1, 0],
-      ['.end', 'End of list', '목록 끝', 1, .5],
+      ['.end', 'End of list', '목록 끝', 1, .5, S => { const ct = S.q('.ct'), ph = S.q('.phone'); ct.style.transform = 'translateY(' + -Math.max(0, ct.offsetHeight - ph.clientHeight + 10) + 'px)'; }],
     ],
     demo: {
       html: '<div class="phone"><div class="ct">' + H.rows([['1월', '', 'c1'], ['2월', '', 'c2'], ['3월', '', 'c3'], ['4월', '', 'c4'], ['5월', '', 'c5']]) + '<div class="end">마지막이에요</div></div></div>',

@@ -1084,7 +1084,7 @@
     ask: '버튼과 입력칸에 focus ring을 넣어 줘. 키보드로 이동할 때만 보이게 해 줘(:focus-visible). 파란색 2px 테두리를 2px 띄워서 그려 줘.',
     rel: ['text-field', 'button', 'disabled'],
     parts: [
-      ['.fr', 'Focus ring', '포커스 테두리', 1, 0],
+      ['.fr', 'Focus ring', '포커스 테두리', 1, 0, S => S.qa('.f1')[0].classList.add('fr')],
       ['.kk kbd', 'Tab key', 'Tab 키', 0, 0],
     ],
     demo: {
@@ -1234,7 +1234,7 @@
     rel: ['select', 'tag-input', 'checkbox', 'filter-chip'],
     parts: [
       ['.fld', 'Field', '입력칸', 1, 0],
-      ['.fld .chip', 'Selected chip', '고른 값', .5, 0],
+      ['.fld .chip', 'Selected chip', '고른 값', .5, 0, S => { const vs = S.q('.vs'), h = vs.innerHTML; vs.innerHTML = '<span class="chip">디자인<i>×</i></span><span class="chip">개발<i>×</i></span>'; return () => { vs.innerHTML = h; }; }],
       ['.ms .op:nth-child(2) .cb', 'Checkbox', '체크박스', 0, 0],
       ['.ms', 'Option list', '선택 목록', 1, 0],
     ],

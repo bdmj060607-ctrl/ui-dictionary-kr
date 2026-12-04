@@ -424,7 +424,7 @@
         '$ .cm2{position:absolute;left:10px;right:10px;background:#fff;border-radius:10px;padding:8px;z-index:6;font-size:10px;opacity:0;transition:all .35s}$ .cm2.on{opacity:1}' +
         '$ .nx2{background:var(--b);color:#fff;font-weight:700;border-radius:6px;padding:3px 8px;font-size:9.5px;transition:transform .12s}',
       play: async S => {
-        const spotTo = (sel, d) => { const p = S.pt(sel); S.css('.spot', { left: p.x - (d / 2) + 'px', top: p.y - (d / 2) + 'px', width: d + 'px', height: d + 'px' }); };
+        const spotTo = (sel, d) => { const p = S.pt(sel), o = S.pt('.phone', 0, 0), ph = S.q('.phone'); p.x -= o.x + ph.clientLeft; p.y -= o.y + ph.clientTop; S.css('.spot', { left: p.x - (d / 2) + 'px', top: p.y - (d / 2) + 'px', width: d + 'px', height: d + 'px' }); };
         spotTo('.ad', 46);
         S.css('.cm2', { top: '86px' });
         await S.w(400);
@@ -440,7 +440,7 @@
         await S.w(500); S.hide();
       },
       live: S => {
-        const spotTo = (sel, d) => { const p = S.pt(sel); S.css('.spot', { left: p.x - (d / 2) + 'px', top: p.y - (d / 2) + 'px', width: d + 'px', height: d + 'px' }); };
+        const spotTo = (sel, d) => { const p = S.pt(sel), o = S.pt('.phone', 0, 0), ph = S.q('.phone'); p.x -= o.x + ph.clientLeft; p.y -= o.y + ph.clientTop; S.css('.spot', { left: p.x - (d / 2) + 'px', top: p.y - (d / 2) + 'px', width: d + 'px', height: d + 'px' }); };
         let step = 0;
         const draw = () => {
           if (step === 0) { spotTo('.ad', 46); S.css('.cm2', { top: '86px' }); S.txt('.cmt', '여기서 기록을 추가해요'); S.txt('.cmn', '1/2'); S.txt('.nx2', '다음'); S.on('.spot'); S.on('.cm2'); }
