@@ -309,4 +309,66 @@
       },
     },
   });
+
+  T(N, {
+    id: 'comparison-slider', ko: '비교 슬라이더', en: 'Comparison Slider / Before-After Slider',
+    ai: 'Before-and-after comparison slider',
+    desc: '두 이미지를 겹쳐 놓고 가운데 선을 끌어 전과 후를 비교',
+    aka: ['비포 애프터 슬라이더', '전후 비교', '이미지 비교 슬라이더', 'Before/After Slider', 'Image Compare'],
+    find: '전후 비교 사진 겹쳐서 선 끌기 비포 애프터 보정 전 후 가운데 선 좌우로',
+    more: '같은 크기의 이미지 두 장을 겹쳐요. 가운데 세로선의 왼쪽은 ‘전’, 오른쪽은 ‘후’ 이미지를 보여 줘요. 선의 손잡이(handle)를 끌면 보이는 비율이 바뀌어요. 사진 보정, 리디자인, 지도 비교에 써요. 두 칸의 너비를 바꾸는 resizable split view와 달라요. 여기서는 두 이미지가 같은 자리에 겹쳐 있어요.',
+    ask: '보정 전후 사진에 before-and-after comparison slider를 넣어 줘. 가운데 handle을 끌면 경계선을 옮겨 줘. 위쪽 모서리에 ‘Before’와 ‘After’ 라벨을 넣어 줘. 키보드 화살표로도 움직이게 해 줘.',
+    rel: ['split-view', 'slider', 'lightbox'],
+    parts: [
+      ['.bf', 'Before image', '전 이미지', .06, .9],
+      ['.af', 'After image', '후 이미지', .94, .9],
+      ['.ln', 'Divider line', '경계선', .5, .2],
+      ['.kn', 'Handle', '손잡이', 1, 0],
+      ['.l1', 'Label', '라벨', 1.15, .5],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide cmp" style="--x:50%">' +
+        '<div class="ly af"><div class="hd2"><b>매출</b><span>+12%</span></div><div class="bs">' + [40, 52, 47, 63, 70, 86].map(h => '<i style="height:' + h + '%"></i>').join('') + '</div></div>' +
+        '<div class="ly bf"><div class="hd2"><b>매출</b><span>+12%</span></div><div class="bs">' + [40, 52, 47, 63, 70, 86].map(h => '<i style="height:' + h + '%"></i>').join('') + '</div></div>' +
+        '<i class="ln"></i><span class="kn" role="slider" tabindex="0" aria-label="비교 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">' + I.chevL + I.chevR + '</span>' +
+        '<em class="lb l1">Before</em><em class="lb l2">After</em></div>',
+      css: '$ .cmp{height:170px;padding:0;touch-action:none}$ .ly{position:absolute;inset:0;padding:14px}' +
+        '$ .af{background:#fff}$ .af .hd2 span{color:var(--grn)}$ .af .bs i{background:var(--b)}' +
+        '$ .bf{background:#f6f7f8;clip-path:inset(0 calc(100% - var(--x)) 0 0);filter:grayscale(1)}$ .bf .hd2 b,$ .bf .hd2 span{font-family:ui-monospace,Menlo,monospace;font-weight:500;color:#8b95a1}$ .bf .bs i{background:none;border:1.5px dashed #b0b8c1}' +
+        '$ .hd2{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}$ .hd2 b{font-size:13px}$ .hd2 span{font-size:11px;font-weight:700}' +
+        '$ .bs{display:flex;align-items:flex-end;gap:7px;height:96px;margin-top:10px}$ .bs i{flex:1;border-radius:3px 3px 0 0}' +
+        '$ .ln{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12)}' +
+        '$ .kn{position:absolute;top:50%;left:var(--x);width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;color:#4e5968;cursor:ew-resize;outline:none}' +
+        '$ .kn .ic{width:11px;height:11px;margin:0 -2px}$ .kn:focus-visible{box-shadow:0 0 0 3px var(--b)}' +
+        '$ .lb{position:absolute;top:8px;font:600 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;font-style:normal;padding:4px 6px;border-radius:4px;background:rgba(25,31,40,.72);color:#fff}$ .l1{left:8px}$ .l2{right:8px}' +
+        '$.live .cmp{cursor:ew-resize}',
+      play: async S => {
+        const c = S.q('.cmp'), W = c.offsetWidth;
+        let x = .5;
+        const set = v => { x = v; c.style.setProperty('--x', v * 100 + '%'); };
+        await S.to('.kn');
+        for (const to of [.82, .18, .5]) {
+          const x0 = x;
+          await S.drag((to - x0) * W, 0, 900, t => set(x0 + (to - x0) * t));
+          await S.w(350);
+        }
+        S.hide();
+      },
+      live: S => {
+        const c = S.q('.cmp'), kn = S.q('.kn');
+        const set = v => {
+          v = Math.max(0, Math.min(1, v));
+          c.style.setProperty('--x', v * 100 + '%');
+          kn.setAttribute('aria-valuenow', Math.round(v * 100));
+        };
+        S.grab(c, x => set((x - c.offsetLeft) / c.offsetWidth));
+        kn.addEventListener('keydown', e => {
+          const v = +kn.getAttribute('aria-valuenow') / 100;
+          if (e.key === 'ArrowLeft') { set(v - .05); e.preventDefault(); }
+          if (e.key === 'ArrowRight') { set(v + .05); e.preventDefault(); }
+        });
+      },
+    },
+  });
 })();

@@ -444,6 +444,58 @@
     $('#q').focus({ preventScroll: true });
   });
 
+  /* 상세 예시: 자동 재생 / 직접 해 보기 */
+  let stageMode = 'play';
+  try { stageMode = localStorage.getItem('stageMode') === 'live' ? 'live' : 'play'; } catch (e) {}
+  function setMode(m) {
+    if (!dtScene) return;
+    if (m === 'live') dtScene.live(); else dtScene.start();
+    $('#dt').querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+  }
+  $('#dt').addEventListener('click', e => {
+    const b = e.target.closest('[data-mode]');
+    if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    stageMode = b.dataset.mode;
+    try { localStorage.setItem('stageMode', stageMode); } catch (_) {}
+    setMode(stageMode);
+  });
+
+  /* 구성 요소(Anatomy): 예시 위에 번호를 달고, 목록에 마우스를 올리면 그 부분을 테두리로 보여 준다 */
+  let anatRaf = 0, anatHot = -1;
+  function stopAnat() { cancelAnimationFrame(anatRaf); anatRaf = 0; }
+  function startAnat(t) {
+    stopAnat();
+    anatHot = -1;
+    const box = $('#anat');
+    if (!t.parts) { box.innerHTML = ''; return; }
+    box.innerHTML = t.parts.map((p, i) => '<span class="pm" data-i="' + i + '">' + (i + 1) + '</span>').join('') + '<i class="pr"></i>';
+    const marks = box.querySelectorAll('.pm'), ring = box.querySelector('.pr');
+    const tick = () => {
+      anatRaf = requestAnimationFrame(tick);
+      const root = dtScene && dtScene.root;
+      if (!root) return;
+      const B = box.getBoundingClientRect();
+      t.parts.forEach((p, i) => {
+        const el = root.querySelector(p[0]);
+        const m = marks[i];
+        if (!el) { m.hidden = true; return; }
+        const r = el.getBoundingClientRect();
+        m.hidden = false;
+        const ax = p[3] == null ? 1 : p[3], ay = p[4] == null ? 0 : p[4];
+        m.style.transform = 'translate(' + Math.round(r.left - B.left + r.width * ax - 9) + 'px,' + Math.round(r.top - B.top + r.height * ay - 9) + 'px)';
+        m.classList.toggle('hot', i === anatHot);
+        if (i === anatHot) {
+          ring.style.cssText = 'display:block;left:' + (r.left - B.left - 3) + 'px;top:' + (r.top - B.top - 3) + 'px;width:' + (r.width + 6) + 'px;height:' + (r.height + 6) + 'px';
+        }
+      });
+      if (anatHot < 0) ring.style.display = 'none';
+    };
+    tick();
+  }
+  const hotOf = e => { const li = e.target.closest('.parts li, .anat .pm'); return li ? +li.dataset.i : -1; };
+  $('#dt').addEventListener('pointerover', e => { anatHot = hotOf(e); });
+  $('#dt').addEventListener('pointerleave', () => { anatHot = -1; });
+
   function openDetail(t) {
     const c = catOf(t.cat);
     const i = ordered.indexOf(t);
@@ -454,7 +506,10 @@
       '<div class="dt-nm"><h2 id="dt-name">' + esc(t.ko) + '</h2><span class="en">' + esc(t.ai) + '</span>' +
       copyBtn(t.ai, 'name-copy') + '</div>' +
       '<p class="dt-ds">' + esc(t.desc) + '</p>' +
-      '<div class="stage dt-stage" id="dt-stage"></div>' +
+      (t.demo.live ? '<div class="mode" role="group" aria-label="예시 보기 방식"><button type="button" data-mode="play">자동 재생</button><button type="button" data-mode="live">직접 해 보기</button></div>' : '') +
+      '<div class="dt-wrap"><div class="stage dt-stage" id="dt-stage"></div><div class="anat" id="anat" aria-hidden="true"></div></div>' +
+      (t.parts ? '<div class="dt-sec"><h4>구성 요소</h4><ol class="parts">' + t.parts.map((p, i) =>
+        '<li data-i="' + i + '"><span class="pn">' + (i + 1) + '</span><code>' + esc(p[1]) + '</code>' + (p[2] ? '<span class="pk">' + esc(p[2]) + '</span>' : '') + '</li>').join('') + '</ol></div>' : '') +
       (t.more ? '<div class="dt-sec"><h4>설명</h4><p>' + esc(t.more) + '</p></div>' : '') +
       (t.aka.length ? '<div class="dt-sec"><h4>다른 이름</h4><div class="aka">' + t.aka.map(a => '<span>' + esc(a) + '</span>').join('') + '</div></div>' : '') +
       (t.ask ? '<div class="dt-sec"><h4>이렇게 요청해 보세요</h4><div class="ask"><p>' + esc(t.ask) + '</p>' + copyBtn(t.ask, 'copy') + '</div></div>' : '') +
@@ -463,7 +518,8 @@
       (next ? '<a href="#/' + next.id + '">' + esc(next.ko) + ' ›</a>' : '') + '</div>';
     if (dtScene) dtScene.stop();
     dtScene = new Scene($('#dt-stage'), Object.assign({ id: t.id }, t.demo));
-    dtScene.start();
+    setMode(t.demo.live ? stageMode : 'play');
+    startAnat(t);
     if ($('#detail').hidden) {
       lastScroll = window.scrollY;
       $('#detail').hidden = false;
@@ -478,6 +534,7 @@
 
   function closeDetail() {
     if (dtScene) { dtScene.stop(); dtScene = null; }
+    stopAnat();
     const wasSplit = document.body.classList.contains('split');
     $('#detail').hidden = true;
     curId = null;

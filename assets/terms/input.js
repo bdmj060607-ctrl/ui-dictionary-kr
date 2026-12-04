@@ -260,12 +260,17 @@
     more: '켜짐과 꺼짐을 바꾸는 스위치예요. 누르는 즉시 설정이 적용될 때 써요. ‘저장’을 눌러야 적용되는 항목에는 checkbox가 더 맞아요.',
     ask: '설정 화면의 알림 항목을 toggle switch로 바꿔 줘. 켜지면 파란색, 꺼지면 회색으로 해 줘.',
     rel: ['checkbox', 'segmented', 'dark-mode'],
+    parts: [
+      ['.sw:nth-child(1) span', 'Label', '라벨', -.03, -.25],
+      ['.sw:nth-child(1) .tg', 'Track', '트랙', -.15, .5],
+      ['.sw:nth-child(1) .tg b', 'Thumb', '손잡이', .5, 1],
+    ],
     demo: {
-      html: '<div class="scr"><div class="sw"><span class="grow">푸시 알림</span><i class="tg on"></i></div><div class="sw"><span class="grow">마케팅 알림</span><i class="tg"></i></div><div class="sw"><span class="grow">야간 방해 금지</span><i class="tg"></i></div></div>',
+      html: '<div class="scr"><div class="sw"><span class="grow">푸시 알림</span><i class="tg on"><b></b></i></div><div class="sw"><span class="grow">마케팅 알림</span><i class="tg"><b></b></i></div><div class="sw"><span class="grow">야간 방해 금지</span><i class="tg"><b></b></i></div></div>',
       css: '$ .sw{display:flex;align-items:center;padding:8px 2px;font-weight:600}$ .sw+.sw{border-top:1px solid var(--ln)}' +
         '$ .tg{width:38px;height:22px;border-radius:11px;background:#d1d6db;position:relative;transition:background .25s;flex:none}' +
-        '$ .tg::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s cubic-bezier(.3,.8,.3,1.2)}' +
-        '$ .tg.on{background:var(--b)}$ .tg.on::after{transform:translateX(16px)}',
+        '$ .tg b{position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s cubic-bezier(.3,.8,.3,1.2)}' +
+        '$ .tg.on{background:var(--b)}$ .tg.on b{transform:translateX(16px)}',
       play: async S => {
         for (const n of [2, 3, 1, 3]) {
           const s = '.sw:nth-child(' + n + ') .tg';
@@ -274,6 +279,17 @@
           await S.w(450);
         }
         S.hide();
+      },
+      live: S => {
+        S.qa('.sw').forEach(r => {
+          const tg = r.querySelector('.tg');
+          r.setAttribute('role', 'switch'); r.tabIndex = 0;
+          const sync = () => r.setAttribute('aria-checked', String(tg.classList.contains('on')));
+          sync();
+          r.style.cursor = 'pointer';
+          r.addEventListener('click', () => { tg.classList.toggle('on'); sync(); });
+          r.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); r.click(); } });
+        });
       },
     },
   });

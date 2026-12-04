@@ -31,6 +31,38 @@
     stop() {
       this.running = false;
       this.tok++;
+      if (this._off) { this._off(); this._off = null; }
+    }
+
+    /* 직접 조작: 반복 재생을 멈추고, 같은 화면에 def.live(S) 가 이벤트를 단다 */
+    live() {
+      this.stop();
+      this.render();
+      this.p.remove();
+      this.root.classList.add('live');
+      if (this.def.live) this._off = this.def.live(this) || null;
+    }
+
+    /* el 을 누른 채 움직이는 동안 fn(x, y, phase) 를 부른다. x, y 는 root 기준 좌표 */
+    grab(el, fn) {
+      el = this.q(el);
+      const at = e => { const R = this.root.getBoundingClientRect(); return [e.clientX - R.left, e.clientY - R.top]; };
+      el.addEventListener('pointerdown', e => {
+        if (e.button) return;
+        e.preventDefault();
+        el.setPointerCapture(e.pointerId);
+        fn(...at(e), 'down');
+        const mv = ev => fn(...at(ev), 'move');
+        const up = ev => {
+          el.removeEventListener('pointermove', mv);
+          el.removeEventListener('pointerup', up);
+          el.removeEventListener('pointercancel', up);
+          fn(...at(ev), 'up');
+        };
+        el.addEventListener('pointermove', mv);
+        el.addEventListener('pointerup', up);
+        el.addEventListener('pointercancel', up);
+      });
     }
 
     async _loop(my) {
