@@ -63,7 +63,7 @@
         for (const c of el.children) {
           if (c === this.p || keep.includes(c)) continue;
           if (keep.some(k => c.contains(k))) walk(c);
-          else c.style.opacity = (parseFloat(getComputedStyle(c).opacity) || 0) * .3;
+          else c.style.opacity = (parseFloat(getComputedStyle(c).opacity) || 0) * .05;
         }
       };
       walk(this.root);
