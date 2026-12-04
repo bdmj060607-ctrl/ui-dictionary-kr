@@ -1,0 +1,273 @@
+(function () {
+  'use strict';
+  const TERMS = window.TERMS;
+  const CATS = window.CATS;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 데이터 정리 ---------- */
+  const byId = {};
+  const ordered = [];
+  CATS.forEach(c => {
+    c.items = TERMS.filter(t => t.cat === c.id);
+    c.items.forEach(t => ordered.push(t));
+  });
+  ordered.forEach((t, i) => {
+    t.no = i + 1;
+    t.aka = t.aka || [];
+    t.rel = t.rel || [];
+    byId[t.id] = t;
+  });
+  const catOf = id => CATS.find(c => c.id === id);
+
+  /* 데모 CSS 모으기 */
+  const css = ordered.filter(t => t.demo && t.demo.css)
+    .map(t => t.demo.css.replace(/\$/g, '.d-' + t.id)).join('\n');
+  const st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  /* ---------- 검색 ---------- */
+  const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  const cho = s => Array.from(s).map(ch => {
+    const c = ch.charCodeAt(0) - 0xac00;
+    return c >= 0 && c < 11172 ? CHO[Math.floor(c / 588)] : ch;
+  }).join('');
+  const norm = s => (s || '').toLowerCase().replace(/\s+/g, '');
+  const TAILS = ['에서는', '에서', '으로', '에게', '까지', '부터', '처럼', '같은', '하는', '되는', '하고', '이랑', '랑', '로', '을', '를', '이', '가', '은', '는', '의', '에', '도', '와', '과', '요'];
+  const stem = w => {
+    for (const t of TAILS) if (w.length > t.length + 1 && w.endsWith(t)) return w.slice(0, -t.length);
+    return w;
+  };
+  ordered.forEach(t => {
+    t._ko = norm(t.ko);
+    t._en = norm(t.en);
+    t._aka = norm(t.aka.join('|'));
+    t._find = norm((t.find || '') + '|' + t.desc);
+    t._more = norm(t.more || '');
+    t._cho = cho(t._ko + '|' + t._aka);
+  });
+
+  function search(q) {
+    const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return null;
+    const isCho = /^[ㄱ-ㅎ]+$/.test(q.replace(/\s/g, ''));
+    const res = [];
+    ordered.forEach(t => {
+      let score = 0, hit = 0;
+      if (isCho) {
+        const k = q.replace(/\s/g, '');
+        if (t._cho.includes(k)) { score = t._cho.startsWith(k) ? 50 : 20; hit = words.length; }
+      } else {
+        const full = norm(q);
+        if (t._ko === full || t._en === full) score += 200;
+        words.forEach(w0 => {
+          const w = stem(w0);
+          let s = 0;
+          if (t._ko.includes(w)) s = Math.max(s, t._ko.startsWith(w) ? 60 : 40);
+          if (t._en.includes(w)) s = Math.max(s, 35);
+          if (t._aka.includes(w)) s = Math.max(s, 30);
+          if (t._find.includes(w)) s = Math.max(s, w.length > 1 ? 16 : 6);
+          if (t._more.includes(w) && w.length > 1) s = Math.max(s, 5);
+          if (s) { hit++; score += s; }
+        });
+      }
+      const need = words.length <= 2 ? words.length : Math.ceil(words.length * 0.6);
+      if (hit >= need && score > 0) res.push({ t, score, hit });
+    });
+    res.sort((a, b) => b.hit - a.hit || b.score - a.score || a.t.no - b.t.no);
+    return res.map(r => r.t);
+  }
+
+  /* ---------- 카드 ---------- */
+  function cardHTML(t) {
+    return '<a class="card" href="#/' + t.id + '" data-id="' + t.id + '">' +
+      '<div class="card-hd"><div class="nm"><span class="no">' + t.no + '</span><h3>' + esc(t.ko) +
+      '</h3><span class="en">' + esc(t.en) + '</span></div><p class="ds">' + esc(t.desc) + '</p></div>' +
+      '<div class="stage" data-demo="' + t.id + '"></div></a>';
+  }
+
+  const scenes = new WeakMap();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      const el = en.target;
+      let sc = scenes.get(el);
+      if (en.isIntersecting) {
+        if (!sc) {
+          const t = byId[el.dataset.demo];
+          if (!t || !t.demo) return;
+          sc = new Scene(el, Object.assign({ id: t.id }, t.demo));
+          scenes.set(el, sc);
+          if (reduce) sc.render();
+        }
+        if (!reduce) sc.start();
+      } else if (sc) {
+        sc.stop();
+      }
+    });
+  }, { rootMargin: '80px 0px' });
+
+  function observeAll(root) {
+    root.querySelectorAll('.stage[data-demo]').forEach(el => io.observe(el));
+  }
+  function unobserveAll(root) {
+    root.querySelectorAll('.stage[data-demo]').forEach(el => {
+      io.unobserve(el);
+      const sc = scenes.get(el);
+      if (sc) sc.stop();
+    });
+  }
+
+  /* ---------- 목록 그리기 ---------- */
+  const list = $('#list');
+  let curCat = 'all';
+
+  function renderSections() {
+    unobserveAll(list);
+    const cats = curCat === 'all' ? CATS : CATS.filter(c => c.id === curCat);
+    list.innerHTML = cats.map(c =>
+      '<section class="sec" id="cat-' + c.id + '"><div class="sec-hd"><h2>' + esc(c.name) + '</h2><p>' + esc(c.desc) +
+      ' · ' + c.items.length + '개</p></div><div class="grid">' + c.items.map(cardHTML).join('') + '</div></section>'
+    ).join('');
+    $('#info').hidden = true;
+    $('#empty').hidden = true;
+    observeAll(list);
+  }
+
+  function renderResults(q, items) {
+    unobserveAll(list);
+    $('#info').hidden = false;
+    $('#info').textContent = '“' + q + '” 검색 결과 ' + items.length + '개';
+    $('#empty').hidden = items.length > 0;
+    list.innerHTML = items.length ? '<section class="sec" style="margin-top:14px"><div class="grid">' + items.map(cardHTML).join('') + '</div></section>' : '';
+    observeAll(list);
+  }
+
+  function refresh() {
+    const q = $('#q').value;
+    const r = search(q);
+    document.querySelectorAll('.cat-btn').forEach(b => b.setAttribute('aria-pressed', String(!r && b.dataset.cat === curCat)));
+    if (r) renderResults(q.trim(), r); else renderSections();
+  }
+
+  /* 범주 버튼 */
+  $('#cats').innerHTML = '<button class="cat-btn" data-cat="all" aria-pressed="true">전체<small>' + ordered.length + '</small></button>' +
+    CATS.map(c => '<button class="cat-btn" data-cat="' + c.id + '" aria-pressed="false">' + esc(c.name) + '<small>' + c.items.length + '</small></button>').join('');
+  $('#cats').addEventListener('click', e => {
+    const b = e.target.closest('.cat-btn');
+    if (!b) return;
+    curCat = b.dataset.cat;
+    $('#q').value = '';
+    refresh();
+    const top = $('#main').getBoundingClientRect().top + window.scrollY - 130;
+    if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
+  });
+
+  /* 검색 예시 */
+  const HINTS = ['아래에서 올라오는 창', '잠깐 떴다 사라지는 알림', '점 세 개 버튼', '로딩 중 회색 박스', '밀어서 삭제', '숫자 빨간 동그라미'];
+  $('#hints').innerHTML = '<span>이렇게도 찾을 수 있어요</span>' + HINTS.map(h => '<button class="hint">' + esc(h) + '</button>').join('');
+  $('#hints').addEventListener('click', e => {
+    const b = e.target.closest('.hint');
+    if (!b) return;
+    $('#q').value = b.textContent;
+    refresh();
+  });
+
+  if (window.matchMedia('(max-width: 600px)').matches) $('#q').placeholder = '이름이나 생김새로 찾기';
+
+  let timer;
+  $('#q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(refresh, 120); });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== $('#q') && $('#detail').hidden) {
+      e.preventDefault();
+      $('#q').focus();
+    } else if (e.key === 'Escape') {
+      if (!$('#detail').hidden) closeDetail();
+      else if (document.activeElement === $('#q') && $('#q').value) { $('#q').value = ''; refresh(); }
+    }
+  });
+
+  $('#stats').textContent = '용어 ' + ordered.length + '개 · 범주 ' + CATS.length + '개 · 모든 예시가 실제로 움직여요';
+
+  /* ---------- 상세 보기 ---------- */
+  let dtScene = null;
+  let lastScroll = 0;
+
+  function openDetail(t) {
+    const c = catOf(t.cat);
+    const i = ordered.indexOf(t);
+    const prev = ordered[i - 1], next = ordered[i + 1];
+    const rel = t.rel.map(id => byId[id]).filter(Boolean);
+    $('#dt').innerHTML =
+      '<p class="dt-cat">' + esc(c.name) + ' · ' + t.no + '</p>' +
+      '<div class="dt-nm"><h2 id="dt-name">' + esc(t.ko) + '</h2><span class="en">' + esc(t.en) + '</span>' +
+      '<button class="name-copy" data-copy="' + esc(t.ko) + '">이름 복사</button></div>' +
+      '<p class="dt-ds">' + esc(t.desc) + '</p>' +
+      '<div class="stage dt-stage" id="dt-stage"></div>' +
+      (t.more ? '<div class="dt-sec"><h4>설명</h4><p>' + esc(t.more) + '</p></div>' : '') +
+      (t.aka.length ? '<div class="dt-sec"><h4>다른 이름</h4><div class="aka">' + t.aka.map(a => '<span>' + esc(a) + '</span>').join('') + '</div></div>' : '') +
+      (t.ask ? '<div class="dt-sec"><h4>이렇게 요청해 보세요</h4><div class="ask"><p>' + esc(t.ask) + '</p><button class="copy" data-copy="' + esc(t.ask) + '">복사</button></div></div>' : '') +
+      (rel.length ? '<div class="dt-sec"><h4>함께 보면 좋은 용어</h4><div class="rel">' + rel.map(r => '<a href="#/' + r.id + '"><b>' + esc(r.ko) + '</b><span>' + esc(r.desc) + '</span></a>').join('') + '</div></div>' : '') +
+      '<div class="dt-nav">' + (prev ? '<a href="#/' + prev.id + '">‹ ' + esc(prev.ko) + '</a>' : '<span></span>') +
+      (next ? '<a href="#/' + next.id + '">' + esc(next.ko) + ' ›</a>' : '') + '</div>';
+    if (dtScene) dtScene.stop();
+    dtScene = new Scene($('#dt-stage'), Object.assign({ id: t.id }, t.demo));
+    dtScene.start();
+    if ($('#detail').hidden) {
+      lastScroll = window.scrollY;
+      $('#detail').hidden = false;
+      document.body.classList.add('locked');
+    }
+    $('.sheet-box').scrollTop = 0;
+    document.title = t.ko + ' (' + t.en + ') · UI 용어 사전';
+    $('.x').focus({ preventScroll: true });
+  }
+
+  function closeDetail() {
+    if (dtScene) { dtScene.stop(); dtScene = null; }
+    $('#detail').hidden = true;
+    document.body.classList.remove('locked');
+    document.title = 'UI 용어 사전';
+    if (location.hash) history.pushState('', document.title, location.pathname + location.search);
+    window.scrollTo(0, lastScroll);
+  }
+
+  $('#detail').addEventListener('click', e => {
+    if (e.target.closest('[data-close]')) closeDetail();
+  });
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    e.preventDefault();
+    const text = b.dataset.copy;
+    const done = () => siteToast('복사했어요');
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+    else fallbackCopy(text, done);
+  });
+  function fallbackCopy(text, done) {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (_) { /* 무시 */ }
+    ta.remove();
+  }
+  let toastTimer;
+  function siteToast(msg) {
+    const el = $('#site-toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('on'), 1600);
+  }
+
+  function route() {
+    const id = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+    if (id && byId[id]) openDetail(byId[id]);
+    else if (!$('#detail').hidden) closeDetail();
+  }
+  window.addEventListener('hashchange', route);
+
+  renderSections();
+  route();
+})();
