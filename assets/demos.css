@@ -1,0 +1,149 @@
+/* ===== 데모 공통 부품 =====
+ * 데모 화면은 사이트 테마(다크 모드)와 상관없이 밝은 앱 화면처럼 보이게 한다.
+ */
+.dm {
+  --b: #3182f6;
+  --b2: #e8f1fe;
+  --ink: #191f28;
+  --mut: #8b95a1;
+  --ln: #e5e8eb;
+  --bg2: #f2f4f6;
+  --red: #f04452;
+  --grn: #12b886;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  letter-spacing: -0.01em;
+}
+.dm * { box-sizing: border-box; }
+.dm .ic { width: 16px; height: 16px; flex: none; display: block; }
+
+/* 포인터 */
+.ptr {
+  position: absolute; left: 0; top: 0; z-index: 50; pointer-events: none;
+  opacity: 0; transition: opacity .25s;
+}
+.ptr.show { opacity: 1; }
+.ptr.finger::before {
+  content: ""; position: absolute; width: 26px; height: 26px; left: -13px; top: -13px;
+  border-radius: 50%; background: rgba(25, 31, 40, .28); border: 2px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .18); transition: transform .12s, background .12s;
+}
+.ptr.finger.down::before { transform: scale(.78); background: rgba(25, 31, 40, .45); }
+.ptr.finger::after {
+  content: ""; position: absolute; width: 26px; height: 26px; left: -13px; top: -13px; border-radius: 50%;
+  border: 2px solid rgba(49, 130, 246, .7); opacity: 0; transform: scale(.6);
+}
+.ptr.finger.down::after { animation: ptrRing .45s ease-out; }
+@keyframes ptrRing { from { opacity: 1; transform: scale(.7); } to { opacity: 0; transform: scale(1.9); } }
+.ptr.mouse svg { position: absolute; left: -4px; top: -3px; width: 22px; height: 22px; transition: transform .1s; filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
+.ptr.mouse.down svg { transform: scale(.85); }
+
+/* 화면 틀 */
+.scr {
+  position: relative; overflow: hidden; background: #fff; border-radius: 16px;
+  width: min(88%, 300px); padding: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 6px 18px rgba(30, 40, 70, .07);
+}
+.phone {
+  position: relative; overflow: hidden; background: #fff; width: 150px; height: 190px;
+  border-radius: 22px; border: 5px solid #1d2129; box-shadow: 0 8px 22px rgba(20, 25, 40, .18);
+}
+.phone .stat { height: 14px; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; font-size: 7px; font-weight: 700; }
+.wide { width: min(92%, 330px); }
+
+/* 글자 */
+.t1 { font-weight: 700; font-size: 14px; }
+.t2 { color: var(--mut); font-size: 11px; }
+.t3 { font-weight: 600; font-size: 12px; }
+.sm { font-size: 10px; }
+.mut { color: var(--mut); }
+.big { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+
+/* 자리 표시 막대 */
+.bar { height: 7px; border-radius: 4px; background: var(--ln); }
+.bar.d { background: #c9ced6; }
+.bar.b { background: var(--b); }
+
+/* 목록 행 */
+.row { display: flex; gap: 8px; align-items: center; padding: 7px 8px; background: var(--bg2); border-radius: 10px; }
+.row + .row { margin-top: 6px; }
+.row .grow, .grow { flex: 1; min-width: 0; }
+.col { display: flex; flex-direction: column; gap: 4px; }
+.hstack { display: flex; align-items: center; gap: 6px; }
+.between { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.mt4 { margin-top: 4px; } .mt8 { margin-top: 8px; } .mt12 { margin-top: 12px; }
+
+/* 썸네일 색 */
+.th { width: 28px; height: 28px; border-radius: 8px; flex: none; background: linear-gradient(135deg, #cfdcff, #e9e3ff); }
+.c1 { background: linear-gradient(135deg, #ffd7c2, #ffb4a2); }
+.c2 { background: linear-gradient(135deg, #c3f0dc, #8fd9bd); }
+.c3 { background: linear-gradient(135deg, #cfe0ff, #9dbdf7); }
+.c4 { background: linear-gradient(135deg, #f8e3a8, #f2c86b); }
+.c5 { background: linear-gradient(135deg, #e5d4ff, #c2a6f5); }
+.c6 { background: linear-gradient(135deg, #d6dbe3, #aeb7c4); }
+
+/* 버튼 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  height: 32px; padding: 0 14px; border-radius: 10px; border: 0;
+  background: var(--b); color: #fff; font-weight: 700; font-size: 12px;
+  transition: transform .12s, background .2s, color .2s, opacity .2s, box-shadow .2s;
+  white-space: nowrap;
+}
+.btn.sec { background: var(--b2); color: var(--b); }
+.btn.gr { background: var(--bg2); color: #4e5968; }
+.btn.out { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px #d1d6db; }
+.btn.txt { background: none; color: var(--b); padding: 0 6px; }
+.btn.full { width: 100%; }
+.btn.sm2 { height: 26px; padding: 0 10px; font-size: 11px; border-radius: 8px; }
+.pressed { transform: scale(.95); }
+.ibtn {
+  width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px;
+  color: #4e5968; transition: transform .12s, background .2s, color .2s;
+}
+
+/* 입력칸 */
+.fld {
+  height: 34px; border-radius: 10px; background: var(--bg2); display: flex; align-items: center;
+  padding: 0 10px; gap: 6px; color: var(--ink); transition: box-shadow .2s, background .2s;
+  box-shadow: inset 0 0 0 1.5px transparent;
+}
+.fld.on { background: #fff; box-shadow: inset 0 0 0 1.5px var(--b); }
+.fld.err { background: #fff; box-shadow: inset 0 0 0 1.5px var(--red); }
+.ph { color: #b0b8c1; }
+.caret::after { content: ""; display: inline-block; width: 1.5px; height: 13px; background: var(--b); margin-left: 1px; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* 딤 */
+.dim { position: absolute; inset: 0; background: rgba(0, 0, 0, .45); opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 5; }
+.dim.on { opacity: 1; }
+
+/* 칩 */
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; border-radius: 13px;
+  background: var(--bg2); color: #4e5968; font-weight: 600; font-size: 11px; transition: all .2s; white-space: nowrap;
+}
+.chip.on { background: var(--ink); color: #fff; }
+
+/* 뱃지 */
+.bdg {
+  min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--red); color: #fff;
+  font-size: 9px; font-weight: 800; display: inline-grid; place-items: center;
+}
+
+/* 스피너 */
+.spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(49, 130, 246, .2); border-top-color: var(--b); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.btn .spin { border-color: rgba(255, 255, 255, .35); border-top-color: #fff; width: 14px; height: 14px; }
+
+/* 아바타 */
+.av { width: 30px; height: 30px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 700; font-size: 11px; color: #fff; background: #8d9bff; }
+.av.a2 { background: #ff9f7a; } .av.a3 { background: #43c59e; } .av.a4 { background: #f5b83d; } .av.a5 { background: #b07cf0; }
