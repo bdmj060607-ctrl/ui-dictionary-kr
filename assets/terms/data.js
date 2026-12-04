@@ -1,0 +1,206 @@
+/* 표·차트 */
+(function () {
+  const N = 'data';
+
+  T(N, {
+    id: 'table', ko: '테이블', en: 'Data Table',
+    ai: 'Sortable data table',
+    desc: '행과 열로 데이터를 정리하고, 머리글을 눌러 정렬하는 표',
+    aka: ['데이터 테이블', '표', '그리드(데이터)', '정렬 가능한 표', 'Sortable Table'],
+    find: '표 엑셀처럼 행 열 머리글 눌러서 정렬 오름차순 내림차순 화살표',
+    more: '데이터를 행(row)과 열(column)로 보여 주는 표예요. 열 머리글을 누르면 그 기준으로 정렬돼요. 화살표 아이콘으로 정렬 방향을 보여 줘요.',
+    ask: '주문 목록을 sortable data table로 만들어 줘. ‘금액’ 열 머리글을 누르면 금액순으로 정렬해 줘. 정렬 방향은 ▲▼ 아이콘으로 보여 줘.',
+    rel: ['pagination', 'filter-chip', 'list'],
+    parts: [
+      ['thead', 'Header row', '머리글 행', 0, 0],
+      ['.sh2', 'Sortable column header', '정렬할 수 있는 열 제목', 1, 0],
+      ['.ar4', 'Sort indicator', '정렬 표시', 1, 1],
+      ['tbody tr:nth-child(2)', 'Row', '행', 1, .5],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="padding:8px"><table><thead><tr><th>상품</th><th>수량</th><th class="sh2">금액 <span class="ar4">↕</span></th></tr></thead><tbody></tbody></table></div>',
+      css: '$ table{width:100%;border-collapse:collapse;font-size:11px}$ th{text-align:left;font-size:10px;color:var(--mut);padding:7px 8px;border-bottom:1.5px solid var(--ln);font-weight:700}$ td{padding:7px 8px;border-bottom:1px solid var(--ln)}' +
+        '$ th:last-child,$ td:last-child{text-align:right}$ .sh2{border-radius:6px;transition:background .15s}$ .sh2.on{color:var(--b)}$ .sh2.hv{background:var(--bg2)}$ tbody{transition:opacity .15s}',
+      init: S => {
+        S.rows = [['머그컵', 2, 18000], ['담요', 1, 39000], ['캔들', 3, 27000], ['슬리퍼', 1, 12000]];
+        S.draw = () => S.q('tbody').innerHTML = S.rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2].toLocaleString() + '원</td></tr>').join('');
+        S.draw();
+      },
+      play: async S => {
+        await S.to('.sh2'); S.on('.sh2', 'hv'); await S.w(300);
+        for (const dir of [-1, 1]) {
+          await S.tap('.sh2');
+          S.on('.sh2'); S.txt('.ar4', dir < 0 ? '▼' : '▲');
+          S.css('tbody', { opacity: 0 }); await S.w(150);
+          S.rows.sort((a, b) => dir * (a[2] - b[2])); S.draw(); S.css('tbody', { opacity: 1 });
+          await S.w(1100);
+        }
+        S.off('.sh2', 'hv'); S.hide();
+      },
+      live: S => {
+        let dir = 0;
+        S.hoverable('.sh2', 'hv');
+        S.onTap('.sh2', () => {
+          dir = dir === -1 ? 1 : -1;
+          S.on('.sh2'); S.txt('.ar4', dir < 0 ? '▼' : '▲');
+          S.rows.sort((a, b) => dir * (a[2] - b[2])); S.draw();
+        });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'tree', ko: '트리 뷰', en: 'Tree View',
+    ai: 'Tree view',
+    desc: '폴더처럼 상위·하위 항목을 들여쓰기로 펼쳐 보는 구조',
+    aka: ['트리', '계층 목록', '폴더 트리', '트리 메뉴', 'Nested List'],
+    find: '폴더 안에 폴더 들여쓰기 펼치기 화살표 계층 구조 파일 탐색기',
+    more: '폴더처럼 상위와 하위 항목을 들여쓰기로 보여 줘요. ▸를 누르면 하위 항목이 펼쳐져요. 파일 탐색기와 문서 목차에 써요.',
+    ask: '사이드바의 문서 목록을 tree view로 만들어 줘. 폴더 옆 ▸를 누르면 하위 문서를 들여쓰기로 펼쳐 줘.',
+    rel: ['accordion', 'breadcrumb', 'lnb'],
+    parts: [
+      ['.f1 em', 'Expand toggle', '펼침 화살표', 0, 0],
+      ['.f1', 'Parent node', '상위 항목', 1, 0],
+      ['.c1x .l2', 'Child node', '하위 항목', 1, 0],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr"><div class="nd f1"><em>' + I.chevR + '</em>' + I.folder + '디자인</div><div class="ch c1x"><div class="nd l2"><em></em>' + I.file + '로고.png</div><div class="nd l2 f2"><em>' + I.chevR + '</em>' + I.folder + '화면 시안</div><div class="ch c2x"><div class="nd l3"><em></em>' + I.file + '홈.fig</div><div class="nd l3"><em></em>' + I.file + '상세.fig</div></div></div><div class="nd"><em>' + I.chevR + '</em>' + I.folder + '개발</div></div>',
+      css: '$ .nd{display:flex;align-items:center;gap:4px;padding:4px 4px;border-radius:6px;font-size:11.5px;font-weight:600}$ .nd .ic{width:14px;height:14px}$ .nd>.ic{color:var(--b)}$ em{width:14px;display:grid;place-items:center;transition:transform .2s}$ em .ic{width:11px;height:11px;color:var(--mut)}' +
+        '$ .nd.open>em{transform:rotate(90deg)}$ .l2{padding-left:20px}$ .l3{padding-left:38px}$ .ch{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}$ .ch>*{overflow:hidden}$ .ch{overflow:hidden}$ .ch.on{grid-template-rows:1fr}' +
+        '$ .ch{display:block;max-height:0;transition:max-height .35s}$ .ch.on{max-height:120px}$ .nd.hv{background:var(--bg2)}',
+      play: async S => {
+        await S.tap('.f1 em'); S.on('.f1', 'open'); S.on('.c1x'); await S.w(700);
+        await S.tap('.f2 em'); S.on('.f2', 'open'); S.on('.c2x'); await S.w(1100);
+        await S.tap('.f1 em'); S.off('.f1', 'open'); S.off('.c1x'); S.off('.f2', 'open'); S.off('.c2x');
+        await S.w(500); S.hide();
+      },
+      live: S => {
+        S.onTap('.f1', () => { const on = !S.q('.f1').classList.contains('open'); S.q('.f1').classList.toggle('open', on); S.q('.c1x').classList.toggle('on', on); });
+        S.onTap('.f2', () => { S.tg('.f2', 'open'); S.tg('.c2x'); });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'timeline', ko: '타임라인', en: 'Timeline',
+    ai: 'Vertical timeline',
+    desc: '일어난 일을 시간 순서대로 점과 선으로 이어 보여 줌',
+    aka: ['진행 내역', '히스토리', '배송 조회 단계', '활동 기록', 'Activity Feed'],
+    find: '세로 선 점 시간 순서 배송 조회 진행 상황 기록 순서대로',
+    more: '세로선 위에 점을 찍어 일을 시간 순서대로 보여 줘요. 배송 조회와 활동 기록에 써요. 현재 단계는 강조색 점으로 보여 줘요.',
+    ask: '배송 조회 화면에 vertical timeline을 넣어 줘. 단계는 ‘결제 완료 → 상품 준비 → 배송 출발 → 배송 완료’야. 현재 단계는 파란 점으로 강조해 줘.',
+    rel: ['step-indicator', 'list'],
+    demo: {
+      html: '<div class="scr"><div class="tl"><div class="ev2"><i></i><div><b>결제 완료</b><span>12.01 14:20</span></div></div><div class="ev2"><i></i><div><b>상품 준비 중</b><span>12.02 09:10</span></div></div><div class="ev2"><i></i><div><b>배송 출발</b><span>12.03 08:30</span></div></div><div class="ev2"><i></i><div><b>배송 완료</b><span>도착 예정</span></div></div></div></div>',
+      css: '$ .tl{position:relative;padding-left:4px}$ .tl::before{content:"";position:absolute;left:9px;top:8px;bottom:12px;width:2px;background:var(--ln)}' +
+        '$ .ev2{position:relative;display:flex;gap:10px;padding:4px 0}$ .ev2 i{width:12px;height:12px;border-radius:50%;background:#d1d6db;margin-top:2px;flex:none;position:relative;transition:all .3s;box-shadow:0 0 0 3px #fff}' +
+        '$ .ev2 b{display:block;font-size:11.5px;color:var(--mut);transition:color .3s}$ .ev2 span{font-size:9.5px;color:var(--mut)}$ .ev2.ok i{background:var(--ink)}$ .ev2.ok b{color:var(--ink)}' +
+        '$ .ev2.cur i{background:var(--b);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--b2)}$ .ev2.cur b{color:var(--b)}',
+      play: async S => {
+        const ev = S.qa('.ev2');
+        for (let i = 0; i < 3; i++) {
+          ev.forEach(e => e.classList.remove('cur'));
+          ev[i].classList.add('ok', 'cur');
+          await S.w(800);
+        }
+        await S.w(800);
+      },
+    },
+  });
+
+  T(N, {
+    id: 'kpi-card', ko: '지표 카드', en: 'Stat Card / KPI Card',
+    ai: 'KPI card',
+    desc: '핵심 숫자 하나와 증감을 크게 보여 주는 대시보드 카드',
+    aka: ['KPI 카드', '스탯 카드', '숫자 카드', '요약 카드', '메트릭 카드', '스코어카드'],
+    find: '대시보드 숫자 카드 매출 방문자 증가 화살표 전주 대비 퍼센트',
+    more: '핵심 숫자 하나를 크게 보여 주는 대시보드 카드예요. 지표 이름, 지난 기간 대비 증감(▲ 초록, ▼ 빨강), 작은 추세선(sparkline)이 함께 있어요.',
+    ask: '관리자 대시보드 맨 위에 KPI card 3개를 나란히 넣어 줘. 지표는 오늘 매출, 주문 수, 방문자 수야. 어제 대비 증감률을 초록/빨강 화살표로 보여 줘.',
+    rel: ['count-up', 'card', 'progress-ring'],
+    demo: {
+      html: '<div class="kp"><div class="kc2"><span>오늘 매출</span><b>₩4.2M</b><em class="up">▲ 12.4%</em><svg viewBox="0 0 60 18" preserveAspectRatio="none"><path d="M0 14 L10 12 L20 13 L30 8 L40 9 L50 4 L60 2"/></svg></div><div class="kc2"><span>방문자</span><b>8,341</b><em class="dn2">▼ 3.1%</em><svg viewBox="0 0 60 18" preserveAspectRatio="none" class="r"><path d="M0 4 L10 6 L20 5 L30 9 L40 8 L50 12 L60 13"/></svg></div></div>',
+      css: '$ .kp{display:flex;gap:8px}$ .kc2{width:128px;background:#fff;border-radius:12px;padding:10px;box-shadow:0 2px 8px rgba(30,40,70,.07);display:flex;flex-direction:column;gap:1px}' +
+        '$ .kc2 span{font-size:10px;color:var(--mut);font-weight:600}$ .kc2 b{font-size:18px;letter-spacing:-.02em}$ .kc2 em{font-style:normal;font-size:10px;font-weight:700}$ .up{color:#0ca678}$ .dn2{color:var(--red)}' +
+        '$ svg{width:100%;height:20px;margin-top:4px}$ svg{clip-path:inset(0 100% 0 0);animation:spk 1.2s .2s ease-out forwards}$ path{fill:none;stroke:#0ca678;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}$ .r path{stroke:var(--red)}@keyframes spk{to{clip-path:inset(0 0 0 0)}}',
+      play: async S => { await S.w(3000); },
+    },
+  });
+
+  T(N, {
+    id: 'pie-chart', ko: '파이 차트', en: 'Pie Chart',
+    ai: 'Pie chart',
+    desc: '원을 부채꼴로 나눠 전체에서 각 항목이 차지하는 비율을 보여 줌',
+    aka: ['원 그래프', '원형 차트', '파이 그래프', 'Pie Graph', 'Circle Chart'],
+    find: '원 그래프 부채꼴 비율 나눠진 동그라미 퍼센트 점유율 원형',
+    more: '원 하나를 100%로 보고 항목마다 부채꼴로 나눠요. 항목이 5개 이하일 때 읽기 쉬워요. 비슷한 크기끼리는 비교가 어려우니 값이나 %를 함께 적어요. 가운데를 비운 형태는 donut chart라고 해요.',
+    ask: '지출 비율을 pie chart로 보여 줘. 항목은 식비, 교통, 쇼핑, 기타 4개야. 조각에 마우스를 올리면 그 조각을 살짝 밖으로 빼고 금액을 보여 줘. 오른쪽에 legend를 넣어 줘.',
+    rel: ['donut-chart', 'kpi-card', 'progress-ring'],
+    parts: [
+      ['.pc svg', 'Slice', '조각', .78, .2],
+      ['.lgd', 'Legend', '범례', 1, 0],
+      ['.lgd div:nth-child(1) i', 'Color key', '색 표시', 0, 0],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide"><div class="t1">이번 달 지출</div><div class="pc mt8"><svg viewBox="-60 -60 120 120"></svg><div class="lgd"></div></div><div class="tip2"></div></div>',
+      css: '$ .pc{display:flex;align-items:center;gap:16px}$ .pc svg{width:118px;height:118px;flex:none;overflow:visible}$ .pc path{transition:transform .2s;stroke:#fff;stroke-width:1.5}$ .pc path.on{transform:var(--o)}' +
+        '$ .lgd{display:flex;flex-direction:column;gap:5px;font-size:10.5px;font-weight:600}$ .lgd div{display:flex;align-items:center;gap:6px}$ .lgd i{width:9px;height:9px;border-radius:2px}$ .lgd em{font-style:normal;color:var(--mut);margin-left:auto;padding-left:8px}' +
+        '$ .tip2{position:absolute;padding:4px 7px;border-radius:6px;background:var(--ink);color:#fff;font-size:10px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .15s}$ .tip2.on{opacity:1}',
+      init: S => {
+        const D = [['식비', 42, '#3182f6'], ['교통', 18, '#12b886'], ['쇼핑', 27, '#f5b83d'], ['기타', 13, '#c4cad1']];
+        const hole = S.def.id === 'donut-chart' ? 34 : 0;
+        let a = -Math.PI / 2, h = '';
+        D.forEach(([n, v, c], i) => {
+          const b = a + v / 100 * Math.PI * 2, m = (a + b) / 2, L = b - a > Math.PI ? 1 : 0, R = 56;
+          const p = (r, t) => (r * Math.cos(t)).toFixed(2) + ' ' + (r * Math.sin(t)).toFixed(2);
+          const d = hole ? 'M' + p(R, a) + 'A' + R + ' ' + R + ' 0 ' + L + ' 1 ' + p(R, b) + 'L' + p(hole, b) + 'A' + hole + ' ' + hole + ' 0 ' + L + ' 0 ' + p(hole, a) + 'Z'
+            : 'M0 0L' + p(R, a) + 'A' + R + ' ' + R + ' 0 ' + L + ' 1 ' + p(R, b) + 'Z';
+          h += '<path d="' + d + '" fill="' + c + '" data-i="' + i + '" style="--o:translate(' + (5 * Math.cos(m)).toFixed(1) + 'px,' + (5 * Math.sin(m)).toFixed(1) + 'px)"/>';
+          a = b;
+        });
+        if (hole) h += '<text x="0" y="-2" text-anchor="middle" font-size="9" fill="#8b95a1" font-weight="600">합계</text><text x="0" y="12" text-anchor="middle" font-size="14" font-weight="800" fill="#191f28">132만</text>';
+        S.q('.pc svg').innerHTML = h;
+        S.q('.lgd').innerHTML = D.map(([n, v, c]) => '<div><i style="background:' + c + '"></i>' + n + '<em>' + v + '%</em></div>').join('');
+        S._pie = i => {
+          S.qa('.pc path').forEach(p => p.classList.toggle('on', +p.dataset.i === i));
+          const tip = S.q('.tip2');
+          if (i < 0) { tip.classList.remove('on'); return; }
+          const won = Math.round(132 * D[i][1] / 100);
+          tip.textContent = D[i][0] + ' ' + won + '만 원';
+          const pt = S.pt('.pc path[data-i="' + i + '"]'), sc = S.pt('.scr', 0, 0);
+          tip.style.left = (pt.x - sc.x - 30) + 'px'; tip.style.top = (pt.y - sc.y - 26) + 'px';
+          tip.classList.add('on');
+        };
+      },
+      play: async S => {
+        for (const i of [0, 2, 1]) { await S.to('.pc path[data-i="' + i + '"]'); S._pie(i); await S.w(900); }
+        S._pie(-1); await S.toXY(300, 40, 500); S.hide();
+      },
+      live: S => {
+        S.qa('.pc path').forEach(p => { p.addEventListener('pointerenter', () => S._pie(+p.dataset.i)); p.addEventListener('pointerleave', () => S._pie(-1)); });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'donut-chart', ko: '도넛 차트', en: 'Donut Chart',
+    ai: 'Donut chart',
+    desc: '가운데가 빈 원형 차트로, 빈 자리에 합계를 적음',
+    aka: ['도넛 그래프', '링 차트', '고리형 차트', 'Ring Chart', 'Doughnut Chart'],
+    find: '가운데 구멍 뚫린 원 그래프 링 모양 비율 가운데 합계 숫자 도넛',
+    more: 'pie chart의 가운데를 비운 형태예요. 빈 가운데에 합계나 핵심 숫자를 적어요. 조각을 길이로 비교하게 돼서 pie chart보다 조금 읽기 쉬워요. 한 가지 진행률만 보여 줄 때는 progress ring이 더 맞아요.',
+    ask: '지출 비율을 donut chart로 보여 줘. 가운데에 ‘합계 132만’을 적어 줘. 조각에 마우스를 올리면 그 조각을 살짝 밖으로 빼고 금액을 보여 줘.',
+    rel: ['pie-chart', 'progress-ring', 'kpi-card'],
+    parts: [
+      ['.pc svg', 'Ring segment', '고리 조각', .85, .25],
+      ['.pc svg text', 'Center label', '가운데 숫자', 1, 0],
+      ['.lgd', 'Legend', '범례', 1, 0],
+    ],
+    demo: null,
+  });
+
+  /* 도넛 차트는 파이 차트와 같은 예시를 쓰고, 가운데만 비운다 */
+  window.TERMS.find(t => t.id === 'donut-chart').demo = window.TERMS.find(t => t.id === 'pie-chart').demo;
+})();
