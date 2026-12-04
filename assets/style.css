@@ -3,31 +3,33 @@
  * 파랑은 '지금 선택된 것'과 링크에만 쓴다.
  */
 :root {
-  --bg: #f6f6f3;
+  --bg: #eef1f6;
   --card: #ffffff;
-  --stage: #f1f1ed;
+  --stage: #f4f6f9;
   --ink: #17171a;
   --ink2: #4a4a51;
   --mut: #86868d;
-  --line: #e3e3de;
-  --line2: #c9c9c3;
+  --line: #e1e5eb;
+  --line2: #c6ccd5;
   --blue: #2160e0;
   --blue-soft: #e9effc;
+  --ok: #12a150;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #131315;
-    --card: #1b1b1e;
-    --stage: #222226;
+    --bg: #101317;
+    --card: #1b1f25;
+    --stage: #262b33;
     --ink: #ededee;
     --ink2: #babac0;
     --mut: #85858c;
-    --line: #2c2c31;
-    --line2: #44444b;
+    --line: #2e343d;
+    --line2: #47505c;
     --blue: #6f9dff;
     --blue-soft: #1d2640;
+    --ok: #3ccf7a;
     color-scheme: dark;
   }
 }
@@ -120,8 +122,6 @@ h1 { margin: 0; font-size: 26px; font-weight: 750; letter-spacing: -0.035em; lin
 }
 .ac li:hover, .ac li.on { background: var(--stage); }
 .ac b { color: var(--blue); font-weight: 700; }
-.ac li.ac-note { cursor: default; font-size: 12.5px; color: var(--mut); padding: 6px 10px; border-bottom: 1px solid var(--line); border-radius: 0; margin-bottom: 4px; }
-.ac li.ac-note:hover { background: none; }
 .ac-ko { font-weight: 650; font-size: 15px; flex: none; }
 .ac-en { color: var(--mut); font: 12.5px var(--mono); letter-spacing: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ac-cat { margin-left: auto; color: var(--mut); font-size: 12px; flex: none; }
@@ -145,13 +145,6 @@ h1 { margin: 0; font-size: 26px; font-weight: 750; letter-spacing: -0.035em; lin
 .recent-clear { border: 0; background: none; color: var(--mut); font-size: 12px; cursor: pointer; padding: 0 6px; margin-left: 4px; }
 .recent-clear:hover { color: var(--ink); text-decoration: underline; }
 
-/* 검색 예시 */
-.hints { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin: 16px 0 0; color: var(--mut); font-size: 13px; }
-.hint {
-  border: 0; background: none; cursor: pointer; padding: 0; font-size: 13px; color: var(--ink2);
-  text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px;
-}
-.hint:hover { color: var(--ink); text-decoration-color: currentColor; }
 .result-info { color: var(--ink2); margin: 16px 0 0; font-size: 14px; }
 
 /* 섹션 */
@@ -227,14 +220,10 @@ mark { background: color-mix(in srgb, var(--blue) 22%, transparent); color: inhe
 .aka { display: flex; flex-wrap: wrap; gap: 6px; }
 .aka span { border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; font-size: 14px; color: var(--ink2); }
 .ask {
-  position: relative; background: var(--stage); border-radius: 10px; padding: 14px 16px; padding-right: 72px;
+  position: relative; background: var(--stage); border-radius: 10px; padding: 14px 16px; padding-right: 104px;
 }
 .ask p { margin: 0; }
-.copy {
-  position: absolute; right: 10px; top: 10px; cursor: pointer; border-radius: 6px; padding: 4px 10px;
-  border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 600; font-size: 13px;
-}
-.copy:hover { border-color: var(--line2); }
+.copy { position: absolute; right: 10px; top: 10px; }
 .rel { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
 .rel a {
   display: block; text-decoration: none; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
@@ -249,18 +238,32 @@ mark { background: color-mix(in srgb, var(--blue) 22%, transparent); color: inhe
   max-width: 48%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .dt-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.name-copy {
-  cursor: pointer; border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 2px 8px;
-  font-size: 12.5px; font-weight: 600; color: var(--ink2); align-self: center;
+/* 복사 버튼 (Copy button 카드의 예시와 같은 모양) */
+.cp-btn {
+  display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 9px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card); border-radius: 6px;
+  font-size: 12.5px; font-weight: 650; color: var(--ink2); white-space: nowrap; transition: color .2s, border-color .2s;
 }
-.name-copy:hover { border-color: var(--line2); color: var(--ink); }
+.cp-btn .ic { width: 14px; height: 14px; flex: none; }
+.cp-btn:hover { border-color: var(--line2); color: var(--ink); }
+.cp-btn.on, .cp-btn.on:hover { color: var(--ok); }
+.name-copy { align-self: center; }
 
-.toast-site {
-  position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 12px); opacity: 0; z-index: 200;
-  background: #17171a; color: #fff; padding: 9px 14px; border-radius: 8px; font-size: 14px; font-weight: 500;
-  transition: opacity .18s, transform .18s; pointer-events: none;
+/* 맨 위로 버튼 */
+.to-top {
+  position: fixed; right: 24px; bottom: 24px; z-index: 25; width: 44px; height: 44px; border-radius: 10px;
+  display: grid; place-items: center; cursor: pointer; padding: 0;
+  border: 1px solid var(--line2); background: var(--card); color: var(--ink2);
+  opacity: 0; visibility: hidden; transform: translateY(6px);
+  transition: opacity .2s, transform .2s, visibility 0s .2s;
 }
-.toast-site.on { opacity: 1; transform: translate(-50%, 0); }
+.to-top svg { width: 18px; height: 18px; }
+.to-top:hover { color: var(--ink); border-color: var(--ink2); }
+.to-top.on { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s; }
+@media (max-width: 600px) { .to-top { right: 16px; bottom: 16px; } }
+@media (min-width: 1100px) { body.split .to-top { right: calc(var(--pane) + 24px); } }
+body.locked .to-top { display: none; }
+
 
 body.locked { overflow: hidden; }
 
@@ -290,9 +293,6 @@ body.locked { overflow: hidden; }
   h1 { font-size: 23px; }
   .tag { font-size: 14px; margin-top: 4px; }
   .cats { gap: 16px; }
-  .hints { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
-  .hints::-webkit-scrollbar { display: none; }
-  .hints > * { flex: none; }
   .sec { margin-top: 32px; }
   .sec-hd h2 { font-size: 19px; }
 }
