@@ -102,6 +102,24 @@ h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line
 .cat-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .cat-btn[aria-pressed="true"] small { color: inherit; opacity: .65; }
 
+/* 자동완성 */
+.search-box { position: relative; }
+.ac {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 25; margin: 0; padding: 6px; list-style: none;
+  background: var(--card); border-radius: 14px; box-shadow: 0 2px 6px rgba(0, 0, 0, .06), 0 16px 40px rgba(30, 45, 80, .16);
+  max-height: min(360px, 60vh); overflow: auto;
+}
+.ac[hidden] { display: none; }
+.ac li {
+  display: flex; align-items: baseline; gap: 8px; padding: 9px 12px; border-radius: 10px; cursor: pointer; color: var(--ink);
+}
+.ac li:hover, .ac li.on { background: var(--blue-soft); }
+.ac b { color: var(--blue); font-weight: 800; }
+.ac-ko { font-weight: 700; font-size: 15px; flex: none; }
+.ac-en { color: var(--mut); font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-cat { margin-left: auto; color: var(--mut); font-size: 12px; flex: none; }
+@media (max-width: 600px) { .ac-cat { display: none; } }
+
 /* 최근 본 카드 */
 .recent {
   display: flex; align-items: center; gap: 6px; margin-top: 8px; overflow-x: auto; scrollbar-width: none;
@@ -112,16 +130,11 @@ h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line
 .recent > * { flex: none; }
 .recent-lb { font-weight: 600; margin-right: 2px; }
 .recent a {
-  display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px 0 4px; border-radius: 14px;
+  display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px; border-radius: 14px;
   background: var(--card); color: var(--ink2); text-decoration: none; font-weight: 600; box-shadow: var(--shadow);
-}
-.recent a b {
-  min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: var(--blue-soft); color: var(--blue);
-  display: grid; place-items: center; font-size: 11px; font-weight: 800;
 }
 .recent a:hover { color: var(--blue); }
 .recent a.cur { background: var(--blue); color: #fff; }
-.recent a.cur b { background: rgba(255, 255, 255, .22); color: #fff; }
 .recent-clear { border: 0; background: none; color: var(--mut); font-size: 12px; cursor: pointer; padding: 0 6px; text-decoration: underline; }
 
 /* 검색 예시 */
@@ -149,12 +162,14 @@ h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line
 }
 .card:hover { box-shadow: 0 2px 4px rgba(0, 0, 0, .05), 0 14px 34px rgba(30, 45, 80, .12); transform: translateY(-2px); }
 .card.sel { box-shadow: 0 0 0 2.5px var(--blue), var(--shadow); }
+.card.flash { animation: flash 2.4s ease-out; }
+@keyframes flash {
+  0%, 30%, 60% { box-shadow: 0 0 0 3px var(--blue), 0 0 0 9px color-mix(in srgb, var(--blue) 25%, transparent); }
+  15%, 45% { box-shadow: 0 0 0 3px var(--blue), 0 0 0 0 transparent; }
+  100% { box-shadow: var(--shadow); }
+}
 .card-hd { padding: 16px 18px 12px; }
 .nm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.no {
-  width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: #fff; flex: none;
-  display: grid; place-items: center; font-size: 12px; font-weight: 800; letter-spacing: -0.03em;
-}
 .nm h3 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
 .en { color: var(--mut); font-size: 13px; }
 .ds { margin: 6px 0 0; color: var(--ink2); font-size: 14px; }
@@ -237,7 +252,7 @@ mark { background: color-mix(in srgb, var(--blue) 22%, transparent); color: inhe
 body.locked { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
-  .card, .sheet-box, .sheet-dim { animation: none !important; transition: none !important; }
+  .card:not(.flash), .sheet-box, .sheet-dim { animation: none !important; transition: none !important; }
 }
 
 /* 넓은 화면: 목록 왼쪽, 상세 오른쪽 분할 보기 */

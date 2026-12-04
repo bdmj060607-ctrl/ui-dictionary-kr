@@ -4,11 +4,12 @@
 
   T(N, {
     id: 'press-state', ko: '인터랙션 상태', en: 'Interaction States (Hover · Pressed · Focus)',
+    ai: 'Interaction states (hover, pressed, focus, disabled)',
     desc: '같은 버튼이 기본·호버·눌림·비활성일 때 달라지는 모습',
     aka: ['버튼 상태', '호버 상태', '프레스 상태', '액티브 상태', 'Pressed', 'Active', '스테이트'],
     find: '마우스 올렸을 때 눌렀을 때 색 변화 버튼 상태 진해짐',
-    more: '한 요소는 여러 상태를 가져요. 기본(Default), 마우스를 올린 호버(Hover), 누르는 순간의 눌림(Pressed/Active), 키보드로 선택된 포커스(Focus), 누를 수 없는 비활성(Disabled). 디자인 요청 때 어떤 상태를 바꿀지 콕 집어 말하면 정확해져요.',
-    ask: '주요 버튼의 호버 상태는 한 단계 진한 파랑, 눌림 상태는 살짝 작아지게(98%), 비활성 상태는 회색으로 만들어 줘.',
+    more: '한 요소는 여러 상태를 가져요: default, hover, pressed(active), focus, disabled. 요청할 때 바꿀 상태 이름을 정확히 말하면 결과가 정확해져요.',
+    ask: 'primary button의 interaction states를 바꿔 줘. hover는 한 단계 진한 파랑으로 해 줘. pressed는 크기를 98%로 줄여 줘. disabled는 회색으로 해 줘.',
     rel: ['hover', 'focus-ring', 'disabled', 'ripple'],
     demo: {
       mouse: true,
@@ -29,11 +30,12 @@
 
   T(N, {
     id: 'hover', ko: '호버 효과', en: 'Hover Effect',
+    ai: 'Hover effect',
     desc: '마우스를 올렸을 때 요소가 떠오르거나 색이 바뀌는 반응',
     aka: ['마우스오버', '롤오버', '호버', '호버 애니메이션', 'Mouse Over'],
     find: '마우스 올리면 커짐 떠오름 색 바뀜 그림자 생김 이미지 확대 롤오버',
-    more: '마우스 포인터가 위에 있을 때만 생기는 변화예요. 카드가 떠오르고 그림자가 짙어지거나, 이미지가 살짝 확대되거나, 숨어 있던 버튼이 나타나요. 터치 화면에는 호버가 없어서 중요한 정보를 호버에만 숨기면 안 돼요.',
-    ask: '상품 카드에 마우스를 올리면 이미지가 1.05배 확대되고, 카드 아래에 ‘장바구니 담기’ 버튼이 나타나게 해 줘.',
+    more: '마우스 포인터가 위에 있을 때만 생기는 변화예요. 카드가 떠오르거나, 이미지가 커지거나, 숨은 버튼이 나타나요. 터치 화면에는 hover가 없어요. 그래서 중요한 정보를 hover에만 두면 안 돼요.',
+    ask: '상품 카드에 hover effect를 넣어 줘. 마우스를 올리면 이미지를 1.05배 키워 줘. 카드 아래에 ‘장바구니 담기’ 버튼을 보여 줘.',
     rel: ['press-state', 'card', 'tooltip'],
     demo: {
       mouse: true,
@@ -51,11 +53,12 @@
 
   T(N, {
     id: 'long-press', ko: '길게 누르기', en: 'Long Press',
+    ai: 'Long press',
     desc: '손가락을 떼지 않고 잠시 누르고 있으면 숨은 메뉴가 나옴',
     aka: ['롱프레스', '꾹 누르기', '롱 탭', '터치 앤 홀드', 'Press and Hold'],
     find: '꾹 누르기 오래 누르면 메뉴 나옴 길게 터치 반응 확대 미리보기',
-    more: '모바일에서 오른쪽 클릭 대신 쓰는 동작이에요. 길게 누르면 요소가 살짝 커지거나 진동과 함께 컨텍스트 메뉴, 미리보기, 편집 모드가 열려요.',
-    ask: '채팅 메시지를 길게 누르면 메시지가 살짝 커지면서 위에 ‘답장·복사·삭제’ 메뉴가 뜨게 해 줘.',
+    more: '손가락을 떼지 않고 잠시 누르고 있는 동작이에요. 모바일에서 오른쪽 클릭 대신 써요. 길게 누르면 context menu나 미리보기가 열려요.',
+    ask: '채팅 메시지에 long press를 넣어 줘. 길게 누르면 메시지를 살짝 키우고 위에 ‘답장·복사·삭제’ 메뉴를 열어 줘.',
     rel: ['context-menu', 'double-tap', 'swipe'],
     demo: {
       html: '<div class="phone"><div class="pg"><div class="yo">내일 몇 시에 만날까?</div><div class="me2 tg4">7시 강남역 어때?</div><div class="yo">좋아!</div></div><div class="dim"></div><div class="rg2"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12"/></svg></div><div class="lpm"><span>답장</span><span>복사</span><span class="rd">삭제</span></div></div>',
@@ -82,11 +85,12 @@
 
   T(N, {
     id: 'swipe', ko: '스와이프', en: 'Swipe',
+    ai: 'Swipe gesture',
     desc: '손가락으로 화면을 빠르게 쓸어 넘기는 동작',
     aka: ['밀기', '쓸어넘기기', '플링', '스와이프 제스처', '틴더 스와이프'],
     find: '옆으로 밀기 넘기기 쓸어넘기기 카드 좌우로 넘기기 손가락으로 밀기',
-    more: '손가락을 대고 한 방향으로 빠르게 미는 동작이에요. 사진 넘기기, 탭 전환, 카드 넘기기(좋아요/싫어요), 뒤로 가기(화면 왼쪽 가장자리에서 밀기)에 쓰여요.',
-    ask: '추천 카드를 오른쪽으로 스와이프하면 ‘관심 있음’, 왼쪽으로 스와이프하면 ‘관심 없음’으로 처리하고 카드가 날아가게 해 줘.',
+    more: '손가락을 대고 한 방향으로 빠르게 미는 동작이에요. 사진 넘기기, 카드 넘기기, 뒤로 가기에 써요.',
+    ask: '추천 카드에 swipe gesture를 넣어 줘. 오른쪽으로 밀면 ‘관심 있음’, 왼쪽으로 밀면 ‘관심 없음’으로 처리해 줘. 처리된 카드는 화면 밖으로 날려 줘.',
     rel: ['swipe-action', 'carousel', 'long-press'],
     demo: {
       html: '<div class="sp4"><div class="cd2 b3"></div><div class="cd2 b2x"></div><div class="cd2 top"><div class="ph3 c2"></div><b>북한산 둘레길</b><span>난이도 쉬움 · 2시간</span><i class="lk3">좋아요</i><i class="no2">별로</i></div></div>',
@@ -106,11 +110,12 @@
 
   T(N, {
     id: 'pinch-zoom', ko: '핀치 줌', en: 'Pinch to Zoom',
+    ai: 'Pinch to zoom',
     desc: '두 손가락을 벌리거나 오므려 확대·축소하는 동작',
     aka: ['핀치', '두 손가락 확대', '줌 인 줌 아웃', '핀치 아웃'],
     find: '두 손가락 벌리기 확대 축소 사진 크게 보기 지도 확대',
-    more: '두 손가락을 벌리면(핀치 아웃) 확대, 오므리면(핀치 인) 축소돼요. 사진 뷰어나 지도에서 써요. 두 번 톡톡 눌러 확대하는 ‘더블 탭 줌’과 함께 지원하는 경우가 많아요.',
-    ask: '상품 상세 이미지를 라이트박스로 연 뒤 핀치 줌으로 최대 3배까지 확대할 수 있게 해 줘.',
+    more: '두 손가락을 벌리면 확대되고, 오므리면 축소돼요. 사진 뷰어와 지도에서 써요. double tap으로 확대하는 기능과 함께 쓰는 경우가 많아요.',
+    ask: '상품 이미지 lightbox에 pinch to zoom을 넣어 줘. 최대 3배까지 확대되게 해 줘.',
     rel: ['lightbox', 'double-tap'],
     demo: {
       html: '<div class="phone" style="background:#111"><div class="zm"><div class="map"><i class="pn2">' + I.pin + '</i></div></div><i class="f1x"></i><i class="f2x"></i></div>',
@@ -134,11 +139,12 @@
 
   T(N, {
     id: 'double-tap', ko: '더블 탭', en: 'Double Tap',
+    ai: 'Double tap',
     desc: '같은 곳을 빠르게 두 번 톡톡 누르는 동작',
     aka: ['두 번 탭', '더블 클릭', '톡톡', '더블탭 좋아요'],
     find: '두번 톡톡 누르면 하트 사진 두번 누르기 좋아요 확대',
-    more: '인스타그램처럼 사진을 두 번 톡톡 누르면 가운데 큰 하트가 터지며 좋아요가 눌려요. 사진·지도에서는 더블 탭으로 확대하기도 해요.',
-    ask: '피드 사진을 더블 탭하면 가운데에 큰 하트가 튀어나왔다 사라지고, 아래 좋아요 버튼도 함께 켜지게 해 줘.',
+    more: '같은 곳을 빠르게 두 번 누르는 동작이에요. Instagram처럼 사진을 두 번 누르면 하트가 나타나며 좋아요가 눌려요. 사진과 지도에서는 확대에도 써요.',
+    ask: '피드 사진에 double tap 좋아요를 넣어 줘. 두 번 누르면 가운데에 큰 하트를 보여 주고 사라지게 해 줘. 아래 like button도 함께 켜 줘.',
     rel: ['toggle-button', 'pinch-zoom', 'long-press'],
     demo: {
       html: '<div class="scr" style="padding:8px;width:180px"><div class="ph4 c1"><span class="bh">' + I.heart + '</span></div><div class="hstack mt8"><span class="lk4">' + I.heart + '</span><b class="sm n4">좋아요 41개</b></div></div>',
@@ -156,11 +162,12 @@
 
   T(N, {
     id: 'overscroll', ko: '오버스크롤 바운스', en: 'Overscroll / Rubber-band Effect',
+    ai: 'Overscroll bounce',
     desc: '끝까지 스크롤한 뒤 더 당기면 고무줄처럼 늘어났다 돌아옴',
     aka: ['바운스 효과', '고무줄 효과', '러버밴드', '스크롤 바운스', '엣지 효과'],
     find: '끝에서 더 당기면 튕김 스크롤 끝 튕기기 늘어났다 돌아옴',
-    more: 'iOS에서는 목록 끝을 넘어 당기면 살짝 늘어났다가 튕겨 돌아와요(러버밴드). 안드로이드는 끝에서 화면이 늘어나거나 빛이 번지는 ‘엣지 효과’를 써요. 끝에 도달했다는 신호예요.',
-    ask: '모달 안 목록을 끝까지 스크롤해도 뒤 페이지가 같이 스크롤되지 않게 막고, 목록 끝에서는 바운스 효과만 보이게 해 줘.',
+    more: '목록 끝에서 더 당기면 살짝 늘어났다가 돌아와요. 끝에 닿았다는 신호예요. iOS에서는 rubber-band effect라고 해요.',
+    ask: 'modal 안의 목록을 끝까지 스크롤해도 뒤 페이지가 스크롤되지 않게 막아 줘(overscroll-behavior: contain). 목록 끝에서는 overscroll bounce만 보여 줘.',
     rel: ['pull-to-refresh', 'easing'],
     demo: {
       html: '<div class="phone"><div class="ct">' + H.rows([['1월', '', 'c1'], ['2월', '', 'c2'], ['3월', '', 'c3'], ['4월', '', 'c4'], ['5월', '', 'c5']]) + '<div class="end">마지막이에요</div></div></div>',
@@ -177,11 +184,12 @@
 
   T(N, {
     id: 'parallax', ko: '패럴랙스 스크롤', en: 'Parallax Scrolling',
+    ai: 'Parallax scrolling',
     desc: '스크롤할 때 배경과 앞의 요소가 서로 다른 속도로 움직임',
     aka: ['시차 스크롤', '패럴랙스', '패럴렉스', '깊이감 스크롤'],
     find: '배경은 천천히 앞은 빠르게 깊이감 스크롤 입체감 다른 속도',
-    more: '먼 배경은 천천히, 가까운 요소는 빠르게 움직여 깊이감을 줘요. 브랜드 소개·랜딩 페이지에서 많이 쓰지만, 너무 강하면 어지러울 수 있어요.',
-    ask: '랜딩 페이지 히어로의 배경 이미지는 스크롤 속도의 절반으로 움직이게 해서 패럴랙스 효과를 줘.',
+    more: '스크롤할 때 배경은 천천히, 앞의 요소는 빠르게 움직여요. 깊이감을 줘요. 너무 강하면 어지러울 수 있어요.',
+    ask: '랜딩 페이지 hero section의 배경 이미지에 parallax scrolling을 넣어 줘. 배경은 스크롤 속도의 절반으로 움직이게 해 줘.',
     rel: ['hero', 'reveal', 'large-title'],
     demo: {
       html: '<div class="phone"><div class="sky"></div><div class="mt2"></div><div class="fg"><b>겨울 산행</b><span>지금 떠나 볼까요</span><div class="body">' + H.lines([90, 80, 85, 70, 92, 60]) + '</div></div></div>',
@@ -201,11 +209,12 @@
 
   T(N, {
     id: 'page-transition', ko: '화면 전환', en: 'Screen Transition (Push · Modal · Fade)',
+    ai: 'Screen transition',
     desc: '화면이 바뀔 때 옆에서 밀려오거나 아래서 올라오는 움직임',
     aka: ['페이지 트랜지션', '푸시 전환', '슬라이드 전환', '모달 전환', '페이드 전환', '네비게이션 애니메이션'],
     find: '화면 넘어갈 때 옆에서 들어옴 아래에서 올라옴 화면 바뀌는 애니메이션',
-    more: '대표적으로 세 가지예요. 오른쪽에서 밀려 들어오는 ‘푸시(Push)’는 더 깊은 화면으로 갈 때, 아래에서 올라오는 ‘모달 전환’은 잠깐 다른 일을 할 때, 서서히 바뀌는 ‘페이드’는 같은 층위의 화면을 바꿀 때 써요.',
-    ask: '목록에서 상세로 갈 때는 오른쪽에서 밀려 들어오는 푸시 전환, 글쓰기 화면은 아래에서 올라오는 모달 전환으로 해 줘.',
+    more: '화면이 바뀔 때의 움직임이에요. 대표적인 것은 세 가지예요. push는 오른쪽에서 밀려 들어와요. modal transition은 아래에서 올라와요. fade는 서서히 바뀌어요.',
+    ask: '목록에서 상세로 갈 때는 push screen transition을 써 줘. 글쓰기 화면은 아래에서 올라오는 modal transition으로 열어 줘.',
     rel: ['shared-element', 'app-bar', 'bottom-sheet'],
     demo: {
       html: '<div class="phone"><div class="v v0"><div class="t3">목록</div>' + H.rows([['항목 A', '', 'c1'], ['항목 B', '', 'c3']]) + '</div><div class="v v1"><div class="t3">‹ 상세</div><div class="th c1" style="width:100%;height:60px;margin-top:6px"></div></div><div class="v v2"><div class="t3">새 글 쓰기</div><div class="fld mt8" style="height:60px"></div></div><div class="lb5"></div></div>',
@@ -229,11 +238,12 @@
 
   T(N, {
     id: 'shared-element', ko: '공유 요소 전환', en: 'Shared Element Transition',
+    ai: 'Shared element transition',
     desc: '누른 썸네일이 그대로 커지며 다음 화면의 큰 이미지가 됨',
     aka: ['히어로 애니메이션', '매직 무브', '컨테이너 트랜스폼', '뷰 트랜지션', 'Hero Transition'],
     find: '사진 눌렀더니 그대로 커지면서 상세 화면 썸네일 확대 전환 이어지는 애니메이션',
-    more: '두 화면에 공통으로 있는 요소(썸네일→큰 이미지)를 끊기지 않고 이어서 움직여요. 어디서 왔는지 자연스럽게 알 수 있어요. 플러터는 Hero, 머티리얼은 Container Transform, 웹은 View Transitions라고 불러요.',
-    ask: '앨범 목록의 사진을 누르면 그 썸네일이 그대로 커지면서 상세 화면의 큰 사진으로 이어지는 공유 요소 전환을 넣어 줘.',
+    more: '두 화면에 같이 있는 요소를 끊김 없이 이어서 움직여요. 예: 누른 썸네일이 커지며 다음 화면의 큰 사진이 돼요. 웹에서는 View Transitions API로 만들어요.',
+    ask: '앨범 목록의 사진을 누르면 shared element transition을 넣어 줘. 썸네일이 커지면서 상세 화면의 큰 사진으로 이어지게 해 줘.',
     rel: ['page-transition', 'lightbox', 'card'],
     demo: {
       html: '<div class="phone"><div class="pg"><div class="t3">앨범</div><div class="gd"><i class="c1"></i><i class="c3 src"></i><i class="c2"></i><i class="c4"></i></div></div><div class="big2 c3"></div><div class="dt2"><b>강릉 바다</b><span>2026.11.30</span></div></div>',
@@ -262,11 +272,12 @@
 
   T(N, {
     id: 'reveal', ko: '스크롤 등장 애니메이션', en: 'Scroll Reveal / Fade-in on Scroll',
+    ai: 'Scroll reveal animation',
     desc: '스크롤해서 화면에 들어올 때 요소가 서서히 떠오르며 나타남',
     aka: ['페이드 인 업', '스크롤 애니메이션', '등장 효과', '인뷰 애니메이션', 'AOS'],
     find: '스크롤하면 아래에서 올라오며 나타남 서서히 나타남 스르륵 등장',
-    more: '요소가 화면 안에 들어오는 순간 아래에서 살짝 올라오며(fade-in-up) 나타나요. 랜딩 페이지에서 흔하고, 이를 쉽게 붙여 주는 라이브러리 이름(AOS)으로 부르기도 해요.',
-    ask: '소개 페이지의 각 섹션이 스크롤로 화면에 들어올 때 20px 아래에서 위로 올라오며 서서히 나타나게 해 줘.',
+    more: '요소가 화면에 들어올 때 아래에서 살짝 올라오며 나타나요. 랜딩 페이지에서 흔해요.',
+    ask: '소개 페이지의 각 섹션에 scroll reveal animation을 넣어 줘. 화면에 들어오면 20px 아래에서 올라오며 서서히 나타나게 해 줘.',
     rel: ['stagger', 'parallax', 'count-up'],
     demo: {
       html: '<div class="phone"><div class="ct"><div class="bk3 on"><b>쉬운 기록</b>' + H.lines([90, 70]) + '</div><div class="bk3"><b>똑똑한 분석</b>' + H.lines([85, 60]) + '</div><div class="bk3"><b>안전한 보관</b>' + H.lines([80, 70]) + '</div><div class="bk3"><b>어디서나 동기화</b>' + H.lines([90, 55]) + '</div></div></div>',
@@ -286,11 +297,12 @@
 
   T(N, {
     id: 'stagger', ko: '스태거', en: 'Stagger Animation',
+    ai: 'Staggered animation',
     desc: '여러 요소가 한꺼번에가 아니라 조금씩 시차를 두고 차례로 등장',
     aka: ['순차 애니메이션', '시차 등장', '스태거링', '캐스케이드'],
     find: '하나씩 차례로 나타남 순서대로 등장 줄줄이 나타남 시간차',
-    more: '목록 항목이 0.05~0.1초 간격으로 하나씩 이어서 나타나게 해요. 한꺼번에 뜨는 것보다 자연스럽고 시선이 위에서 아래로 흘러요.',
-    ask: '검색 결과 목록이 나타날 때 항목마다 0.06초씩 시차를 두고 아래에서 위로 차례로 등장하는 스태거 애니메이션을 넣어 줘.',
+    more: '여러 요소가 한꺼번에 나타나지 않고 조금씩 시차를 두고 나타나요. 간격은 보통 0.05~0.1초예요. 시선이 위에서 아래로 자연스럽게 흘러요.',
+    ask: '검색 결과 목록에 staggered animation을 넣어 줘. 항목마다 0.06초씩 시차를 두고 아래에서 위로 나타나게 해 줘.',
     rel: ['reveal', 'easing', 'skeleton'],
     demo: {
       html: '<div class="scr"><div class="ls">' + H.rows([['아메리카노', '4,500원', 'c4'], ['카페 라테', '5,000원', 'c1'], ['바닐라 라테', '5,500원', 'c3'], ['녹차 라테', '5,500원', 'c2']]) + '</div></div>',
@@ -306,11 +318,12 @@
 
   T(N, {
     id: 'shake', ko: '흔들림 피드백', en: 'Shake Animation (Error)',
+    ai: 'Shake animation',
     desc: '틀렸을 때 입력칸이 좌우로 부르르 떨리는 반응',
     aka: ['셰이크', '흔들기', '도리도리 애니메이션', '오류 진동'],
     find: '비밀번호 틀리면 흔들림 좌우로 떨림 부르르 고개 젓기 에러',
-    more: '비밀번호가 틀렸을 때 칸이 고개를 젓듯 좌우로 떨려 ‘아니에요’를 전해요. 빨간 테두리·에러 메시지와 함께 쓰고, 휴대폰에서는 진동을 곁들이기도 해요.',
-    ask: '잠금 화면에서 비밀번호 4자리가 틀리면 점들이 좌우로 흔들리고 빨갛게 바뀐 뒤 지워지게 해 줘.',
+    more: '틀렸을 때 입력칸이 좌우로 떨리는 반응이에요. 빨간 테두리, 오류 메시지와 함께 써요. 휴대폰에서는 진동을 함께 주기도 해요.',
+    ask: '잠금 화면에서 비밀번호 4자리가 틀리면 점들에 shake animation을 넣어 줘. 점을 빨갛게 바꾼 다음 지워 줘.',
     rel: ['validation', 'otp'],
     demo: {
       html: '<div class="scr" style="text-align:center"><div class="t3 tt">비밀번호를 입력하세요</div><div class="pd"><i></i><i></i><i></i><i></i></div></div>',
@@ -329,11 +342,12 @@
 
   T(N, {
     id: 'easing', ko: '이징', en: 'Easing',
+    ai: 'Easing curve',
     desc: '움직임이 시작·끝에서 빨라지고 느려지는 속도 곡선',
     aka: ['이징 커브', '가속 감속', 'ease-in', 'ease-out', '베지어 곡선', '스프링', '바운스'],
     find: '움직임 부드럽게 천천히 멈춤 가속 감속 튕기며 멈춤 애니메이션 속도',
-    more: '같은 거리를 같은 시간에 움직여도 속도 변화에 따라 느낌이 달라요. 일정한 속도(linear)는 기계적, 끝에서 감속하는 ease-out은 자연스럽고, 살짝 넘쳤다 돌아오는 스프링(바운스)은 경쾌해요. “더 부드럽게”보다 “ease-out으로”라고 말하면 정확해져요.',
-    ask: '바텀 시트가 올라오는 애니메이션을 linear 대신 ease-out으로 바꾸고, 시간은 0.3초로 해 줘. 버튼 눌림은 살짝 튕기는 스프링으로.',
+    more: '움직임의 속도 변화 곡선이에요. linear는 기계적이에요. 끝에서 느려지는 ease-out은 자연스러워요. 살짝 넘쳤다 돌아오는 spring은 경쾌해요. “더 부드럽게”보다 곡선 이름을 말하면 정확해요.',
+    ask: 'bottom sheet가 올라오는 easing curve를 linear에서 ease-out으로 바꿔 줘. 시간은 0.3초로 해 줘. 버튼을 누를 때는 살짝 튕기는 spring을 써 줘.',
     rel: ['stagger', 'overscroll', 'page-transition'],
     demo: {
       html: '<div class="scr"><div class="ez"><span>linear</span><div class="tk"><i class="e1"></i></div></div><div class="ez"><span>ease-in</span><div class="tk"><i class="e2"></i></div></div><div class="ez"><span>ease-out</span><div class="tk"><i class="e3"></i></div></div><div class="ez"><span>spring</span><div class="tk"><i class="e4"></i></div></div></div>',
@@ -354,11 +368,12 @@
 
   T(N, {
     id: 'confetti', ko: '컨페티', en: 'Confetti',
+    ai: 'Confetti animation',
     desc: '축하할 때 색종이 조각이 터져 흩날리는 효과',
     aka: ['폭죽 효과', '축하 애니메이션', '색종이 효과', '파티클'],
     find: '색종이 터짐 축하 폭죽 빵빠레 완료 축하 효과',
-    more: '목표 달성, 첫 구매, 레벨 업처럼 축하할 순간에 색종이 조각을 터뜨려요. 자주 쓰면 효과가 떨어지니 특별한 순간에만 써요.',
-    ask: '첫 주문을 완료하면 화면 위에서 컨페티가 터지면서 ‘첫 주문 축하해요!’ 문구가 나오게 해 줘.',
+    more: '축하할 때 색종이 조각이 터져 흩날리는 효과예요. 목표 달성이나 첫 구매처럼 특별한 순간에만 써요.',
+    ask: '첫 주문을 완료하면 화면 위에서 confetti animation을 터뜨려 줘. ‘첫 주문 축하해요!’ 문구도 보여 줘.',
     rel: ['success-check', 'count-up'],
     demo: {
       html: '<div class="scr" style="text-align:center;overflow:visible"><div style="font-size:28px">🎉</div><div class="t1 mt4">첫 주문 축하해요!</div><div class="t2">1,000 포인트를 드렸어요</div></div><div class="cf"></div>',
@@ -385,11 +400,12 @@
 
   T(N, {
     id: 'blur', ko: '배경 블러', en: 'Background Blur / Glassmorphism',
+    ai: 'Background blur (glassmorphism)',
     desc: '뒤 배경을 뿌옇게 흐려 반투명 유리처럼 보이게 하는 효과',
     aka: ['글래스모피즘', '반투명 유리 효과', '프로스티드 글라스', '백드롭 블러', '블러 처리'],
     find: '뿌옇게 흐림 반투명 유리 뒤가 비치는 배경 흐리게 블러',
-    more: '뒤 내용을 흐리게 비춰 보여 주는 반투명 면이에요. iOS 상단 바, 알림 센터가 대표적이고, 이런 스타일을 통틀어 ‘글래스모피즘’이라고 불러요. 딤 대신 블러로 뒤 화면을 가리기도 해요.',
-    ask: '스크롤할 때 상단 바 뒤로 콘텐츠가 지나가면 뿌옇게 비치도록 흰색 70% 반투명에 배경 블러를 줘.',
+    more: '뒤 배경을 흐리게 비춰 보여 주는 반투명 면이에요. iOS 상단 바가 대표적이에요. 이런 스타일을 glassmorphism이라고 해요. CSS의 backdrop-filter로 만들어요.',
+    ask: '상단 바에 background blur를 넣어 줘. 흰색 70% 반투명 배경에 backdrop-filter blur를 줘서 뒤 내용이 흐리게 비치게 해 줘.',
     rel: ['dim', 'sticky-header'],
     demo: {
       html: '<div class="phone"><div class="ct"><div class="th c1" style="width:100%;height:50px"></div><div class="th c3" style="width:100%;height:50px;margin-top:6px"></div><div class="th c2" style="width:100%;height:50px;margin-top:6px"></div><div class="th c5" style="width:100%;height:50px;margin-top:6px"></div></div><div class="gl"><b>둘러보기</b></div><div class="gl2"><span>' + I.home + '</span><span>' + I.search + '</span><span>' + I.user + '</span></div></div>',

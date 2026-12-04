@@ -4,11 +4,12 @@
 
   T(N, {
     id: 'modal', ko: '모달', en: 'Modal / Dialog',
+    ai: 'Modal dialog',
     desc: '화면 가운데 떠서 닫기 전까지 뒤를 막는 창',
     aka: ['모달 창', '팝업', '다이얼로그', '대화상자', '모달 팝업'],
     find: '가운데 뜨는 창 팝업창 뒤가 어두워지는 창 닫아야 하는 창',
-    more: '뜨는 동안 뒤 화면을 조작할 수 없어서(모달) 꼭 확인하거나 입력해야 할 때 써요. 뒤는 보통 어둡게 딤 처리하고, X나 바깥 영역, Esc로 닫아요. 한국에서는 흔히 ‘팝업’이라고 뭉뚱그려 불러요.',
-    ask: '‘쿠폰 받기’를 누르면 화면 가운데 모달을 띄워 쿠폰 내용을 보여 주고, 뒤는 딤 처리하고 바깥을 누르면 닫히게 해 줘.',
+    more: '화면 가운데에 뜨는 창이에요. 창이 떠 있는 동안 뒤 화면을 쓸 수 없어요. 뒤 화면은 보통 backdrop으로 어둡게 덮어요. X, 바깥 영역, Esc 키로 닫아요. 한국에서는 흔히 ‘팝업’이라고 불러요.',
+    ask: '‘쿠폰 받기’를 누르면 화면 가운데에 modal dialog를 열어 쿠폰 내용을 보여 줘. 뒤 화면은 backdrop으로 어둡게 덮어 줘. 바깥을 누르면 닫히게 해 줘.',
     rel: ['alert-dialog', 'bottom-sheet', 'dim', 'layer-popup'],
     demo: {
       html: '<div class="phone"><div class="pg"><div class="th c4" style="width:100%;height:56px"></div><button class="btn full mt8 cp2">쿠폰 받기</button>' + H.lines([90, 70]) + '</div><div class="dim"></div><div class="md"><span class="xx">' + I.x + '</span><div class="cpn">10%</div><div class="t3 mt4">첫 구매 쿠폰</div><div class="sm mut">30,000원 이상 구매 시</div><button class="btn sm2 full mt8 ok">받기</button></div></div>',
@@ -29,11 +30,12 @@
 
   T(N, {
     id: 'alert-dialog', ko: '얼럿', en: 'Alert Dialog / Confirm Dialog',
+    ai: 'Confirmation dialog',
     desc: '중요한 확인을 받기 위해 버튼 한두 개와 함께 뜨는 작은 창',
     aka: ['알럿', '확인창', '컨펌 창', '경고창', '확인 대화상자', '얼럿 팝업'],
     find: '정말 삭제하시겠어요 취소 확인 버튼 두개 경고 창 확인 받는 팝업',
-    more: '‘정말 삭제할까요?’처럼 되돌리기 어려운 행동 직전에 확인을 받아요. 짧은 제목·설명과 ‘취소/확인’ 버튼으로만 구성돼요. 위험한 행동 버튼은 빨간색으로 강조해요.',
-    ask: '게시물 삭제 버튼을 누르면 ‘게시물을 삭제할까요? 삭제하면 되돌릴 수 없어요.’ 얼럿을 띄우고, 취소(회색)와 삭제(빨간색) 버튼을 둬.',
+    more: '되돌리기 어려운 행동 직전에 확인을 받는 작은 창이에요. 짧은 제목, 설명, ‘취소/확인’ 버튼만 있어요. 위험한 행동의 버튼은 빨간색으로 강조해요.',
+    ask: '게시물 삭제 버튼을 누르면 confirmation dialog를 열어 줘. 문구는 ‘게시물을 삭제할까요? 삭제하면 되돌릴 수 없어요.’야. 버튼은 취소(회색)와 삭제(빨간색)로 해 줘.',
     rel: ['modal', 'action-sheet', 'slide-to-confirm'],
     demo: {
       html: '<div class="phone"><div class="pg">' + H.rows([['여행 사진', '사진 12장', 'c3']]) + '<button class="btn gr full mt8 del">' + I.trash + '삭제</button></div><div class="dim"></div><div class="al"><b>게시물을 삭제할까요?</b><p>삭제하면 되돌릴 수 없어요.</p><div class="bt"><span class="c">취소</span><span class="d">삭제</span></div></div></div>',
@@ -54,11 +56,12 @@
 
   T(N, {
     id: 'bottom-sheet', ko: '바텀 시트', en: 'Bottom Sheet',
+    ai: 'Bottom sheet',
     desc: '화면 아래에서 올라오는 패널',
     aka: ['하단 시트', '바텀 팝업', '하단 팝업', '드로어(하단)', '슬라이드 업 패널'],
     find: '아래에서 올라오는 창 밑에서 올라오는 팝업 하단에서 슬라이드 위로 올라오는 패널 손잡이',
-    more: '화면 아래에서 미끄러져 올라와요. 위쪽 가운데 짧은 막대(그랩 핸들)를 끌어 더 높이 펼치거나 아래로 내려 닫을 수 있어요. 모바일에서 옵션 선택, 필터, 상세 정보에 많이 써요.',
-    ask: '‘옵션 선택’을 누르면 화면 아래에서 바텀 시트가 올라오게 해 줘. 위에 그랩 핸들을 두고, 아래로 끌어내리면 닫히게.',
+    more: '화면 아래에서 올라오는 패널이에요. 위쪽 가운데의 짧은 막대(grab handle)를 끌어 더 펼치거나 닫아요. 모바일에서 옵션 선택과 필터에 많이 써요.',
+    ask: '‘옵션 선택’을 누르면 화면 아래에서 bottom sheet를 올려 줘. 위쪽에 grab handle을 넣어 줘. 아래로 끌어내리면 닫히게 해 줘.',
     rel: ['action-sheet', 'modal', 'side-sheet', 'dim'],
     demo: {
       html: '<div class="phone"><div class="pg"><div class="th c5" style="width:100%;height:64px"></div><div class="t3 mt8">울 코트</div><div class="sm mut">129,000원</div><button class="btn full mt8 op2">옵션 선택</button></div><div class="dim"></div><div class="bs"><i class="hd2"></i><div class="t3">사이즈</div><div class="hstack mt4"><span class="chip">S</span><span class="chip on">M</span><span class="chip">L</span></div><div class="t3 mt8">색상</div><div class="hstack mt4"><span class="chip on">차콜</span><span class="chip">베이지</span></div><button class="btn full mt8" style="height:28px">담기</button></div></div>',
@@ -82,11 +85,12 @@
 
   T(N, {
     id: 'action-sheet', ko: '액션 시트', en: 'Action Sheet',
+    ai: 'Action sheet',
     desc: '아래에서 올라오는 행동 목록과 맨 아래 ‘취소’ 버튼',
     aka: ['옵션 시트', '선택 시트', '공유 시트', 'iOS 액션 시트'],
     find: '아래에서 올라오는 메뉴 목록 취소 버튼 사진 찍기 앨범에서 선택',
-    more: 'iOS에서 자주 보이는 형태로, 지금 할 수 있는 행동 몇 가지를 목록으로 보여 주고 맨 아래에 따로 떨어진 ‘취소’ 버튼이 있어요. 바텀 시트보다 단순하고 행동 선택에만 써요.',
-    ask: '프로필 사진을 누르면 ‘사진 찍기’, ‘앨범에서 선택’, ‘기본 이미지로 변경’과 ‘취소’가 있는 액션 시트를 띄워 줘.',
+    more: '아래에서 올라오는 행동 목록이에요. 맨 아래에 따로 떨어진 ‘취소’ 버튼이 있어요. iOS에서 자주 보여요. bottom sheet보다 단순하고 행동 선택에만 써요.',
+    ask: '프로필 사진을 누르면 action sheet를 열어 줘. 항목은 ‘사진 찍기’, ‘앨범에서 선택’, ‘기본 이미지로 변경’, ‘취소’야.',
     rel: ['bottom-sheet', 'kebab', 'alert-dialog'],
     demo: {
       html: '<div class="phone"><div class="pg" style="text-align:center"><div class="av pf2">홍</div><div class="t3 mt4">홍길동</div></div><div class="dim"></div><div class="as2"><div class="gp"><span>사진 찍기</span><span>앨범에서 선택</span><span class="rd">기본 이미지로 변경</span></div><div class="gp cn"><span>취소</span></div></div></div>',
@@ -107,11 +111,12 @@
 
   T(N, {
     id: 'side-sheet', ko: '사이드 시트', en: 'Side Sheet / Side Panel',
+    ai: 'Side panel',
     desc: '화면 옆(주로 오른쪽)에서 밀려 나오는 상세·설정 패널',
     aka: ['사이드 패널', '오른쪽 패널', '슬라이드 패널', '디테일 패널', '오프캔버스'],
     find: '오른쪽에서 나오는 창 옆에서 슬라이드 상세 패널 필터 패널',
-    more: '목록을 그대로 둔 채 옆에서 상세 정보나 필터를 보여 줘요. 데스크톱 웹 관리 도구에서 많이 쓰고, 메뉴를 담은 왼쪽 패널은 보통 내비게이션 드로어라고 해요.',
-    ask: '주문 목록에서 행을 클릭하면 오른쪽에서 사이드 시트가 나와 주문 상세를 보여 주고, 목록은 그대로 보이게 해 줘.',
+    more: '화면 옆(주로 오른쪽)에서 나오는 패널이에요. 목록을 그대로 둔 채 상세 정보나 필터를 보여 줘요. 데스크톱 관리 도구에서 많이 써요. Material Design에서는 side sheet라고 해요.',
+    ask: '주문 목록에서 행을 클릭하면 오른쪽에서 side panel을 열어 주문 상세를 보여 줘. 목록은 그대로 보이게 해 줘.',
     rel: ['drawer', 'bottom-sheet', 'split-view'],
     demo: {
       mouse: true,
@@ -132,11 +137,12 @@
 
   T(N, {
     id: 'dim', ko: '딤', en: 'Dim / Scrim / Overlay',
+    ai: 'Backdrop overlay',
     desc: '팝업 뒤 화면을 어둡게 덮는 반투명 막',
     aka: ['딤 처리', '딤드', '스크림', '오버레이', '백드롭', '어두운 배경'],
     find: '뒤가 어두워짐 뒤가 어두워지는 화면 어둡게 검은 반투명 배경 팝업 뒤 어둡게 회색 막',
-    more: '모달이나 바텀 시트가 떴을 때 뒤 화면을 반투명 검정으로 덮어 시선을 앞으로 모아요. 한국 실무에서는 ‘딤(Dim) 처리’, 머티리얼에서는 스크림(Scrim), 웹 개발에서는 백드롭(Backdrop)이라고 해요. 딤을 누르면 팝업이 닫히는 경우가 많아요.',
-    ask: '바텀 시트가 열리면 뒤 화면을 검정 40% 딤으로 덮고, 딤을 누르면 시트가 닫히게 해 줘.',
+    more: '팝업 뒤 화면을 반투명 검정으로 덮는 막이에요. 앞의 창에 시선을 모아요. 웹 개발에서는 backdrop, Material Design에서는 scrim이라고 해요. 한국 업계에서는 ‘딤’이라고 불러요.',
+    ask: 'bottom sheet가 열리면 뒤 화면을 검정 40% backdrop overlay로 덮어 줘. backdrop을 누르면 시트를 닫아 줘.',
     rel: ['modal', 'bottom-sheet', 'blur'],
     demo: {
       html: '<div class="phone"><div class="pg"><div class="t3">홈</div>' + H.rows([['오늘의 할 일', '', 'c2'], ['장보기 목록', '', 'c4'], ['운동 기록', '', 'c1']]) + '</div><div class="dim"></div><div class="lb4">← 딤 (Dim)</div><div class="md"><div class="t3">알림을 켤까요?</div><div class="sm mut">새 소식을 바로 알려 드려요</div></div></div>',
@@ -157,11 +163,12 @@
 
   T(N, {
     id: 'lightbox', ko: '라이트박스', en: 'Lightbox',
+    ai: 'Lightbox',
     desc: '작은 사진을 누르면 어두운 배경 위에 크게 띄워 보여 줌',
     aka: ['이미지 뷰어', '사진 확대 보기', '갤러리 뷰어', '이미지 팝업'],
     find: '사진 누르면 크게 보기 이미지 확대 검은 배경 사진 넘기기',
-    more: '썸네일을 누르면 화면을 어둡게 덮고 원본 크기로 보여 줘요. 좌우로 넘겨 다음 사진을 보거나 확대할 수 있어요.',
-    ask: '리뷰 사진 썸네일을 누르면 라이트박스로 크게 열리고, 좌우로 넘겨 다른 사진을 보고 X로 닫게 해 줘.',
+    more: '작은 사진을 누르면 어두운 배경 위에 크게 보여 줘요. 좌우로 넘겨 다른 사진을 봐요.',
+    ask: '리뷰 사진 썸네일을 누르면 lightbox로 크게 열어 줘. 좌우로 넘기면 다른 사진을 보여 줘. X를 누르면 닫아 줘.',
     rel: ['modal', 'pinch-zoom', 'shared-element', 'carousel'],
     demo: {
       html: '<div class="scr"><div class="t3">리뷰 사진</div><div class="hstack mt8"><div class="th c1 t1x" style="width:56px;height:56px"></div><div class="th c3" style="width:56px;height:56px"></div><div class="th c2" style="width:56px;height:56px"></div></div><div class="lbx"><span class="xx">' + I.x + '</span><div class="im2 c1"></div><div class="cn2">1 / 3</div></div></div>',
@@ -186,11 +193,12 @@
 
   T(N, {
     id: 'layer-popup', ko: '레이어 팝업', en: 'Layer Popup (Promo Popup)',
+    ai: 'Promotional popup modal',
     desc: '페이지에 들어오면 위에 겹쳐 뜨는 공지·이벤트 창',
     aka: ['공지 팝업', '이벤트 팝업', '오늘 하루 보지 않기 팝업', '프로모션 모달'],
     find: '오늘 하루 보지 않기 이벤트 팝업 공지 팝업 들어가자마자 뜨는 창',
-    more: '한국 웹에서 특히 많이 쓰는 이름이에요. 브라우저 새 창(윈도우 팝업)과 구분해 같은 페이지 위에 레이어로 띄운다는 뜻이에요. 아래에 ‘오늘 하루 보지 않기 | 닫기’가 붙는 형태가 대표적이에요.',
-    ask: '메인 페이지에 들어오면 이벤트 레이어 팝업을 띄우고, 아래에 ‘오늘 하루 보지 않기’와 ‘닫기’를 둬. 오늘 하루 보지 않기를 누르면 24시간 동안 안 뜨게 해 줘.',
+    more: '페이지에 들어오면 위에 겹쳐 뜨는 공지·이벤트 창이에요. 아래에 ‘오늘 하루 보지 않기 | 닫기’가 있는 형태가 많아요. 한국 업계에서는 ‘레이어 팝업’이라고 불러요.',
+    ask: '메인 페이지에 들어오면 이벤트 promotional popup modal을 열어 줘. 아래에 ‘오늘 하루 보지 않기’와 ‘닫기’를 넣어 줘. ‘오늘 하루 보지 않기’를 누르면 24시간 동안 열지 마.',
     rel: ['modal', 'dim', 'banner'],
     demo: {
       html: '<div class="scr wide" style="padding:12px;height:176px"><div class="t1">마켓</div>' + H.lines([80, 92, 70, 85, 60]) + '<div class="dim" style="border-radius:16px"></div><div class="lp"><div class="ev"><b>WINTER SALE</b><span>최대 50% 할인</span></div><div class="ft"><span class="td2">오늘 하루 보지 않기</span><span class="cl2">닫기</span></div></div></div>',
@@ -210,11 +218,12 @@
 
   T(N, {
     id: 'tooltip', ko: '툴팁', en: 'Tooltip',
+    ai: 'Tooltip',
     desc: '마우스를 올리면 옆에 뜨는 짧은 설명 말풍선',
     aka: ['툴팁 말풍선', '도움말 말풍선', '힌트', '마우스오버 설명'],
     find: '마우스 올리면 설명 말풍선 물음표 아이콘 설명 작은 검은 말풍선',
-    more: '아이콘이나 용어의 뜻을 짧게 알려 줘요. 마우스를 올리거나(호버) 길게 누르면 뜨고, 벗어나면 사라져요. 버튼이나 링크 같은 상호작용 요소가 들어가면 팝오버라고 구분해요.',
-    ask: '수수료 옆에 ⓘ 아이콘을 두고, 마우스를 올리면 ‘결제 금액의 3%가 부과돼요’ 툴팁이 위쪽에 뜨게 해 줘.',
+    more: '마우스를 올리면 뜨는 짧은 설명이에요. 마우스가 벗어나면 사라져요. 안에 버튼이나 링크가 있으면 popover라고 해요.',
+    ask: '수수료 옆에 ⓘ 아이콘을 넣어 줘. 마우스를 올리면 위쪽에 tooltip을 보여 줘. 문구는 ‘결제 금액의 3%가 부과돼요’야.',
     rel: ['popover', 'coachmark', 'icon-button'],
     demo: {
       mouse: true,
@@ -235,11 +244,12 @@
 
   T(N, {
     id: 'popover', ko: '팝오버', en: 'Popover',
+    ai: 'Popover',
     desc: '누른 요소 옆에 말풍선 모양으로 뜨는 작은 패널',
     aka: ['팝오버 메뉴', '말풍선 팝업', '플라이아웃', 'Flyout'],
     find: '누르면 옆에 뜨는 작은 창 꼬리 달린 박스 말풍선 패널',
-    more: '툴팁보다 크고 버튼·링크·입력 같은 요소가 들어갈 수 있어요. 꼬리(화살표)가 누른 요소를 가리키고, 바깥을 누르면 닫혀요. 뒤 화면을 막지 않는다는 점이 모달과 달라요.',
-    ask: '프로필 사진을 누르면 아래에 팝오버를 띄워 이름, 이메일, ‘로그아웃’ 버튼을 보여 줘.',
+    more: '누른 요소 옆에 뜨는 작은 패널이에요. tooltip보다 크고, 버튼이나 링크를 넣을 수 있어요. 바깥을 누르면 닫혀요. 뒤 화면을 막지 않는 점이 modal과 달라요.',
+    ask: '프로필 사진을 누르면 아래에 popover를 열어 줘. 안에 이름, 이메일, ‘로그아웃’ 버튼을 넣어 줘.',
     rel: ['tooltip', 'dropdown-menu', 'modal'],
     demo: {
       mouse: true,
@@ -261,11 +271,12 @@
 
   T(N, {
     id: 'coachmark', ko: '코치마크', en: 'Coach Mark',
+    ai: 'Coach mark',
     desc: '처음 쓰는 사람에게 기능 위치를 강조해 알려 주는 안내',
     aka: ['온보딩 툴팁', '가이드 오버레이', '스포트라이트', '기능 안내', '튜토리얼 툴팁', 'Product Tour'],
     find: '처음 들어가면 나오는 사용법 안내 기능 강조 동그라미 화면 어둡고 한 부분만 밝게',
-    more: '화면을 어둡게 덮고 알려 줄 버튼만 밝게 뚫어(스포트라이트) 옆에 설명을 붙여요. 여러 단계로 이어지면 ‘프로덕트 투어’라고도 해요. ‘다음’, ‘건너뛰기’ 버튼이 함께 있어요.',
-    ask: '앱을 처음 열면 하단 ‘기록하기’ 버튼에 스포트라이트를 비추는 코치마크를 보여 주고, ‘다음’을 누르면 검색 버튼 안내로 넘어가게 해 줘.',
+    more: '처음 쓰는 사람에게 기능 위치를 알려 주는 안내예요. 화면을 어둡게 덮고 알려 줄 버튼만 밝게 보여 줘요(spotlight). 여러 단계로 이어지면 product tour라고 해요.',
+    ask: '앱을 처음 열면 하단 ‘기록하기’ 버튼에 coach mark를 보여 줘. ‘다음’을 누르면 검색 버튼 안내로 넘어가게 해 줘.',
     rel: ['tooltip', 'onboarding', 'dim'],
     demo: {
       html: '<div class="phone"><div class="hd3"><b>가계부</b><span class="sr">' + I.search + '</span></div><div class="pg">' + H.rows([['점심 식사', '-9,000원', 'c1'], ['월급', '+3,200,000원', 'c2']]) + '</div><span class="ad">' + I.plus + '</span><i class="spot"></i><div class="cm2"><b class="cmt">여기서 기록을 추가해요</b><div class="between mt4"><span class="sm mut cmn">1/2</span><span class="nx2">다음</span></div></div></div>',
