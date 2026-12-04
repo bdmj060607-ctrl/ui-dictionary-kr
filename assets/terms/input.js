@@ -821,4 +821,276 @@
       },
     },
   });
+
+  T(N, {
+    id: 'choice-cards', ko: '선택 카드', en: 'Choice Cards / Radio Cards',
+    ai: 'Radio cards (choice cards)',
+    desc: '라디오 버튼 대신 큰 카드 중 하나를 눌러 고르는 선택지',
+    aka: ['카드형 라디오', '옵션 카드', '선택 타일', 'Selectable Cards', 'Option Cards'],
+    find: '카드 눌러서 하나 고르기 요금제 선택 상자 테두리 파랗게 큰 선택지 라디오 대신 카드',
+    more: '선택지마다 설명이 길 때 써요. 카드 전체가 눌러지는 영역이에요. 고른 카드는 테두리와 체크 표시로 구분해요. 동작은 radio button과 같아요. 한 번에 하나만 고를 수 있어요.',
+    ask: '배송 방법 선택을 radio cards로 바꿔 줘. 카드마다 이름, 도착일, 가격을 넣어 줘. 고른 카드는 파란 테두리와 오른쪽 위 체크 표시로 보여 줘.',
+    rel: ['radio', 'card', 'pricing-table', 'segmented'],
+    parts: [
+      ['.cc2:nth-child(2)', 'Card option', '카드 선택지', 1, 0],
+      ['.cc2.on .rd', 'Selection indicator', '선택 표시', 1, 0],
+      ['.cc2:nth-child(2) b', 'Title', '제목', 0, 0],
+      ['.cc2:nth-child(2) span', 'Description', '설명', 0, 1],
+    ],
+    demo: {
+      html: '<div class="scr"><div class="t1">배송 방법</div><div class="cl mt8">' +
+        [['일반 배송', '3일 후 도착 · 무료'], ['빠른 배송', '내일 도착 · 3,000원'], ['새벽 배송', '내일 7시 전 · 5,000원']].map((c, i) => '<div class="cc2' + (i === 0 ? ' on' : '') + '"><div><b>' + c[0] + '</b><span>' + c[1] + '</span></div><i class="rd"></i></div>').join('') + '</div></div>',
+      css: '$ .cl{display:flex;flex-direction:column;gap:6px}$ .cc2{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--ln);transition:box-shadow .2s,background .2s}' +
+        '$ .cc2 div{display:flex;flex-direction:column;gap:1px}$ .cc2 b{font-size:12px}$ .cc2 span{font-size:10px;color:var(--mut)}$ .cc2.on{box-shadow:inset 0 0 0 2px var(--b);background:#f5f9ff}' +
+        '$ .rd{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c4cad1;transition:all .2s;flex:none}$ .cc2.on .rd{box-shadow:inset 0 0 0 5px var(--b)}',
+      play: async S => {
+        for (const n of [2, 3, 1]) {
+          const s = '.cc2:nth-child(' + n + ')';
+          await S.tap(s); S.off('.cc2'); S.on(s);
+          await S.w(700);
+        }
+        S.hide();
+      },
+      live: S => {
+        S.qa('.cc2').forEach(c => { c.style.cursor = 'pointer'; c.addEventListener('click', () => { S.off('.cc2'); c.classList.add('on'); }); });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'multi-select', ko: '다중 선택 드롭다운', en: 'Multi-select',
+    ai: 'Multi-select dropdown',
+    desc: '목록을 열어 여러 항목에 체크하면 입력칸에 칩으로 쌓이는 선택 상자',
+    aka: ['멀티 셀렉트', '다중 선택', '체크박스 드롭다운', 'Multiselect', 'Multi-select Combobox'],
+    find: '여러개 고르는 드롭다운 체크해서 여러개 선택 선택한 것 칩으로 표시 2개 선택됨',
+    more: 'select와 비슷하지만 여러 개를 고를 수 있어요. 목록 항목마다 checkbox가 있어요. 고른 값은 입력칸에 chip으로 쌓이거나 ‘2개 선택됨’처럼 개수로 보여요. 자유롭게 새 값을 입력하는 tag input과 달리 정해진 목록에서만 골라요.',
+    ask: '담당 부서 선택을 multi-select dropdown으로 바꿔 줘. 목록 항목마다 checkbox를 넣어 줘. 고른 부서는 입력칸 안에 x가 있는 chip으로 보여 줘.',
+    rel: ['select', 'tag-input', 'checkbox', 'filter-chip'],
+    parts: [
+      ['.fld', 'Field', '입력칸', 1, 0],
+      ['.fld .chip', 'Selected chip', '고른 값', .5, 0],
+      ['.ms .op:nth-child(2) .cb', 'Checkbox', '체크박스', 0, 0],
+      ['.ms', 'Option list', '선택 목록', 1, 0],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="height:186px"><div class="t2">담당 부서</div><div class="fld mt4"><span class="vs"><span class="ph">부서 선택</span></span>' + I.chevD + '</div>' +
+        '<div class="ms">' + ['디자인', '개발', '마케팅', '영업'].map(o => '<div class="op"><i class="cb">' + I.check + '</i>' + o + '</div>').join('') + '</div></div>',
+      css: '$ .fld{height:auto;min-height:34px;padding:4px 8px;flex-wrap:nowrap}$ .vs{flex:1;display:flex;gap:4px;flex-wrap:wrap;align-items:center;min-width:0}$ .vs .ph{font-size:11.5px}$ .fld>.ic{width:13px;height:13px;color:var(--mut)}' +
+        '$ .chip{height:22px;padding:0 6px 0 8px;font-size:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--ln);color:var(--ink)}$ .chip i{font-style:normal;color:var(--mut);margin-left:2px}' +
+        '$ .ms{position:absolute;left:14px;right:14px;top:78px;background:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(20,30,60,.18);padding:4px;opacity:0;transition:opacity .15s;pointer-events:none}$ .ms.on{opacity:1;pointer-events:auto}' +
+        '$ .op{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:600}$ .cb{width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1.5px #c4cad1;display:grid;place-items:center;color:#fff;transition:all .15s}$ .cb .ic{width:10px;height:10px;opacity:0}$ .op.on .cb{background:var(--b);box-shadow:none}$ .op.on .cb .ic{opacity:1}',
+      play: async S => {
+        const sync = () => {
+          const v = S.qa('.op.on').map(o => o.textContent);
+          S.q('.vs').innerHTML = v.length ? v.map(x => '<span class="chip">' + x + '<i>×</i></span>').join('') : '<span class="ph">부서 선택</span>';
+        };
+        await S.tap('.fld'); S.on('.fld'); S.on('.ms');
+        for (const n of [1, 2, 4]) { await S.tap('.op:nth-child(' + n + ')'); S.tg('.op:nth-child(' + n + ')'); sync(); await S.w(250); }
+        await S.w(400);
+        await S.tap('.op:nth-child(2)'); S.tg('.op:nth-child(2)'); sync();
+        await S.w(500);
+        await S.tap('.t2'); S.off('.ms'); S.off('.fld');
+        await S.w(900); S.hide();
+      },
+      live: S => {
+        const ms = S.q('.ms'), fld = S.q('.fld');
+        const sync = () => {
+          const v = S.qa('.op.on').map(o => o.textContent);
+          S.q('.vs').innerHTML = v.length ? v.map(x => '<span class="chip">' + x + '<i data-x="' + x + '">×</i></span>').join('') : '<span class="ph">부서 선택</span>';
+        };
+        fld.style.cursor = 'pointer';
+        fld.addEventListener('click', e => {
+          e.stopPropagation();
+          const x = e.target.dataset && e.target.dataset.x;
+          if (x) { S.qa('.op').forEach(o => { if (o.textContent === x) o.classList.remove('on'); }); sync(); return; }
+          ms.classList.toggle('on'); fld.classList.toggle('on');
+        });
+        S.qa('.op').forEach(o => { o.style.cursor = 'pointer'; o.addEventListener('click', e => { e.stopPropagation(); o.classList.toggle('on'); sync(); }); });
+        S.root.addEventListener('click', () => { ms.classList.remove('on'); fld.classList.remove('on'); });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'time-field', ko: '시간 입력 필드', en: 'Time Field / Segmented Time Input',
+    ai: 'Segmented time input',
+    desc: '시·분·오전오후 칸을 하나씩 골라 숫자를 입력하거나 화살표로 바꾸는 입력칸',
+    aka: ['시간 입력', '타임 필드', '시간 선택', 'Time Input', 'Time Field'],
+    find: '시 분 칸 나뉜 시간 입력 숫자 위아래 화살표 오전 오후 입력칸',
+    more: '한 칸 안에 시, 분, 오전/오후 칸이 나뉘어 있어요. 칸을 누르고 숫자를 치거나 위·아래 화살표 키로 바꿔요. 키보드 입력이 빠른 데스크톱에 맞아요. 모바일에서는 wheel picker를 많이 써요.',
+    ask: '예약 시간 입력을 segmented time input으로 만들어 줘. 시, 분, 오전/오후 칸을 나눠 줘. 칸을 고르면 위·아래 화살표 키로 값을 바꾸게 해 줘. 분은 5분 단위야.',
+    rel: ['wheel-picker', 'clock-dial', 'date-picker', 'input-mask'],
+    parts: [
+      ['.tf .sg:nth-child(1)', 'Hour segment', '시 칸', .5, -.9],
+      ['.tf .sg:nth-child(3)', 'Minute segment', '분 칸', .5, -.9],
+      ['.tf .sg:nth-child(4)', 'AM/PM segment', '오전·오후 칸', .5, -.9],
+      ['.tf .ic', 'Clock icon', '시계 아이콘', .5, -.9],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr"><div class="t2">예약 시간</div><div class="tf mt4"><span class="sg">09</span><span class="cl2">:</span><span class="sg">30</span><span class="sg ap">오전</span>' + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + '</div><div class="t2 mt8">↑ ↓ 키로 바꿀 수 있어요</div></div>',
+      css: '$ .tf{display:flex;align-items:center;gap:1px;height:38px;padding:0 10px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--ln);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;width:170px}' +
+        '$ .tf .ic{margin-left:auto;width:15px;height:15px;color:var(--mut)}$ .sg{padding:2px 3px;border-radius:4px;transition:background .15s}$ .sg.ap{font-size:12px;margin-left:6px}$ .sg.on{background:var(--b);color:#fff}$ .cl2{color:var(--mut)}$ .tf.on{box-shadow:inset 0 0 0 1.5px var(--b)}',
+      play: async S => {
+        const set = (n, v) => S.txt('.sg:nth-child(' + n + ')', v);
+        await S.tap('.sg:nth-child(1)'); S.on('.tf'); S.on('.sg:nth-child(1)');
+        for (const v of ['10', '11']) { await S.w(380); set(1, v); }
+        await S.w(300); await S.tap('.sg:nth-child(3)'); S.off('.sg'); S.on('.sg:nth-child(3)');
+        for (const v of ['35', '40', '45']) { await S.w(320); set(3, v); }
+        await S.w(300); await S.tap('.sg:nth-child(4)'); S.off('.sg'); S.on('.sg:nth-child(4)');
+        await S.w(400); set(4, '오후');
+        await S.w(900); S.off('.sg'); S.off('.tf');
+        await S.w(400); set(1, '09'); set(3, '30'); set(4, '오전'); S.hide();
+      },
+      live: S => {
+        const segs = S.qa('.sg'), tf = S.q('.tf');
+        let cur = -1, typed = '';
+        const lim = [[1, 12], null, [0, 55]];
+        const pick = i => { cur = i; typed = ''; segs.forEach((s, j) => s.classList.toggle('on', j === i)); tf.classList.toggle('on', i >= 0); if (i >= 0) segs[i].focus(); };
+        const step = d => {
+          const s = segs[cur];
+          if (cur === 2) { s.textContent = s.textContent === '오전' ? '오후' : '오전'; return; }
+          const [lo, hi] = cur === 0 ? [1, 12] : [0, 55], inc = cur === 0 ? 1 : 5;
+          let v = +s.textContent + d * inc; if (v > hi) v = lo; if (v < lo) v = hi;
+          s.textContent = String(v).padStart(2, '0');
+        };
+        segs.forEach((s, i) => {
+          s.tabIndex = 0; s.style.cursor = 'pointer'; s.style.outline = 'none';
+          s.addEventListener('click', e => { e.stopPropagation(); pick(i); });
+          s.addEventListener('keydown', e => {
+            if (e.key === 'ArrowUp') { step(1); e.preventDefault(); }
+            else if (e.key === 'ArrowDown') { step(-1); e.preventDefault(); }
+            else if (e.key === 'ArrowRight' || e.key === 'Tab') { if (i < 2) { pick(i + 1); e.preventDefault(); } }
+            else if (e.key === 'ArrowLeft') { if (i > 0) pick(i - 1); e.preventDefault(); }
+            else if (/^\d$/.test(e.key) && i < 2) { typed = (typed + e.key).slice(-2); s.textContent = typed.padStart(2, '0'); }
+          });
+        });
+        S.root.addEventListener('click', () => pick(-1));
+      },
+    },
+  });
+
+  T(N, {
+    id: 'clock-dial', ko: '시계 다이얼', en: 'Clock Dial Time Picker',
+    ai: 'Clock dial time picker',
+    desc: '시계 모양 원판에서 바늘을 숫자로 끌어 시간을 고르는 선택기',
+    aka: ['아날로그 시간 선택', '다이얼 피커', '시계형 피커', 'Analog Time Picker', 'Dial Picker'],
+    find: '시계 모양 원 숫자 바늘 돌려서 시간 고르기 안드로이드 시간 선택 동그란 시계',
+    more: '원판 둘레에 1~12가 있어요. 숫자를 누르거나 바늘을 끌어 시를 고르면 분 고르기로 넘어가요. Android의 Material 시간 선택기가 대표적이에요.',
+    ask: '알람 시간 설정에 clock dial time picker를 써 줘. 시를 고르면 바로 분 다이얼로 바꿔 줘. 위에는 고른 시간을 크게 보여 줘.',
+    rel: ['time-field', 'wheel-picker', 'date-picker'],
+    parts: [
+      ['.cd2 .hdx', 'Time display', '고른 시간', 1, 0],
+      ['.dial', 'Dial face', '원판', .85, .1],
+      ['.hand', 'Clock hand', '바늘', 1, 0],
+      ['.dial .n.on', 'Selected value', '고른 숫자', 1, 0],
+    ],
+    demo: {
+      html: '<div class="scr cd2" style="width:200px"><div class="hdx"><span class="hh2 on">7</span>:<span class="mm2">00</span></div><div class="dial"><i class="hand"></i><i class="ctr"></i></div></div>',
+      css: '$ .hdx{text-align:center;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}$ .hdx span{padding:0 4px;border-radius:6px;color:var(--mut)}$ .hdx span.on{color:var(--b);background:var(--b2)}' +
+        '$ .dial{position:relative;width:132px;height:132px;margin:8px auto 0;border-radius:50%;background:var(--bg2);touch-action:none}$ .n{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:600;z-index:2;transition:background .15s,color .15s}$ .n.on{background:var(--b);color:#fff}' +
+        '$ .hand{position:absolute;left:50%;top:50%;width:2px;height:50px;margin-left:-1px;background:var(--b);transform-origin:50% 0;z-index:1}$ .ctr{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--b)}',
+      init: S => {
+        const d = S.q('.dial');
+        let h = '';
+        for (let i = 1; i <= 12; i++) { const a = i / 12 * Math.PI * 2; h += '<span class="n" data-v="' + i + '" style="left:' + (66 + 50 * Math.sin(a)) + 'px;top:' + (66 - 50 * Math.cos(a)) + 'px">' + i + '</span>'; }
+        d.insertAdjacentHTML('beforeend', h);
+        S._dialSet = (v, mode) => {
+          S.qa('.n').forEach(n => n.classList.toggle('on', +n.dataset.v === v));
+          S.q('.hand').style.transform = 'rotate(' + (180 + v / 12 * 360) + 'deg)';
+          if (mode === 'm') S.txt('.mm2', String(v === 12 ? 0 : v * 5).padStart(2, '0')); else S.txt('.hh2', v);
+        };
+        S._dialMode = m => {
+          S.qa('.n').forEach(n => { n.textContent = m === 'm' ? String((+n.dataset.v % 12) * 5).padStart(2, '0') : n.dataset.v; });
+          S.off('.hdx span'); S.on(m === 'm' ? '.mm2' : '.hh2');
+        };
+        S._dialSet(7, 'h');
+      },
+      play: async S => {
+        await S.to('.n[data-v="7"]'); S.down();
+        const a0 = 7, a1 = 10;
+        await S.anim(700, t => {
+          const v = a0 + (a1 - a0) * t, a = v / 12 * Math.PI * 2, R = S.pt('.dial');
+          S._setPtr(R.x + 50 * Math.sin(a), R.y - 50 * Math.cos(a));
+          S.q('.hand').style.transform = 'rotate(' + (180 + v / 12 * 360) + 'deg)';
+        });
+        S._dialSet(10, 'h'); S.down(false);
+        await S.w(500); S._dialMode('m'); S._dialSet(12, 'm'); S.q('.n.on') && S.off('.n');
+        await S.w(400);
+        await S.tap('.n[data-v="6"]'); S._dialSet(6, 'm');
+        await S.w(1100);
+        S._dialMode('h'); S._dialSet(7, 'h'); S.txt('.mm2', '00'); S.hide();
+      },
+      live: S => {
+        const d = S.q('.dial');
+        let mode = 'h';
+        const at = (x, y) => {
+          const R = d.getBoundingClientRect(), RR = S.root.getBoundingClientRect();
+          const cx = R.left - RR.left + R.width / 2, cy = R.top - RR.top + R.height / 2;
+          let v = Math.round(Math.atan2(x - cx, cy - y) / (Math.PI * 2) * 12); if (v <= 0) v += 12;
+          return v;
+        };
+        S.grab(d, (x, y, ph) => { S._dialSet(at(x, y), mode); if (ph === 'up' && mode === 'h') { mode = 'm'; S._dialMode('m'); S._dialSet(12, 'm'); S.off('.n'); } });
+        S.q('.hh2').style.cursor = S.q('.mm2').style.cursor = 'pointer';
+        S.q('.hh2').addEventListener('click', () => { mode = 'h'; S._dialMode('h'); S._dialSet(+S.q('.hh2').textContent, 'h'); });
+        S.q('.mm2').addEventListener('click', () => { mode = 'm'; S._dialMode('m'); });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'sign-in-form', ko: '로그인 폼', en: 'Sign-in Form',
+    ai: 'Sign-in form',
+    desc: '이메일과 비밀번호, 소셜 로그인 버튼으로 이루어진 로그인 화면',
+    aka: ['로그인 화면', '로그인 창', '로그인 페이지', 'Login Form', 'Sign In Page'],
+    find: '이메일 비밀번호 로그인 버튼 구글로 계속하기 또는 회원가입 링크 로그인 화면',
+    more: '보통 위에서 아래로 놓여요. 소셜 로그인 버튼, ‘또는’ 구분선, 이메일과 비밀번호 칸, 로그인 버튼, 비밀번호 찾기와 회원가입 링크예요. 비밀번호 칸에는 보기 버튼을 둬요.',
+    ask: '로그인 화면을 sign-in form으로 만들어 줘. 맨 위에 ‘Google로 계속하기’ 버튼을 넣어 줘. 그 아래에 ‘또는’ 구분선, 이메일과 비밀번호 칸, 로그인 버튼을 차례로 넣어 줘. 맨 아래에 회원가입 링크를 넣어 줘.',
+    rel: ['text-field', 'password-toggle', 'validation', 'otp'],
+    parts: [
+      ['.so', 'Social sign-in button', '소셜 로그인', 1, .5],
+      ['.or', 'Divider', '구분선', .5, .5],
+      ['.f1', 'Email field', '이메일 칸', 1, 0],
+      ['.f2', 'Password field', '비밀번호 칸', 1, 0],
+      ['.go', 'Submit button', '로그인 버튼', 1, .5],
+      ['.ft2 a', 'Sign-up link', '회원가입 링크', 1, .5],
+    ],
+    demo: {
+      html: '<div class="scr" style="width:220px;padding:12px"><div class="t1" style="text-align:center">로그인</div>' +
+        '<div class="so mt8"><i class="g">G</i>Google로 계속하기</div><div class="or"><span>또는</span></div>' +
+        '<div class="fld f1"><span class="v1 ph">이메일</span></div><div class="fld f2 mt4"><span class="v2 ph">비밀번호</span>' + I.eye + '</div>' +
+        '<div class="btn full go mt8">로그인</div><div class="ft2">계정이 없나요? <a>회원가입</a></div></div>',
+      css: '$ .so{display:flex;align-items:center;justify-content:center;gap:6px;height:30px;border-radius:9px;box-shadow:inset 0 0 0 1.5px var(--ln);font-size:11px;font-weight:700}$ .g{font-style:normal;font-weight:800;color:#4285f4}' +
+        '$ .or{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:9.5px;color:var(--mut)}$ .or::before,$ .or::after{content:"";flex:1;height:1px;background:var(--ln)}' +
+        '$ .fld{height:30px;font-size:11px}$ .fld .ic{width:13px;height:13px;margin-left:auto;color:var(--mut)}$ .go{height:30px}$ .ft2{text-align:center;font-size:9.5px;color:var(--mut);margin-top:7px}$ .ft2 a{color:var(--b);font-weight:700}',
+      play: async S => {
+        await S.tap('.f1'); S.on('.f1'); S.off('.v1', 'ph'); S.txt('.v1', '');
+        await S.type('.v1', 'hong@example.com', 45);
+        await S.tap('.f2'); S.off('.f1'); S.on('.f2'); S.off('.v2', 'ph'); S.txt('.v2', '');
+        await S.type('.v2', '••••••••', 70);
+        await S.tap('.go'); S.off('.f2');
+        S.q('.go').innerHTML = '<i class="spin"></i>';
+        await S.w(1000);
+        S.q('.go').textContent = '로그인'; S.txt('.v1', '이메일'); S.on('.v1', 'ph'); S.txt('.v2', '비밀번호'); S.on('.v2', 'ph');
+        S.hide();
+      },
+      live: S => {
+        const mk = (sel, ph, type) => {
+          const f = S.q(sel), v = f.querySelector('span');
+          const inp = document.createElement('input');
+          inp.type = type; inp.placeholder = ph;
+          inp.style.cssText = 'border:0;background:none;outline:none;font:inherit;flex:1;min-width:0;color:var(--ink)';
+          v.replaceWith(inp);
+          inp.addEventListener('focus', () => f.classList.add('on'));
+          inp.addEventListener('blur', () => f.classList.remove('on'));
+          return inp;
+        };
+        mk('.f1', '이메일', 'email');
+        const pw = mk('.f2', '비밀번호', 'password');
+        const eye = S.q('.f2 .ic'); eye.style.cursor = 'pointer';
+        eye.addEventListener('click', () => { pw.type = pw.type === 'password' ? 'text' : 'password'; });
+      },
+    },
+  });
 })();

@@ -304,4 +304,97 @@
       },
     },
   });
+
+  T(N, {
+    id: 'bubble-menu', ko: '선택 툴바', en: 'Bubble Menu / Selection Toolbar',
+    ai: 'Text selection toolbar (bubble menu)',
+    desc: '글자를 드래그해 고르면 그 위에 뜨는 서식 버튼 묶음',
+    aka: ['버블 메뉴', '플로팅 서식 툴바', '인라인 툴바', 'Selection Toolbar', 'Floating Format Bar'],
+    find: '글자 선택하면 위에 뜨는 굵게 기울임 링크 버튼 드래그하면 나타나는 툴바 노션',
+    more: '문서 편집기에서 글자를 고르면 바로 위에 작은 툴바가 떠요. 굵게, 기울임, 링크 같은 서식 버튼이 있어요. 선택을 풀면 사라져요. Notion과 Medium이 대표적이에요.',
+    ask: '글 편집기에 text selection toolbar를 넣어 줘. 글자를 고르면 선택 영역 바로 위에 굵게, 기울임, 링크 버튼을 띄워 줘. 선택을 풀면 숨겨 줘.',
+    rel: ['floating-toolbar', 'context-menu', 'popover'],
+    parts: [
+      ['.bm', 'Toolbar', '툴바', 1, 0],
+      ['.bm span:nth-child(1)', 'Format button', '서식 버튼', .5, 0],
+      ['.sel2', 'Text selection', '선택한 글자', 0, 1],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="height:150px"><div class="t1">회의 메모</div><p class="tx2">이번 분기에는 <span class="sel2">가입 절차를 간단하게</span> 바꾸는 일에 집중해요. 다음 회의 전까지 시안을 공유해요.</p>' +
+        '<div class="bm"><span><b>B</b></span><span><i>I</i></span><span><u>U</u></span><span>' + I.link + '</span></div></div>',
+      css: '$ .tx2{font-size:11.5px;line-height:1.75;margin:8px 0 0;color:#333d4b}$ .sel2{transition:background .1s}$ .sel2.on{background:#cfe1fd}$ .sel2.bd{font-weight:800}' +
+        '$ .bm{position:absolute;display:flex;gap:1px;padding:3px;border-radius:8px;background:var(--ink);opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;pointer-events:none}$ .bm.on{opacity:1;transform:none;pointer-events:auto}' +
+        '$ .bm span{width:24px;height:22px;display:grid;place-items:center;border-radius:5px;color:#fff;font-size:11px}$ .bm span .ic{width:12px;height:12px}$ .bm span.hov{background:rgba(255,255,255,.18)}',
+      init: S => {
+        const e = S.q('.sel2');
+        S.css('.bm', { left: (e.offsetLeft + 20) + 'px', top: (e.offsetTop - 30) + 'px' });
+      },
+      play: async S => {
+        await S.to('.sel2', { x: 0, y: .5 }); S.down();
+        const a = S.pt('.sel2', 0, .5), b = S.pt('.sel2', 1, .5);
+        await S.anim(700, t => S._setPtr(a.x + (b.x - a.x) * t, a.y));
+        S.down(false); S.on('.sel2'); S.on('.bm');
+        await S.w(400);
+        await S.to('.bm span:nth-child(1)'); S.on('.bm span:nth-child(1)', 'hov'); await S.tap(null); S.on('.sel2', 'bd');
+        await S.w(700);
+        S.off('.bm span', 'hov');
+        await S.tap('.t1'); S.off('.bm'); S.off('.sel2');
+        await S.w(900); S.off('.sel2', 'bd'); S.hide();
+      },
+      live: S => {
+        const bm = S.q('.bm'), sel = S.q('.sel2');
+        sel.style.cursor = 'text';
+        sel.addEventListener('click', e => { e.stopPropagation(); sel.classList.add('on'); bm.classList.add('on'); });
+        S.qa('.bm span').forEach((b, i) => {
+          b.style.cursor = 'pointer';
+          b.addEventListener('click', e => { e.stopPropagation(); if (i === 0) sel.classList.toggle('bd'); if (i === 1) sel.style.fontStyle = sel.style.fontStyle ? '' : 'italic'; if (i === 2) sel.style.textDecoration = sel.style.textDecoration ? '' : 'underline'; });
+        });
+        S.root.addEventListener('click', () => { sel.classList.remove('on'); bm.classList.remove('on'); });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'hover-card', ko: '호버 카드', en: 'Hover Card / Preview Card',
+    ai: 'Hover card',
+    desc: '이름이나 링크에 마우스를 올리면 잠시 뒤 뜨는 미리보기 카드',
+    aka: ['프로필 미리보기', '링크 미리보기', '미리보기 카드', 'Preview Card', 'Profile Card'],
+    find: '이름에 마우스 올리면 프로필 카드 뜸 링크 미리보기 사진 팔로우 버튼 작은 카드',
+    more: '@이름이나 링크에 마우스를 올리고 잠시 기다리면 떠요. 프로필 사진, 소개, 팔로우 버튼처럼 tooltip보다 많은 정보를 보여 줘요. 마우스를 카드로 옮겨도 닫히지 않아요. 누르지 않아도 열린다는 점이 popover와 달라요.',
+    ask: '댓글의 @이름에 hover card를 넣어 줘. 마우스를 0.5초 올리면 프로필 사진, 이름, 소개, ‘팔로우’ 버튼을 담은 카드를 보여 줘.',
+    rel: ['tooltip', 'popover', 'avatar'],
+    parts: [
+      ['.mn', 'Trigger', '여는 글자', .5, 0],
+      ['.hc', 'Card', '카드', 1, 0],
+      ['.hc .btn', 'Action', '행동 버튼', 1, .5],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="height:178px"><div class="hstack"><span class="av a2" style="width:24px;height:24px;font-size:9px">김</span><b style="font-size:11px">김하늘</b></div><p class="tx2"><span class="mn">@이도윤</span> 님 시안 잘 봤어요. 색만 조금 바꾸면 좋겠어요.</p>' +
+        '<div class="hc"><div class="between"><span class="av a3">이</span><span class="btn sm2">팔로우</span></div><b>이도윤</b><span>프로덕트 디자이너 · 서울</span></div></div>',
+      css: '$ .tx2{font-size:11.5px;line-height:1.7;margin:8px 0 0}$ .mn{color:var(--b);font-weight:700;border-radius:3px;transition:background .15s}$ .mn.on{background:var(--b2)}' +
+        '$ .hc{position:absolute;left:14px;top:76px;width:170px;padding:10px;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(20,30,60,.18);display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(4px);transition:all .18s;pointer-events:none}$ .hc.on{opacity:1;transform:none;pointer-events:auto}' +
+        '$ .hc b{font-size:12px;margin-top:6px}$ .hc>span{font-size:10px;color:var(--mut)}',
+      play: async S => {
+        await S.to('.mn'); S.on('.mn');
+        await S.w(550); S.on('.hc');
+        await S.w(500);
+        await S.to('.hc .btn', { d: 600 });
+        await S.w(900);
+        await S.toXY(260, 40, 500); S.off('.hc'); S.off('.mn');
+        await S.w(400); S.hide();
+      },
+      live: S => {
+        const mn = S.q('.mn'), hc = S.q('.hc');
+        let t;
+        const open = () => { clearTimeout(t); mn.classList.add('on'); t = setTimeout(() => hc.classList.add('on'), 450); };
+        const close = () => { clearTimeout(t); t = setTimeout(() => { hc.classList.remove('on'); mn.classList.remove('on'); }, 200); };
+        mn.addEventListener('pointerenter', open); mn.addEventListener('pointerleave', close);
+        hc.addEventListener('pointerenter', () => clearTimeout(t)); hc.addEventListener('pointerleave', close);
+        const b = S.q('.hc .btn'); b.style.cursor = 'pointer';
+        b.addEventListener('click', () => { b.textContent = b.textContent === '팔로우' ? '팔로잉' : '팔로우'; b.classList.toggle('gr'); });
+      },
+    },
+  });
 })();
