@@ -261,9 +261,7 @@
   function renderResults(q, items) {
     unobserveAll(list);
     $('#info').hidden = false;
-    $('#info').textContent = lastSwap
-      ? '“' + q + '”를 “' + lastSwap + '”(으)로 바꿔 찾은 결과 ' + items.length + '개'
-      : '“' + q + '” 검색 결과 ' + items.length + '개';
+    $('#info').textContent = '“' + (lastSwap || q) + '” 검색 결과 ' + items.length + '개';
     $('#empty').hidden = items.length > 0;
     list.innerHTML = items.length ? '<section class="sec" style="margin-top:14px"><div class="grid">' + items.map(cardHTML).join('') + '</div></section>' : '';
     observeAll(list);
@@ -290,18 +288,6 @@
     if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
   });
 
-  /* 검색 예시 */
-  const HINTS = ['아래에서 올라오는 창', '잠깐 떴다 사라지는 알림', '점 세 개 버튼', '로딩 중 회색 박스', '밀어서 삭제', '숫자 빨간 동그라미'];
-  $('#hints').innerHTML = '<span>생김새로도 찾아져요</span>' + HINTS.map(h => '<button class="hint">' + esc(h) + '</button>').join('');
-  $('#hints').addEventListener('click', e => {
-    const b = e.target.closest('.hint');
-    if (!b) return;
-    $('#q').value = b.textContent;
-    refresh();
-  });
-
-  if (window.matchMedia('(max-width: 600px)').matches) $('#q').placeholder = '이름이나 생김새로 찾기';
-
   /* ---------- 자동완성 ---------- */
   const AC_MAX = 6;
   const ac = $('#ac');
@@ -319,8 +305,7 @@
     acItems = r.slice(0, AC_MAX);
     acIdx = -1;
     if (!acItems.length || document.activeElement !== $('#q')) { closeAc(); return; }
-    ac.innerHTML = (lastSwap ? '<li class="ac-note" role="presentation">한/영 전환 없이 친 것 같아 “' + esc(lastSwap) + '”(으)로 찾았어요</li>' : '') +
-      acItems.map((t, i) =>
+    ac.innerHTML = acItems.map((t, i) =>
       '<li role="option" id="ac-' + i + '" data-id="' + t.id + '"><span class="ac-ko">' + markHit(t.ko, hq) + '</span>' +
       '<span class="ac-en">' + markHit(t.ai, hq) + '</span><span class="ac-cat">' + esc(catOf(t.cat).name) + '</span></li>').join('');
     ac.hidden = false;
@@ -443,6 +428,22 @@
   }
   wide.addEventListener('change', applyLayout);
 
+  /* 복사 버튼: 'Copy button' 카드의 예시와 같은 모양. 누르면 2초 동안 체크와 '복사됨'으로 바뀐다 */
+  const COPY_IN = I.copy + '<span>복사</span>', COPY_DONE = I.check + '<span>복사됨</span>';
+  function copyBtn(text, cls) {
+    return '<button type="button" class="cp-btn ' + cls + '" data-copy="' + esc(text) + '">' + COPY_IN + '</button>';
+  }
+
+  /* 맨 위로 버튼: 화면 한 번 높이보다 더 내려가면 나타난다 */
+  const toTop = $('#to-top');
+  const syncTop = () => toTop.classList.toggle('on', window.scrollY > window.innerHeight);
+  window.addEventListener('scroll', syncTop, { passive: true });
+  syncTop();
+  toTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    $('#q').focus({ preventScroll: true });
+  });
+
   function openDetail(t) {
     const c = catOf(t.cat);
     const i = ordered.indexOf(t);
@@ -451,12 +452,12 @@
     $('#dt').innerHTML =
       '<p class="dt-cat">' + esc(c.name) + '</p>' +
       '<div class="dt-nm"><h2 id="dt-name">' + esc(t.ko) + '</h2><span class="en">' + esc(t.ai) + '</span>' +
-      '<button class="name-copy" data-copy="' + esc(t.ai) + '" title="AI에게 요청할 때 쓰는 영어 이름을 복사해요">영어 이름 복사</button></div>' +
+      copyBtn(t.ai, 'name-copy') + '</div>' +
       '<p class="dt-ds">' + esc(t.desc) + '</p>' +
       '<div class="stage dt-stage" id="dt-stage"></div>' +
       (t.more ? '<div class="dt-sec"><h4>설명</h4><p>' + esc(t.more) + '</p></div>' : '') +
       (t.aka.length ? '<div class="dt-sec"><h4>다른 이름</h4><div class="aka">' + t.aka.map(a => '<span>' + esc(a) + '</span>').join('') + '</div></div>' : '') +
-      (t.ask ? '<div class="dt-sec"><h4>이렇게 요청해 보세요</h4><div class="ask"><p>' + esc(t.ask) + '</p><button class="copy" data-copy="' + esc(t.ask) + '">복사</button></div></div>' : '') +
+      (t.ask ? '<div class="dt-sec"><h4>이렇게 요청해 보세요</h4><div class="ask"><p>' + esc(t.ask) + '</p>' + copyBtn(t.ask, 'copy') + '</div></div>' : '') +
       (rel.length ? '<div class="dt-sec"><h4>함께 보면 좋은 용어</h4><div class="rel">' + rel.map(r => '<a href="#/' + r.id + '"><b>' + esc(r.ko) + '</b><span>' + esc(r.desc) + '</span></a>').join('') + '</div></div>' : '') +
       '<div class="dt-nav">' + (prev ? '<a href="#/' + prev.id + '">‹ ' + esc(prev.ko) + '</a>' : '<span></span>') +
       (next ? '<a href="#/' + next.id + '">' + esc(next.ko) + ' ›</a>' : '') + '</div>';
@@ -496,7 +497,12 @@
     if (!b) return;
     e.preventDefault();
     const text = b.dataset.copy;
-    const done = () => siteToast('‘' + text.slice(0, 40) + (text.length > 40 ? '…' : '') + '’ 복사했어요');
+    const done = () => {
+      b.innerHTML = COPY_DONE;
+      b.classList.add('on');
+      clearTimeout(b._t);
+      b._t = setTimeout(() => { b.innerHTML = COPY_IN; b.classList.remove('on'); }, 2000);
+    };
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
     else fallbackCopy(text, done);
   });
@@ -505,14 +511,6 @@
     ta.value = text; document.body.appendChild(ta); ta.select();
     try { document.execCommand('copy'); done(); } catch (_) { /* 무시 */ }
     ta.remove();
-  }
-  let toastTimer;
-  function siteToast(msg) {
-    const el = $('#site-toast');
-    el.textContent = msg;
-    el.classList.add('on');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('on'), 1600);
   }
 
   function route() {
