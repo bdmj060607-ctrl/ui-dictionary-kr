@@ -8,53 +8,35 @@
     desc: '잠깐 떴다가 저절로 사라지는 짧은 알림',
     aka: ['토스트 메시지', '토스트 팝업', '알림 메시지'],
     find: '잠깐 떴다 사라지는 알림 저절로 사라지는 메시지 화면 아래 검은 말풍선 저장되었습니다',
-    more: '잠깐 나타났다가 저절로 사라지는 알림이에요. ‘저장했어요’처럼 결과만 알려 줘요. 버튼이 없어요. ‘실행 취소’ 버튼이 붙으면 snackbar라고 해요.',
+    more: '잠깐 나타났다가 저절로 사라지는 알림이에요. ‘저장했어요’처럼 결과만 알려 줘요. 버튼이 없어요. 오른쪽에 ‘실행 취소’ 같은 버튼이 하나 붙으면 snackbar라고 해요. snackbar는 Material Design에서 쓰는 이름이에요.',
     ask: '저장 버튼을 누르면 화면 아래에 ‘저장했어요’ toast notification을 2초 동안 보여 줘. 그다음 서서히 사라지게 해 줘.',
-    rel: ['snackbar', 'banner', 'push-notification'],
+    rel: ['banner', 'push-notification', 'swipe-action'],
     parts: [
       ['.ts', 'Toast', '토스트', 1, 0],
       ['.ts .ic', 'Status icon', '상태 아이콘', 0, 0],
+      ['.sb', 'Snackbar', '스낵바', 0, 0],
+      ['.ud', 'Action button', '실행 취소 버튼', 1, 0],
+    ],
+    merged: [
+      { id: 'snackbar', ko: '스낵바', part: 'Snackbar', en: 'Snackbar with undo',
+        aka: ['스낵 바', '실행 취소 알림', 'Undo 바'],
+        find: '아래에 뜨는 알림 실행 취소 버튼 되돌리기 삭제했어요 취소' },
     ],
     demo: {
-      html: '<div class="phone"><div class="pg"><div class="t3">프로필 편집</div><div class="fld mt8">홍길동</div><div class="fld mt8 mut">한 줄 소개</div><button class="btn full mt8 sv">저장</button></div><div class="ts">' + I.check + '저장했어요</div></div>',
-      css: '$ .pg{padding:16px 10px}$ .fld{height:28px;font-size:11px}$ .sv{height:28px}' +
+      html: '<div class="phone"><div class="pg"><div class="between" style="margin-bottom:6px"><span class="t3">받은 메일</span><span class="ra">모두 읽음</span></div><div class="ls">' + H.rows([['배송 시작 안내', '', 'c3'], ['12월 뉴스레터', '', 'c1'], ['결제 영수증', '', 'c2']]) + '</div></div>' +
+        '<div class="ts">' + I.check + '모두 읽음으로 표시했어요</div><div class="sb"><span>삭제했어요</span><b class="ud">실행 취소</b></div></div>',
+      css: '$ .pg{padding:16px 8px}$ .row{padding:5px 6px;transition:all .3s;max-height:40px;overflow:hidden}$ .th{width:22px;height:22px}$ .row.gone{max-height:0;padding:0 6px;margin:0;opacity:0}' +
+        '$ .ra{color:var(--b);font-size:10px;font-weight:700;padding:2px 4px;border-radius:5px;transition:background .15s}$ .ra.pressed{background:var(--b2)}' +
         '$ .ts{position:absolute;left:50%;bottom:14px;transform:translate(-50%,16px);opacity:0;background:rgba(25,31,40,.92);color:#fff;padding:7px 12px;border-radius:18px;font-size:10px;font-weight:700;display:flex;gap:4px;align-items:center;white-space:nowrap;transition:all .3s cubic-bezier(.3,.8,.3,1.2)}' +
-        '$ .ts .ic{width:12px;height:12px;color:#5ee0a8;stroke-width:3}$ .ts.on{transform:translate(-50%,0);opacity:1}',
+        '$ .ts .ic{width:12px;height:12px;color:#5ee0a8;stroke-width:3}$ .ts.on{transform:translate(-50%,0);opacity:1}' +
+        '$ .sb{position:absolute;left:8px;right:8px;bottom:10px;white-space:nowrap;background:#2b3038;color:#fff;border-radius:9px;padding:9px 10px;font-size:9.5px;display:flex;justify-content:space-between;align-items:center;transform:translateY(60px);transition:transform .3s cubic-bezier(.3,.8,.3,1)}' +
+        '$ .sb.on{transform:none}$ .ud{color:#6aa8ff;font-size:9.5px;border-radius:5px;padding:2px 4px;transition:background .15s}$ .ud.pressed{background:rgba(255,255,255,.15)}',
       play: async S => {
-        await S.tap('.sv');
-        S.hide();
+        await S.tap('.ra');
         S.on('.ts');
         await S.w(1800);
         S.off('.ts');
-        await S.w(300);
-      },
-      live: S => {
-        let t;
-        S.onTap('.sv', () => { S.off('.ts'); void S.q('.ts').offsetWidth; S.on('.ts'); clearTimeout(t); t = setTimeout(() => S.off('.ts'), 1800); });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'snackbar', ko: '스낵바', en: 'Snackbar',
-    ai: 'Snackbar with undo',
-    desc: '화면 아래 잠깐 뜨는 알림에 ‘실행 취소’ 같은 버튼이 붙은 것',
-    aka: ['스낵 바', '실행 취소 알림', 'Undo 바'],
-    find: '아래에 뜨는 알림 실행 취소 버튼 되돌리기 삭제했어요 취소',
-    more: 'toast처럼 화면 아래에 잠깐 떠요. 다른 점은 오른쪽에 ‘실행 취소’ 같은 버튼이 하나 있다는 거예요. Material Design에서 쓰는 이름이에요.',
-    ask: '메일을 삭제하면 화면 아래에 snackbar를 4초 동안 보여 줘. 문구는 ‘메일을 삭제했어요’, 버튼은 ‘실행 취소’야. 버튼을 누르면 메일을 복구해 줘.',
-    rel: ['toast', 'swipe-action', 'banner'],
-    parts: [
-      ['.sb', 'Snackbar', '스낵바', 0, 0],
-      ['.sb span', 'Message', '안내 문구', .5, 0],
-      ['.ud', 'Action button', '실행 취소 버튼', 1, 0],
-    ],
-    demo: {
-      html: '<div class="phone"><div class="pg"><div class="t3" style="margin-bottom:6px">받은 메일</div><div class="ls">' + H.rows([['배송 시작 안내', '', 'c3'], ['12월 뉴스레터', '', 'c1'], ['결제 영수증', '', 'c2']]) + '</div></div><div class="sb"><span>메일을 삭제했어요</span><b class="ud">실행 취소</b></div></div>',
-      css: '$ .pg{padding:16px 8px}$ .row{padding:5px 6px;transition:all .3s;max-height:40px;overflow:hidden}$ .th{width:22px;height:22px}$ .row.gone{max-height:0;padding:0 6px;margin:0;opacity:0}' +
-        '$ .sb{position:absolute;left:8px;right:8px;bottom:10px;background:#2b3038;color:#fff;border-radius:9px;padding:9px 10px;font-size:9.5px;display:flex;justify-content:space-between;align-items:center;transform:translateY(60px);transition:transform .3s cubic-bezier(.3,.8,.3,1)}' +
-        '$ .sb.on{transform:none}$ .ud{color:#6aa8ff;font-size:9.5px;border-radius:5px;padding:2px 4px;transition:background .15s}$ .ud.pressed{background:rgba(255,255,255,.15)}',
-      play: async S => {
+        await S.w(500);
         const r = S.qa('.row')[1];
         await S.to(r);
         await S.drag(-40, 0, 400, t => r.style.transform = 'translateX(' + (-120 * t) + 'px)');
@@ -67,9 +49,11 @@
         await S.w(600); S.hide();
       },
       live: S => {
-        let gone = null, t;
+        let gone = null, t, t2;
+        S.onTap('.ra', () => { S.off('.sb'); S.off('.ts'); void S.q('.ts').offsetWidth; S.on('.ts'); clearTimeout(t2); t2 = setTimeout(() => S.off('.ts'), 1800); });
         S.onTap('.row', r => {
           if (gone) { gone.remove(); }
+          S.off('.ts');
           r.style.transition = 'transform .25s'; r.style.transform = 'translateX(-120px)'; r.classList.add('gone'); gone = r;
           S.on('.sb'); clearTimeout(t); t = setTimeout(() => { S.off('.sb'); }, 4000);
         });
@@ -86,7 +70,7 @@
     find: '위쪽 띠 공지 노란 안내 박스 점검 안내 닫기 버튼 있는 안내',
     more: '화면 위쪽이나 내용 사이에 띠처럼 고정되는 안내예요. 사용자가 닫을 때까지 남아요. 색으로 종류를 나눠요: 정보는 파랑, 경고는 노랑, 오류는 빨강, 성공은 초록이에요.',
     ask: '대시보드 맨 위에 노란 경고 alert banner를 넣어 줘. 문구는 ‘12월 10일 새벽 2시~4시 점검 예정’이야. 오른쪽 X를 누르면 닫히게 해 줘.',
-    rel: ['toast', 'snackbar', 'empty-state'],
+    rel: ['toast', 'empty-state'],
     parts: [
       ['.bn', 'Alert banner', '배너', 1, 0],
       ['.bn > .ic', 'Status icon', '상태 아이콘', 0, 0],
@@ -120,7 +104,7 @@
     find: '내용 중간에 색깔 박스 안내 느낌표 아이콘 주의 팁 노란 박스 파란 박스',
     more: '본문이나 폼 사이에 놓이는 안내 상자예요. 왼쪽 아이콘과 배경색으로 종류를 나눠요: 정보, 성공, 경고, 오류. 화면 맨 위에 띠처럼 붙는 alert banner와 달리 관련 내용 바로 옆에 있어요. 문서에서는 callout이라고 많이 불러요.',
     ask: '결제 수단 입력 위에 노란 inline alert를 넣어 줘. 왼쪽에 경고 아이콘, 문구는 ‘등록된 카드가 3일 뒤 만료돼요’야. 오른쪽에 ‘카드 변경’ text link를 넣어 줘.',
-    rel: ['banner', 'validation', 'helper-text', 'toast'],
+    rel: ['banner', 'validation', 'text-field', 'toast'],
     parts: [
       ['.ia.wn', 'Container', '상자', 1, 0],
       ['.ia.wn .ic', 'Status icon', '종류 아이콘', 0, 0],
@@ -165,19 +149,32 @@
   });
 
   T(N, {
-    id: 'badge', ko: '뱃지', en: 'Badge (Count)',
+    id: 'badge', ko: '뱃지', en: 'Badge',
     ai: 'Notification badge',
-    desc: '아이콘 모서리에 붙어 새 소식 개수를 알려 주는 작은 숫자',
-    aka: ['배지', '카운트 뱃지', '알림 숫자', 'Notification Badge'],
+    desc: '아이콘이나 항목 옆에 붙어 새 소식을 알리는 작은 숫자나 점',
+    aka: ['배지', '카운트 뱃지', '알림 숫자', 'Notification Badge', 'Count badge'],
     find: '숫자 빨간 동그라미 알림 개수 아이콘 위 숫자 안 읽은 개수',
-    more: '아이콘 오른쪽 위에 붙는 빨간 숫자예요. 새 소식 개수를 알려 줘요. 숫자가 크면 ‘99+’로 줄여요. 숫자 없이 점만 있으면 notification dot이라고 해요.',
+    more: '아이콘 오른쪽 위에 붙는 빨간 숫자예요. 새 소식 개수를 알려 줘요. 숫자가 크면 ‘99+’로 줄여요. 개수가 중요하지 않으면 숫자 없이 작은 빨간 점만 붙여요. 이 점은 notification dot이라고 해요. 한국 업계에서는 레드닷이라고 불러요. 사용자가 확인하면 숫자와 점을 없애요.',
     ask: '하단 탭의 알림 아이콘에 notification badge를 달아 줘. 안 읽은 알림 개수를 보여 줘. 99개가 넘으면 ‘99+’로 보여 줘.',
-    rel: ['dot-badge', 'tag', 'tab-bar'],
+    rel: ['tag', 'tab-bar', 'avatar'],
+    parts: [
+      ['.n', 'Notification badge', '숫자 뱃지', 1, 0],
+      ['.dot', 'Notification dot', '점 뱃지', 1, .5],
+      ['.nn', 'New badge (N)', 'N 표시', 1, .5],
+    ],
+    merged: [
+      { id: 'dot-badge', ko: '레드닷', part: 'Notification dot', en: 'Dot badge',
+        aka: ['닷 뱃지', 'N 표시', '새 소식 점', '빨간 점', '도트 인디케이터'],
+        find: '빨간 점 작은 점 새로운 것 있음 표시 N 표시 확인 안 한 것' },
+    ],
     demo: {
-      html: '<div class="scr"><div class="ics"><span class="b1">' + I.bell + '<i class="bdg n">2</i></span><span>' + I.msg + '<i class="bdg">99+</i></span><span>' + I.cart + '<i class="bdg n2" style="background:var(--b)">1</i></span></div><div class="row mt12"><div class="grow"><div class="t3">새로운 소식</div><div class="sm mut">업데이트를 확인해 보세요</div></div><span class="nw">NEW</span></div></div>',
+      html: '<div class="scr"><div class="ics"><span class="b1">' + I.bell + '<i class="bdg n">2</i></span><span>' + I.msg + '<i class="bdg">99+</i></span><span>' + I.cart + '<i class="bdg n2" style="background:var(--b)">1</i></span></div>' +
+        '<div class="it mt8">' + I.bell + '<span class="grow">공지사항</span><i class="dot"></i></div><div class="it">' + I.box + '<span class="grow">이벤트</span><i class="nn">N</i></div></div>',
       css: '$ .ics{display:flex;justify-content:space-around}$ .ics span{position:relative;width:34px;height:34px;display:grid;place-items:center;color:#333}$ .ics .ic{width:22px;height:22px}' +
         '$ .ics .bdg{position:absolute;top:0;left:20px;box-shadow:0 0 0 2px #fff}$ .bdg.bump{animation:bp .35s}@keyframes bp{40%{transform:scale(1.4)}}' +
-        '$ .nw{font-size:9px;font-weight:800;color:var(--b);background:var(--b2);border-radius:5px;padding:2px 6px}',
+        '$ .it{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;font-weight:600;transition:background .15s}$ .it .ic{color:var(--mut);width:16px;height:16px}$ .it.pressed{background:var(--bg2)}' +
+        '$ .dot{width:7px;height:7px;border-radius:50%;background:var(--red);transition:transform .2s}$ .nn{width:15px;height:15px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:8px;font-weight:800;display:grid;place-items:center;transition:transform .2s}' +
+        '$ .gone{transform:scale(0)}',
       play: async S => {
         for (const v of ['3', '4', '5']) {
           await S.w(700);
@@ -186,29 +183,9 @@
         await S.w(500);
         await S.tap('.b1');
         S.css('.n', { transform: 'scale(0)', transition: 'transform .2s' });
-        await S.w(600); S.hide();
-      },
-    },
-  });
-
-  T(N, {
-    id: 'dot-badge', ko: '레드닷', en: 'Dot Badge',
-    ai: 'Notification dot',
-    desc: '숫자 없이 작은 빨간 점으로 새 소식만 알리는 표시',
-    aka: ['닷 뱃지', 'N 표시', '새 소식 점', '빨간 점', '도트 인디케이터'],
-    find: '빨간 점 작은 점 새로운 것 있음 표시 N 표시 확인 안 한 것',
-    more: '숫자 없이 작은 빨간 점으로 새 소식만 알려요. 개수가 중요하지 않을 때 써요. 확인하면 사라져요. 한국 업계에서는 레드닷이라고 불러요.',
-    ask: '설정 메뉴에서 새 기능이 있는 항목 옆에 notification dot을 붙여 줘. 그 항목에 한 번 들어가면 점을 없애 줘.',
-    rel: ['badge', 'tag'],
-    demo: {
-      html: '<div class="scr" style="padding:6px"><div class="it">' + I.bell + '<span class="grow">공지사항</span><i class="dot"></i></div><div class="it">' + I.box + '<span class="grow">이벤트</span><i class="nn">N</i></div><div class="it">' + I.sliders + '<span class="grow">설정</span></div></div>',
-      css: '$ .it{display:flex;gap:10px;align-items:center;padding:11px 10px;border-radius:10px;font-weight:600;transition:background .15s}$ .it .ic{color:var(--mut)}$ .it.pressed{background:var(--bg2)}' +
-        '$ .dot{width:7px;height:7px;border-radius:50%;background:var(--red);transition:transform .2s}$ .nn{width:15px;height:15px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:8px;font-weight:800;display:grid;place-items:center;transition:transform .2s}' +
-        '$ .gone{transform:scale(0)}',
-      play: async S => {
-        await S.w(800);
-        await S.tap('.it:nth-child(1)'); S.on('.dot', 'gone'); await S.w(700);
-        await S.tap('.it:nth-child(2)'); S.on('.nn', 'gone'); await S.w(800);
+        await S.w(600);
+        await S.tap('.it:nth-child(2)'); S.on('.dot', 'gone'); await S.w(700);
+        await S.tap('.it:nth-child(3)'); S.on('.nn', 'gone'); await S.w(800);
         S.hide();
       },
     },

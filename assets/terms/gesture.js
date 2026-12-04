@@ -160,7 +160,7 @@
     find: '밀어서 삭제 옆으로 밀면 빨간 삭제 버튼 왼쪽으로 밀기 리스트 밀기',
     more: '목록 항목을 옆으로 밀면 뒤에 숨은 ‘삭제’, ‘보관’ 버튼이 나와요. 끝까지 밀면 바로 실행되기도 해요. iOS 메일 앱이 대표적이에요.',
     ask: '알림 목록 항목에 swipe actions를 넣어 줘. 왼쪽으로 밀면 빨간 삭제 버튼을 보여 줘. 끝까지 밀면 바로 삭제해 줘.',
-    rel: ['snackbar', 'swipe', 'list'],
+    rel: ['toast', 'swipe', 'list'],
     parts: [
       ['.sw3:first-child .fr2', 'List row', '목록 행', 0, 0],
       ['.ar3', 'Secondary action', '보조 동작', 0, 0],

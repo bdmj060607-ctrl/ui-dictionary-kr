@@ -154,46 +154,6 @@
   });
 
   T(N, {
-    id: 'status-dot', ko: '상태 표시 점', en: 'Status Indicator / Presence Dot',
-    ai: 'Presence indicator',
-    desc: '아바타 옆 작은 점으로 온라인·자리 비움 상태를 표시',
-    aka: ['온라인 표시', '접속 상태', '프레즌스', '초록 불', '라이브 표시'],
-    find: '초록 점 온라인 상태 접속중 표시 자리비움 노란 점 라이브 빨간 점',
-    more: 'avatar 오른쪽 아래의 작은 점으로 접속 상태를 알려요. 초록은 온라인, 노랑은 자리 비움, 빨강은 방해 금지, 회색은 오프라인이에요.',
-    ask: '채팅 상대 목록의 avatar 오른쪽 아래에 presence indicator를 붙여 줘. 온라인은 초록, 자리 비움은 노랑, 오프라인은 회색으로 해 줘.',
-    rel: ['avatar', 'dot-badge', 'badge'],
-    demo: {
-      html: '<div class="scr"><div class="pr"><div class="aw"><div class="av">민</div><i class="sd2 on"></i></div><div class="grow"><b>민지</b><div class="sm mut st3">온라인</div></div><span class="live"><i></i>LIVE</span></div><div class="pr"><div class="aw"><div class="av a3">준</div><i class="sd2 aw2"></i></div><div class="grow"><b>준호</b><div class="sm mut">자리 비움</div></div></div><div class="pr"><div class="aw"><div class="av a5">유</div><i class="sd2"></i></div><div class="grow"><b>유나</b><div class="sm mut">3시간 전</div></div></div></div>',
-      css: '$ .pr{display:flex;align-items:center;gap:10px;padding:5px 0}$ .aw{position:relative}$ .sd2{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#b0b8c1;box-shadow:0 0 0 2px #fff;transition:background .3s}' +
-        '$ .sd2.on{background:#20c997}$ .sd2.aw2{background:#fab005}$ .live{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:800;color:#fff;background:var(--red);padding:2px 6px;border-radius:5px}$ .live i{width:5px;height:5px;border-radius:50%;background:#fff;animation:lv 1s infinite}@keyframes lv{50%{opacity:.2}}',
-      play: async S => {
-        await S.w(1300);
-        S.off('.pr:nth-child(3) .sd2', 'x'); S.q('.pr:nth-child(3) .sd2').classList.add('on'); S.q('.pr:nth-child(3) .sm').textContent = '온라인';
-        await S.w(1300);
-        S.q('.pr:nth-child(3) .sd2').classList.remove('on'); S.q('.pr:nth-child(3) .sm').textContent = '3시간 전';
-      },
-    },
-  });
-
-  T(N, {
-    id: 'typing-indicator', ko: '입력 중 표시', en: 'Typing Indicator',
-    ai: 'Typing indicator',
-    desc: '상대가 메시지를 쓰는 중임을 알리는 통통 튀는 점 세 개',
-    aka: ['타이핑 인디케이터', '작성 중 표시', '... 말풍선'],
-    find: '채팅 점 세개 상대가 입력중 말풍선 점 메시지 쓰는 중',
-    more: '상대가 메시지를 쓰는 동안 말풍선 안에서 점 세 개가 차례로 튀어요. 메시지가 오면 그 자리에 실제 말풍선이 나타나요.',
-    ask: '챗봇이 답을 만드는 동안 typing indicator(점 세 개가 튀는 말풍선)를 보여 줘. 답이 오면 그 말풍선을 답으로 바꿔 줘.',
-    rel: ['chat-bubble', 'spinner'],
-    demo: {
-      html: '<div class="scr"><div class="me">오늘 저녁 뭐 먹을까?</div><div class="yo ty"><i></i><i></i><i></i></div><div class="yo ms">떡볶이 어때? 🌶️</div></div>',
-      css: '$ .me,$ .yo{max-width:75%;padding:7px 11px;border-radius:14px;font-size:11.5px;width:fit-content}$ .me{margin-left:auto;background:var(--b);color:#fff;border-bottom-right-radius:4px}' +
-        '$ .yo{background:var(--bg2);border-bottom-left-radius:4px;margin-top:8px}$ .ty{display:flex;gap:4px;padding:10px 12px}$ .ty i{width:6px;height:6px;border-radius:50%;background:#8b95a1;animation:dt2 1.1s infinite}$ .ty i:nth-child(2){animation-delay:.15s}$ .ty i:nth-child(3){animation-delay:.3s}@keyframes dt2{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-4px);opacity:1}}' +
-        '$ .ms{display:none;animation:msIn .3s}$ .ms.on{display:block}@keyframes msIn{from{opacity:0;transform:translateY(6px)}}$ .ty.off{display:none}',
-      play: async S => { await S.w(2200); S.on('.ty', 'off'); S.on('.ms'); await S.w(1300); },
-    },
-  });
-
-  T(N, {
     id: 'success-check', ko: '완료 애니메이션', en: 'Success State / Checkmark Animation',
     ai: 'Success checkmark animation',
     desc: '작업이 끝났을 때 체크 표시가 그려지며 성공을 알림',
