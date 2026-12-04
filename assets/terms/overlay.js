@@ -8,14 +8,19 @@
     desc: '화면 가운데 떠서 닫기 전까지 뒤를 막는 창',
     aka: ['모달 창', '팝업', '다이얼로그', '대화상자', '모달 팝업'],
     find: '가운데 뜨는 창 팝업창 뒤가 어두워지는 창 닫아야 하는 창',
-    more: '화면 가운데에 뜨는 창이에요. 창이 떠 있는 동안 뒤 화면을 쓸 수 없어요. 뒤 화면은 보통 backdrop으로 어둡게 덮어요. X, 바깥 영역, Esc 키로 닫아요. 한국에서는 흔히 ‘팝업’이라고 불러요.',
+    more: '화면 가운데에 뜨는 창이에요. 창이 떠 있는 동안 뒤 화면을 쓸 수 없어요. 뒤 화면은 backdrop으로 어둡게 덮어요. backdrop은 반투명 검정 막이에요. 앞의 창에 시선을 모아요. Material Design에서는 scrim이라고 하고, 한국 업계에서는 ‘딤’이라고 불러요. X, 바깥 영역, Esc 키로 닫아요. 한국에서는 modal dialog를 흔히 ‘팝업’이라고 불러요.',
     ask: '‘쿠폰 받기’를 누르면 화면 가운데에 modal dialog를 열어 쿠폰 내용을 보여 줘. 뒤 화면은 backdrop으로 어둡게 덮어 줘. 바깥을 누르면 닫히게 해 줘.',
-    rel: ['alert-dialog', 'bottom-sheet', 'dim', 'layer-popup'],
+    rel: ['alert-dialog', 'bottom-sheet', 'layer-popup', 'blur'],
     parts: [
       ['.md', 'Modal dialog', '가운데 창', 1, 0],
       ['.xx', 'Close button', '닫기 버튼', 0, 0],
       ['.ok', 'Primary action', '주요 버튼', 1, 1],
       ['.dim', 'Backdrop', '어두운 배경', .08, .92],
+    ],
+    merged: [
+      { id: 'dim', ko: '딤', part: 'Backdrop', en: 'Scrim',
+        aka: ['딤 처리', '딤드', '스크림', '오버레이', '백드롭', '어두운 배경', 'Dim', 'Backdrop overlay'],
+        find: '뒤가 어두워짐 뒤가 어두워지는 화면 어둡게 검은 반투명 배경 팝업 뒤 어둡게 회색 막' },
     ],
     demo: {
       html: '<div class="phone"><div class="pg"><div class="th c4" style="width:100%;height:56px"></div><button class="btn full mt8 cp2">쿠폰 받기</button>' + H.lines([90, 70]) + '</div><div class="dim"></div><div class="md"><span class="xx">' + I.x + '</span><div class="cpn">10%</div><div class="t3 mt4">첫 구매 쿠폰</div><div class="sm mut">30,000원 이상 구매 시</div><button class="btn sm2 full mt8 ok">받기</button></div></div>',
@@ -86,7 +91,7 @@
     find: '아래에서 올라오는 창 밑에서 올라오는 팝업 하단에서 슬라이드 위로 올라오는 패널 손잡이',
     more: '화면 아래에서 올라오는 패널이에요. 위쪽 가운데의 짧은 막대(grab handle)를 끌어 더 펼치거나 닫아요. 모바일에서 옵션 선택과 필터에 많이 써요.',
     ask: '‘옵션 선택’을 누르면 화면 아래에서 bottom sheet를 올려 줘. 위쪽에 grab handle을 넣어 줘. 아래로 끌어내리면 닫히게 해 줘.',
-    rel: ['action-sheet', 'modal', 'side-sheet', 'dim'],
+    rel: ['action-sheet', 'modal', 'side-sheet'],
     parts: [
       ['.hd2', 'Drag handle', '끌기 손잡이', 1, 0],
       ['.bs', 'Bottom sheet', '아래 시트', 1, 0],
@@ -206,13 +211,18 @@
     desc: '옆에서 서랍처럼 밀려 나오는 메뉴 패널',
     aka: ['사이드 메뉴', '사이드 드로어', '슬라이드 메뉴', '오프캔버스 메뉴', '전체 메뉴'],
     find: '왼쪽에서 나오는 메뉴 옆에서 튀어나오는 메뉴 서랍 슬라이드 메뉴',
-    more: '평소에는 숨어 있는 메뉴 패널이에요. hamburger menu를 누르면 옆에서 나와요. 뒤 화면은 어둡게 덮여요. 오른쪽에서 나오는 정보 패널은 side panel이라고 해요.',
+    more: '평소에는 숨어 있는 메뉴 패널이에요. hamburger menu를 누르면 옆에서 나와요. hamburger menu는 가로줄 세 개(≡) 아이콘 버튼이에요. 메뉴가 열리면 아이콘이 X로 바뀌기도 해요. 뒤 화면은 어둡게 덮여요. 오른쪽에서 나오는 정보 패널은 side panel이라고 해요.',
     ask: 'hamburger menu를 누르면 왼쪽에서 navigation drawer가 나오게 해 줘. 너비는 화면의 80%로 해 줘. 바깥 backdrop을 누르면 닫히게 해 줘.',
-    rel: ['hamburger', 'side-sheet', 'dim'],
+    rel: ['side-sheet', 'kebab', 'gnb'],
     parts: [
-      ['.mb', 'Menu button', '메뉴 버튼', 1, 0],
+      ['.mb', 'Hamburger button', '햄버거 버튼', 1, 0],
       ['.dr', 'Drawer', '옆 서랍', 1, 0],
       ['.dim', 'Backdrop', '어두운 배경', .9, .5],
+    ],
+    merged: [
+      { id: 'hamburger', ko: '햄버거 메뉴', part: 'Hamburger button', en: 'Hamburger menu',
+        aka: ['햄버거 버튼', '삼선 메뉴', '≡ 아이콘', '메뉴 버튼'],
+        find: '줄 세 개 가로줄 3개 버튼 삼선 메뉴 아이콘' },
     ],
     demo: {
       html: '<div class="phone"><div class="stat"><span>9:41</span><span>●●●</span></div><div class="hd"><span class="mb">' + I.menu + '</span><b>홈</b></div><div class="pg">' + H.lines([90, 70, 80, 60, 75]) + '</div><div class="dim"></div><div class="dr"><div class="pf"><div class="av">홍</div><div><b>홍길동</b><div class="sm mut">내 정보</div></div></div><span>' + I.home + '홈</span><span>' + I.bookmark + '저장함</span><span>' + I.bell + '알림</span><span>' + I.sliders + '설정</span></div></div>',
@@ -236,43 +246,6 @@
         S.q('.dim').style.pointerEvents = 'auto';
         S.onTap('.dim', () => { S.off('.dr'); S.off('.dim'); });
         S.onTap('.dr span', () => { S.off('.dr'); S.off('.dim'); });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'dim', ko: '딤', en: 'Dim / Scrim / Overlay',
-    ai: 'Backdrop overlay',
-    desc: '팝업 뒤 화면을 어둡게 덮는 반투명 막',
-    aka: ['딤 처리', '딤드', '스크림', '오버레이', '백드롭', '어두운 배경'],
-    find: '뒤가 어두워짐 뒤가 어두워지는 화면 어둡게 검은 반투명 배경 팝업 뒤 어둡게 회색 막',
-    more: '팝업 뒤 화면을 반투명 검정으로 덮는 막이에요. 앞의 창에 시선을 모아요. 웹 개발에서는 backdrop, Material Design에서는 scrim이라고 해요. 한국 업계에서는 ‘딤’이라고 불러요.',
-    ask: 'bottom sheet가 열리면 뒤 화면을 검정 40% backdrop overlay로 덮어 줘. backdrop을 누르면 시트를 닫아 줘.',
-    rel: ['modal', 'bottom-sheet', 'blur'],
-    parts: [
-      ['.dim', 'Backdrop overlay', '어두운 배경', .1, .1],
-      ['.md', 'Dialog above backdrop', '위에 뜬 창', 1, 0],
-    ],
-    demo: {
-      html: '<div class="phone"><div class="pg"><div class="t3">홈</div>' + H.rows([['오늘의 할 일', '', 'c2'], ['장보기 목록', '', 'c4'], ['운동 기록', '', 'c1']]) + '</div><div class="dim"></div><div class="lb4">← 딤 (Dim)</div><div class="md"><div class="t3">알림을 켤까요?</div><div class="sm mut">새 소식을 바로 알려 드려요</div></div></div>',
-      css: '$ .pg{padding:16px 8px}$ .row{padding:5px 6px}$ .th{width:22px;height:22px}' +
-        '$ .md{position:absolute;left:14px;right:14px;bottom:14px;background:#fff;border-radius:12px;padding:10px;z-index:6;opacity:0;transform:translateY(10px);transition:all .3s}$ .md.on{opacity:1;transform:none}' +
-        '$ .lb4{position:absolute;right:8px;top:30px;z-index:7;background:#ffd84d;color:#3d2d00;font-size:9px;font-weight:800;padding:3px 6px;border-radius:6px;opacity:0;transition:opacity .3s}$ .lb4.on{opacity:1}',
-      play: async S => {
-        await S.w(700);
-        S.on('.dim'); S.on('.md');
-        await S.w(500); S.on('.lb4');
-        await S.w(1000);
-        await S.tap('.dim', { x: .5, y: .2, nopress: true });
-        S.off('.lb4'); S.off('.dim'); S.off('.md');
-        await S.w(500); S.hide();
-      },
-      live: S => {
-        S.q('.dim').style.pointerEvents = 'auto';
-        S.off('.lb4');
-        const open = () => { S.on('.dim'); S.on('.md'); };
-        open();
-        S.onTap('.dim', () => { S.off('.dim'); S.off('.md'); setTimeout(open, 1200); });
       },
     },
   });
@@ -335,7 +308,7 @@
     find: '오늘 하루 보지 않기 이벤트 팝업 공지 팝업 들어가자마자 뜨는 창',
     more: '페이지에 들어오면 위에 겹쳐 뜨는 공지·이벤트 창이에요. 아래에 ‘오늘 하루 보지 않기 | 닫기’가 있는 형태가 많아요. 한국 업계에서는 ‘레이어 팝업’이라고 불러요.',
     ask: '메인 페이지에 들어오면 이벤트 promotional popup modal을 열어 줘. 아래에 ‘오늘 하루 보지 않기’와 ‘닫기’를 넣어 줘. ‘오늘 하루 보지 않기’를 누르면 24시간 동안 열지 마.',
-    rel: ['modal', 'dim', 'banner'],
+    rel: ['modal', 'banner'],
     parts: [
       ['.lp', 'Popup', '팝업', 1, 0],
       ['.td2', 'Don\'t show today', '오늘 하루 보지 않기', 0, 1],
@@ -396,7 +369,7 @@
     find: '처음 들어가면 나오는 사용법 안내 기능 강조 동그라미 화면 어둡고 한 부분만 밝게',
     more: '처음 쓰는 사람에게 기능 위치를 알려 주는 안내예요. 화면을 어둡게 덮고 알려 줄 버튼만 밝게 보여 줘요(spotlight). 여러 단계로 이어지면 product tour라고 해요.',
     ask: '앱을 처음 열면 하단 ‘기록하기’ 버튼에 coach mark를 보여 줘. ‘다음’을 누르면 검색 버튼 안내로 넘어가게 해 줘.',
-    rel: ['tooltip', 'onboarding', 'dim'],
+    rel: ['tooltip', 'onboarding', 'modal'],
     parts: [
       ['.spot', 'Spotlight', '강조 구멍', 1, 0],
       ['.cm2', 'Coach mark', '안내 말풍선', 1, 0],

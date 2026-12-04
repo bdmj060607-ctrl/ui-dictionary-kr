@@ -10,7 +10,7 @@
     find: '배송중 표시 작은 색깔 박스 상태 표시 품절 NEW BEST 라벨',
     more: '상태나 분류를 알려 주는 작은 글자 상자예요. ‘배송 중’, ‘품절’, ‘NEW’ 같은 것이에요. 누를 수 없어서 chip과 달라요. 색으로 종류를 나눠요.',
     ask: '주문 목록의 주문 상태를 색깔 status tag로 보여 줘. 결제 완료는 파랑, 배송 중은 주황, 배송 완료는 초록, 취소는 회색으로 해 줘.',
-    rel: ['chip', 'badge', 'dot-badge'],
+    rel: ['chip', 'badge'],
     demo: {
       html: '<div class="scr"><div class="or"><span class="grow">주문 #2041 · 머플러</span><i class="tg2 t0">결제 완료</i></div><div class="or"><span class="grow">주문 #2040 · 장갑</span><i class="tg2 t1">배송 중</i></div><div class="or"><span class="grow">주문 #2039 · 니트</span><i class="tg2 t2">배송 완료</i></div></div>',
       css: '$ .or{display:flex;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln);font-size:11.5px}$ .or:last-child{border:0}' +

@@ -286,45 +286,6 @@
   });
 
   T(N, {
-    id: 'page-indicator', ko: '페이지 인디케이터', en: 'Page Indicator / Dots',
-    ai: 'Page indicator dots',
-    desc: '여러 장 중 지금 몇 번째인지 보여 주는 점들',
-    aka: ['인디케이터', '도트 인디케이터', '페이지 컨트롤', '페이지 점', '캐러셀 점'],
-    find: '점 여러개 슬라이드 위치 동그라미 점 넘기기 몇번째 배너 점',
-    more: '옆으로 넘기는 화면에서 지금 몇 번째인지 점으로 보여 줘요. 현재 점을 길쭉한 알약 모양으로 늘리는 형태도 많아요. ‘1/5’처럼 숫자로 보여 주기도 해요.',
-    ask: '추천 배너 carousel 아래에 page indicator dots를 넣어 줘. 현재 페이지의 점은 길쭉한 알약 모양으로 해 줘.',
-    rel: ['carousel', 'onboarding', 'step-indicator'],
-    parts: [
-      ['.dts', 'Page indicator', '쪽 표시 점', 1, .5],
-      ['.dts i.on', 'Current dot', '지금 쪽', .5, 0],
-    ],
-    demo: {
-      html: '<div class="scr"><div class="t1">추천 콘텐츠</div><div class="t2">당신을 위한 새로운 발견</div><div class="vw"><div class="tr"><div class="pg c3"><b>이달의 추천</b></div><div class="pg c1"><b>겨울 소품</b></div><div class="pg c2"><b>새로 나온 책</b></div><div class="pg c5"><b>주말 클래스</b></div></div></div><div class="dts"><i class="on"></i><i></i><i></i><i></i></div><div class="cnt">1/4</div></div>',
-      css: '$ .vw{overflow:hidden;border-radius:12px;margin-top:8px;position:relative}$ .tr{display:flex;transition:transform .45s cubic-bezier(.3,.8,.3,1)}$ .pg{flex:none;width:100%;height:76px;padding:10px;display:flex;align-items:flex-end;color:#1d2129}' +
-        '$ .dts{display:flex;justify-content:center;gap:5px;margin-top:8px}$ .dts i{width:6px;height:6px;border-radius:3px;background:#d1d6db;transition:all .3s}$ .dts i.on{width:16px;background:var(--ink)}' +
-        '$ .cnt{position:absolute;right:22px;top:66px;background:rgba(0,0,0,.45);color:#fff;font-size:9px;font-weight:700;border-radius:9px;padding:2px 7px}',
-      play: async S => {
-        for (const i of [1, 2, 3, 0]) {
-          await S.w(1000);
-          S.css('.tr', { transform: 'translateX(' + (-100 * i) + '%)' });
-          S.qa('.dts i').forEach((d, k) => d.classList.toggle('on', k === i));
-          S.txt('.cnt', (i + 1) + '/4');
-        }
-        await S.w(400);
-      },
-      rest: 0,
-      live: S => {
-        let i = 0;
-        const go = n => { i = (n + 4) % 4; S.css('.tr', { transform: 'translateX(' + (-100 * i) + '%)' }); S.qa('.dts i').forEach((d, k) => d.classList.toggle('on', k === i)); S.txt('.cnt', (i + 1) + '/4'); };
-        S.onTap('.dts i', (d, k) => go(k));
-        const vw = S.q('.vw'); vw.style.touchAction = 'pan-y'; vw.style.cursor = 'grab';
-        let x0 = 0;
-        S.grab(vw, (x, y, ph) => { if (ph === 'down') x0 = x; if (ph === 'up' && Math.abs(x - x0) > 30) go(i + (x < x0 ? 1 : -1)); });
-      },
-    },
-  });
-
-  T(N, {
     id: 'infinite-scroll', ko: '무한 스크롤', en: 'Infinite Scroll',
     ai: 'Infinite scroll',
     desc: '끝까지 내리면 다음 내용이 자동으로 이어 붙는 방식',

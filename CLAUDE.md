@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로젝트
 
-한국어 UI 용어 사전. 웹·앱 UI 용어(현재 180개, 15개 범주)마다 JS로 반복 재생되는 예시가 붙어 있다. 게임 UI는 범위 밖이다.
+한국어 UI 용어 사전. 웹·앱 UI 용어(현재 165개, 15개 범주)마다 JS로 반복 재생되는 예시가 붙어 있다. 게임 UI는 범위 밖이다.
 사이트는 GitHub Pages(`main` 브랜치 루트)로 배포된다: https://bdmj060607-ctrl.github.io/ui-dictionary-kr/
 
 ## 명령
@@ -15,7 +15,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 python3 -m http.server 8000        # http://localhost:8000 에서 확인
 ```
 
-용어 데이터 점검 (id 중복, `rel`이 없는 id를 가리키는지, 대표 장면이 빠졌는지). 용어를 추가하거나 고친 뒤 실행한다.
+용어 데이터 점검 (id 중복, `rel`이 없는 id를 가리키는지, 대표 장면이 빠졌는지, `merged` id가 카드 id와 겹치거나 없는 구성 요소를 가리키는지). 용어를 추가하거나 고친 뒤 실행한다.
 
 ```sh
 node -e '
@@ -25,7 +25,8 @@ const ids=new Set(), dup=[]; TERMS.forEach(t=>{ if(ids.has(t.id)) dup.push(t.id)
 const bad=TERMS.flatMap(t=>(t.rel||[]).filter(r=>!ids.has(r)).map(r=>t.id+"->"+r));
 eval(fs.readFileSync("assets/poses.js","utf8"));
 const noPose=TERMS.filter(t=>!POSES[t.id]).map(t=>t.id), stray=Object.keys(POSES).filter(id=>!ids.has(id));
-console.log(TERMS.length,"terms; dup:",dup,"; broken rel:",bad,"; no pose:",noPose,"; pose without term:",stray);'
+const sub=TERMS.flatMap(t=>(t.merged||[]).map(m=>[t,m])), clash=sub.filter(([t,m])=>ids.has(m.id)).map(([t,m])=>m.id), noPart=sub.filter(([t,m])=>!(t.parts||[]).some(p=>p[1]===m.part)).map(([t,m])=>m.id);
+console.log(TERMS.length,"terms; dup:",dup,"; broken rel:",bad,"; no pose:",noPose,"; pose without term:",stray,"; merged id clash:",clash,"; merged without part:",noPart);'
 ```
 
 예시 동작은 브라우저(Playwright 등)로 직접 열어 봐야 확인된다.
@@ -41,6 +42,7 @@ console.log(TERMS.length,"terms; dup:",dup,"; broken rel:",bad,"; no pose:",noPo
 5. `assets/poses.js` → `window.POSES`(id: `[at, focus]`), `window.POSE_CSS`(id: 대표 장면에서만 쓰는 CSS). 목록 카드의 대표 장면. 처음 값은 구성 요소가 가장 많이 보이는 순간을 골라 자동으로 만든 뒤 눈으로 고쳤다. 새 용어를 넣으면 한 줄 더한다(README '대표 장면 정하기'). 범주 파일과 따로 두어 용어를 다른 범주 파일로 옮겨도 그대로 쓴다.
 6. `assets/app.js`: 목록·검색·상세 보기 전체.
    - 시작할 때 각 용어의 `demo.css`에서 `$`를 `.d-<id>`로 바꿔 한 `<style>`로 모은다. 예시 CSS는 반드시 `$`로 시작해 범위를 한정한다.
+   - `merged: [{ id, ko, part, aka, find }]`: 다른 카드의 구성 요소로 합쳐진 용어. 검색·자동완성·옛 주소(`#/<id>`)는 부모 카드로 이어지고, 옛 주소는 `part`(부모 `parts`의 영어 이름) 구성 요소를 잠깐 가리킨다. 구성 요소로 충분히 설명되는 용어는 새 카드 대신 여기에 둔다.
    - `ai`가 없으면 `en`을 쓰고, `en`의 `/`로 나뉜 다른 이름은 '다른 이름'에 자동으로 더한다.
    - 카드는 그림 위, 이름·영어 이름·한 줄 설명 아래. 예시는 화면 근처에 들어온 카드만 `Scene`을 만들어 대표 장면(`S.pose`)을 그린다. 마우스를 올리거나 키보드 포커스가 간 카드 하나만 처음부터 재생하고, 떠나면 대표 장면으로 돌아간다. 마우스가 없는 기기(`hover: hover`가 아님)는 화면 세로 가운데에 가장 가까운 카드 하나만 재생한다.
    - 대표 장면에서는 CSS 애니메이션을 끝난 모습으로 멈춘다(`style.css`의 `.dm.posed`).

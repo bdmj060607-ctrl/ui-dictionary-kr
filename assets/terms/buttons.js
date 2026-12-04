@@ -3,92 +3,44 @@
   const N = 'buttons';
 
   T(N, {
-    id: 'button', ko: '버튼 (주요·보조)', en: 'Primary / Secondary Button',
-    ai: 'Primary and secondary buttons',
-    desc: '중요도에 따라 색 진하기를 나눈 버튼 한 쌍',
-    aka: ['프라이머리 버튼', '세컨더리 버튼', '메인 버튼', '서브 버튼', 'CTA 버튼'],
+    id: 'button', ko: '버튼 종류', en: 'Button Variants',
+    ai: 'Button variants',
+    desc: '중요도에 따라 모양을 나눈 버튼: 주요·보조·아웃라인·텍스트',
+    aka: ['프라이머리 버튼', '세컨더리 버튼', '메인 버튼', '서브 버튼', 'CTA 버튼', 'Primary button', 'Secondary button', '버튼 위계'],
     find: '파란 버튼 회색 버튼 확인 취소 버튼 두개 중요한 버튼',
-    more: '가장 중요한 행동에는 진한 색의 primary button을 써요. 덜 중요한 행동에는 연한 secondary button을 써요. 사용자를 행동으로 이끄는 버튼은 CTA(call to action)라고도 해요.',
-    ask: '팝업 하단에 버튼 두 개를 나란히 둬. ‘취소’는 회색 secondary button, ‘삭제’는 빨간 primary button으로 해 줘.',
-    rel: ['outline-button', 'text-button', 'sticky-cta', 'disabled'],
+    more: '중요도에 따라 버튼 모양을 나눠요. 가장 중요한 행동에는 진한 색의 primary button을 써요. 덜 중요한 행동에는 연한 secondary button을 써요. outline button은 배경 없이 테두리만 있어요. 사진 위에 놓는 투명한 테두리 버튼은 ghost button이라고 해요. text button은 글자만 있어요. ‘전체 보기’, ‘건너뛰기’처럼 가장 가벼운 행동에 써요. 사용자를 행동으로 이끄는 버튼은 CTA(call to action)라고도 해요.',
+    ask: '팝업 하단에 버튼 두 개를 나란히 둬. ‘취소’는 회색 secondary button, ‘삭제’는 빨간 primary button으로 해 줘. ‘자세히 보기’는 회색 outline button으로 바꿔 줘.',
+    rel: ['icon-button', 'link', 'sticky-cta', 'disabled'],
     parts: [
       ['.b1', 'Primary button', '주요 버튼', 1, 0],
       ['.b2', 'Secondary button', '보조 버튼', 0, 0],
+      ['.ob', 'Outline button', '아웃라인 버튼', 1, .5],
+      ['.tb', 'Text button', '텍스트 버튼', 1, .5],
+    ],
+    merged: [
+      { id: 'outline-button', ko: '아웃라인 버튼', part: 'Outline button', en: 'Ghost button',
+        aka: ['고스트 버튼', '라인 버튼', '외곽선 버튼', '테두리 버튼', 'Stroke Button'],
+        find: '테두리만 있는 버튼 속이 빈 버튼 선 버튼 투명 버튼' },
+      { id: 'text-button', ko: '텍스트 버튼', part: 'Text button',
+        aka: ['링크 버튼', '플랫 버튼', '글자 버튼', 'Tertiary Button'],
+        find: '글자만 있는 버튼 파란 글씨 버튼 전체보기 건너뛰기' },
     ],
     demo: {
-      html: '<div class="scr"><div class="t1">구독을 시작할까요?</div><div class="t2">첫 달은 무료예요</div><div class="hstack mt12"><button class="btn gr grow b2">나중에</button><button class="btn grow b1">시작하기</button></div><div class="lbl"><span class="l2">보조 버튼</span><span class="l1">주요 버튼</span></div></div>',
-      css: '$ .btn{height:38px}$ .lbl{display:flex;margin-top:6px;font-size:10px;font-weight:700;color:var(--b)}$ .lbl span{flex:1;text-align:center;opacity:0;transition:opacity .25s}$ .lbl span.on{opacity:1}',
+      html: '<div class="scr"><div class="t1">구독을 시작할까요?</div><div class="t2">첫 달은 무료예요</div><div class="hstack mt12"><button class="btn gr grow b2">나중에</button><button class="btn grow b1">시작하기</button></div>' +
+        '<button class="btn out full mt8 ob">요금제 비교하기</button><div class="ctr mt8"><span class="tb">건너뛰기</span></div></div>',
+      css: '$ .btn{height:36px}$ .ob.on{background:var(--ink);color:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}$ .ctr{text-align:center}' +
+        '$ .tb{display:inline-block;color:var(--b);font-weight:700;font-size:11px;padding:4px 8px;border-radius:6px;transition:background .15s,transform .12s}$ .tb.pressed{background:var(--b2)}',
       play: async S => {
-        S.on('.l2'); await S.w(700); S.on('.l1'); await S.w(700);
-        await S.tap('.b1', { hold: 220 });
-        await S.w(300);
-        await S.tap('.b2', { hold: 220 });
-        S.off('.lbl span');
+        await S.w(400);
+        await S.tap('.b1', { hold: 220 }); await S.w(300);
+        await S.tap('.b2', { hold: 220 }); await S.w(300);
+        await S.tap('.ob', { hold: 220 }); await S.w(300);
+        await S.tap('.tb', { hold: 220 });
         await S.w(400); S.hide();
       },
       live: S => {
-        S.on('.lbl span');
-        S.pressable('.btn');
-      },
-    },
-  });
-
-  T(N, {
-    id: 'outline-button', ko: '아웃라인 버튼', en: 'Outline / Ghost Button',
-    ai: 'Outline button',
-    desc: '배경 없이 테두리만 있는 버튼',
-    aka: ['고스트 버튼', '라인 버튼', '외곽선 버튼', '테두리 버튼', 'Stroke Button'],
-    find: '테두리만 있는 버튼 속이 빈 버튼 선 버튼 투명 버튼',
-    more: '배경 없이 테두리만 있는 버튼이에요. primary button보다 덜 눈에 띄어요. 사진 위에 놓는 투명 버튼은 ghost button이라고 해요.',
-    ask: '‘자세히 보기’ 버튼을 회색 outline button으로 바꿔 줘. 마우스를 올리면 배경을 채워 줘.',
-    rel: ['button', 'text-button', 'hover'],
-    parts: [
-      ['.ob', 'Outline button', '테두리 버튼', 0, 0],
-      ['.gh', 'Ghost button', '고스트 버튼', 1, 0],
-    ],
-    demo: {
-      mouse: true,
-      html: '<div class="scr"><div class="hero"><b>겨울 신상 컬렉션</b><span class="gh">둘러보기</span></div><div class="hstack mt12"><button class="btn out ob">자세히 보기</button><button class="btn">구매하기</button></div></div>',
-      css: '$ .hero{height:76px;border-radius:12px;background:linear-gradient(135deg,#3a4a7a,#7a5c9e);color:#fff;padding:12px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}' +
-        '$ .gh{border:1.5px solid rgba(255,255,255,.9);border-radius:8px;padding:4px 10px;font-weight:700;font-size:11px;transition:all .2s}$ .gh.on{background:#fff;color:#3a4a7a}' +
-        '$ .ob.on{background:var(--ink);color:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}',
-      play: async S => {
-        await S.to('.gh'); S.on('.gh'); await S.w(700);
-        await S.to('.ob'); S.off('.gh'); S.on('.ob'); await S.w(700);
-        await S.tap('.ob');
-        await S.toXY(S._px + 40, S._py + 40, 400); S.off('.ob');
-        await S.w(300); S.hide();
-      },
-      live: S => {
-        S.hoverable('.ob'); S.hoverable('.gh');
-        S.pressable('.btn, .gh');
-      },
-    },
-  });
-
-  T(N, {
-    id: 'text-button', ko: '텍스트 버튼', en: 'Text Button',
-    ai: 'Text button',
-    desc: '배경과 테두리 없이 글자만 있는 가벼운 버튼',
-    aka: ['링크 버튼', '플랫 버튼', '글자 버튼', 'Tertiary Button'],
-    find: '글자만 있는 버튼 파란 글씨 버튼 전체보기 건너뛰기',
-    more: '배경과 테두리 없이 글자만 있는 버튼이에요. ‘전체 보기’, ‘건너뛰기’처럼 덜 중요한 행동에 써요. 다른 페이지로 이동하는 밑줄 글자는 text link라고 해요.',
-    ask: '섹션 제목 오른쪽에 ‘전체 보기 ›’ text button을 넣어 줘.',
-    rel: ['button', 'outline-button', 'link'],
-    parts: [
-      ['.tb', 'Text button', '텍스트 버튼', 1, 0],
-      ['.tb2:last-child', 'Text button (subtle)', '흐린 텍스트 버튼', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr"><div class="between"><span class="t1">인기 상품</span><span class="tb">전체 보기 ›</span></div><div class="hstack mt8"><div class="th c1" style="flex:1;height:60px"></div><div class="th c3" style="flex:1;height:60px"></div><div class="th c4" style="flex:1;height:60px"></div></div><div class="between mt12 sm"><span class="tb2">비밀번호 찾기</span><span class="tb2">건너뛰기</span></div></div>',
-      css: '$ .tb,$ .tb2{color:var(--b);font-weight:700;font-size:11px;padding:4px 6px;border-radius:6px;transition:background .15s,transform .12s}$ .tb2{color:var(--mut)}$ .pressed{background:var(--b2)}',
-      play: async S => {
-        await S.tap('.tb', { hold: 220 }); await S.w(500);
-        await S.tap('.tb2:last-child', { hold: 220 }); await S.w(300);
-        S.hide();
-      },
-      live: S => {
-        S.pressable('.tb, .tb2');
+        S.hoverable('.ob');
+        S.pressable('.btn, .tb');
       },
     },
   });
@@ -390,7 +342,7 @@
     find: '밑줄 글자 파란 글씨 누르면 이동 하이퍼링크 약관 보기',
     more: '문장 안에서 다른 페이지로 이동하는 글자예요. 보통 파란색이나 밑줄로 구분해요. 마우스를 올리면 밑줄이 생기거나 진해져요.',
     ask: '약관 안내 문장의 ‘이용약관’과 ‘개인정보 처리방침’을 text link로 만들어 줘. 마우스를 올리면 밑줄을 보여 줘.',
-    rel: ['text-button', 'breadcrumb'],
+    rel: ['button', 'breadcrumb'],
     parts: [
       ['.a1', 'Text link', '글자 링크', 1, 0],
       ['.tx', 'Body text', '본문', 0, 0],

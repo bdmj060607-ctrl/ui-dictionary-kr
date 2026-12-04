@@ -110,14 +110,19 @@
     desc: '여러 장의 콘텐츠를 옆으로 넘겨 보는 회전 영역',
     aka: ['슬라이더', '롤링 배너', '슬라이드 배너', '배너 슬라이드', '이미지 슬라이더', '스와이퍼'],
     find: '옆으로 넘기는 배너 자동으로 넘어가는 이미지 메인 배너 좌우 화살표 넘기기',
-    more: '여러 장의 내용을 한 자리에서 옆으로 넘겨 보여 줘요. 자동으로 넘어가거나 스와이프로 넘겨요. 아래 점으로 현재 위치를 알려요. 한국에서는 ‘롤링 배너’라고도 불러요.',
+    more: '여러 장의 내용을 한 자리에서 옆으로 넘겨 보여 줘요. 자동으로 넘어가거나 스와이프로 넘겨요. 아래 점(page indicator)으로 지금 몇 번째인지 알려요. 현재 점을 길쭉하게 늘리거나 ‘1/5’처럼 숫자로 보여 주기도 해요. 한국에서는 ‘롤링 배너’라고도 불러요.',
     ask: '메인 상단에 이벤트 배너 carousel을 넣어 줘. 3초마다 자동으로 넘겨 줘. 좌우 스와이프도 되게 해 줘. 아래에 page indicator dots를 넣어 줘.',
-    rel: ['page-indicator', 'horizontal-scroll', 'hero', 'onboarding'],
+    rel: ['horizontal-scroll', 'hero', 'onboarding', 'step-indicator'],
     parts: [
       ['.vw', 'Viewport', '보이는 영역', 0, 0],
       ['.sl2.a', 'Slide', '슬라이드', 1, 0],
       ['.ar2.r', 'Next arrow', '다음 화살표', 1, 0],
-      ['.dts', 'Page dots', '쪽 점', 1, .5],
+      ['.dts', 'Page indicator dots', '페이지 인디케이터', 1, .5],
+    ],
+    merged: [
+      { id: 'page-indicator', ko: '페이지 인디케이터', part: 'Page indicator dots',
+        aka: ['인디케이터', '도트 인디케이터', '페이지 컨트롤', '페이지 점', '캐러셀 점', 'Pagination dots'],
+        find: '점 여러개 슬라이드 위치 동그라미 점 넘기기 몇번째 배너 점' },
     ],
     demo: {
       html: '<div class="scr wide" style="padding:10px"><div class="vw"><div class="tr"><div class="sl2 a"><b>겨울 세일</b><span>최대 50%</span></div><div class="sl2 b"><b>신규 회원 쿠폰</b><span>첫 구매 10%</span></div><div class="sl2 c"><b>무료 배송 주간</b><span>12/1 ~ 12/7</span></div></div><span class="ar2 l">' + I.chevL + '</span><span class="ar2 r">' + I.chevR + '</span></div><div class="dts"><i class="on"></i><i></i><i></i></div></div>',
@@ -256,15 +261,34 @@
     desc: '사람을 나타내는 동그란 프로필 이미지',
     aka: ['프로필 사진', '프로필 이미지', '유저 아이콘', '프사'],
     find: '동그란 프로필 사진 사람 얼굴 동그라미 이니셜 동그라미',
-    more: '사람을 나타내는 동그란 프로필 이미지예요. 사진이 없으면 이름 첫 글자나 기본 사람 아이콘을 보여 줘요.',
-    ask: '댓글 작성자 이름 왼쪽에 32px 원형 avatar를 넣어 줘. 프로필 사진이 없으면 이름 첫 글자와 무작위 배경색으로 보여 줘.',
-    rel: ['avatar-group', 'status-dot', 'badge'],
+    more: '사람을 나타내는 동그란 프로필 이미지예요. 사진이 없으면 이름 첫 글자나 기본 사람 아이콘을 보여 줘요. 오른쪽 아래의 작은 점은 presence indicator예요. 접속 상태를 알려요. 초록은 온라인, 노랑은 자리 비움, 빨강은 방해 금지, 회색은 오프라인이에요.',
+    ask: '댓글 작성자 이름 왼쪽에 32px 원형 avatar를 넣어 줘. 프로필 사진이 없으면 이름 첫 글자와 무작위 배경색으로 보여 줘. avatar 오른쪽 아래에 presence indicator를 붙여 줘.',
+    rel: ['avatar-group', 'badge', 'chat-bubble'],
+    parts: [
+      ['.s1', 'Image avatar', '사진 아바타', 1, 0],
+      ['.s2', 'Initials avatar', '이니셜 아바타', 1, 0],
+      ['.s4', 'Fallback avatar', '기본 아바타', 1, 0],
+      ['.p2 .sd2', 'Presence indicator', '상태 표시 점', 1, 1],
+    ],
+    merged: [
+      { id: 'status-dot', ko: '상태 표시 점', part: 'Presence indicator', en: 'Status indicator',
+        aka: ['온라인 표시', '접속 상태', '프레즌스', '초록 불', '라이브 표시', 'Presence dot'],
+        find: '초록 점 온라인 상태 접속중 표시 자리비움 노란 점 라이브 빨간 점' },
+    ],
     demo: {
-      html: '<div class="scr"><div class="avs"><div class="av im3 s1"></div><div class="av a2 s2">하</div><div class="av a3 s3">준</div><div class="av df s4">' + I.user + '</div></div><div class="lbl3"><span>사진</span><span>이니셜</span><span>이니셜</span><span>기본</span></div></div>',
-      css: '$ .avs{display:flex;justify-content:space-around;align-items:center;height:70px}$ .av{transition:transform .3s cubic-bezier(.3,.9,.3,1.4)}$ .s1{width:52px;height:52px}$ .s2{width:42px;height:42px;font-size:15px}$ .s3{width:34px;height:34px}$ .s4{width:28px;height:28px}' +
+      html: '<div class="scr"><div class="avs"><span class="aw"><div class="av im3 s1"></div><i class="sd2 on"></i></span><span class="aw p2"><div class="av a2 s2">하</div><i class="sd2 aw2"></i></span><span class="aw"><div class="av a3 s3">준</div><i class="sd2"></i></span><span class="aw"><div class="av df s4">' + I.user + '</div></span></div><div class="lbl3"><span>사진</span><span>이니셜</span><span>이니셜</span><span>기본</span></div></div>',
+      css: '$ .avs{display:flex;justify-content:space-around;align-items:center;height:70px}$ .aw{position:relative}$ .av{transition:transform .3s cubic-bezier(.3,.9,.3,1.4)}$ .s1{width:52px;height:52px}$ .s2{width:42px;height:42px;font-size:15px}$ .s3{width:34px;height:34px}$ .s4{width:28px;height:28px}' +
         '$ .im3{background:radial-gradient(circle at 50% 38%,#ffd9c2 0 22%,transparent 23%),radial-gradient(circle at 50% 100%,#5c7cfa 0 45%,transparent 46%),#dbe4ff}$ .df{background:#e5e8eb;color:#8b95a1}$ .df .ic{width:16px;height:16px}' +
+        '$ .sd2{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#b0b8c1;box-shadow:0 0 0 2px #fff;transition:background .3s}$ .s1+.sd2{right:2px;bottom:2px;width:13px;height:13px}$ .sd2.on{background:#20c997}$ .sd2.aw2{background:#fab005}' +
         '$ .lbl3{display:flex;justify-content:space-around;font-size:10px;color:var(--mut);font-weight:600}$ .av.pop{transform:scale(1.15)}',
-      play: async S => { for (const n of [1, 2, 3, 4]) { S.on('.s' + n, 'pop'); await S.w(350); S.off('.s' + n, 'pop'); await S.w(150); } await S.w(800); },
+      play: async S => {
+        for (const n of [1, 2, 3, 4]) { S.on('.s' + n, 'pop'); await S.w(350); S.off('.s' + n, 'pop'); await S.w(150); }
+        await S.w(500);
+        S.off('.p2 .sd2', 'aw2'); S.on('.p2 .sd2');
+        await S.w(1200);
+        S.off('.p2 .sd2'); S.on('.p2 .sd2', 'aw2');
+        await S.w(500);
+      },
       rest: 300,
     },
   });
@@ -301,13 +325,25 @@
     desc: '채팅에서 내 메시지와 상대 메시지를 담는 둥근 상자',
     aka: ['채팅 버블', '메시지 버블', '대화 말풍선', '채팅 UI'],
     find: '채팅 말풍선 카톡 대화 오른쪽 내 메시지 왼쪽 상대 메시지 읽음 표시',
-    more: '채팅에서 메시지를 담는 둥근 상자예요. 내 메시지는 오른쪽에 강조색으로, 상대 메시지는 왼쪽에 회색으로 둬요. 옆에 보낸 시간과 읽음 표시를 붙여요.',
-    ask: '1:1 문의 화면을 chat bubbles 형태로 바꿔 줘. 내 메시지는 오른쪽 파란 말풍선, 상담원 메시지는 왼쪽 회색 말풍선이야. 옆에 보낸 시간을 작게 넣어 줘.',
-    rel: ['typing-indicator', 'avatar'],
+    more: '채팅에서 메시지를 담는 둥근 상자예요. 내 메시지는 오른쪽에 강조색으로, 상대 메시지는 왼쪽에 회색으로 둬요. 옆에 보낸 시간과 읽음 표시를 붙여요. 상대가 메시지를 쓰는 동안에는 말풍선 안에서 점 세 개가 차례로 튀어요. 이것을 typing indicator라고 해요. 메시지가 오면 그 자리에 실제 말풍선이 나타나요.',
+    ask: '1:1 문의 화면을 chat bubbles 형태로 바꿔 줘. 내 메시지는 오른쪽 파란 말풍선, 상담원 메시지는 왼쪽 회색 말풍선이야. 옆에 보낸 시간을 작게 넣어 줘. 상담원이 답을 쓰는 동안 typing indicator를 보여 줘.',
+    rel: ['avatar', 'spinner'],
+    parts: [
+      ['.yo .bb', 'Received message', '받은 메시지', 1, .5],
+      ['.me .bb', 'Sent message', '보낸 메시지', 0, .5],
+      ['.me .tm2', 'Timestamp', '보낸 시간', 0, 1],
+      ['.ty', 'Typing indicator', '입력 중 표시', 1, .5],
+    ],
+    merged: [
+      { id: 'typing-indicator', ko: '입력 중 표시', part: 'Typing indicator',
+        aka: ['타이핑 인디케이터', '작성 중 표시', '... 말풍선'],
+        find: '채팅 점 세개 상대가 입력중 말풍선 점 메시지 쓰는 중' },
+    ],
     demo: {
       html: '<div class="scr" style="height:176px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px"></div>',
       css: '$ .m{display:flex;align-items:flex-end;gap:4px;animation:cbIn .3s cubic-bezier(.3,.9,.3,1.2)}$ .m.me{flex-direction:row-reverse}$ .bb{max-width:70%;padding:7px 11px;border-radius:14px;font-size:11.5px}' +
         '$ .yo .bb{background:var(--bg2);border-bottom-left-radius:4px}$ .me .bb{background:var(--b);color:#fff;border-bottom-right-radius:4px}$ .tm2{font-size:8.5px;color:var(--mut);text-align:right}$ .tm2 b{color:#f5a623;display:block}' +
+        '$ .bb.ty{display:flex;gap:4px;padding:10px 12px}$ .ty i{width:6px;height:6px;border-radius:50%;background:#8b95a1;animation:dt2 1.1s infinite}$ .ty i:nth-child(2){animation-delay:.15s}$ .ty i:nth-child(3){animation-delay:.3s}@keyframes dt2{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-4px);opacity:1}}' +
         '@keyframes cbIn{from{opacity:0;transform:translateY(8px) scale(.95)}}',
       play: async S => {
         const box = S.q('.scr');
@@ -315,7 +351,12 @@
         add('yo', '안녕하세요! 무엇을 도와드릴까요?'); await S.w(900);
         const m = add('me', '배송지를 바꾸고 싶어요', true); await S.w(900);
         m.querySelector('.tm2 b').remove(); await S.w(300);
-        add('yo', '네, 주문 번호를 알려 주세요 😊'); await S.w(1300);
+        const ty = add('yo', '<i></i><i></i><i></i>');
+        const bb = ty.querySelector('.bb'), tm = ty.querySelector('.tm2');
+        bb.classList.add('ty'); tm.style.visibility = 'hidden';
+        await S.w(1800);
+        bb.classList.remove('ty'); bb.textContent = '네, 주문 번호를 알려 주세요 😊'; tm.style.visibility = '';
+        await S.w(1300);
       },
     },
   });

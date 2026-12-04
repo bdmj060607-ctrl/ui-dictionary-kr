@@ -370,7 +370,7 @@
     find: '여러개 체크하면 아래 위에 나타나는 바 3개 선택됨 삭제 이동 한꺼번에 처리',
     more: '목록에서 항목을 하나라도 고르면 나타나요. ‘3개 선택됨’과 삭제, 이동 같은 버튼이 있어요. 고른 것을 모두 풀면 사라져요. 메일함과 파일 목록에서 흔해요.',
     ask: '파일 목록에 bulk action bar를 넣어 줘. 항목을 하나 이상 체크하면 화면 아래에 ‘N개 선택됨’, ‘이동’, ‘삭제’ 버튼이 있는 바를 띄워 줘. 선택을 모두 풀면 숨겨 줘.',
-    rel: ['checkbox', 'table', 'snackbar', 'sticky-cta'],
+    rel: ['checkbox', 'table', 'toast', 'sticky-cta'],
     parts: [
       ['.ba', 'Action bar', '작업 바', 1, 0],
       ['.ba .cnt2', 'Selection count', '고른 개수', .5, 0],

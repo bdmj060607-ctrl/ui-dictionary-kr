@@ -24,6 +24,16 @@
     t.en.split(/\s*\/\s*/).forEach(e => { if (e && !low.includes(e.toLowerCase())) t.aka.push(e); });
     byId[t.id] = t;
   });
+  /* 다른 카드의 구성 요소로 합쳐진 용어 (merged). 옛 주소와 검색은 부모 카드로 이어진다 */
+  const subOf = {};
+  const subs = [];
+  ordered.forEach(t => (t.merged || []).forEach(m => {
+    m.t = t;
+    m.aka = m.aka || [];
+    m.pi = (t.parts || []).findIndex(p => p[1] === m.part);
+    subOf[m.id] = m;
+    subs.push(m);
+  }));
   const catOf = id => CATS.find(c => c.id === id);
 
   /* 데모 CSS 모으기 */
@@ -117,13 +127,39 @@
     t._more = norm(t.more || '');
     t._cho = cho(t._ko + '|' + t._aka);
   });
+  subs.forEach(m => {
+    m._keys = toKeys(m.ko + '|' + m.aka.filter(hasHangul).join('|')).replace(/\s+/g, '');
+    m._ko = norm(m.ko);
+    m._en = norm(m.part + '|' + (m.en || ''));
+    m._aka = norm(m.aka.join('|'));
+    m._find = norm(m.find || '');
+    m._more = '';
+    m._cho = cho(m._ko + '|' + m._aka);
+    m.no = m.t.no;
+  });
+  const entries = ordered.concat(subs);
+  /* 검색 결과 카드마다, 합쳐진 용어 이름으로 찾았으면 그 용어 */
+  let lastVia = new Map();
+  /* 합쳐진 용어는 부모 카드로 바꾸고, 같은 카드는 점수가 가장 높은 것 하나만 남긴다 */
+  function toCards(list) {
+    const seen = new Set(), out = [];
+    lastVia = new Map();
+    list.forEach(e => {
+      const t = e.t || e;
+      if (seen.has(t)) return;
+      seen.add(t);
+      out.push(t);
+      if (e.t) lastVia.set(t, e);
+    });
+    return out;
+  }
 
   function search(q) {
     const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     if (!words.length) return null;
     const isCho = /^[ㄱ-ㅎ]+$/.test(q.replace(/\s/g, ''));
     const res = [];
-    ordered.forEach(t => {
+    entries.forEach(t => {
       let score = 0, hit = 0;
       if (isCho) {
         const k = q.replace(/\s/g, '');
@@ -146,7 +182,7 @@
       if (hit >= need && score > 0) res.push({ t, score, hit });
     });
     res.sort((a, b) => b.hit - a.hit || b.score - a.score || a.t.no - b.t.no);
-    return res.map(r => r.t);
+    return toCards(res.map(r => r.t));
   }
 
   /* 결과가 없으면 한/영 전환을 잊고 친 것으로 보고 다시 찾는다 */
@@ -165,12 +201,12 @@
       /* 아직 다 치지 않은 글자(예: 'rjat' = '검ㅅ')는 키 순서로 비교 */
       if (!swapped.length) {
         const pos = t => { const i = toKeys(t.ko).replace(/\s+/g, '').indexOf(keys); return i < 0 ? 99 : i; };
-        swapped = ordered.filter(t => t._keys.includes(keys)).sort((a, b) => pos(a) - pos(b));
+        swapped = toCards(entries.filter(t => t._keys.includes(keys)).sort((a, b) => pos(a) - pos(b)));
       }
     } else if (hasHangul(raw)) {
       alt = toKeys(raw);
       swapped = search(alt) || [];
-      if (!swapped.length) swapped = ordered.filter(t => t._en.includes(keys));
+      if (!swapped.length) swapped = toCards(entries.filter(t => t._en.includes(keys)));
     }
     if (swapped.length) lastSwap = alt;
     return swapped;
@@ -340,9 +376,11 @@
     acItems = r.slice(0, AC_MAX);
     acIdx = -1;
     if (!acItems.length || document.activeElement !== $('#q')) { closeAc(); return; }
-    ac.innerHTML = acItems.map((t, i) =>
-      '<li role="option" id="ac-' + i + '" data-id="' + t.id + '"><span class="ac-ko">' + markHit(t.ko, hq) + '</span>' +
-      '<span class="ac-en">' + markHit(t.ai, hq) + '</span><span class="ac-cat">' + esc(catOf(t.cat).name) + '</span></li>').join('');
+    ac.innerHTML = acItems.map((t, i) => {
+      const m = lastVia.get(t);
+      return '<li role="option" id="ac-' + i + '" data-id="' + t.id + '"><span class="ac-ko">' + markHit(m ? m.ko : t.ko, hq) + '</span>' +
+        '<span class="ac-en">' + markHit(m ? m.part : t.ai, hq) + '</span><span class="ac-cat">' + esc(m ? t.ko + ' 구성 요소' : catOf(t.cat).name) + '</span></li>';
+    }).join('');
     ac.hidden = false;
     $('#q').setAttribute('aria-expanded', 'true');
   }
@@ -420,7 +458,10 @@
   /* ---------- 최근 본 카드 ---------- */
   const RECENT_MAX = 8;
   let recent = [];
-  try { recent = JSON.parse(localStorage.getItem('recent') || '[]').filter(id => byId[id]).slice(0, RECENT_MAX); } catch (e) { recent = []; }
+  try {
+    recent = JSON.parse(localStorage.getItem('recent') || '[]').map(id => subOf[id] ? subOf[id].t.id : id)
+      .filter((id, i, a) => byId[id] && a.indexOf(id) === i).slice(0, RECENT_MAX);
+  } catch (e) { recent = []; }
   function saveRecent() { try { localStorage.setItem('recent', JSON.stringify(recent)); } catch (e) {} }
   function renderRecent(curId) {
     const el = $('#recent');
@@ -596,7 +637,8 @@
   $('#dt').addEventListener('pointerover', e => { anatHot = hotOf(e); });
   $('#dt').addEventListener('pointerleave', () => { anatHot = -1; });
 
-  function openDetail(t) {
+  let pointTimer = 0;
+  function openDetail(t, pi) {
     const c = catOf(t.cat);
     const i = ordered.indexOf(t);
     const prev = ordered[i - 1], next = ordered[i + 1];
@@ -629,6 +671,14 @@
     $('.sheet-box').scrollTop = 0;
     document.title = t.ko + ' (' + t.ai + ') · UI 용어 사전';
     $('.x').focus({ preventScroll: true });
+    /* 합쳐진 용어의 옛 주소로 왔으면 그 구성 요소를 잠깐 가리킨다 */
+    clearTimeout(pointTimer);
+    if (pi >= 0) {
+      const li = $('#dt .parts li[data-i="' + pi + '"]');
+      if (li) li.classList.add('hot');
+      anatHot = pi;
+      pointTimer = setTimeout(() => { if (li) li.classList.remove('hot'); if (anatHot === pi) anatHot = -1; }, 2600);
+    }
   }
 
   function closeDetail() {
@@ -671,7 +721,9 @@
 
   function route() {
     const id = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
-    if (id && byId[id]) openDetail(byId[id]);
+    const m = subOf[id];
+    if (m) { history.replaceState('', document.title, '#/' + m.t.id); openDetail(m.t, m.pi); }
+    else if (id && byId[id]) openDetail(byId[id]);
     else if (!$('#detail').hidden) closeDetail();
   }
   window.addEventListener('hashchange', route);

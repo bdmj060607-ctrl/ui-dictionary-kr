@@ -134,34 +134,44 @@
     desc: '원을 부채꼴로 나눠 전체에서 각 항목이 차지하는 비율을 보여 줌',
     aka: ['원 그래프', '원형 차트', '파이 그래프', 'Pie Graph', 'Circle Chart'],
     find: '원 그래프 부채꼴 비율 나눠진 동그라미 퍼센트 점유율 원형',
-    more: '원 하나를 100%로 보고 항목마다 부채꼴로 나눠요. 항목이 5개 이하일 때 읽기 쉬워요. 비슷한 크기끼리는 비교가 어려우니 값이나 %를 함께 적어요. 가운데를 비운 형태는 donut chart라고 해요.',
+    more: '원 하나를 100%로 보고 항목마다 부채꼴로 나눠요. 항목이 5개 이하일 때 읽기 쉬워요. 비슷한 크기끼리는 비교가 어려우니 값이나 %를 함께 적어요. 가운데를 비운 형태는 donut chart라고 해요. donut chart는 빈 가운데에 합계나 핵심 숫자를 적어요. 한 가지 진행률만 보여 줄 때는 progress ring이 더 맞아요.',
     ask: '지출 비율을 pie chart로 보여 줘. 항목은 식비, 교통, 쇼핑, 기타 4개야. 조각에 마우스를 올리면 그 조각을 살짝 밖으로 빼고 금액을 보여 줘. 오른쪽에 legend를 넣어 줘.',
-    rel: ['donut-chart', 'kpi-card', 'progress-ring'],
+    rel: ['kpi-card', 'progress-ring', 'table'],
     parts: [
       ['.pc svg', 'Slice', '조각', .78, .2],
       ['.lgd', 'Legend', '범례', 1, 0],
       ['.lgd div:nth-child(1) i', 'Color key', '색 표시', 0, 0],
+      ['.pc svg text', 'Donut chart (center label)', '도넛 차트', 1, 0, S => { S._draw(34); return () => S._draw(0); }],
+    ],
+    merged: [
+      { id: 'donut-chart', ko: '도넛 차트', part: 'Donut chart (center label)', en: 'Donut chart',
+        aka: ['도넛 그래프', '링 차트', '고리형 차트', 'Ring Chart', 'Doughnut Chart'],
+        find: '가운데 구멍 뚫린 원 그래프 링 모양 비율 가운데 합계 숫자 도넛' },
     ],
     demo: {
       mouse: true,
-      html: '<div class="scr wide"><div class="t1">이번 달 지출</div><div class="pc mt8"><svg viewBox="-60 -60 120 120"></svg><div class="lgd"></div></div><div class="tip2"></div></div>',
+      html: '<div class="scr wide"><div class="between"><span class="t1">이번 달 지출</span><span class="sg"><span class="on">파이</span><span>도넛</span></span></div><div class="pc mt8"><svg viewBox="-60 -60 120 120"></svg><div class="lgd"></div></div><div class="tip2"></div></div>',
       css: '$ .pc{display:flex;align-items:center;gap:16px}$ .pc svg{width:118px;height:118px;flex:none;overflow:visible}$ .pc path{transition:transform .2s;stroke:#fff;stroke-width:1.5}$ .pc path.on{transform:var(--o)}' +
+        '$ .sg{display:inline-flex;border:1px solid var(--ln);border-radius:7px;overflow:hidden;font-size:10px;font-weight:700}$ .sg span{padding:3px 9px;color:var(--mut);transition:background .15s,color .15s}$ .sg span+span{border-left:1px solid var(--ln)}$ .sg span.on{background:var(--b2);color:var(--b)}' +
         '$ .lgd{display:flex;flex-direction:column;gap:5px;font-size:10.5px;font-weight:600}$ .lgd div{display:flex;align-items:center;gap:6px}$ .lgd i{width:9px;height:9px;border-radius:2px}$ .lgd em{font-style:normal;color:var(--mut);margin-left:auto;padding-left:8px}' +
         '$ .tip2{position:absolute;padding:4px 7px;border-radius:6px;background:var(--ink);color:#fff;font-size:10px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .15s}$ .tip2.on{opacity:1}',
       init: S => {
         const D = [['식비', 42, '#3182f6'], ['교통', 18, '#12b886'], ['쇼핑', 27, '#f5b83d'], ['기타', 13, '#c4cad1']];
-        const hole = S.def.id === 'donut-chart' ? 34 : 0;
-        let a = -Math.PI / 2, h = '';
-        D.forEach(([n, v, c], i) => {
-          const b = a + v / 100 * Math.PI * 2, m = (a + b) / 2, L = b - a > Math.PI ? 1 : 0, R = 56;
-          const p = (r, t) => (r * Math.cos(t)).toFixed(2) + ' ' + (r * Math.sin(t)).toFixed(2);
-          const d = hole ? 'M' + p(R, a) + 'A' + R + ' ' + R + ' 0 ' + L + ' 1 ' + p(R, b) + 'L' + p(hole, b) + 'A' + hole + ' ' + hole + ' 0 ' + L + ' 0 ' + p(hole, a) + 'Z'
-            : 'M0 0L' + p(R, a) + 'A' + R + ' ' + R + ' 0 ' + L + ' 1 ' + p(R, b) + 'Z';
-          h += '<path d="' + d + '" fill="' + c + '" data-i="' + i + '" style="--o:translate(' + (5 * Math.cos(m)).toFixed(1) + 'px,' + (5 * Math.sin(m)).toFixed(1) + 'px)"/>';
-          a = b;
-        });
-        if (hole) h += '<text x="0" y="-2" text-anchor="middle" font-size="9" fill="#8b95a1" font-weight="600">합계</text><text x="0" y="12" text-anchor="middle" font-size="14" font-weight="800" fill="#191f28">132만</text>';
-        S.q('.pc svg').innerHTML = h;
+        S._draw = hole => {
+          let a = -Math.PI / 2, h = '';
+          D.forEach(([n, v, c], i) => {
+            const b = a + v / 100 * Math.PI * 2, m = (a + b) / 2, L = b - a > Math.PI ? 1 : 0, R = 56;
+            const p = (r, t) => (r * Math.cos(t)).toFixed(2) + ' ' + (r * Math.sin(t)).toFixed(2);
+            const d = hole ? 'M' + p(R, a) + 'A' + R + ' ' + R + ' 0 ' + L + ' 1 ' + p(R, b) + 'L' + p(hole, b) + 'A' + hole + ' ' + hole + ' 0 ' + L + ' 0 ' + p(hole, a) + 'Z'
+              : 'M0 0L' + p(R, a) + 'A' + R + ' ' + R + ' 0 ' + L + ' 1 ' + p(R, b) + 'Z';
+            h += '<path d="' + d + '" fill="' + c + '" data-i="' + i + '" style="--o:translate(' + (5 * Math.cos(m)).toFixed(1) + 'px,' + (5 * Math.sin(m)).toFixed(1) + 'px)"/>';
+            a = b;
+          });
+          if (hole) h += '<text x="0" y="-2" text-anchor="middle" font-size="9" fill="#8b95a1" font-weight="600">합계</text><text x="0" y="12" text-anchor="middle" font-size="14" font-weight="800" fill="#191f28">132만</text>';
+          S.q('.pc svg').innerHTML = h;
+          S.qa('.sg span').forEach((e, i) => e.classList.toggle('on', i === (hole ? 1 : 0)));
+        };
+        S._draw(0);
         S.q('.lgd').innerHTML = D.map(([n, v, c]) => '<div><i style="background:' + c + '"></i>' + n + '<em>' + v + '%</em></div>').join('');
         S._pie = i => {
           S.qa('.pc path').forEach(p => p.classList.toggle('on', +p.dataset.i === i));
@@ -175,32 +185,20 @@
         };
       },
       play: async S => {
-        for (const i of [0, 2, 1]) { await S.to('.pc path[data-i="' + i + '"]'); S._pie(i); await S.w(900); }
+        for (const i of [0, 2]) { await S.to('.pc path[data-i="' + i + '"]'); S._pie(i); await S.w(900); }
+        S._pie(-1);
+        await S.tap('.sg span:nth-child(2)'); S._draw(34); await S.w(500);
+        for (const i of [1, 0]) { await S.to('.pc path[data-i="' + i + '"]'); S._pie(i); await S.w(900); }
         S._pie(-1); await S.toXY(300, 40, 500); S.hide();
       },
       live: S => {
-        S.qa('.pc path').forEach(p => { p.addEventListener('pointerenter', () => S._pie(+p.dataset.i)); p.addEventListener('pointerleave', () => S._pie(-1)); });
+        const svg = S.q('.pc svg');
+        svg.addEventListener('pointerover', e => { const p = e.target.closest('path'); S._pie(p ? +p.dataset.i : -1); });
+        svg.addEventListener('pointerleave', () => S._pie(-1));
+        S.onTap('.sg span', (e, i) => { S._pie(-1); S._draw(i ? 34 : 0); });
       },
     },
   });
 
-  T(N, {
-    id: 'donut-chart', ko: '도넛 차트', en: 'Donut Chart',
-    ai: 'Donut chart',
-    desc: '가운데가 빈 원형 차트로, 빈 자리에 합계를 적음',
-    aka: ['도넛 그래프', '링 차트', '고리형 차트', 'Ring Chart', 'Doughnut Chart'],
-    find: '가운데 구멍 뚫린 원 그래프 링 모양 비율 가운데 합계 숫자 도넛',
-    more: 'pie chart의 가운데를 비운 형태예요. 빈 가운데에 합계나 핵심 숫자를 적어요. 조각을 길이로 비교하게 돼서 pie chart보다 조금 읽기 쉬워요. 한 가지 진행률만 보여 줄 때는 progress ring이 더 맞아요.',
-    ask: '지출 비율을 donut chart로 보여 줘. 가운데에 ‘합계 132만’을 적어 줘. 조각에 마우스를 올리면 그 조각을 살짝 밖으로 빼고 금액을 보여 줘.',
-    rel: ['pie-chart', 'progress-ring', 'kpi-card'],
-    parts: [
-      ['.pc svg', 'Ring segment', '고리 조각', .85, .25],
-      ['.pc svg text', 'Center label', '가운데 숫자', 1, 0],
-      ['.lgd', 'Legend', '범례', 1, 0],
-    ],
-    demo: null,
-  });
-
   /* 도넛 차트는 파이 차트와 같은 예시를 쓰고, 가운데만 비운다 */
-  window.TERMS.find(t => t.id === 'donut-chart').demo = window.TERMS.find(t => t.id === 'pie-chart').demo;
 })();

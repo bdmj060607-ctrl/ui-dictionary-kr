@@ -383,7 +383,7 @@
     find: '뿌옇게 흐림 반투명 유리 뒤가 비치는 배경 흐리게 블러',
     more: '뒤 배경을 흐리게 비춰 보여 주는 반투명 면이에요. iOS 상단 바가 대표적이에요. 이런 스타일을 glassmorphism이라고 해요. CSS의 backdrop-filter로 만들어요.',
     ask: '상단 바에 background blur를 넣어 줘. 흰색 70% 반투명 배경에 backdrop-filter blur를 줘서 뒤 내용이 흐리게 비치게 해 줘.',
-    rel: ['dim', 'sticky-header'],
+    rel: ['modal', 'sticky-header'],
     demo: {
       html: '<div class="phone"><div class="ct"><div class="th c1" style="width:100%;height:50px"></div><div class="th c3" style="width:100%;height:50px;margin-top:6px"></div><div class="th c2" style="width:100%;height:50px;margin-top:6px"></div><div class="th c5" style="width:100%;height:50px;margin-top:6px"></div></div><div class="gl"><b>둘러보기</b></div><div class="gl2"><span>' + I.home + '</span><span>' + I.search + '</span><span>' + I.user + '</span></div></div>',
       css: '$ .ct{padding:40px 8px}$ .gl{position:absolute;left:0;right:0;top:0;height:36px;padding:14px 10px 0;background:rgba(255,255,255,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:11px;z-index:2}' +
@@ -600,7 +600,7 @@
     find: '글자 위로 빛 지나감 반짝이는 글자 생각 중 AI 답변 기다리는 중 회색 글자 빛',
     more: '회색 글자 위로 밝은 띠가 왼쪽에서 오른쪽으로 계속 지나가요. ‘생각하는 중…’처럼 처리 중인 상태를 글자로 알려요. AI 채팅 화면에서 흔해요. 회색 상자가 반짝이는 skeleton loader와 원리가 같아요.',
     ask: 'AI 답변을 기다리는 동안 ‘생각하는 중…’ 문구에 shimmering text를 넣어 줘. 회색 글자 위로 밝은 띠가 1.5초마다 지나가게 해 줘.',
-    rel: ['skeleton', 'typing-indicator', 'spinner'],
+    rel: ['skeleton', 'chat-bubble', 'spinner'],
     demo: {
       html: '<div class="scr"><div class="bq">이번 달 매출을 요약해 줘</div><div class="sh2 mt12">생각하는 중…</div><div class="sh2 s2 mt4">자료 3개를 읽고 있어요</div></div>',
       css: '$ .bq{margin-left:auto;width:max-content;max-width:80%;padding:7px 10px;border-radius:12px 12px 3px 12px;background:var(--b);color:#fff;font-size:11px;font-weight:600}' +

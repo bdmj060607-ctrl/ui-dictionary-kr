@@ -3,109 +3,62 @@
   const N = 'menus';
 
   T(N, {
-    id: 'hamburger', ko: '햄버거 메뉴', en: 'Hamburger Menu',
-    ai: 'Hamburger menu',
-    desc: '가로줄 세 개 아이콘, 누르면 숨은 메뉴가 열림',
-    aka: ['햄버거 버튼', '삼선 메뉴', '≡ 아이콘', '메뉴 버튼'],
-    find: '줄 세 개 가로줄 3개 버튼 삼선 메뉴 아이콘',
-    more: '가로줄 세 개 아이콘이에요. 누르면 숨은 메뉴가 열려요. 열리면 아이콘이 X로 바뀌기도 해요.',
-    ask: '모바일 화면에서는 상단 메뉴를 hamburger menu로 접어 줘. 누르면 아이콘을 X로 바꾸고 메뉴를 펼쳐 줘.',
-    rel: ['drawer', 'kebab', 'gnb'],
-    parts: [
-      ['.hb', 'Hamburger button', '세 줄 버튼', 0, 0],
-      ['.mnu', 'Menu panel', '펼쳐진 메뉴', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr" style="padding:0;height:168px"><div class="hd"><b class="hb"><i></i><i></i><i></i></b><span class="t3">마켓</span>' + I.cart + '</div><div class="mnu"><span>신상품</span><span>베스트</span><span>할인</span><span>브랜드</span></div><div class="bd">' + H.lines([90, 70, 80, 60]) + '</div></div>',
-      css: '$ .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#4e5968;position:relative;z-index:2;background:#fff}' +
-        '$ .hd .t3{flex:1;color:var(--ink)}' +
-        '$ .hb{width:30px;height:30px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 6px;border-radius:8px;transition:transform .12s,background .2s}' +
-        '$ .hb i{display:block;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s,opacity .2s}' +
-        '$ .hb.on i:nth-child(1){transform:translateY(6px) rotate(45deg)}$ .hb.on i:nth-child(2){opacity:0}$ .hb.on i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}' +
-        '$ .mnu{position:absolute;left:0;right:0;top:54px;z-index:3;max-height:0;transition:max-height .35s;padding:0 14px;overflow:hidden;background:#fff;box-shadow:0 10px 16px rgba(0,0,0,.08)}$ .mnu.on{max-height:130px}' +
-        '$ .mnu span{display:block;padding:6px 0;font-weight:700;font-size:12px}' +
-        '$ .bd{padding:4px 14px 14px}',
-      play: async S => {
-        await S.tap('.hb');
-        S.on('.hb'); S.on('.mnu');
-        await S.w(1400);
-        await S.tap('.hb');
-        S.off('.hb'); S.off('.mnu');
-        await S.w(500);
-        S.hide();
-      },
-      live: S => {
-        S.onTap('.hb', () => { S.tg('.hb'); S.tg('.mnu'); });
-        S.onTap('.mnu span', () => { S.off('.hb'); S.off('.mnu'); });
-      },
-    },
-  });
-
-  T(N, {
     id: 'kebab', ko: '케밥 메뉴', en: 'Kebab Menu (⋮)',
     ai: 'Kebab menu',
-    desc: '세로 점 세 개 아이콘, 누르면 추가 옵션이 나옴',
+    desc: '점 세 개 아이콘(⋮ ⋯), 누르면 추가 옵션이 나옴',
     aka: ['더보기 버튼', '세로 점 세 개', '오버플로 메뉴', '⋮ 버튼', '옵션 메뉴'],
     find: '점 세 개 세로 점3개 더보기 아이콘 ⋮ 옵션 버튼',
-    more: '세로 점 세 개(⋮) 버튼이에요. 누르면 수정, 삭제 같은 추가 옵션이 나와요. 점이 가로로 있으면 meatball menu라고 해요.',
+    more: '세로 점 세 개(⋮) 버튼이에요. 누르면 수정, 삭제 같은 추가 옵션이 나와요. 점이 가로로 있으면(⋯) meatball menu라고 해요. 역할은 같아요. meatball menu는 카드 오른쪽 위와 iOS 앱에서 자주 보여요. 두 버튼이 여는 메뉴를 overflow menu라고 해요.',
     ask: '댓글마다 오른쪽 끝에 kebab menu(⋮)를 넣어 줘. 누르면 수정과 삭제가 있는 작은 메뉴를 열어 줘.',
-    rel: ['meatball', 'dropdown-menu', 'hamburger', 'action-sheet'],
+    rel: ['dropdown-menu', 'drawer', 'action-sheet', 'popover'],
     parts: [
-      ['.kb', 'Kebab button (⋮)', '세로 점 세 개 버튼', 1, 0],
-      ['.pm', 'Overflow menu', '숨은 메뉴', 1, 0],
+      ['.kb', 'Kebab button (⋮)', '케밥 버튼', 1, 0],
+      ['.mb', 'Meatball button (⋯)', '미트볼 버튼', 1, .5],
+      ['.p1', 'Overflow menu', '숨은 메뉴', 1, 0],
+    ],
+    merged: [
+      { id: 'meatball', ko: '미트볼 메뉴', part: 'Meatball button (⋯)', en: 'Meatball menu',
+        aka: ['가로 점 세 개', '더보기', '⋯ 버튼', '오버플로 메뉴'],
+        find: '점 세 개 가로 점3개 ... 더보기 아이콘 게시물 옵션' },
     ],
     demo: {
-      html: '<div class="scr" style="height:170px"><div class="cm"><div class="av a3">민</div><div class="grow"><div class="t3">민지</div><div class="sm mut">사진 너무 예뻐요!</div></div><span class="kb">' + I.moreV + '</span></div><div class="cm mt8"><div class="av a2">준</div><div class="grow"><div class="t3">준호</div><div class="sm mut">저도 가 보고 싶네요</div></div><span class="kb">' + I.moreV + '</span></div><div class="pm"><span>' + I.edit + '수정</span><span class="rd">' + I.trash + '삭제</span></div></div>',
-      css: '$ .cm{display:flex;gap:8px;align-items:center}$ .kb{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;color:#4e5968;transition:background .2s,transform .12s}$ .kb.on{background:var(--bg2)}' +
-        '$ .pm{position:absolute;right:16px;top:44px;width:104px;background:#fff;border-radius:11px;padding:4px;box-shadow:0 8px 22px rgba(0,0,0,.15),0 0 0 1px rgba(0,0,0,.04);transform-origin:top right;transform:scale(.85);opacity:0;transition:all .18s}' +
-        '$ .pm.on{opacity:1;transform:none}$ .pm span{display:flex;gap:7px;align-items:center;padding:7px;font-weight:600;border-radius:7px}$ .pm .ic{width:13px;height:13px}$ .rd{color:var(--red)}',
+      html: '<div class="scr" style="height:170px"><div class="cm"><div class="av a5">하</div><div class="grow"><div class="t3">하늘사진관</div><div class="sm mut">2시간 전</div></div><span class="mb">' + I.moreH + '</span></div>' +
+        '<div class="hr"></div>' +
+        '<div class="cm"><div class="av a3">민</div><div class="grow"><div class="t3">민지</div><div class="sm mut">사진 너무 예뻐요!</div></div><span class="kb">' + I.moreV + '</span></div>' +
+        '<div class="cm mt8"><div class="av a2">준</div><div class="grow"><div class="t3">준호</div><div class="sm mut">저도 가 보고 싶네요</div></div><span class="kb">' + I.moreV + '</span></div>' +
+        '<div class="pm p1"><span>' + I.edit + '수정</span><span class="rd">' + I.trash + '삭제</span></div>' +
+        '<div class="pm p2"><span>' + I.share + '공유</span><span>' + I.bookmark + '저장</span><span class="rd">' + I.alert + '신고</span></div></div>',
+      css: '$ .cm{display:flex;gap:8px;align-items:center}$ .hr{height:1px;background:var(--ln);margin:9px 0}' +
+        '$ .kb,$ .mb{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;color:#4e5968;transition:background .2s,transform .12s}$ .kb.on,$ .mb.on{background:var(--bg2)}' +
+        '$ .pm{position:absolute;right:16px;width:104px;background:#fff;border-radius:11px;padding:4px;box-shadow:0 8px 22px rgba(0,0,0,.15),0 0 0 1px rgba(0,0,0,.04);transform-origin:top right;transform:scale(.85);opacity:0;transition:all .18s;z-index:2;pointer-events:none}' +
+        '$ .p1{top:96px}$ .p2{top:44px}' +
+        '$ .pm.on{opacity:1;transform:none;pointer-events:auto}$ .pm span{display:flex;gap:7px;align-items:center;padding:6px 7px;font-weight:600;border-radius:7px}$ .pm .ic{width:13px;height:13px}$ .rd{color:var(--red)}',
       play: async S => {
         await S.tap('.kb');
-        S.on('.kb'); S.on('.pm');
+        S.on('.kb'); S.on('.p1');
         await S.w(1300);
-        await S.tap('.pm span:nth-child(1)');
-        S.off('.pm'); S.off('.kb');
-        await S.w(400); S.hide();
-      },
-      live: S => {
-        S.onTap('.kb', k => { const on = !S.q('.pm').classList.contains('on'); S.off('.kb'); S.q('.pm').classList.toggle('on', on); k.classList.toggle('on', on); });
-        S.onTap('.pm span', () => { S.off('.pm'); S.off('.kb'); });
-        S.root.addEventListener('click', () => { S.off('.pm'); S.off('.kb'); });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'meatball', ko: '미트볼 메뉴', en: 'Meatball Menu (⋯)',
-    ai: 'Meatball menu',
-    desc: '가로 점 세 개 아이콘, 누르면 추가 옵션이 나옴',
-    aka: ['가로 점 세 개', '더보기', '⋯ 버튼', '오버플로 메뉴'],
-    find: '점 세 개 가로 점3개 ... 더보기 아이콘 게시물 옵션',
-    more: '가로 점 세 개(⋯) 버튼이에요. 역할은 kebab menu와 같아요. 카드 오른쪽 위와 iOS 앱에서 자주 보여요.',
-    ask: '게시물 카드 오른쪽 위에 meatball menu(⋯)를 넣어 줘. 누르면 공유, 저장, 신고 옵션을 보여 줘.',
-    rel: ['kebab', 'action-sheet', 'popover'],
-    parts: [
-      ['.mb', 'Meatball button (⋯)', '가로 점 세 개 버튼', 1, 0],
-      ['.pm', 'Overflow menu', '숨은 메뉴', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr" style="height:174px"><div class="hstack"><div class="av a5">하</div><div class="grow"><div class="t3">하늘사진관</div><div class="sm mut">2시간 전</div></div><span class="mb">' + I.moreH + '</span></div><div class="im c3"></div><div class="pm"><span>' + I.share + '공유</span><span>' + I.bookmark + '저장</span><span class="rd">' + I.alert + '신고</span></div></div>',
-      css: '$ .mb{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;color:#4e5968;transition:background .2s,transform .12s}$ .mb.on{background:var(--bg2)}' +
-        '$ .im{height:90px;border-radius:12px;margin-top:10px}' +
-        '$ .pm{position:absolute;right:14px;top:46px;width:100px;background:#fff;border-radius:11px;padding:4px;box-shadow:0 8px 22px rgba(0,0,0,.15),0 0 0 1px rgba(0,0,0,.04);transform-origin:top right;transform:scale(.85);opacity:0;transition:all .18s}' +
-        '$ .pm.on{opacity:1;transform:none}$ .pm span{display:flex;gap:7px;align-items:center;padding:6px 7px;font-weight:600;border-radius:7px}$ .pm .ic{width:13px;height:13px}$ .rd{color:var(--red)}',
-      play: async S => {
+        await S.tap('.p1 span:nth-child(1)');
+        S.off('.p1'); S.off('.kb');
+        await S.w(500);
         await S.tap('.mb');
-        S.on('.mb'); S.on('.pm');
+        S.on('.mb'); S.on('.p2');
         await S.w(1300);
-        await S.tap('.pm span:nth-child(2)');
-        S.off('.pm'); S.off('.mb');
+        await S.tap('.p2 span:nth-child(2)');
+        S.off('.p2'); S.off('.mb');
         await S.w(400); S.hide();
       },
       live: S => {
-        S.onTap('.mb', () => { S.tg('.mb'); S.tg('.pm'); });
-        S.onTap('.pm span', () => { S.off('.pm'); S.off('.mb'); });
-        S.root.addEventListener('click', () => { S.off('.pm'); S.off('.mb'); });
+        const close = () => { S.off('.pm'); S.off('.kb'); S.off('.mb'); };
+        const open = (btn, pm, top) => { const on = !pm.classList.contains('on'); close(); if (top != null) pm.style.top = top + 'px'; pm.classList.toggle('on', on); btn.classList.toggle('on', on); };
+        S.onTap('.kb', k => {
+          const pm = S.q('.p1'), h = pm.offsetHeight;
+          let top = k.offsetTop + 30;
+          if (top + h > k.offsetParent.clientHeight - 4) top = k.offsetTop - h - 4;
+          open(k, pm, top);
+        });
+        S.onTap('.mb', m => open(m, S.q('.p2')));
+        S.onTap('.pm span', close);
+        S.root.addEventListener('click', close);
       },
     },
   });
@@ -118,7 +71,7 @@
     find: '점 아홉개 네모 격자 아이콘 다른 서비스로 이동 구글 앱 목록',
     more: '점 9개가 3×3으로 놓인 아이콘이에요. 누르면 같은 회사의 다른 서비스가 격자로 열려요. Google과 Microsoft 365가 대표적이에요. 메뉴를 여는 hamburger menu와 모양과 쓰임이 달라요.',
     ask: '헤더 오른쪽에 waffle menu를 넣어 줘. 누르면 메일, 캘린더, 드라이브 등 6개 서비스를 3열 격자로 보여 줘.',
-    rel: ['hamburger', 'kebab', 'account-menu'],
+    rel: ['drawer', 'kebab', 'account-menu'],
     parts: [
       ['.wf', 'Waffle icon', '점 9개 아이콘', 0, 0],
       ['.lp3', 'Launcher panel', '앱 목록 창', 1, 0],
