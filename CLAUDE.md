@@ -35,7 +35,7 @@ console.log(TERMS.length,"terms; dup:",dup,"; broken rel:",bad,"; no pose:",noPo
 
 모든 파일은 `index.html`의 `<script>` 순서대로 전역 변수를 공유한다. 모듈 시스템이 없으므로 순서가 중요하다.
 
-1. `assets/engine.js` → `window.Scene`: 예시 한 개의 재생기. `demo.play(S)`를 무한 반복한다. `S.live()`는 반복을 멈추고 같은 화면에 `demo.live(S)`로 직접 조작 이벤트를 단다(끌기는 `S.grab(el, fn)`). `S.tap/to/drag/type`(손가락·마우스 포인터), `S.on/off/tg`(클래스 토글, 기본 `on`), `S.w(ms)`, `S.anim`, `S.place`(밑줄·하이라이트 이동). 멈추면 `tok`가 바뀌어 진행 중인 `await`가 `STOP`으로 끊긴다. `S.pose(at, focus)`는 `play`를 시간 없이 빨리 돌려(`S.w`/`S.anim`이 시간만 더함) at ms 순간의 화면에서 멈추고, focus 바깥 요소를 흐리게(opacity × .3) 한다.
+1. `assets/engine.js` → `window.Scene`: 예시 한 개의 재생기. `demo.play(S)`를 무한 반복한다. `S.live()`는 반복을 멈추고 같은 화면에 `demo.live(S)`로 직접 조작 이벤트를 단다(끌기는 `S.grab(el, fn)`). `S.tap/to/drag/type`(손가락·마우스 포인터), `S.on/off/tg`(클래스 토글, 기본 `on`), `S.w(ms)`, `S.anim`, `S.place`(밑줄·하이라이트 이동). 멈추면 `tok`가 바뀌어 진행 중인 `await`가 `STOP`으로 끊긴다. `S.pose(at, focus)`는 `play`를 시간 없이 빨리 돌려(`S.w`/`S.anim`이 시간만 더함) at ms 순간의 화면에서 멈추고, focus 바깥 요소를 거의 지운다(opacity × .05).
 2. `assets/icons.js` → `window.I`: 예시 HTML에 넣는 선 아이콘 문자열 (`I.search` 등).
 3. `assets/terms/_base.js` → `window.CATS`(범주 목록·순서), `window.TERMS`, 등록 함수 `T(범주, {...})`, HTML 도우미 `H.rows/H.lines`.
 4. `assets/terms/<범주>.js`: 범주별 용어 정의. 필드 설명은 README의 '용어 추가하기'를 따른다.
@@ -75,4 +75,5 @@ console.log(TERMS.length,"terms; dup:",dup,"; broken rel:",bad,"; no pose:",noPo
 - 영어 이름은 고정폭 글꼴로 쓴다.
 - 기능을 자랑하는 안내 문구(예: "생김새로도 찾아져요")를 넣지 않는다.
 - 사이트 안 UI(복사 버튼, 맨 위로 버튼 등)는 사전 속 해당 컴포넌트 예시와 같은 모양으로 만든다.
-- 목록 예시는 대표 장면으로 멈춰 두고 용어에 해당하는 부분만 진하게 둔다. 재생은 마우스를 올린 카드 하나만 한다(터치 화면은 화면 가운데 카드). 기기의 '동작 줄이기' 설정과 상관없다.
+- 목록은 한 줄 3개(넓은 화면), 카드는 1px 테두리만 두고 그림 영역은 페이지 바탕색, 이름 영역만 옅은 `#f8f9fb`. 넓은 흰 면을 두지 않는다(시선이 끌림).
+- 목록 예시는 대표 장면으로 멈춰 두고 용어에 해당하는 부분만 남긴다. 대표 장면은 채도 20%·진하기 72%로 옅게 둔다(`.card .dm.posed`). 재생은 마우스를 올린 카드 하나만 한다(터치 화면은 화면 가운데 카드). 기기의 '동작 줄이기' 설정과 상관없다.
