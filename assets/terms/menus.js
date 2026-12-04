@@ -10,7 +10,7 @@
     find: '점 세 개 세로 점3개 더보기 아이콘 ⋮ 옵션 버튼',
     more: '세로 점 세 개(⋮) 버튼이에요. 누르면 수정, 삭제 같은 추가 옵션이 나와요. 점이 가로로 있으면(⋯) meatball menu라고 해요. 역할은 같아요. meatball menu는 카드 오른쪽 위와 iOS 앱에서 자주 보여요. 두 버튼이 여는 메뉴를 overflow menu라고 해요.',
     ask: '댓글마다 오른쪽 끝에 kebab menu(⋮)를 넣어 줘. 누르면 수정과 삭제가 있는 작은 메뉴를 열어 줘.',
-    rel: ['dropdown-menu', 'drawer', 'action-sheet', 'popover'],
+    rel: ['dropdown-menu', 'drawer', 'bottom-sheet', 'popover'],
     parts: [
       ['.kb', 'Kebab button (⋮)', '케밥 버튼', 1, 0],
       ['.mb', 'Meatball button (⋯)', '미트볼 버튼', 1, .5],
@@ -153,22 +153,31 @@
     desc: '버튼을 누르면 아래로 펼쳐지는 명령 목록',
     aka: ['드롭다운', '풀다운 메뉴', '메뉴 버튼'],
     find: '누르면 아래로 펼쳐지는 메뉴 화살표 버튼 목록 펼침',
-    more: '버튼을 누르면 아래로 명령 목록이 펼쳐져요. 값을 고르는 select와 모양이 비슷해요. 그러나 dropdown menu는 할 일을 고르는 데 써요.',
-    ask: '‘새로 만들기’ 버튼 바로 아래에 dropdown menu를 열어 줘. 항목은 문서, 폴더, 파일 업로드야.',
-    rel: ['select', 'kebab', 'context-menu', 'split-button'],
+    more: '버튼을 누르면 아래로 명령 목록이 펼쳐져요. 값을 고르는 select와 모양이 비슷해요. 그러나 dropdown menu는 할 일을 고르는 데 써요. 항목 오른쪽에 ›가 있으면 하위 메뉴가 있다는 뜻이에요. 마우스를 올리면 옆으로 다음 단계 메뉴(nested submenu)가 열려요.',
+    ask: '‘새로 만들기’ 버튼 바로 아래에 dropdown menu를 열어 줘. 항목은 문서, 폴더, 공유야. ‘공유’에 마우스를 올리면 오른쪽에 nested submenu로 ‘링크 복사’, ‘이메일’을 열어 줘.',
+    rel: ['select', 'kebab', 'context-menu', 'split-button', 'cascader'],
     parts: [
       ['.bt', 'Trigger button', '여는 버튼', 1, 0],
-      ['.dd', 'Menu', '메뉴', 1, 0],
+      ['.dd', 'Menu', '메뉴', 0, .5],
       ['.dd span:nth-child(2)', 'Menu item', '메뉴 항목', 1, .5],
       ['.dd span:nth-child(1) .ic', 'Item icon', '항목 아이콘', 0, 0],
+      ['.dd .par', 'Submenu trigger', '하위 메뉴가 있는 항목', 1, .5, S => { S.on('.bt'); S.on('.dd'); S.on('.par', 'hv'); }],
+      ['.sbm', 'Nested submenu', '하위 메뉴', 1, .5, S => { S.on('.bt'); S.on('.dd'); S.on('.par', 'hv'); S.on('.sbm'); }],
+    ],
+    merged: [
+      { id: 'submenu', ko: '하위 메뉴', part: 'Nested submenu', en: 'Submenu',
+        aka: ['서브메뉴', '중첩 메뉴', '플라이아웃 메뉴', 'Flyout Menu', 'Cascading Menu'],
+        find: '메뉴에서 옆으로 또 메뉴 펼쳐짐 화살표 있는 메뉴 항목 마우스 올리면 옆에 열림' },
     ],
     demo: {
       mouse: true,
-      html: '<div class="scr" style="height:170px"><button class="btn bt">' + I.plus + '새로 만들기' + I.chevD + '</button><div class="dd"><span>' + I.file + '문서</span><span>' + I.folder + '폴더</span><span>' + I.upload + '파일 업로드</span></div></div>',
+      html: '<div class="scr wide" style="height:170px"><button class="btn bt">' + I.plus + '새로 만들기' + I.chevD + '</button><div class="dd"><span>' + I.file + '문서</span><span>' + I.folder + '폴더</span><span class="par">' + I.upload + '공유<em>›</em></span></div>' +
+        '<div class="sbm"><span>링크 복사</span><span>이메일</span><span>메시지</span></div></div>',
       css: '$ .bt .ic{width:14px;height:14px}$ .bt .ic:last-child{transition:transform .25s}$ .bt.on .ic:last-child{transform:rotate(180deg)}' +
-        '$ .dd{position:absolute;left:14px;top:52px;width:150px;background:#fff;border-radius:12px;padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.04);transform-origin:top left;transform:scale(.92) translateY(-6px);opacity:0;transition:all .2s}' +
-        '$ .dd.on{opacity:1;transform:none}' +
-        '$ .dd span{display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:8px;font-weight:600;transition:background .15s}$ .dd span .ic{width:14px;height:14px;color:var(--mut)}$ .dd span.hv{background:var(--bg2)}',
+        '$ .dd,$ .sbm{position:absolute;background:#fff;border-radius:12px;padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.04);opacity:0;transition:all .2s;pointer-events:none}' +
+        '$ .dd{left:14px;top:52px;width:140px;transform-origin:top left;transform:scale(.92) translateY(-6px)}$ .sbm{left:150px;top:118px;width:104px;transform:translateX(-4px)}' +
+        '$ .dd.on,$ .sbm.on{opacity:1;transform:none;pointer-events:auto}' +
+        '$ .dd span,$ .sbm span{display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:8px;font-weight:600;transition:background .15s}$ .dd span .ic{width:14px;height:14px;color:var(--mut)}$ .dd em{margin-left:auto;font-style:normal;color:var(--mut)}$ .dd span.hv,$ .sbm span.hv{background:var(--bg2)}',
       play: async S => {
         await S.tap('.bt');
         S.on('.bt'); S.on('.dd');
@@ -177,15 +186,25 @@
           S.off('.dd span', 'hv'); S.on('.dd span:nth-child(' + n + ')', 'hv');
           await S.w(350);
         }
-        await S.tap('.dd span:nth-child(2)');
-        S.off('.dd'); S.off('.bt');
+        await S.to('.par', { x: .5 }); S.off('.dd span', 'hv'); S.on('.par', 'hv'); await S.w(250); S.on('.sbm');
+        await S.w(400);
+        await S.to('.sbm span:nth-child(1)', { x: .4 }); S.on('.sbm span:nth-child(1)', 'hv'); await S.w(400);
+        await S.tap('.sbm span:nth-child(1)');
+        S.off('.sbm'); S.off('.dd'); S.off('.bt'); S.off('span', 'hv');
         await S.w(500); S.hide();
       },
       live: S => {
-        S.onTap('.bt', () => { S.tg('.bt'); S.tg('.dd'); });
-        S.hoverable('.dd span', 'hv');
-        S.onTap('.dd span', () => { S.off('.dd'); S.off('.bt'); });
-        S.root.addEventListener('click', () => { S.off('.dd'); S.off('.bt'); });
+        const close = () => { S.off('.dd'); S.off('.bt'); S.off('.sbm'); S.off('span', 'hv'); };
+        S.onTap('.bt', () => { const on = !S.q('.dd').classList.contains('on'); close(); if (on) { S.on('.bt'); S.on('.dd'); } });
+        let t;
+        const par = S.q('.par'), sbm = S.q('.sbm');
+        const open = () => { clearTimeout(t); par.classList.add('hv'); sbm.classList.add('on'); };
+        const shut = () => { t = setTimeout(() => { par.classList.remove('hv'); sbm.classList.remove('on'); }, 250); };
+        par.addEventListener('pointerenter', open); par.addEventListener('pointerleave', shut);
+        sbm.addEventListener('pointerenter', open); sbm.addEventListener('pointerleave', shut);
+        S.hoverable('.dd span:not(.par), .sbm span', 'hv');
+        S.onTap('.dd span:not(.par), .sbm span', close);
+        S.root.addEventListener('click', close);
       },
     },
   });
@@ -196,14 +215,20 @@
     desc: '오른쪽 클릭이나 길게 누른 자리에 뜨는 메뉴',
     aka: ['우클릭 메뉴', '오른쪽 클릭 메뉴', '바로가기 메뉴', '팝업 메뉴'],
     find: '오른쪽 클릭 우클릭 마우스 오른쪽 버튼 메뉴 길게 누르면 나오는 메뉴',
-    more: '누른 대상에 맞는 명령만 보여 주는 메뉴예요. 데스크톱에서는 오른쪽 클릭으로, 모바일에서는 길게 눌러서 열어요.',
+    more: '누른 대상에 맞는 명령만 보여 주는 메뉴예요. 데스크톱에서는 오른쪽 클릭으로, 모바일에서는 길게 눌러서 열어요. 손가락을 떼지 않고 0.5초쯤 누르고 있는 동작을 long press라고 해요. 모바일에서 오른쪽 클릭 대신 써요. 누르는 동안 대상을 살짝 키워 곧 열린다는 것을 보여 줘요.',
     ask: '파일 아이콘을 오른쪽 클릭하면 마우스 위치에 context menu를 열어 줘. 항목은 열기, 이름 바꾸기, 삭제야.',
-    rel: ['long-press', 'dropdown-menu', 'kebab'],
+    rel: ['dropdown-menu', 'kebab', 'swipe-action'],
     parts: [
       ['.f:nth-child(2)', 'Target item', '우클릭한 항목', 0, 0],
       ['.cx', 'Context menu', '우클릭 메뉴', 1, 0, S => { const f = S.qa('.f')[1], p = S.pt(f, .5, .4), o = S.pt('.scr', 0, 0); f.classList.add('on'); S.css('.cx', { left: p.x - o.x + 2 + 'px', top: p.y - o.y + 4 + 'px' }); S.on('.cx'); }],
       ['.cx i', 'Separator', '구분선', 1, .5, S => { const f = S.qa('.f')[1], p = S.pt(f, .5, .4), o = S.pt('.scr', 0, 0); f.classList.add('on'); S.css('.cx', { left: p.x - o.x + 2 + 'px', top: p.y - o.y + 4 + 'px' }); S.on('.cx'); }],
+      ['.rc', 'Long press', '길게 누르기', 1, .5],
       ['.cx .rd', 'Destructive action', '위험한 동작', 1, .5, S => { const f = S.qa('.f')[1], p = S.pt(f, .5, .4), o = S.pt('.scr', 0, 0); f.classList.add('on'); S.css('.cx', { left: p.x - o.x + 2 + 'px', top: p.y - o.y + 4 + 'px' }); S.on('.cx'); }],
+    ],
+    merged: [
+      { id: 'long-press', ko: '길게 누르기', part: 'Long press',
+        aka: ['롱프레스', '꾹 누르기', '롱 탭', '터치 앤 홀드', 'Press and Hold'],
+        find: '꾹 누르기 오래 누르면 메뉴 나옴 길게 터치 반응 확대 미리보기' },
     ],
     demo: {
       mouse: true,
@@ -234,109 +259,23 @@
       },
       live: S => {
         const cx = S.q('.cx');
-        S.qa('.f').forEach(f => f.addEventListener('contextmenu', e => {
-          e.preventDefault();
+        const openAt = (f, e) => {
           const R = S.q('.scr').getBoundingClientRect();
           S.off('.f'); f.classList.add('on');
           cx.style.left = Math.min(e.clientX - R.left, R.width - 118) + 'px'; cx.style.top = Math.min(e.clientY - R.top, R.height - 110) + 'px';
           cx.classList.add('on');
-        }));
+        };
+        S.qa('.f').forEach(f => {
+          f.addEventListener('contextmenu', e => { e.preventDefault(); openAt(f, e); });
+          let lp;
+          f.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; lp = setTimeout(() => openAt(f, e), 550); });
+          ['pointerup', 'pointerleave', 'pointercancel', 'pointermove'].forEach(ev => f.addEventListener(ev, () => clearTimeout(lp)));
+        });
         S.hoverable('.cx span', 'hv');
         const close = () => { cx.classList.remove('on'); S.off('.f'); };
         S.onTap('.cx span', close);
         S.root.addEventListener('click', close);
-        S.txt('.rc', '오른쪽 클릭'); S.on('.rc'); S.css('.rc', { left: '14px', top: 'auto', bottom: '10px' });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'submenu', ko: '하위 메뉴', en: 'Submenu / Nested Menu',
-    ai: 'Nested submenu',
-    desc: '메뉴 항목에 마우스를 올리면 옆으로 펼쳐지는 다음 단계 메뉴',
-    aka: ['서브메뉴', '중첩 메뉴', '플라이아웃 메뉴', 'Flyout Menu', 'Cascading Menu'],
-    find: '메뉴에서 옆으로 또 메뉴 펼쳐짐 화살표 있는 메뉴 항목 마우스 올리면 옆에 열림',
-    more: '메뉴 항목 오른쪽에 ›가 있으면 하위 메뉴가 있다는 뜻이에요. 마우스를 올리면 옆으로 다음 단계 메뉴가 열려요. 데스크톱 앱의 메뉴 막대와 context menu에서 흔해요.',
-    ask: '파일 메뉴의 ‘공유’ 항목에 nested submenu를 넣어 줘. 마우스를 올리면 오른쪽에 ‘링크 복사’, ‘이메일’, ‘메시지’를 열어 줘.',
-    rel: ['dropdown-menu', 'context-menu', 'cascader', 'drill-down'],
-    parts: [
-      ['.m1', 'Parent menu', '상위 메뉴', 0, 0],
-      ['.m1 .mi.par', 'Submenu trigger', '하위 메뉴가 있는 항목', 1, .5],
-      ['.m2', 'Submenu', '하위 메뉴', 1, 0],
-    ],
-    demo: {
-      mouse: true,
-      html: '<div class="scr wide" style="height:170px;padding:12px"><div class="mb"><span class="on">파일</span><span>편집</span><span>보기</span></div>' +
-        '<div class="m1"><div class="mi">새로 만들기</div><div class="mi">열기…</div><div class="mi par">공유<span>›</span></div><div class="mi">내보내기<span>›</span></div></div>' +
-        '<div class="m2"><div class="mi">링크 복사</div><div class="mi">이메일</div><div class="mi">메시지</div></div></div>',
-      css: '$ .mb{display:flex;gap:2px;font-size:10.5px;font-weight:600}$ .mb span{padding:3px 8px;border-radius:5px}$ .mb .on{background:var(--bg2)}' +
-        '$ .m1,$ .m2{position:absolute;width:118px;background:#fff;border-radius:8px;box-shadow:0 6px 20px rgba(20,30,60,.18);padding:4px}$ .m1{left:12px;top:36px}$ .m2{left:126px;top:84px;opacity:0;transform:translateX(-4px);transition:all .15s;pointer-events:none}$ .m2.on{opacity:1;transform:none;pointer-events:auto}' +
-        '$ .mi{display:flex;justify-content:space-between;padding:5px 8px;border-radius:5px;font-size:10.5px;font-weight:500}$ .mi span{color:var(--mut)}$ .mi.hov{background:var(--b);color:#fff}$ .mi.hov span{color:#fff}',
-      play: async S => {
-        await S.to('.m1 .mi:nth-child(1)'); S.on('.m1 .mi:nth-child(1)', 'hov'); await S.w(300); S.off('.mi', 'hov');
-        await S.to('.m1 .mi.par'); S.on('.m1 .mi.par', 'hov'); await S.w(250); S.on('.m2');
-        await S.w(500);
-        await S.to('.m2 .mi:nth-child(1)', { d: 500 }); S.on('.m2 .mi:nth-child(1)', 'hov'); await S.w(400); S.off('.m2 .mi', 'hov');
-        await S.to('.m2 .mi:nth-child(2)'); S.on('.m2 .mi:nth-child(2)', 'hov'); await S.w(800);
-        S.off('.mi', 'hov'); S.off('.m2'); await S.w(300); S.hide();
-      },
-      live: S => {
-        const m2 = S.q('.m2'), par = S.q('.m1 .mi.par');
-        let t;
-        const open = () => { clearTimeout(t); m2.classList.add('on'); par.classList.add('hov'); };
-        const close = () => { t = setTimeout(() => { m2.classList.remove('on'); par.classList.remove('hov'); }, 250); };
-        S.qa('.mi').forEach(m => {
-          m.style.cursor = 'default';
-          m.addEventListener('pointerenter', () => { if (m !== par) m.classList.add('hov'); if (m.parentNode.classList.contains('m1') && m !== par) { clearTimeout(t); m2.classList.remove('on'); par.classList.remove('hov'); } });
-          m.addEventListener('pointerleave', () => { if (m !== par) m.classList.remove('hov'); });
-        });
-        par.addEventListener('pointerenter', open); par.addEventListener('pointerleave', close);
-        m2.addEventListener('pointerenter', open); m2.addEventListener('pointerleave', close);
-      },
-    },
-  });
-
-  T(N, {
-    id: 'megamenu', ko: '메가 메뉴', en: 'Mega Menu',
-    ai: 'Mega menu',
-    desc: '상단 메뉴에 올리면 큰 판 전체에 하위 메뉴가 펼쳐짐',
-    aka: ['전체 메뉴', '풀다운 메가 메뉴', '카테고리 메뉴'],
-    find: '마우스 올리면 큰 메뉴판 여러 열 하위 카테고리 쇼핑몰 카테고리',
-    more: '상단 메뉴에 마우스를 올리면 넓은 패널이 내려와요. 패널 안에 하위 메뉴가 여러 열로 있어요. 하위 메뉴가 많은 쇼핑몰에서 많이 써요.',
-    ask: 'top navigation bar의 ‘카테고리’에 마우스를 올리면 mega menu가 내려오게 해 줘. 화면 폭 전체를 쓰고, 패션, 뷰티, 리빙 세 열로 나눠 줘.',
-    rel: ['gnb', 'dropdown-menu'],
-    parts: [
-      ['.ct', 'Trigger', '여는 메뉴', .5, 0],
-      ['.mm', 'Mega menu panel', '큰 메뉴 판', 1, 0],
-      ['.mm div:nth-child(2) b', 'Column heading', '열 제목', 1, 0],
-      ['.mm div:nth-child(2) span:nth-of-type(1)', 'Link', '링크', 1, .5],
-    ],
-    demo: {
-      mouse: true,
-      html: '<div class="scr wide" style="padding:0;height:170px"><div class="hd"><div class="lg"></div><span class="ct">카테고리</span><span>브랜드</span><span>이벤트</span></div><div class="mm"><div><b>패션</b><span>아우터</span><span>상의</span><span>하의</span></div><div><b>뷰티</b><span>스킨케어</span><span>메이크업</span><span>향수</span></div><div><b>리빙</b><span>가구</span><span>조명</span><span>주방</span></div></div><div class="bd">' + H.lines([90, 70, 80]) + '</div></div>',
-      css: '$ .hd{display:flex;gap:14px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--ln);font-weight:700;font-size:11px;color:var(--mut)}' +
-        '$ .lg{width:16px;height:16px;border-radius:5px;background:var(--b)}$ .hd span.on{color:var(--b)}' +
-        '$ .mm{position:absolute;left:0;right:0;top:41px;background:#fff;display:flex;gap:6px;padding:12px 14px;box-shadow:0 10px 18px rgba(0,0,0,.1);clip-path:inset(0 0 100% 0);transition:clip-path .3s;z-index:3}' +
-        '$ .mm.on{clip-path:inset(0 0 -20px 0)}' +
-        '$ .mm div{flex:1;display:flex;flex-direction:column;gap:5px;font-size:11px;color:#4e5968}$ .mm b{color:var(--ink);font-size:12px}' +
-        '$ .bd{padding:12px 14px}',
-      play: async S => {
-        await S.to('.ct');
-        S.on('.ct'); S.on('.mm');
-        await S.w(500);
-        await S.to('.mm div:nth-child(2) span:nth-of-type(2)', { d: 600 });
-        await S.w(600);
-        await S.to('.bd', { y: 1.4 });
-        S.off('.ct'); S.off('.mm');
-        await S.w(400); S.hide();
-      },
-      live: S => {
-        const ct = S.q('.ct'), mm = S.q('.mm');
-        let t;
-        const open = () => { clearTimeout(t); ct.classList.add('on'); mm.classList.add('on'); };
-        const close = () => { t = setTimeout(() => { ct.classList.remove('on'); mm.classList.remove('on'); }, 200); };
-        [ct, mm].forEach(e => { e.addEventListener('pointerenter', open); e.addEventListener('pointerleave', close); });
-        S.qa('.mm span').forEach(s => { s.style.cursor = 'pointer'; s.addEventListener('pointerenter', () => s.style.color = 'var(--b)'); s.addEventListener('pointerleave', () => s.style.color = ''); });
+        S.txt('.rc', '오른쪽 클릭 · 길게 누르기'); S.on('.rc'); S.css('.rc', { left: '14px', top: 'auto', bottom: '10px' });
       },
     },
   });
@@ -349,7 +288,7 @@
     find: '시 구 동 차례로 고르기 지역 선택 열이 옆으로 늘어나는 선택 카테고리 단계 선택',
     more: '선택 상자를 열면 첫 열에 큰 분류가 나와요. 하나를 고르면 오른쪽에 다음 열이 열려요. 마지막 열에서 고르면 값이 ‘서울 / 강남구 / 역삼동’처럼 정해져요. 주소와 상품 분류에 써요.',
     ask: '주소 입력에 cascader를 써 줘. 시·도, 시·군·구, 동 순서로 열을 열어 줘. 고른 값은 ‘서울 / 강남구 / 역삼동’ 형식으로 보여 줘.',
-    rel: ['select', 'submenu', 'drill-down'],
+    rel: ['select', 'dropdown-menu', 'drill-down'],
     parts: [
       ['.fld', 'Input', '입력칸', 1, 0],
       ['.cc .col:nth-child(1)', 'Column', '단계 열', .5, 0],
@@ -405,7 +344,7 @@
     find: '메뉴 누르면 옆으로 넘어가서 하위 목록 뒤로 버튼 모바일 카테고리 메뉴 단계별',
     more: '모바일처럼 좁은 화면에서 써요. 항목을 누르면 지금 목록이 왼쪽으로 밀려나고 하위 목록이 들어와요. 맨 위의 ‘‹ 뒤로’로 앞 단계에 돌아가요. 옆으로 펼치는 submenu와 달리 한 번에 한 단계만 보여요.',
     ask: '모바일 카테고리 메뉴를 drill-down menu로 만들어 줘. 항목을 누르면 하위 목록을 오른쪽에서 밀어 넣어 줘. 맨 위에 ‘‹ 상위 이름’ 뒤로 버튼을 넣어 줘.',
-    rel: ['submenu', 'drawer', 'page-transition'],
+    rel: ['dropdown-menu', 'drawer', 'page-transition'],
     parts: [
       ['.lv2 .bk', 'Back button', '뒤로 버튼', 1, .5, S => S.on('.vp2', 'dn')],
       ['.lv1 .it:nth-child(2)', 'Menu item', '메뉴 항목', 0, .5],
@@ -438,7 +377,7 @@
     find: '단축키 검색창 명령 실행 cmd k 컨트롤 k 빠른 실행',
     more: '단축키(⌘K 또는 Ctrl+K)를 누르면 화면 가운데에 검색창이 떠요. 기능 이름을 입력해 바로 실행해요. VS Code, Notion, Slack에서 써요.',
     ask: 'Ctrl+K(Mac은 ⌘K)를 누르면 화면 중앙에 command palette를 열어 줘. 입력한 글자에 맞춰 명령 목록을 걸러 줘.',
-    rel: ['search-bar', 'autocomplete', 'modal'],
+    rel: ['search-bar', 'modal'],
     parts: [
       ['.cp', 'Command palette', '명령 창', 1, 0],
       ['.ip', 'Search input', '검색칸', 1, .5],

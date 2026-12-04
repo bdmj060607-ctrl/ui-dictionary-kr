@@ -5,39 +5,36 @@
   T(N, {
     id: 'progress-bar', ko: '프로그레스 바', en: 'Progress Bar',
     ai: 'Progress bar',
-    desc: '작업이 얼마나 진행됐는지 채워지는 막대',
+    desc: '작업이 얼마나 진행됐는지 채워지는 막대나 원',
     aka: ['진행 바', '진행률 표시줄', '로딩 바', '게이지 바'],
     find: '채워지는 막대 진행률 퍼센트 다운로드 진행 업로드 몇 퍼센트',
-    more: '작업이 얼마나 진행됐는지 막대가 채워지며 보여 줘요. 업로드와 설치처럼 끝이 정해진 작업에 써요. 걸리는 시간을 모르면 막대가 계속 움직이는 indeterminate 형태를 써요.',
+    more: '작업이 얼마나 진행됐는지 막대가 채워지며 보여 줘요. 업로드와 설치처럼 끝이 정해진 작업에 써요. 걸리는 시간을 모르면 막대가 계속 움직이는 indeterminate 형태를 써요. 막대 대신 원의 테두리가 채워지면 circular progress indicator(progress ring)라고 해요. 가운데에 숫자를 넣기 좋아서 목표 달성률과 저장 공간 사용량에 써요.',
     ask: '사진 업로드 중에 파일마다 progress bar와 퍼센트를 보여 줘. 업로드가 끝나면 초록 체크로 바꿔 줘.',
-    rel: ['progress-ring', 'spinner', 'step-indicator', 'scroll-progress'],
+    rel: ['spinner', 'step-indicator', 'scroll-progress', 'count-up'],
+    parts: [
+      ['.pd', 'Progress bar', '진행 막대', 1, .5],
+      ['.pc', 'Percentage label', '퍼센트', 1, .5],
+      ['.ind', 'Indeterminate progress bar', '불확정 진행 바', 1, .5],
+      ['.rg', 'Circular progress indicator', '원형 프로그레스', 0, .5],
+    ],
+    merged: [
+      { id: 'progress-ring', ko: '원형 프로그레스', part: 'Circular progress indicator', en: 'Progress ring',
+        aka: ['프로그레스 링', '원형 게이지', '진행 링', '원형 진행 표시'],
+        find: '동그라미 채워짐 원형 진행 퍼센트 원 목표 달성률 링' },
+    ],
     demo: {
-      html: '<div class="scr"><div class="between"><span class="t3">사진 업로드 중</span><b class="pc">0%</b></div><div class="pb"><i></i></div><div class="t2 mt4 rm">24장 중 0장</div><div class="t3 mt12">불확정 진행 바</div><div class="pb ind"><i></i></div></div>',
+      html: '<div class="scr"><div class="between"><span class="t3">사진 업로드 중</span><b class="pc">0%</b></div><div class="pb pd"><i></i></div><div class="t2 mt4 rm">24장 중 0장</div>' +
+        '<div class="hstack mt12 rw"><svg class="rg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" class="bg"/><circle cx="40" cy="40" r="32" class="fg"/></svg><div><div class="t2">오늘 걸음</div><b class="n">0%</b></div><div class="grow"><div class="t2">불확정</div><div class="pb ind"><i></i></div></div></div></div>',
       css: '$ .pb{height:8px;border-radius:4px;background:var(--ln);margin-top:8px;overflow:hidden;position:relative}$ .pb i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--b);width:0}' +
-        '$ .pb.ok i{background:var(--grn)}$ .ind i{width:35%;animation:pbInd 1.3s ease-in-out infinite}@keyframes pbInd{from{left:-35%}to{left:100%}}$ .pc{font-variant-numeric:tabular-nums}',
+        '$ .pb.ok i{background:var(--grn)}$ .ind{margin-top:6px}$ .ind i{width:35%;animation:pbInd 1.3s ease-in-out infinite}@keyframes pbInd{from{left:-35%}to{left:100%}}$ .pc,$ .n{font-variant-numeric:tabular-nums}' +
+        '$ .rw{gap:10px;align-items:center}$ .rg{width:46px;height:46px;transform:rotate(-90deg);flex:none}$ .rg circle{fill:none;stroke-width:10}$ .bg{stroke:var(--ln)}$ .fg{stroke:var(--b);stroke-linecap:round;stroke-dasharray:201;stroke-dashoffset:201}$ .n{font-size:15px}',
       play: async S => {
-        await S.anim(2600, t => { const p = Math.round(t * 100); S.css('.pb:not(.ind) i', { width: p + '%' }); S.txt('.pc', p + '%'); S.txt('.rm', '24장 중 ' + Math.round(t * 24) + '장'); }, 'lin');
-        S.on('.pb:not(.ind)', 'ok'); S.txt('.rm', '업로드 완료');
-        await S.w(800);
-      },
-    },
-  });
-
-  T(N, {
-    id: 'progress-ring', ko: '원형 프로그레스', en: 'Circular Progress / Progress Ring',
-    ai: 'Circular progress indicator',
-    desc: '동그란 테두리가 채워지며 진행률을 보여 줌',
-    aka: ['프로그레스 링', '도넛 차트', '원형 게이지', '진행 링'],
-    find: '동그라미 채워짐 원형 진행 퍼센트 원 목표 달성률 링',
-    more: '원의 테두리가 채워지며 진행률을 보여 줘요. 가운데에 숫자를 넣기 좋아요. 목표 달성률과 저장 공간 사용량에 써요.',
-    ask: '오늘 걸음 수 목표 달성률을 circular progress indicator로 보여 줘. 가운데에 퍼센트를 크게 표시해 줘.',
-    rel: ['progress-bar', 'count-up', 'spinner'],
-    demo: {
-      html: '<div class="scr" style="display:flex;align-items:center;gap:16px"><svg class="rg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" class="bg"/><circle cx="40" cy="40" r="32" class="fg"/></svg><div><div class="t2">오늘 걸음</div><div class="big n">0%</div><div class="t2 st">0 / 8,000보</div></div></div>',
-      css: '$ .rg{width:84px;height:84px;transform:rotate(-90deg)}$ .rg circle{fill:none;stroke-width:9}$ .bg{stroke:var(--ln)}$ .fg{stroke:var(--b);stroke-linecap:round;stroke-dasharray:201;stroke-dashoffset:201}$ .n{font-variant-numeric:tabular-nums}',
-      play: async S => {
-        await S.anim(1800, t => { const p = t * .78; S.css('.fg', { strokeDashoffset: 201 * (1 - p) }); S.txt('.n', Math.round(p * 100) + '%'); S.txt('.st', Math.round(p * 8000).toLocaleString() + ' / 8,000보'); }, 'out');
-        await S.w(1200);
+        await S.anim(2600, t => {
+          const p = Math.round(t * 100); S.css('.pd i', { width: p + '%' }); S.txt('.pc', p + '%'); S.txt('.rm', '24장 중 ' + Math.round(t * 24) + '장');
+          const q = Math.min(1, t * 1.3) * .78; S.css('.fg', { strokeDashoffset: 201 * (1 - q) }); S.txt('.n', Math.round(q * 100) + '%');
+        }, 'lin');
+        S.on('.pd', 'ok'); S.txt('.rm', '업로드 완료');
+        await S.w(900);
       },
     },
   });
@@ -50,7 +47,7 @@
     find: '빙글빙글 도는 동그라미 로딩중 기다리는 표시 돌아가는 원',
     more: '기다리는 동안 계속 도는 로딩 표시예요. 걸리는 시간을 모르는 짧은 대기에 써요. 기다림이 길면 skeleton이나 progress bar가 더 좋아요.',
     ask: '목록을 불러오는 동안 화면 가운데에 작은 loading spinner를 보여 줘. 다 불러오면 없애 줘.',
-    rel: ['skeleton', 'progress-bar', 'loading-button'],
+    rel: ['skeleton', 'progress-bar', 'button'],
     demo: {
       html: '<div class="scr"><div class="sps"><div class="spin s1"></div><div class="dots"><i></i><i></i><i></i></div><div class="ios"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="lbl2"><span>원형</span><span>점 세 개</span><span>iOS형</span></div></div>',
       css: '$ .sps{display:flex;justify-content:space-around;align-items:center;height:60px}$ .s1{width:28px;height:28px;border-width:3px}' +

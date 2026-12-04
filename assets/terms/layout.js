@@ -46,7 +46,7 @@
     find: '핀터레스트처럼 높이 다른 사진 엇갈려 쌓임 벽돌 배치 들쭉날쭉 그리드',
     more: '높이가 다른 카드를 빈틈없이 쌓아요. 열마다 카드 높이가 달라요. Pinterest가 대표적이에요. 같은 높이로 줄을 맞추는 일반 grid와 달라요.',
     ask: '사진 갤러리를 2열 masonry grid로 바꿔 줘. 사진은 원래 비율을 유지해 줘. 높이가 달라도 빈틈없이 쌓아 줘.',
-    rel: ['grid-view', 'bento', 'infinite-scroll'],
+    rel: ['grid-view', 'bento', 'pagination'],
     demo: {
       html: '<div class="scr" style="padding:8px;height:180px;overflow:hidden"><div class="ms"><div class="cl3"><i class="c1" style="height:60px"></i><i class="c3" style="height:90px"></i><i class="c5" style="height:50px"></i></div><div class="cl3"><i class="c4" style="height:84px"></i><i class="c2" style="height:56px"></i><i class="c6" style="height:70px"></i></div><div class="cl3"><i class="c3" style="height:46px"></i><i class="c5" style="height:76px"></i><i class="c1" style="height:66px"></i></div></div></div>',
       css: '$ .ms{display:flex;gap:6px}$ .cl3{flex:1;display:flex;flex-direction:column;gap:6px}$ .cl3 i{display:block;border-radius:8px;opacity:0;transform:translateY(14px);transition:all .4s cubic-bezier(.3,.8,.3,1)}$ .cl3 i.on{opacity:1;transform:none}',
@@ -91,13 +91,18 @@
     desc: '화면을 두 칸으로 나누고 가운데 경계선을 끌어 크기를 조절',
     aka: ['스플릿 뷰', '리사이저', '분할 패널', '마스터-디테일', '2단 레이아웃', '리사이즈 핸들'],
     find: '화면 두개로 나눔 가운데 선 끌어서 크기 조절 왼쪽 목록 오른쪽 내용',
-    more: '화면을 두 칸으로 나눠요. 왼쪽에 목록, 오른쪽에 상세를 두는 구성을 master-detail이라고 해요. 가운데 경계선(resize handle)을 끌어 두 칸의 너비를 바꿔요.',
+    more: '화면을 두 칸으로 나눠요. 왼쪽에 목록, 오른쪽에 상세를 두는 구성을 master-detail이라고 해요. 가운데 경계선(resize handle)을 끌어 두 칸의 너비를 바꿔요. 여러 줄 입력칸이나 패널의 오른쪽 아래 모서리에 있는 작은 빗금도 resize handle이에요. 끌면 상자의 너비나 높이가 바뀌어요.',
     ask: '메일 화면을 resizable split view로 만들어 줘. 왼쪽은 목록, 오른쪽은 본문이야. 가운데 경계선을 끌면 목록 너비를 바꿔 줘.',
     rel: ['side-sheet', 'lnb', 'responsive', 'comparison-slider'],
     parts: [
       ['.lp2', 'Master pane', '목록 칸', .9, 0],
       ['.hn', 'Resize handle', '경계선 손잡이', .5, .2],
       ['.rp2', 'Detail pane', '상세 칸', .95, 0],
+    ],
+    merged: [
+      { id: 'resize-handle', ko: '크기 조절 손잡이', part: 'Resize handle', en: 'Resize Handle / Size Grip',
+        aka: ['리사이즈 핸들', '사이즈 그립', '크기 조절 모서리', 'Size Grip', 'Resizer'],
+        find: '오른쪽 아래 모서리 빗금 끌어서 크기 늘리기 입력창 크기 조절 대각선 줄' },
     ],
     demo: {
       mouse: true,
@@ -121,44 +126,6 @@
           hn.classList.toggle('on', ph !== 'up');
           const w = Math.max(.2, Math.min(.75, (x - scr.offsetLeft) / scr.offsetWidth));
           lp.style.width = w * 100 + '%';
-        });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'resize-handle', ko: '크기 조절 손잡이', en: 'Resize Handle / Size Grip',
-    ai: 'Resize handle',
-    desc: '상자 모서리의 빗금을 끌어 크기를 바꾸는 손잡이',
-    aka: ['리사이즈 핸들', '사이즈 그립', '크기 조절 모서리', 'Size Grip', 'Resizer'],
-    find: '오른쪽 아래 모서리 빗금 끌어서 크기 늘리기 입력창 크기 조절 대각선 줄',
-    more: '상자의 오른쪽 아래 모서리에 있는 작은 빗금이에요. 끌면 상자의 너비나 높이가 바뀌어요. 여러 줄 입력칸(textarea)과 패널에 흔해요. 두 칸 사이의 경계선을 끄는 것은 split view의 divider라고 해요.',
-    ask: '의견 입력칸 오른쪽 아래에 resize handle을 넣어 줘. 세로로만 늘릴 수 있게 하고, 최소 높이는 80px로 해 줘.',
-    rel: ['textarea', 'split-view', 'drag-drop'],
-    parts: [
-      ['.rz', 'Resizable box', '크기가 바뀌는 상자', 1, 0],
-      ['.gr2', 'Grip', '손잡이', 1, 1],
-    ],
-    demo: {
-      mouse: true,
-      html: '<div class="scr wide" style="height:180px"><div class="t2">의견</div><div class="rz mt4"><span>내보내기 버튼을 찾기 어려워요. 위쪽으로 옮기면 좋겠어요.</span><i class="gr2"></i></div><div class="btn sm2 mt8">보내기</div></div>',
-      css: '$ .rz{position:relative;height:64px;padding:8px 10px;border-radius:9px;box-shadow:inset 0 0 0 1.5px var(--ln);font-size:11px;line-height:1.5;overflow:hidden;transition:box-shadow .2s}$ .rz.on{box-shadow:inset 0 0 0 1.5px var(--b)}' +
-        '$ .gr2{position:absolute;right:3px;bottom:3px;width:12px;height:12px;cursor:ns-resize;touch-action:none;background:linear-gradient(135deg,transparent 45%,#8b95a1 45%,#8b95a1 52%,transparent 52%,transparent 66%,#8b95a1 66%,#8b95a1 73%,transparent 73%)}',
-      play: async S => {
-        const rz = S.q('.rz');
-        await S.to('.gr2'); S.on('.rz');
-        await S.drag(0, 36, 800, t => rz.style.height = (64 + 36 * t) + 'px');
-        await S.w(500);
-        await S.drag(0, -36, 700, t => rz.style.height = (100 - 36 * t) + 'px');
-        S.off('.rz'); await S.w(300); S.hide();
-      },
-      live: S => {
-        const rz = S.q('.rz');
-        let y0, h0;
-        S.grab('.gr2', (x, y, ph) => {
-          if (ph === 'down') { y0 = y; h0 = rz.offsetHeight; rz.classList.add('on'); return; }
-          rz.style.height = Math.max(40, Math.min(120, h0 + y - y0)) + 'px';
-          if (ph === 'up') rz.classList.remove('on');
         });
       },
     },

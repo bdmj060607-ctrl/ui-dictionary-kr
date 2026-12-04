@@ -8,19 +8,23 @@
     desc: '중요도에 따라 모양을 나눈 버튼: 주요·보조·아웃라인·텍스트',
     aka: ['프라이머리 버튼', '세컨더리 버튼', '메인 버튼', '서브 버튼', 'CTA 버튼', 'Primary button', 'Secondary button', '버튼 위계'],
     find: '파란 버튼 회색 버튼 확인 취소 버튼 두개 중요한 버튼',
-    more: '중요도에 따라 버튼 모양을 나눠요. 가장 중요한 행동에는 진한 색의 primary button을 써요. 덜 중요한 행동에는 연한 secondary button을 써요. outline button은 배경 없이 테두리만 있어요. 사진 위에 놓는 투명한 테두리 버튼은 ghost button이라고 해요. text button은 글자만 있어요. ‘전체 보기’, ‘건너뛰기’처럼 가장 가벼운 행동에 써요. 사용자를 행동으로 이끄는 버튼은 CTA(call to action)라고도 해요.',
+    more: '중요도에 따라 버튼 모양을 나눠요. 누른 뒤 처리 중이면 버튼 글자 대신 spinner를 보여 줘요. 이것을 loading button이라고 해요. 처리 중에는 다시 누를 수 없어요. 가장 중요한 행동에는 진한 색의 primary button을 써요. 덜 중요한 행동에는 연한 secondary button을 써요. outline button은 배경 없이 테두리만 있어요. 사진 위에 놓는 투명한 테두리 버튼은 ghost button이라고 해요. text button은 글자만 있어요. ‘전체 보기’, ‘건너뛰기’처럼 가장 가벼운 행동에 써요. 사용자를 행동으로 이끄는 버튼은 CTA(call to action)라고도 해요.',
     ask: '팝업 하단에 버튼 두 개를 나란히 둬. ‘취소’는 회색 secondary button, ‘삭제’는 빨간 primary button으로 해 줘. ‘자세히 보기’는 회색 outline button으로 바꿔 줘.',
-    rel: ['icon-button', 'link', 'sticky-cta', 'disabled'],
+    rel: ['icon-button', 'link', 'sticky-cta', 'press-state'],
     parts: [
       ['.b1', 'Primary button', '주요 버튼', 1, 0],
       ['.b2', 'Secondary button', '보조 버튼', 0, 0],
       ['.ob', 'Outline button', '아웃라인 버튼', 1, .5],
       ['.tb', 'Text button', '텍스트 버튼', 1, .5],
+      ['.b1 .spin', 'Loading button', '로딩 버튼', 1, 0, S => { const b = S.q('.b1'), h = b.innerHTML; b.innerHTML = '<div class="spin"></div>'; return () => { b.innerHTML = h; }; }],
     ],
     merged: [
       { id: 'outline-button', ko: '아웃라인 버튼', part: 'Outline button', en: 'Ghost button',
         aka: ['고스트 버튼', '라인 버튼', '외곽선 버튼', '테두리 버튼', 'Stroke Button'],
         find: '테두리만 있는 버튼 속이 빈 버튼 선 버튼 투명 버튼' },
+      { id: 'loading-button', ko: '로딩 버튼', part: 'Loading button',
+        aka: ['버튼 로딩 상태', '진행 중 버튼', '스피너 버튼'],
+        find: '버튼 누르면 빙글빙글 처리중 버튼 안에 로딩 결제 중 두번 클릭 방지' },
       { id: 'text-button', ko: '텍스트 버튼', part: 'Text button',
         aka: ['링크 버튼', '플랫 버튼', '글자 버튼', 'Tertiary Button'],
         find: '글자만 있는 버튼 파란 글씨 버튼 전체보기 건너뛰기' },
@@ -32,7 +36,8 @@
         '$ .tb{display:inline-block;color:var(--b);font-weight:700;font-size:11px;padding:4px 8px;border-radius:6px;transition:background .15s,transform .12s}$ .tb.pressed{background:var(--b2)}',
       play: async S => {
         await S.w(400);
-        await S.tap('.b1', { hold: 220 }); await S.w(300);
+        await S.tap('.b1', { hold: 220 });
+        S.q('.b1').innerHTML = '<div class="spin"></div>'; await S.w(1200); S.txt('.b1', '시작하기'); await S.w(300);
         await S.tap('.b2', { hold: 220 }); await S.w(300);
         await S.tap('.ob', { hold: 220 }); await S.w(300);
         await S.tap('.tb', { hold: 220 });
@@ -41,6 +46,8 @@
       live: S => {
         S.hoverable('.ob');
         S.pressable('.btn, .tb');
+        let busy = false;
+        S.onTap('.b1', b => { if (busy) return; busy = true; b.innerHTML = '<div class="spin"></div>'; setTimeout(() => { b.textContent = '시작하기'; busy = false; }, 1500); });
       },
     },
   });
@@ -79,16 +86,25 @@
     desc: '누를 때마다 켜짐·꺼짐이 바뀌는 아이콘 버튼',
     aka: ['토글 버튼', '하트 버튼', '찜 버튼', '북마크 버튼', '마이크로 인터랙션'],
     find: '하트 누르면 빨개짐 좋아요 찜하기 북마크 채워짐 하트 팡',
-    more: '누를 때마다 켜짐과 꺼짐이 바뀌는 아이콘 버튼이에요. 켜지면 아이콘이 채워져요. 켜질 때 살짝 커졌다 돌아오는 작은 애니메이션을 micro-interaction이라고 해요.',
-    ask: '상품 카드에 하트 like button을 넣어 줘. 누르면 빨갛게 채우고 살짝 튀는 애니메이션을 보여 줘. 옆의 숫자는 1 올려 줘.',
-    rel: ['icon-button', 'double-tap', 'toggle'],
+    more: '누를 때마다 켜짐과 꺼짐이 바뀌는 아이콘 버튼이에요. 켜지면 아이콘이 채워져요. 켜질 때 살짝 커졌다 돌아오는 작은 애니메이션을 micro-interaction이라고 해요. 사진을 빠르게 두 번 누르는 double tap으로도 좋아요를 켤 수 있어요. 이때 사진 가운데에 큰 하트가 나타났다 사라져요. 사진과 지도에서는 double tap을 확대에도 써요.',
+    ask: '상품 카드에 하트 like button을 넣어 줘. 누르면 빨갛게 채우고 살짝 튀는 애니메이션을 보여 줘. 옆의 숫자는 1 올려 줘. 사진을 double tap해도 좋아요를 켜고, 가운데에 큰 하트를 보여 줘.',
+    rel: ['icon-button', 'checkbox', 'pinch-zoom'],
     parts: [
       ['.h', 'Icon toggle', '켜고 끄는 아이콘', 0, 0],
       ['.n', 'Count', '개수', 1, 1],
+      ['.ph5', 'Double tap', '더블 탭', 0, .5],
+      ['.bh', 'Heart burst', '가운데 큰 하트', 1, 0, S => { S.q('.bh').style.cssText = 'opacity:1;transform:none'; }],
+    ],
+    merged: [
+      { id: 'double-tap', ko: '더블 탭', part: 'Double tap', en: 'Double Tap',
+        aka: ['두 번 탭', '더블 클릭', '톡톡', '더블탭 좋아요'],
+        find: '두번 톡톡 누르면 하트 사진 두번 누르기 좋아요 확대' },
     ],
     demo: {
-      html: '<div class="scr" style="width:200px"><div class="th c1" style="width:100%;height:90px"></div><div class="between mt8"><div><div class="t3">니트 베스트</div><div class="sm mut">32,000원</div></div><span class="lk"><span class="h">' + I.heart + '</span><b class="n">128</b></span></div></div>',
-      css: '$ .lk{display:flex;flex-direction:column;align-items:center;font-size:9px;color:var(--mut)}$ .h{position:relative;display:grid;place-items:center;width:30px;height:30px}' +
+      html: '<div class="scr" style="width:200px"><div class="ph5 th c1"><span class="bh">' + I.heart + '</span></div><div class="between mt8"><div><div class="t3">니트 베스트</div><div class="sm mut">32,000원</div></div><span class="lk"><span class="h">' + I.heart + '</span><b class="n">128</b></span></div></div>',
+      css: '$ .ph5{width:100%;height:90px;display:grid;place-items:center}$ .bh{opacity:0;transform:scale(0)}$ .bh .ic{width:46px;height:46px;fill:#fff;color:#fff;stroke:none}$ .bh.on{animation:bh .9s forwards}' +
+        '@keyframes bh{0%{opacity:0;transform:scale(0)}20%{opacity:1;transform:scale(1.2)}35%{transform:scale(.95)}50%{transform:scale(1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1) translateY(-20px)}}' +
+        '$ .lk{display:flex;flex-direction:column;align-items:center;font-size:9px;color:var(--mut)}$ .h{position:relative;display:grid;place-items:center;width:30px;height:30px}' +
         '$ .h .ic{width:22px;height:22px;color:#8b95a1;transition:color .2s,fill .2s}$ .lk.on .h .ic{color:var(--red);fill:var(--red);animation:pop .4s}' +
         '$ .lk.on .h::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);animation:burst .45s forwards}' +
         '@keyframes pop{30%{transform:scale(.7)}60%{transform:scale(1.25)}}@keyframes burst{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}',
@@ -96,14 +112,17 @@
         await S.tap('.h', { nopress: true }); S.on('.lk'); S.txt('.n', '129');
         await S.w(1200);
         await S.tap('.h', { nopress: true }); S.off('.lk'); S.txt('.n', '128');
-        await S.w(500); S.hide();
+        await S.w(500);
+        await S.to('.ph5');
+        await S.tap(null); await S.w(10); await S.tap(null);
+        S.on('.bh'); S.on('.lk'); S.txt('.n', '129');
+        await S.w(1300); S.off('.bh'); S.off('.lk'); S.txt('.n', '128'); S.hide();
       },
       live: S => {
-        S.onTap('.h', () => {
-          const on = !S.q('.lk').classList.contains('on');
-          S.q('.lk').classList.toggle('on', on);
-          S.txt('.n', on ? '129' : '128');
-        });
+        const set = on => { S.q('.lk').classList.toggle('on', on); S.txt('.n', on ? '129' : '128'); };
+        S.onTap('.h', () => set(!S.q('.lk').classList.contains('on')));
+        const ph = S.q('.ph5'); ph.style.cursor = 'pointer';
+        ph.addEventListener('dblclick', () => { S.off('.bh'); void S.q('.bh').offsetWidth; S.on('.bh'); set(true); });
       },
     },
   });
@@ -149,152 +168,83 @@
   });
 
   T(N, {
-    id: 'loading-button', ko: '로딩 버튼', en: 'Loading Button',
-    ai: 'Loading button',
-    desc: '누른 뒤 처리 중임을 버튼 안 스피너로 보여 줌',
-    aka: ['버튼 로딩 상태', '진행 중 버튼', '스피너 버튼'],
-    find: '버튼 누르면 빙글빙글 처리중 버튼 안에 로딩 결제 중 두번 클릭 방지',
-    more: '누른 뒤 처리 중이면 버튼 글자 대신 spinner를 보여 줘요. 처리 중에는 다시 누를 수 없어요. 끝나면 체크 표시로 바꿔요.',
-    ask: '‘결제하기’를 loading button으로 만들어 줘. 누르면 버튼 안에 spinner를 보여 주고 다시 누를 수 없게 해 줘. 완료되면 체크 표시로 바꿔 줘.',
-    rel: ['spinner', 'button', 'success-check'],
-    parts: [
-      ['.pay', 'Button', '버튼', 1, 0],
-      ['.pay .spin', 'Spinner', '처리 중 표시', 1, 0, S => { const b = S.q('.pay'), h = b.innerHTML; b.innerHTML = '<div class="spin"></div>처리 중'; return () => { b.innerHTML = h; }; }],
-    ],
-    demo: {
-      html: '<div class="scr"><div class="between"><span class="t2">총 결제 금액</span><b>48,000원</b></div><button class="btn full mt12 pay">48,000원 결제하기</button></div>',
-      css: '$ .pay{height:40px;transition:background .3s,width .3s}$ .pay.ok{background:var(--grn)}$ .pay .ic{width:16px;height:16px;stroke-width:3}',
-      play: async S => {
-        await S.tap('.pay');
-        S.q('.pay').innerHTML = '<div class="spin"></div>처리 중';
-        S.hide();
-        await S.w(1500);
-        S.on('.pay', 'ok'); S.q('.pay').innerHTML = I.check + '결제 완료';
-        await S.w(1000);
-      },
-      live: S => {
-        let busy = false;
-        S.onTap('.pay', b => {
-          if (busy) return;
-          busy = true;
-          b.innerHTML = '<div class="spin"></div>처리 중';
-          setTimeout(() => { b.classList.add('ok'); b.innerHTML = I.check + '결제 완료'; }, 1500);
-          setTimeout(() => { b.classList.remove('ok'); b.textContent = '48,000원 결제하기'; busy = false; }, 3500);
-        });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'fab', ko: '플로팅 액션 버튼', en: 'Floating Action Button (FAB)',
+    id: 'fab', ko: '플로팅 버튼', en: 'Floating Action Button / Chat Launcher / Back to Top',
     ai: 'Floating action button (FAB)',
-    desc: '화면 위에 둥둥 떠 있는 동그란 핵심 버튼',
-    aka: ['FAB', '플로팅 버튼', '떠 있는 버튼', '스피드 다이얼', '글쓰기 버튼'],
+    desc: '화면 구석에 떠 있는 동그란 버튼: 핵심 행동, 상담 채팅, 맨 위로',
+    aka: ['FAB', '플로팅 액션 버튼', '떠 있는 버튼', '스피드 다이얼', '글쓰기 버튼'],
     find: '오른쪽 아래 동그란 플러스 버튼 떠있는 버튼 글쓰기 버튼 눌러서 펼쳐짐',
-    more: '화면 오른쪽 아래에 떠 있는 동그란 버튼이에요. 그 화면의 가장 중요한 행동(글쓰기 등)에 써요. 누르면 작은 버튼 여러 개가 펼쳐지는 형태는 speed dial이라고 해요.',
-    ask: '게시판 목록 오른쪽 아래에 글쓰기 floating action button을 넣어 줘. 누르면 + 아이콘을 X로 돌려 줘. 위로 ‘사진’, ‘글’ 작은 버튼을 펼쳐 줘(speed dial).',
-    rel: ['back-to-top', 'sticky-cta', 'icon-button'],
+    more: '화면 오른쪽 아래에 떠 있는 동그란 버튼이에요. 쓰임에 따라 세 가지가 흔해요.\n\nFloating action button(FAB)은 그 화면의 가장 중요한 행동(글쓰기 등)에 써요. 누르면 작은 버튼 여러 개가 펼쳐지는 형태는 speed dial이라고 해요.\n\nChat launcher는 웹사이트의 상담 버튼이에요. 누르면 작은 상담 창이 위로 열려요. 새 답장이 오면 badge를 달아요.\n\nBack-to-top button은 스크롤을 많이 내리면 나타나요. 누르면 페이지 맨 위로 부드럽게 이동해요. 맨 위에 도착하면 다시 사라져요.',
+    ask: '게시판 목록 오른쪽 아래에 글쓰기 floating action button을 넣어 줘. 누르면 + 아이콘을 X로 돌리고 위로 ‘사진’, ‘글’ 작은 버튼을 펼쳐 줘(speed dial). 사이트에는 chat launcher를 넣고, 한 화면 이상 내리면 그 위에 back-to-top button을 보여 줘.',
+    rel: ['sticky-cta', 'icon-button', 'chat-bubble', 'badge', 'scroll-progress'],
     parts: [
-      ['.fb', 'Floating action button', '떠 있는 버튼', 0, 0],
-      ['.sd .s1 i', 'Speed dial action', '펼쳐진 작은 버튼', 1, 0],
-      ['.sd .s1 em', 'Action label', '라벨', 0, 0],
+      ['.fb', 'Floating action button', '떠 있는 버튼', 0, .5],
+      ['.sd .s1 i', 'Speed dial action', '펼쳐진 작은 버튼', 0, .5],
+      ['.sd .s1 em', 'Action label', '라벨', 0, .5],
+      ['.tp', 'Back-to-top button', '맨 위로 버튼', 1, .5],
+      ['.cw', 'Chat window', '채팅 창', 1, .2],
+      ['.lc', 'Chat launcher', '채팅 상담 버튼', 1, .5],
+      ['.lc .bdg', 'Unread badge', '새 메시지 표시', 1, 0],
+    ],
+    merged: [
+      { id: 'chat-launcher', ko: '채팅 상담 버튼', part: 'Chat launcher', en: 'Chat Launcher / Chat Widget',
+        aka: ['채팅 위젯', '상담 버튼', '1:1 문의 버튼', 'Live Chat Widget', 'Messenger Launcher'],
+        find: '오른쪽 아래 말풍선 동그란 버튼 상담 채팅 창 열림 고객센터 채널톡' },
+      { id: 'back-to-top', ko: '맨 위로 버튼', part: 'Back-to-top button', en: 'Back to Top Button',
+        aka: ['TOP 버튼', '탑 버튼', '스크롤 탑 버튼', '위로 가기'],
+        find: '위로 화살표 버튼 맨위로 스크롤 올리기 오른쪽 아래 동그란 버튼 top' },
     ],
     demo: {
-      html: '<div class="phone"><div class="ct">' + H.rows([['오늘 점심 메뉴', '', 'c1'], ['산책 코스 추천', '', 'c2'], ['주말 계획', '', 'c3'], ['책 리뷰', '', 'c4']]) + '</div><div class="dim"></div><div class="sd"><span class="s s2"><em>글쓰기</em><i>' + I.edit + '</i></span><span class="s s1"><em>사진</em><i>' + I.image + '</i></span></div><span class="fb">' + I.plus + '</span></div>',
-      css: '$ .ct{padding:14px 8px}$ .row{padding:5px 6px}$ .th{width:22px;height:22px}' +
+      html: '<div class="scr wide fw"><div class="phone"><div class="ct">' + H.rows([['오늘 점심 메뉴', '', 'c1'], ['산책 코스 추천', '', 'c2'], ['주말 계획', '', 'c3'], ['책 리뷰', '', 'c4']]) + '</div><div class="dim"></div><div class="sd"><span class="s s2"><em>글쓰기</em><i>' + I.edit + '</i></span><span class="s s1"><em>사진</em><i>' + I.image + '</i></span></div><span class="fb">' + I.plus + '</span></div>' +
+        '<div class="site"><div class="ct2"><b>고객센터</b>' + H.lines([70, 90, 60, 85, 75, 50, 80, 65, 90, 70, 55, 85, 60, 75, 90, 50]) + '</div>' +
+        '<span class="tp">' + I.arrowUp + '</span>' +
+        '<div class="cw"><div class="ch"><b>상담</b><span>보통 5분 안에 답해요</span></div><div class="bb">무엇을 도와드릴까요?</div><div class="in2">메시지 입력…</div></div>' +
+        '<div class="lc"><span class="i1">' + I.msg + '</span><span class="i2">' + I.x + '</span><span class="bdg">1</span></div></div></div>',
+      css: '$ .fw{display:flex;gap:10px;align-items:center;padding:8px}$ .phone{flex:none;height:170px}$ .ct{padding:14px 8px}$ .row{padding:5px 6px}$ .th{width:22px;height:22px}' +
         '$ .fb{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(49,130,246,.45);z-index:7;transition:transform .25s}' +
         '$ .fb .ic{width:18px;height:18px;transition:transform .25s}$ .fb.on .ic{transform:rotate(135deg)}' +
         '$ .sd{position:absolute;right:14px;bottom:56px;display:flex;flex-direction:column;gap:8px;align-items:flex-end;z-index:7}' +
         '$ .s{display:flex;align-items:center;gap:6px;opacity:0;transform:translateY(10px) scale(.8);transition:all .22s}$ .sd.on .s{opacity:1;transform:none}$ .sd.on .s2{transition-delay:.06s}' +
-        '$ .s em{font-style:normal;font-size:9px;font-weight:700;color:var(--ink);background:#fff;padding:3px 7px;border-radius:6px}$ .s i{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--b)}$ .s .ic{width:14px;height:14px}',
+        '$ .s em{font-style:normal;font-size:9px;font-weight:700;color:var(--ink);background:#fff;padding:3px 7px;border-radius:6px}$ .s i{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--b)}$ .s .ic{width:14px;height:14px}' +
+        '$ .site{position:relative;flex:1;min-width:0;height:180px;overflow:hidden;border-radius:10px;box-shadow:inset 0 0 0 1px var(--ln)}$ .ct2{padding:10px}$ .ct2 b{font-size:12px;display:block;margin-bottom:4px}' +
+        '$ .tp{position:absolute;right:12px;bottom:52px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.04);display:grid;place-items:center;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s;z-index:3;pointer-events:none}' +
+        '$ .tp.on{opacity:1;transform:none;pointer-events:auto}$ .tp .ic{width:13px;height:13px}$ .tp.pressed{transform:scale(.9)}' +
+        '$ .lc{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:4}$ .lc>span{grid-area:1/1;transition:transform .25s,opacity .2s}$ .lc .ic{width:16px;height:16px}' +
+        '$ .i2{opacity:0;transform:rotate(-90deg)}$ .lc.on .i1{opacity:0;transform:rotate(90deg)}$ .lc.on .i2{opacity:1;transform:none}$ .lc .bdg{position:absolute;top:-3px;right:-3px;transition:opacity .2s}$ .lc.on .bdg,$ .lc.rd .bdg{opacity:0}' +
+        '$ .cw{position:absolute;left:8px;right:8px;bottom:52px;border-radius:12px;background:#fff;box-shadow:0 8px 28px rgba(20,30,60,.2);overflow:hidden;opacity:0;transform:translateY(8px) scale(.97);transform-origin:bottom right;transition:all .2s;pointer-events:none;z-index:5}$ .cw.on{opacity:1;transform:none;pointer-events:auto}' +
+        '$ .ch{background:var(--ink);color:#fff;padding:7px 9px;display:flex;flex-direction:column}$ .ch b{font-size:11px}$ .ch span{font-size:8.5px;opacity:.7}$ .bb{margin:7px;padding:6px 8px;border-radius:9px 9px 9px 3px;background:var(--bg2);font-size:9.5px}$ .in2{margin:0 7px 7px;padding:5px 8px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--ln);font-size:9.5px;color:#b0b8c1}',
+      init: S => {
+        S.y = 0;
+        S.sy = v => { S.y = Math.max(-200, Math.min(0, v)); S.q('.ct2').style.transform = 'translateY(' + S.y + 'px)'; S.q('.tp').classList.toggle('on', S.y < -60 && !S.q('.cw').classList.contains('on')); };
+      },
       play: async S => {
         await S.tap('.fb');
         S.on('.fb'); S.on('.sd'); S.on('.dim');
-        await S.w(1300);
+        await S.w(1200);
         await S.tap('.fb');
         S.off('.fb'); S.off('.sd'); S.off('.dim');
-        await S.w(400); S.hide();
+        await S.w(300);
+        await S.to('.site', { y: .5 });
+        await S.drag(0, -50, 900, t => S.sy(-180 * t), 'out');
+        await S.w(500);
+        await S.tap('.tp');
+        await S.anim(600, t => S.sy(-180 + 180 * t));
+        await S.w(300);
+        await S.tap('.lc'); S.on('.lc'); S.on('.cw');
+        await S.w(1300);
+        await S.tap('.lc'); S.off('.lc'); S.off('.cw'); S.on('.lc', 'rd');
+        await S.w(600); S.off('.lc', 'rd'); S.hide();
       },
       live: S => {
         S.onTap('.fb', () => { S.tg('.fb'); S.tg('.sd'); S.tg('.dim'); });
         S.onTap('.s', () => { S.off('.fb'); S.off('.sd'); S.off('.dim'); });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'chat-launcher', ko: '채팅 상담 버튼', en: 'Chat Launcher / Chat Widget',
-    ai: 'Chat launcher (support chat widget)',
-    desc: '오른쪽 아래 말풍선 버튼을 누르면 상담 채팅 창이 열림',
-    aka: ['채팅 위젯', '상담 버튼', '1:1 문의 버튼', 'Live Chat Widget', 'Messenger Launcher'],
-    find: '오른쪽 아래 말풍선 동그란 버튼 상담 채팅 창 열림 고객센터 채널톡',
-    more: '웹사이트 오른쪽 아래에 떠 있는 동그란 말풍선 버튼이에요. 누르면 작은 상담 창이 위로 열려요. 새 답장이 오면 badge를 달아요. 그 화면의 주요 행동을 담는 floating action button과 쓰임이 달라요.',
-    ask: '사이트 오른쪽 아래에 chat launcher를 넣어 줘. 누르면 아이콘을 X로 바꾸고 위로 상담 창을 열어 줘. 창 맨 위에는 ‘보통 5분 안에 답해요’를 보여 줘.',
-    rel: ['fab', 'chat-bubble', 'badge', 'back-to-top'],
-    parts: [
-      ['.lc', 'Launcher button', '여는 버튼', 0, 0],
-      ['.lc .bdg', 'Unread badge', '새 메시지 표시', 1, 0],
-      ['.cw', 'Chat window', '채팅 창', 0, 0],
-      ['.cw .in2', 'Message input', '입력칸', 0, .5],
-    ],
-    demo: {
-      mouse: true,
-      html: '<div class="scr wide" style="height:190px;padding:12px">' + H.lines([70, 90, 60, 85, 75, 50, 80]) +
-        '<div class="cw"><div class="ch"><b>고객센터</b><span>보통 5분 안에 답해요</span></div><div class="bb">안녕하세요! 무엇을 도와드릴까요?</div><div class="in2">메시지 입력…</div></div>' +
-        '<div class="lc"><span class="i1">' + I.msg + '</span><span class="i2">' + I.x + '</span><span class="bdg">1</span></div></div>',
-      css: '$ .lc{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}$ .lc>span{grid-area:1/1;transition:transform .25s,opacity .2s}$ .lc .ic{width:16px;height:16px}' +
-        '$ .i2{opacity:0;transform:rotate(-90deg)}$ .lc.on .i1{opacity:0;transform:rotate(90deg)}$ .lc.on .i2{opacity:1;transform:none}$ .lc .bdg{position:absolute;top:-3px;right:-3px;transition:opacity .2s}$ .lc.on .bdg,$ .lc.rd .bdg{opacity:0}' +
-        '$ .cw{position:absolute;right:10px;bottom:54px;width:170px;border-radius:12px;background:#fff;box-shadow:0 8px 28px rgba(20,30,60,.2);overflow:hidden;opacity:0;transform:translateY(8px) scale(.97);transform-origin:bottom right;transition:all .2s;pointer-events:none}$ .cw.on{opacity:1;transform:none;pointer-events:auto}' +
-        '$ .ch{background:var(--ink);color:#fff;padding:8px 10px;display:flex;flex-direction:column}$ .ch b{font-size:11px}$ .ch span{font-size:9px;opacity:.7}$ .bb{margin:8px;padding:6px 8px;border-radius:9px 9px 9px 3px;background:var(--bg2);font-size:10px}$ .in2{margin:0 8px 8px;padding:6px 8px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--ln);font-size:10px;color:#b0b8c1}',
-      play: async S => {
-        await S.w(400);
-        await S.tap('.lc'); S.on('.lc'); S.on('.cw');
-        await S.w(1400);
-        await S.tap('.lc'); S.off('.lc'); S.off('.cw'); S.on('.lc', 'rd');
-        await S.w(700); S.off('.lc', 'rd'); S.hide();
-      },
-      live: S => {
-        const lc = S.q('.lc'); lc.style.cursor = 'pointer';
-        lc.addEventListener('click', () => { lc.classList.toggle('on'); S.q('.cw').classList.toggle('on'); lc.classList.add('rd'); });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'back-to-top', ko: '맨 위로 버튼', en: 'Back to Top Button',
-    ai: 'Back-to-top button',
-    desc: '많이 내려가면 나타나 누르면 맨 위로 올려 주는 버튼',
-    aka: ['TOP 버튼', '탑 버튼', '스크롤 탑 버튼', '위로 가기'],
-    find: '위로 화살표 버튼 맨위로 스크롤 올리기 오른쪽 아래 동그란 버튼 top',
-    more: '스크롤을 많이 내리면 오른쪽 아래에 나타나요. 누르면 페이지 맨 위로 부드럽게 이동해요. 맨 위에 도착하면 다시 사라져요.',
-    ask: '페이지를 한 화면 이상 내리면 오른쪽 아래에 back-to-top button을 보여 줘. 누르면 맨 위로 부드럽게 스크롤해 줘.',
-    rel: ['fab', 'infinite-scroll', 'scroll-progress'],
-    parts: [
-      ['.tp', 'Back-to-top button', '맨 위로 버튼', 0, 0],
-      ['.ct', 'Scrolling content', '스크롤되는 내용', 1, 0],
-    ],
-    demo: {
-      html: '<div class="phone"><div class="ct"><div class="t1" style="padding:4px 4px 6px">쇼핑</div>' + H.rows([['겨울 코트', '89,000원', 'c6'], ['목도리', '19,000원', 'c1'], ['장갑', '15,000원', 'c3'], ['니트', '39,000원', 'c4'], ['부츠', '79,000원', 'c5'], ['모자', '22,000원', 'c2'], ['양말', '7,000원', 'c1'], ['가방', '59,000원', 'c3'], ['벨트', '25,000원', 'c6']]) + '</div><span class="tp">' + I.arrowUp + '</span></div>',
-      css: '$ .ct{padding:14px 8px 8px}$ .row{padding:5px 6px}$ .th{width:22px;height:22px}' +
-        '$ .tp{position:absolute;right:10px;bottom:12px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.04);display:grid;place-items:center;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s;z-index:3}' +
-        '$ .tp.on{opacity:1;transform:none}$ .tp .ic{width:14px;height:14px}$ .tp.pressed{transform:scale(.9)}',
-      play: async S => {
-        const ct = S.q('.ct');
-        await S.to('.phone', { y: .6 });
-        await S.drag(0, -50, 900, t => { ct.style.transform = 'translateY(' + (-200 * t) + 'px)'; if (t > .4) S.on('.tp'); }, 'out');
-        await S.w(600);
-        await S.tap('.tp');
-        await S.anim(700, t => ct.style.transform = 'translateY(' + (-200 + 200 * t) + 'px)');
-        S.off('.tp');
-        await S.w(300); S.hide();
-      },
-      live: S => {
-        let y = 0;
-        const ct = S.q('.ct');
-        const set = v => { y = Math.max(-260, Math.min(0, v)); ct.style.transform = 'translateY(' + y + 'px)'; S.q('.tp').classList.toggle('on', y < -60); };
-        S.scrollable('.phone', dy => { ct.style.transition = ''; set(y - dy); });
-        S.onTap('.tp', () => { ct.style.transition = 'transform .6s cubic-bezier(.3,.7,.2,1)'; set(0); });
+        const ct = S.q('.ct2');
+        ct.style.cursor = 'grab'; ct.style.touchAction = 'none';
+        S.wheel('.site', e => { ct.style.transition = ''; S.sy(S.y - e.deltaY * .4); });
+        let last = 0;
+        S.grab(ct, (x, y, ph) => { if (ph !== 'down') { ct.style.transition = ''; S.sy(S.y + y - last); } last = y; });
+        S.onTap('.tp', () => { ct.style.transition = 'transform .6s cubic-bezier(.3,.7,.2,1)'; S.sy(0); });
         S.pressable('.tp');
+        S.onTap('.lc', lc => { lc.classList.toggle('on'); S.q('.cw').classList.toggle('on'); lc.classList.add('rd'); S.sy(S.y); });
       },
     },
   });
@@ -365,53 +315,6 @@
   });
 
   T(N, {
-    id: 'load-more', ko: '더 보기 버튼', en: 'Load More Button',
-    ai: 'Load more button',
-    desc: '누를 때마다 다음 내용을 목록 아래에 이어 붙이는 버튼',
-    aka: ['더보기', '목록 더 보기', 'See more'],
-    find: '더보기 버튼 누르면 아래 목록이 늘어남 펼치기 더 불러오기',
-    more: '누를 때마다 다음 내용을 목록 아래에 붙여요. infinite scroll과 달리 사용자가 원할 때만 불러와요. 남은 개수를 함께 보여 주기도 해요.',
-    ask: '리뷰 목록은 처음에 3개만 보여 줘. 아래에 load more button을 넣어 줘. 누를 때마다 리뷰 3개를 더 불러와 줘.',
-    rel: ['infinite-scroll', 'pagination', 'read-more'],
-    parts: [
-      ['.lm', 'Load more button', '더 보기 버튼', 1, 0],
-      ['.lm .sm', 'Progress count', '본 개수', 1, 1],
-      ['.ls', 'Loaded items', '불러온 목록', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr" style="height:180px"><div class="ct"><div class="t3" style="margin-bottom:6px">리뷰 12개</div><div class="ls">' + H.rows([['배송 빨라요', '★★★★★', 'c1'], ['색이 예뻐요', '★★★★☆', 'c2']]) + '</div><button class="btn gr full mt8 lm">더 보기 <span class="sm">(2/12)</span></button></div></div>',
-      css: '$ .row{padding:5px 7px}$ .th{width:20px;height:20px}$ .ct{transition:transform .4s}$ .row.nw{animation:lmIn .35s}@keyframes lmIn{from{opacity:0;transform:translateY(-6px)}}',
-      play: async S => {
-        await S.tap('.lm');
-        S.q('.lm').innerHTML = '<div class="spin"></div>';
-        await S.w(700);
-        const tmp = document.createElement('div');
-        tmp.innerHTML = H.rows([['사이즈 딱 맞아요', '★★★★★', 'c3'], ['재구매 의사 있어요', '★★★★★', 'c4']]);
-        Array.from(tmp.children).forEach(r => { r.classList.add('nw'); S.q('.ls').appendChild(r); });
-        S.q('.lm').innerHTML = '더 보기 <span class="sm">(4/12)</span>';
-        S.css('.ct', { transform: 'translateY(-56px)' });
-        await S.w(900); S.hide();
-      },
-      live: S => {
-        const more = [['사이즈 딱 맞아요', '★★★★★', 'c3'], ['재구매 의사 있어요', '★★★★★', 'c4'], ['포장이 꼼꼼해요', '★★★★☆', 'c5'], ['생각보다 커요', '★★★☆☆', 'c6']];
-        let n = 2, busy = false;
-        S.onTap('.lm', b => {
-          if (busy || n >= 6) return;
-          busy = true; b.innerHTML = '<div class="spin"></div>';
-          setTimeout(() => {
-            const tmp = document.createElement('div');
-            tmp.innerHTML = H.rows(more.slice(n - 2, n));
-            Array.from(tmp.children).forEach(r => { r.classList.add('nw'); S.q('.ls').appendChild(r); });
-            n += 2; busy = false;
-            b.innerHTML = n >= 6 ? '모두 봤어요' : '더 보기 <span class="sm">(' + n + '/12)</span>';
-            S.css('.ct', { transform: 'translateY(' + (-56 * (n - 2) / 2) + 'px)' });
-          }, 700);
-        });
-      },
-    },
-  });
-
-  T(N, {
     id: 'slide-to-confirm', ko: '밀어서 실행', en: 'Swipe to Confirm / Slide to Unlock',
     ai: 'Slide to confirm',
     desc: '손잡이를 끝까지 밀어야 실행되는 확인 장치',
@@ -419,7 +322,7 @@
     find: '밀어서 잠금해제 끝까지 밀기 옆으로 밀어서 확인 송금 밀기',
     more: '손잡이를 끝까지 밀어야 실행돼요. 송금처럼 실수하면 곤란한 행동에 써요. 중간에 놓으면 손잡이가 처음 자리로 돌아가요.',
     ask: '송금 확인 버튼을 slide to confirm으로 바꿔 줘. 끝까지 밀었을 때만 송금해 줘. 중간에 놓으면 손잡이를 처음 자리로 돌려 줘.',
-    rel: ['swipe-action', 'slider', 'alert-dialog'],
+    rel: ['swipe-action', 'slider', 'modal'],
     parts: [
       ['.kn', 'Handle', '손잡이', 1, 0],
       ['.sl', 'Track', '트랙', 1, 1],

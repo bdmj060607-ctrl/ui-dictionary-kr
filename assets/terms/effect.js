@@ -71,43 +71,42 @@
     desc: '스크롤해서 화면에 들어올 때 요소가 서서히 떠오르며 나타남',
     aka: ['페이드 인 업', '스크롤 애니메이션', '등장 효과', '인뷰 애니메이션', 'AOS'],
     find: '스크롤하면 아래에서 올라오며 나타남 서서히 나타남 스르륵 등장',
-    more: '요소가 화면에 들어올 때 아래에서 살짝 올라오며 나타나요. 랜딩 페이지에서 흔해요.',
-    ask: '소개 페이지의 각 섹션에 scroll reveal animation을 넣어 줘. 화면에 들어오면 20px 아래에서 올라오며 서서히 나타나게 해 줘.',
-    rel: ['stagger', 'parallax', 'count-up'],
+    more: '요소가 화면에 들어올 때 아래에서 살짝 올라오며 나타나요. 랜딩 페이지에서 흔해요. 여러 요소를 한꺼번에가 아니라 조금씩 시차를 두고 차례로 보여 주는 것은 staggered animation이에요. 간격은 보통 0.05~0.1초예요. 시선이 위에서 아래로 자연스럽게 흘러요.',
+    ask: '소개 페이지의 각 섹션에 scroll reveal animation을 넣어 줘. 화면에 들어오면 20px 아래에서 올라오며 서서히 나타나게 해 줘. 섹션 안의 카드는 staggered animation으로 0.08초씩 시차를 두고 나타나게 해 줘.',
+    rel: ['parallax', 'count-up', 'easing', 'skeleton'],
+    parts: [
+      ['.bk3:nth-child(2)', 'Revealed section', '나타나는 섹션', 1, .3],
+      ['.tls', 'Staggered items', '차례로 나타나는 항목', 1, .5, S => { S.go(S.max()); }],
+    ],
+    merged: [
+      { id: 'stagger', ko: '스태거', part: 'Staggered items', en: 'Stagger Animation',
+        aka: ['순차 애니메이션', '시차 등장', '스태거링', '캐스케이드'],
+        find: '하나씩 차례로 나타남 순서대로 등장 줄줄이 나타남 시간차' },
+    ],
     demo: {
-      html: '<div class="phone"><div class="ct"><div class="bk3 on"><b>쉬운 기록</b>' + H.lines([90, 70]) + '</div><div class="bk3"><b>똑똑한 분석</b>' + H.lines([85, 60]) + '</div><div class="bk3"><b>안전한 보관</b>' + H.lines([80, 70]) + '</div><div class="bk3"><b>어디서나 동기화</b>' + H.lines([90, 55]) + '</div></div></div>',
-      css: '$ .ct{padding:16px 10px}$ .bk3{padding:10px;border-radius:10px;background:var(--bg2);margin-bottom:8px;opacity:0;transform:translateY(18px);transition:all .6s cubic-bezier(.3,.8,.3,1)}$ .bk3.on{opacity:1;transform:none}$ .bk3 b{font-size:11px}',
+      html: '<div class="phone"><div class="ct"><div class="bk3 on"><b>쉬운 기록</b>' + H.lines([90, 70]) + '</div><div class="bk3"><b>똑똑한 분석</b>' + H.lines([85, 60]) + '</div><div class="bk3"><b>안전한 보관</b>' + H.lines([80, 70]) + '</div><div class="bk3"><b>함께 쓰기</b><div class="tls"><i class="c1"></i><i class="c3"></i><i class="c4"></i></div></div></div></div>',
+      css: '$ .ct{padding:16px 10px}$ .bk3{padding:10px;border-radius:10px;background:var(--bg2);margin-bottom:8px;opacity:0;transform:translateY(18px);transition:all .6s cubic-bezier(.3,.8,.3,1)}$ .bk3.on{opacity:1;transform:none}$ .bk3 b{font-size:11px}' +
+        '$ .tls{display:flex;gap:6px;margin-top:6px}$ .tls i{flex:1;height:26px;border-radius:6px;opacity:0;transform:translateY(12px);transition:all .45s cubic-bezier(.3,.8,.3,1)}$ .bk3.on .tls i{opacity:1;transform:none}$ .tls i:nth-child(1){transition-delay:.25s}$ .tls i:nth-child(2){transition-delay:.35s}$ .tls i:nth-child(3){transition-delay:.45s}',
+      init: S => {
+        S.y = 0;
+        S.max = () => Math.max(0, S.q('.ct').offsetHeight - S.q('.phone').clientHeight);
+        S.go = y => {
+          const ct = S.q('.ct'), ph = S.q('.phone');
+          S.y = Math.max(0, Math.min(S.max(), y));
+          ct.style.transform = 'translateY(' + -S.y + 'px)';
+          S.qa('.bk3').forEach(b => { if (b.offsetTop - S.y < ph.clientHeight - 30) b.classList.add('on'); });
+        };
+      },
       play: async S => {
-        const ct = S.q('.ct'), bks = S.qa('.bk3');
-        await S.w(300); bks[1].classList.add('on');
+        await S.w(300); S.on('.bk3:nth-child(2)');
         await S.to('.phone', { y: .7 });
-        await S.drag(0, -50, 1400, t => {
-          const y = 140 * t; ct.style.transform = 'translateY(' + -y + 'px)';
-          bks.forEach(b => { if (b.offsetTop - y < 150) b.classList.add('on'); });
-        }, 'lin');
-        await S.w(900); S.hide();
+        await S.drag(0, -50, 1400, t => S.go(t * S.max()), 'lin');
+        await S.w(1300); S.hide();
       },
-    },
-  });
-
-  T(N, {
-    id: 'stagger', ko: '스태거', en: 'Stagger Animation',
-    ai: 'Staggered animation',
-    desc: '여러 요소가 한꺼번에가 아니라 조금씩 시차를 두고 차례로 등장',
-    aka: ['순차 애니메이션', '시차 등장', '스태거링', '캐스케이드'],
-    find: '하나씩 차례로 나타남 순서대로 등장 줄줄이 나타남 시간차',
-    more: '여러 요소가 한꺼번에 나타나지 않고 조금씩 시차를 두고 나타나요. 간격은 보통 0.05~0.1초예요. 시선이 위에서 아래로 자연스럽게 흘러요.',
-    ask: '검색 결과 목록에 staggered animation을 넣어 줘. 항목마다 0.06초씩 시차를 두고 아래에서 위로 나타나게 해 줘.',
-    rel: ['reveal', 'easing', 'skeleton'],
-    demo: {
-      html: '<div class="scr"><div class="ls">' + H.rows([['아메리카노', '4,500원', 'c4'], ['카페 라테', '5,000원', 'c1'], ['바닐라 라테', '5,500원', 'c3'], ['녹차 라테', '5,500원', 'c2']]) + '</div></div>',
-      css: '$ .row{padding:5px 7px;opacity:0;transform:translateY(12px);transition:all .45s cubic-bezier(.3,.8,.3,1)}$ .th{width:22px;height:22px}$ .row.on{opacity:1;transform:none}',
-      play: async S => {
-        for (const r of S.qa('.row')) { r.classList.add('on'); await S.w(110); }
-        await S.w(1500);
-        S.off('.row'); await S.w(500);
+      live: S => {
+        S.q('.phone').style.cursor = 'grab';
+        S.scrollable('.phone', dy => S.go(S.y + dy));
       },
-      rest: 0,
     },
   });
 
@@ -119,7 +118,7 @@
     find: '배경은 천천히 앞은 빠르게 깊이감 스크롤 입체감 다른 속도',
     more: '스크롤할 때 배경은 천천히, 앞의 요소는 빠르게 움직여요. 깊이감을 줘요. 너무 강하면 어지러울 수 있어요.',
     ask: '랜딩 페이지 hero section의 배경 이미지에 parallax scrolling을 넣어 줘. 배경은 스크롤 속도의 절반으로 움직이게 해 줘.',
-    rel: ['hero', 'reveal', 'large-title'],
+    rel: ['hero', 'reveal', 'app-bar'],
     parts: [
       ['.sky', 'Background layer (slowest)', '배경 층 (가장 느림)', .8, .2],
       ['.mt2', 'Middle layer', '가운데 층', .9, .3],
@@ -203,7 +202,7 @@
     find: '움직임 부드럽게 천천히 멈춤 가속 감속 튕기며 멈춤 애니메이션 속도',
     more: '움직임의 속도 변화 곡선이에요. linear는 기계적이에요. 끝에서 느려지는 ease-out은 자연스러워요. 살짝 넘쳤다 돌아오는 spring은 경쾌해요. “더 부드럽게”보다 곡선 이름을 말하면 정확해요.',
     ask: 'bottom sheet가 올라오는 easing curve를 linear에서 ease-out으로 바꿔 줘. 시간은 0.3초로 해 줘. 버튼을 누를 때는 살짝 튕기는 spring을 써 줘.',
-    rel: ['stagger', 'overscroll', 'page-transition'],
+    rel: ['reveal', 'pull-to-refresh', 'page-transition'],
     demo: {
       html: '<div class="scr"><div class="ez"><span>linear</span><div class="tk"><i class="e1"></i></div></div><div class="ez"><span>ease-in</span><div class="tk"><i class="e2"></i></div></div><div class="ez"><span>ease-out</span><div class="tk"><i class="e3"></i></div></div><div class="ez"><span>spring</span><div class="tk"><i class="e4"></i></div></div></div>',
       css: '$ .ez{display:flex;align-items:center;gap:8px;padding:5px 0}$ .ez span{width:54px;font-size:10px;font-weight:700;color:#4e5968;font-family:ui-monospace,monospace}$ .tk{flex:1;height:18px;border-radius:9px;background:var(--bg2);position:relative}' +
@@ -405,7 +404,7 @@
     find: '마우스 따라 빛나는 카드 커서 위치 밝아짐 테두리 빛 어두운 카드 글로우',
     more: '카드 위에서 마우스를 움직이면 그 자리에 둥근 빛이 따라다녀요. 가까운 테두리도 함께 밝아져요. 어두운 배경의 랜딩 페이지에서 자주 써요. CSS 변수에 마우스 좌표를 넣고 radial-gradient로 만들어요.',
     ask: '어두운 기능 카드 3개에 cursor spotlight hover effect를 넣어 줘. 마우스 위치에 지름 200px의 옅은 흰 빛을 따라다니게 해 줘. 가까운 카드 테두리도 밝게 해 줘.',
-    rel: ['hover', 'card', 'blur'],
+    rel: ['press-state', 'card', 'blur'],
     parts: [
       ['.gw:nth-child(1)', 'Card', '카드', 0, 0],
       ['.gw:nth-child(2)', 'Spotlight', '빛', .5, .5],
@@ -440,190 +439,120 @@
   });
 
   T(N, {
-    id: 'count-up', ko: '카운트업 숫자', en: 'Count-up Animation / Number Ticker',
+    id: 'count-up', ko: '숫자 애니메이션', en: 'Count-up / Odometer / Flip Clock',
     ai: 'Count-up number animation',
-    desc: '숫자가 0부터 목표값까지 빠르게 올라가며 표시됨',
-    aka: ['숫자 애니메이션', '카운터 애니메이션', '숫자 롤링', '슬롯 숫자'],
+    desc: '숫자가 올라가거나, 자리마다 굴러가거나, 카드가 넘어가며 바뀜',
+    aka: ['카운트업 숫자', '카운터 애니메이션', '숫자 롤링', '슬롯 숫자', 'Number Ticker'],
     find: '숫자 올라감 0부터 숫자 증가 애니메이션 누적 숫자 실적 숫자 촤르륵',
-    more: '숫자가 0부터 목표값까지 빠르게 올라가요. 통계나 성과를 강조할 때 써요. 숫자가 화면에 보일 때 시작해요.',
-    ask: '서비스 소개 페이지의 ‘누적 가입자 1,250,000명’에 count-up number animation을 넣어 줘. 숫자가 화면에 보이면 0부터 올라가게 해 줘.',
-    rel: ['progress-ring', 'kpi-card', 'reveal'],
-    demo: {
-      html: '<div class="scr" style="text-align:center"><div class="t2">누적 가입자</div><div class="big n1">0명</div><div class="hstack mt8" style="justify-content:center;gap:18px"><div><div class="t2">평점</div><b class="n2">0.0</b></div><div><div class="t2">재구매율</div><b class="n3">0%</b></div></div></div>',
-      css: '$ .big{font-size:26px;font-variant-numeric:tabular-nums;color:var(--b)}$ b{font-size:15px;font-variant-numeric:tabular-nums}',
-      play: async S => {
-        await S.anim(1800, t => { S.txt('.n1', Math.round(1250000 * t).toLocaleString() + '명'); S.txt('.n2', (4.8 * t).toFixed(1)); S.txt('.n3', Math.round(87 * t) + '%'); }, 'out');
-        await S.w(1300);
-      },
-    },
-  });
-
-  T(N, {
-    id: 'odometer', ko: '오도미터 숫자', en: 'Odometer / Rolling Digits',
-    ai: 'Odometer number animation',
-    desc: '자릿수마다 숫자 띠가 위로 굴러가며 새 값으로 바뀜',
-    aka: ['롤링 숫자', '슬롯 숫자', '숫자 굴리기', 'Rolling Number', 'Slot Counter'],
-    find: '숫자가 자리마다 위로 굴러감 슬롯머신 숫자 자동차 주행거리 숫자 바뀜',
-    more: '자릿수마다 0~9가 적힌 세로 띠가 있어요. 값이 바뀌면 띠가 위로 굴러 새 숫자에 멈춰요. 자동차 주행거리계에서 이름이 왔어요. 값을 한 번에 세어 올리는 count-up과 달리 바뀐 자리만 굴러가요.',
-    ask: '좋아요 수에 odometer number animation을 넣어 줘. 숫자가 바뀌면 바뀐 자릿수만 위로 굴려 줘. 시간은 0.6초야.',
-    rel: ['count-up', 'flip-clock', 'kpi-card'],
+    more: '숫자가 바뀌는 모습을 보여 주는 효과는 세 가지가 흔해요.\n\nCount-up은 숫자가 0부터 목표값까지 빠르게 올라가요. 통계나 성과를 강조할 때 써요. 숫자가 화면에 보일 때 시작해요.\n\nOdometer는 자릿수마다 0~9가 적힌 세로 띠가 있어요. 값이 바뀌면 바뀐 자리의 띠만 위로 굴러 새 숫자에 멈춰요. 자동차 주행거리계에서 이름이 왔어요.\n\nFlip clock은 숫자 카드가 위·아래 절반으로 나뉘어 있어요. 값이 바뀌면 위 절반이 아래로 넘어가요. 옛날 탁상시계와 공항 안내판(split-flap display)에서 왔어요. 카운트다운 타이머에 자주 써요.',
+    ask: '서비스 소개 페이지의 ‘누적 가입자 1,250,000명’에 count-up number animation을 넣어 줘. 숫자가 화면에 보이면 0부터 올라가게 해 줘. 좋아요 수는 odometer 방식으로 바뀐 자릿수만 굴려 줘. 할인 마감 카운트다운은 flip clock으로 보여 줘.',
+    rel: ['progress-bar', 'kpi-card', 'reveal'],
     parts: [
-      ['.od', 'Digit reel', '자릿수마다 도는 숫자 띠', .9, -.1],
+      ['.n1', 'Count-up number', '올라가는 숫자', 1, .5],
+      ['.od', 'Odometer digit reel', '자릿수마다 도는 숫자 띠', 0, .5],
+      ['.fc .cd3:nth-child(1)', 'Flip card', '숫자 카드', 1, .5],
+      ['.fc .cd3:nth-child(4) .fl2', 'Top flap', '넘어가는 위 절반', 1, .3],
+    ],
+    merged: [
+      { id: 'odometer', ko: '오도미터 숫자', part: 'Odometer digit reel', en: 'Odometer / Rolling Digits',
+        aka: ['롤링 숫자', '숫자 굴리기', 'Rolling Number', 'Slot Counter'],
+        find: '숫자가 자리마다 위로 굴러감 슬롯머신 숫자 자동차 주행거리 숫자 바뀜' },
+      { id: 'flip-clock', ko: '플립 시계', part: 'Flip card', en: 'Flip Clock / Split-flap Display',
+        aka: ['플립 카운터', '스플릿 플랩', '넘김 숫자', 'Split-flap', 'Flip Counter'],
+        find: '숫자 카드가 반으로 접히며 넘어감 공항 출발 안내판 탁상시계 카운트다운 넘기기' },
     ],
     demo: {
-      html: '<div class="scr" style="text-align:center"><div class="t2">오늘 방문자</div><div class="od mt4"></div><div class="mt8"><span class="btn sm2 gr plus">+ 새로고침</span></div></div>',
-      css: '$ .od{display:inline-flex;font-size:34px;font-weight:800;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;height:40px;line-height:40px;overflow:hidden}' +
-        '$ .dg{display:flex;flex-direction:column;transition:transform .7s cubic-bezier(.3,.8,.25,1)}$ .dg span{height:40px}$ .cm{padding:0 1px}',
+      mouse: true,
+      html: '<div class="scr wide" style="text-align:center"><div class="t2">누적 가입자</div><div class="big n1">0명</div>' +
+        '<div class="two mt12"><div><div class="t2">오늘 방문자</div><div class="od mt4"></div></div><div><div class="t2">마감까지</div><div class="fc mt4"><span class="cd3"></span><span class="cd3"></span><span class="sep">:</span><span class="cd3"></span><span class="cd3"></span></div></div></div></div>',
+      css: '$ .big{font-size:26px;font-variant-numeric:tabular-nums;color:var(--b)}$ .two{display:flex;justify-content:space-around;padding-top:10px;border-top:1px solid var(--ln)}' +
+        '$ .od{display:inline-flex;font-size:24px;font-weight:800;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;height:34px;line-height:34px;overflow:hidden}' +
+        '$ .dg{display:flex;flex-direction:column;transition:transform .7s cubic-bezier(.3,.8,.25,1)}$ .dg span{height:34px}$ .cm{padding:0 1px}' +
+        '$ .fc{display:inline-flex;align-items:center;gap:3px}$ .sep{font-size:18px;font-weight:800;color:var(--mut)}' +
+        '$ .cd3{position:relative;width:24px;height:34px;perspective:160px;font-size:21px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}' +
+        '$ .cd3 .h{position:absolute;left:0;right:0;height:17px;overflow:hidden;background:#2b313b}$ .cd3 .h>span{position:absolute;left:0;right:0;top:0;height:34px;line-height:34px;text-align:center}' +
+        '$ .cd3 .t{top:0;border-radius:5px 5px 0 0}$ .cd3 .b{top:17px;border-radius:0 0 5px 5px;border-top:1px solid #161a20}$ .cd3 .b>span{top:-17px}' +
+        '$ .cd3 .fl2{transform-origin:bottom;transition:transform .45s cubic-bezier(.5,0,.5,1);z-index:2;backface-visibility:hidden}$ .fl2.go{transform:rotateX(-180deg)}',
       init: S => {
         S._odo = v => {
           const s = v.toLocaleString('en-US'), od = S.q('.od');
           if (od.children.length !== s.length) od.innerHTML = [...s].map(c => c === ',' ? '<span class="cm">,</span>' : '<span class="dg">' + '0123456789'.split('').map(d => '<span>' + d + '</span>').join('') + '</span>').join('');
-          [...s].forEach((c, i) => { if (c !== ',') od.children[i].style.transform = 'translateY(' + (-40 * +c) + 'px)'; });
+          [...s].forEach((c, i) => { if (c !== ',') od.children[i].style.transform = 'translateY(' + (-34 * +c) + 'px)'; });
         };
         S._odo(1248);
-      },
-      play: async S => {
-        for (const v of [1263, 1307, 1312]) { await S.w(700); await S.tap('.plus'); S._odo(v); await S.w(700); }
-        S.hide();
-      },
-      live: S => {
-        let v = 1248; const b = S.q('.plus'); b.style.cursor = 'pointer';
-        b.addEventListener('click', () => { v += 1 + Math.floor(Math.random() * 60); S._odo(v); });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'flip-clock', ko: '플립 시계', en: 'Flip Clock / Split-flap Display',
-    ai: 'Flip clock animation',
-    desc: '숫자 카드의 위 절반이 아래로 넘어가며 다음 숫자로 바뀜',
-    aka: ['플립 카운터', '스플릿 플랩', '넘김 숫자', 'Split-flap', 'Flip Counter'],
-    find: '숫자 카드가 반으로 접히며 넘어감 공항 출발 안내판 탁상시계 카운트다운 넘기기',
-    more: '숫자 카드가 위·아래 절반으로 나뉘어 있어요. 값이 바뀌면 위 절반이 아래로 넘어가요. 옛날 탁상시계와 공항 안내판에서 왔어요. 카운트다운 타이머에 자주 써요.',
-    ask: '할인 마감 카운트다운을 flip clock animation으로 보여 줘. 시, 분, 초 카드를 나눠 줘. 초가 바뀔 때마다 위 절반이 아래로 넘어가게 해 줘.',
-    rel: ['odometer', 'count-up'],
-    parts: [
-      ['.fc .cd3:nth-child(1)', 'Flip card', '숫자 카드', 0, 0],
-      ['.fc .cd3:nth-child(4) .fl2', 'Top flap', '넘어가는 위 절반', 1, .3],
-      ['.fc .sep', 'Separator', '구분 기호', .5, 0],
-    ],
-    demo: {
-      html: '<div class="scr" style="text-align:center"><div class="t2">마감까지</div><div class="fc mt8"><span class="cd3"></span><span class="cd3"></span><span class="sep">:</span><span class="cd3"></span><span class="cd3"></span></div></div>',
-      css: '$ .fc{display:inline-flex;align-items:center;gap:4px}$ .sep{font-size:22px;font-weight:800;color:var(--mut)}' +
-        '$ .cd3{position:relative;width:32px;height:44px;perspective:200px;font-size:28px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}' +
-        '$ .cd3 .h{position:absolute;left:0;right:0;height:22px;overflow:hidden;background:#2b313b}$ .cd3 .h>span{position:absolute;left:0;right:0;top:0;height:44px;line-height:44px;text-align:center}' +
-        '$ .cd3 .t{top:0;border-radius:6px 6px 0 0}$ .cd3 .b{top:22px;border-radius:0 0 6px 6px;border-top:1px solid #161a20}$ .cd3 .b>span{top:-22px}' +
-        '$ .cd3 .fl2{transform-origin:bottom;transition:transform .45s cubic-bezier(.5,0,.5,1);z-index:2;backface-visibility:hidden}$ .fl2.go{transform:rotateX(-180deg)}',
-      init: S => {
-        const cell = (d, n) => '<span class="h t"><span>' + n + '</span></span><span class="h b"><span>' + d + '</span></span><span class="h t fl2"><span>' + d + '</span></span>';
-        S._flipSet = (el, d, n) => { el.innerHTML = cell(d, n == null ? d : n); };
-        S._flip = async (el, from, to) => {
+        S._flipSet = (el, d) => { el.innerHTML = '<span class="h t"><span>' + d + '</span></span><span class="h b"><span>' + d + '</span></span><span class="h t fl2"><span>' + d + '</span></span>'; };
+        S._flip = (el, from, to) => {
           el.innerHTML = '<span class="h t"><span>' + to + '</span></span><span class="h b"><span>' + from + '</span></span><span class="h t fl2"><span>' + from + '</span></span>';
           void el.offsetWidth; el.querySelector('.fl2').classList.add('go');
           setTimeout(() => { el.querySelector('.b span').textContent = to; }, 230);
         };
+        S.sec = 303;
+        S._tick = () => {
+          const a = S.sec, b = a - 1, f = v => String(Math.floor(v / 60)).padStart(2, '0') + String(v % 60).padStart(2, '0');
+          const fa = f(a), fb = f(b), c = S.qa('.cd3');
+          for (let i = 0; i < 4; i++) if (fa[i] !== fb[i]) S._flip(c[i], fa[i], fb[i]);
+          S.sec = b;
+        };
         const c = S.qa('.cd3'); ['0', '5', '0', '3'].forEach((d, i) => S._flipSet(c[i], d));
       },
       play: async S => {
-        const c = S.qa('.cd3');
-        for (const [a, b] of [['3', '2'], ['2', '1'], ['1', '0']]) { await S.w(800); S._flip(c[3], a, b); }
-        await S.w(800); S._flip(c[3], '0', '9'); S._flip(c[2], '0', '5'); S._flip(c[1], '5', '4');
-        await S.w(1200);
+        await S.anim(1600, t => S.txt('.n1', Math.round(1250000 * t).toLocaleString() + '명'), 'out');
+        for (const v of [1263, 1307]) { await S.w(500); S._odo(v); }
+        for (let k = 0; k < 4; k++) { await S.w(700); S._tick(); }
+        await S.w(900);
+        S.txt('.n1', '0명'); S._odo(1248); S.sec = 303; const c = S.qa('.cd3'); ['0', '5', '0', '3'].forEach((d, i) => S._flipSet(c[i], d));
       },
-      rest: 400,
+      rest: 300,
+      live: S => {
+        S.txt('.n1', '1,250,000명');
+        S.onTap('.n1', () => S.anim(1400, t => S.txt('.n1', Math.round(1250000 * t).toLocaleString() + '명'), 'out').catch(() => {}));
+        let v = 1248;
+        S.onTap('.od', () => { v += 1 + Math.floor(Math.random() * 60); S._odo(v); });
+        S.onTap('.fc', () => { if (S.sec > 0) S._tick(); });
+      },
     },
   });
 
   T(N, {
-    id: 'typewriter', ko: '타자기 효과', en: 'Typewriter Effect',
+    id: 'typewriter', ko: '글자 애니메이션', en: 'Typewriter / Rotating Words / Text Scramble / Text Shimmer',
     ai: 'Typewriter text animation',
-    desc: '글자가 한 자씩 찍히고 끝에 커서가 깜박이는 효과',
-    aka: ['타이핑 효과', '타이핑 애니메이션', '한 글자씩 나오기', 'Typing Animation', 'Typed Text'],
+    desc: '글자가 한 자씩 찍히거나, 단어만 바뀌거나, 뒤섞이거나, 반짝이는 효과',
+    aka: ['타자기 효과', '타이핑 효과', '타이핑 애니메이션', '한 글자씩 나오기', 'Typing Animation', 'Typed Text'],
     find: '글자 한글자씩 써짐 커서 깜빡 타이핑 되는 문구 지웠다 다시 씀',
-    more: '글자가 한 자씩 나타나고 끝에서 커서(|)가 깜박여요. 다 쓰면 잠시 멈췄다가 지우고 다음 문장을 써요. 랜딩 페이지 제목과 AI 답변 화면에서 자주 봐요.',
-    ask: 'hero section 제목 뒤쪽 단어에 typewriter text animation을 넣어 줘. ‘디자이너를 위한’, ‘개발자를 위한’, ‘팀을 위한’을 차례로 쓰고 지워 줘. 끝에 깜박이는 커서를 넣어 줘.',
-    rel: ['rotating-words', 'text-scramble', 'hero'],
-    demo: {
-      html: '<div class="scr"><div class="t2">새 협업 도구</div><div class="tw mt4"><span class="tt"></span><i class="cr2"></i></div><div class="t1" style="font-size:18px">일정 관리</div></div>',
-      css: '$ .tw{font-size:18px;font-weight:800;color:var(--b);min-height:26px;display:flex;align-items:center}$ .cr2{width:2px;height:20px;background:var(--b);margin-left:2px;animation:blink 1s steps(1) infinite}',
-      play: async S => {
-        const tt = S.q('.tt');
-        for (const w of ['디자이너를 위한', '개발자를 위한', '팀을 위한']) {
-          for (const ch of w) { tt.textContent += ch; await S.w(110); }
-          await S.w(1100);
-          while (tt.textContent.length) { tt.textContent = tt.textContent.slice(0, -1); await S.w(45); }
-          await S.w(250);
-        }
-      },
-      rest: 0,
-    },
-  });
-
-  T(N, {
-    id: 'rotating-words', ko: '단어 바꾸기 효과', en: 'Rotating Words / Word Rotator',
-    ai: 'Rotating words text animation',
-    desc: '문장 속 한 단어만 위아래로 넘어가며 다른 단어로 바뀜',
-    aka: ['단어 회전', '텍스트 로테이터', '바뀌는 문구', 'Word Rotator', 'Text Loop'],
-    find: '제목 속 단어 하나만 계속 바뀜 위로 올라가며 다른 단어 문장 일부 회전',
-    more: '문장은 그대로 두고 한 단어 자리만 몇 초마다 바뀌어요. 새 단어는 아래에서 올라오고 이전 단어는 위로 사라져요. 단어 길이에 맞춰 너비도 부드럽게 바뀌어요. 한 줄 공지를 통째로 바꾸는 vertical news ticker와 달리 문장 안의 단어만 바꿔요.',
-    ask: 'hero 제목 ‘___를 더 빠르게’의 빈칸에 rotating words text animation을 넣어 줘. ‘회의’, ‘보고서’, ‘배포’를 2초마다 아래에서 위로 바꿔 줘.',
-    rel: ['typewriter', 'rolling-text', 'hero'],
+    more: '랜딩 페이지 제목과 AI 화면에서 글자를 움직이는 효과는 네 가지가 흔해요.\n\nTypewriter는 글자가 한 자씩 나타나고 끝에서 커서(|)가 깜박여요. 다 쓰면 잠시 멈췄다가 지우고 다음 문장을 써요.\n\nRotating words는 문장은 그대로 두고 한 단어 자리만 몇 초마다 바뀌어요. 새 단어는 아래에서 올라오고 이전 단어는 위로 사라져요. 단어 길이에 맞춰 너비도 부드럽게 바뀌어요.\n\nText scramble은 글자 자리마다 무작위 문자가 빠르게 바뀌다가 왼쪽부터 하나씩 진짜 글자로 맞춰져요. 암호를 푸는 느낌을 줘요.\n\nText shimmer는 회색 글자 위로 밝은 띠가 계속 지나가요. ‘생각하는 중…’처럼 처리 중인 상태를 글자로 알려요. 회색 상자가 반짝이는 skeleton loader와 원리가 같아요.',
+    ask: 'hero section 제목 뒤쪽 단어에 typewriter text animation을 넣어 줘. ‘디자이너를 위한’, ‘개발자를 위한’, ‘팀을 위한’을 차례로 쓰고 지워 줘. 끝에 깜박이는 커서를 넣어 줘. AI 답변을 기다리는 동안 ‘생각하는 중…’ 문구에 shimmering text를 넣어 줘.',
+    rel: ['hero', 'skeleton', 'chat-bubble', 'marquee'],
     parts: [
-      ['.rw .wd.on', 'Rotating word', '바뀌는 단어', 1, 0],
-      ['.st', 'Static text', '고정된 문장', 1, 0],
+      ['.sc2', 'Text scramble', '글자 뒤섞기', 0, .5],
+      ['.rw', 'Rotating words', '단어 바꾸기', 1, .5],
+      ['.st', 'Static text', '고정된 문장', 1, .5],
+      ['.tw .tt', 'Typewriter text', '타자기 효과', 0, .5],
+      ['.cr2', 'Blinking cursor', '깜박이는 커서', 1, .5],
+      ['.sh2', 'Text shimmer', '글자 반짝임', 0, .5],
+    ],
+    merged: [
+      { id: 'rotating-words', ko: '단어 바꾸기 효과', part: 'Rotating words', en: 'Rotating Words / Word Rotator',
+        aka: ['단어 회전', '텍스트 로테이터', '바뀌는 문구', 'Word Rotator', 'Text Loop'],
+        find: '제목 속 단어 하나만 계속 바뀜 위로 올라가며 다른 단어 문장 일부 회전' },
+      { id: 'text-scramble', ko: '글자 뒤섞기 효과', part: 'Text scramble', en: 'Text Scramble / Decode Effect',
+        aka: ['디코드 효과', '해킹 효과', '스크램블 텍스트', 'Decode Text', 'Glitch Text'],
+        find: '글자가 마구 바뀌다가 맞춰짐 해커 영화 암호 풀리는 글자 랜덤 문자 변함' },
+      { id: 'text-shimmer', ko: '글자 반짝임', part: 'Text shimmer', en: 'Text Shimmer',
+        aka: ['시머 텍스트', '반짝이는 글자', '생각 중 표시', 'Shimmer Text', 'Loading Text'],
+        find: '글자 위로 빛 지나감 반짝이는 글자 생각 중 AI 답변 기다리는 중 회색 글자 빛' },
     ],
     demo: {
-      html: '<div class="scr"><div class="hl"><span class="rw"><span class="wd on">회의</span><span class="wd">보고서</span><span class="wd">배포</span></span><span class="st">를 더 빠르게</span></div><div class="t2 mt8">팀 업무를 자동으로 정리해요</div></div>',
-      css: '$ .hl{font-size:20px;font-weight:800;display:flex;align-items:baseline;flex-wrap:wrap}$ .rw{position:relative;display:inline-block;height:28px;overflow:hidden;color:var(--b);transition:width .35s;vertical-align:bottom}' +
-        '$ .wd{position:absolute;left:0;top:0;white-space:nowrap;transform:translateY(100%);opacity:0;transition:transform .4s cubic-bezier(.3,.8,.3,1),opacity .3s}$ .wd.on{transform:none;opacity:1}$ .wd.out{transform:translateY(-100%);opacity:0}',
-      init: S => { const w = S.q('.wd.on'); S.q('.rw').style.width = w.offsetWidth + 'px'; },
-      play: async S => {
-        const ws = S.qa('.wd');
-        for (let i = 1; i <= 3; i++) {
-          await S.w(1400);
-          const cur = ws[(i - 1) % 3], nx = ws[i % 3];
-          nx.classList.remove('out'); void nx.offsetWidth;
-          cur.classList.remove('on'); cur.classList.add('out'); nx.classList.add('on');
-          S.q('.rw').style.width = nx.offsetWidth + 'px';
-          setTimeout(() => cur.classList.remove('out'), 420);
-        }
-      },
-      rest: 0,
-    },
-  });
-
-  T(N, {
-    id: 'text-shimmer', ko: '글자 반짝임', en: 'Text Shimmer',
-    ai: 'Shimmering text (loading text shimmer)',
-    desc: '글자 위로 밝은 빛줄기가 지나가며 처리 중임을 알림',
-    aka: ['시머 텍스트', '반짝이는 글자', '생각 중 표시', 'Shimmer Text', 'Loading Text'],
-    find: '글자 위로 빛 지나감 반짝이는 글자 생각 중 AI 답변 기다리는 중 회색 글자 빛',
-    more: '회색 글자 위로 밝은 띠가 왼쪽에서 오른쪽으로 계속 지나가요. ‘생각하는 중…’처럼 처리 중인 상태를 글자로 알려요. AI 채팅 화면에서 흔해요. 회색 상자가 반짝이는 skeleton loader와 원리가 같아요.',
-    ask: 'AI 답변을 기다리는 동안 ‘생각하는 중…’ 문구에 shimmering text를 넣어 줘. 회색 글자 위로 밝은 띠가 1.5초마다 지나가게 해 줘.',
-    rel: ['skeleton', 'chat-bubble', 'spinner'],
-    demo: {
-      html: '<div class="scr"><div class="bq">이번 달 매출을 요약해 줘</div><div class="sh2 mt12">생각하는 중…</div><div class="sh2 s2 mt4">자료 3개를 읽고 있어요</div></div>',
-      css: '$ .bq{margin-left:auto;width:max-content;max-width:80%;padding:7px 10px;border-radius:12px 12px 3px 12px;background:var(--b);color:#fff;font-size:11px;font-weight:600}' +
-        '$ .sh2{font-size:13px;font-weight:700;color:transparent;background:linear-gradient(90deg,#8b95a1 0%,#8b95a1 40%,#e5e8eb 50%,#8b95a1 60%,#8b95a1 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:shm 1.6s linear infinite}' +
-        '$ .s2{font-size:10.5px;font-weight:500;animation-delay:.2s}@keyframes shm{from{background-position:100% 0}to{background-position:-150% 0}}',
-      play: async S => { await S.w(3000); },
-      rest: 0,
-    },
-  });
-
-  T(N, {
-    id: 'text-scramble', ko: '글자 뒤섞기 효과', en: 'Text Scramble / Decode Effect',
-    ai: 'Text scramble (decode) animation',
-    desc: '무작위 글자가 빠르게 바뀌다가 하나씩 제 글자로 맞춰짐',
-    aka: ['디코드 효과', '해킹 효과', '스크램블 텍스트', 'Decode Text', 'Glitch Text'],
-    find: '글자가 마구 바뀌다가 맞춰짐 해커 영화 암호 풀리는 글자 랜덤 문자 변함',
-    more: '글자 자리마다 무작위 문자가 빠르게 바뀌어요. 왼쪽부터 하나씩 진짜 글자로 맞춰져요. 암호를 푸는 느낌을 줘요. 기술 제품 랜딩 페이지와 마우스를 올린 메뉴에 써요.',
-    ask: '메뉴 링크에 마우스를 올리면 text scramble animation을 넣어 줘. 무작위 영문과 기호로 0.5초 동안 바뀌다가 왼쪽부터 원래 글자로 맞춰 줘.',
-    rel: ['typewriter', 'text-shimmer', 'hover'],
-    demo: {
-      mouse: true,
-      html: '<div class="scr" style="background:#111418;color:#e9edf2"><div class="sc2">NAME&nbsp;THE&nbsp;UI</div><div class="mn2 mt12"><span>WORK</span><span>ABOUT</span><span>CONTACT</span></div></div>',
-      css: '$ .sc2{font:700 20px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.04em}$ .mn2{display:flex;gap:14px;font:600 11px ui-monospace,Menlo,monospace;color:#8b95a1}$ .mn2 span.on{color:#fff}',
+      html: '<div class="scr wide"><div class="sc2">TEAM FLOW</div>' +
+        '<div class="hl mt8"><span class="rw"><span class="wd on">회의</span><span class="wd">보고서</span><span class="wd">배포</span></span><span class="st">를 더 빠르게</span></div>' +
+        '<div class="tw"><span class="tt"></span><i class="cr2"></i></div>' +
+        '<div class="ai mt12"><span class="sh2">생각하는 중…</span></div></div>',
+      css: '$ .sc2{font:700 12px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--mut)}' +
+        '$ .hl{font-size:20px;font-weight:800;display:flex;align-items:baseline}$ .rw{position:relative;display:inline-block;height:28px;overflow:hidden;color:var(--b);transition:width .35s;vertical-align:bottom}' +
+        '$ .wd{position:absolute;left:0;top:0;white-space:nowrap;transform:translateY(100%);opacity:0;transition:transform .4s cubic-bezier(.3,.8,.3,1),opacity .3s}$ .wd.on{transform:none;opacity:1}$ .wd.out{transform:translateY(-100%);opacity:0}' +
+        '$ .tw{font-size:14px;font-weight:700;color:#4e5968;min-height:22px;display:flex;align-items:center}$ .cr2{width:2px;height:16px;background:var(--b);margin-left:2px;animation:blink 1s steps(1) infinite}' +
+        '$ .ai{padding:8px 10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--ln)}' +
+        '$ .sh2{font-size:12px;font-weight:700;color:transparent;background:linear-gradient(90deg,#8b95a1 0%,#8b95a1 40%,#e5e8eb 50%,#8b95a1 60%,#8b95a1 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:shm 1.6s linear infinite}' +
+        '@keyframes shm{from{background-position:100% 0}to{background-position:-150% 0}}',
       init: S => {
         const CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ#%&*+<>/=?';
         S._scr = async (el, text) => {
@@ -634,16 +563,41 @@
           }
           el.textContent = text;
         };
+        S.ri = 0;
+        S._rot = () => {
+          const ws = S.qa('.wd'), cur = ws[S.ri % 3], nx = ws[++S.ri % 3];
+          nx.classList.remove('out'); void nx.offsetWidth;
+          cur.classList.remove('on'); cur.classList.add('out'); nx.classList.add('on');
+          S.q('.rw').style.width = nx.offsetWidth + 'px';
+          setTimeout(() => cur.classList.remove('out'), 420);
+        };
+        S.q('.rw').style.width = S.q('.wd.on').offsetWidth + 'px';
+        S.q('.tt').textContent = '디자이너를 위한';
+        S._type = async w => {
+          const tt = S.q('.tt');
+          while (tt.textContent.length) { tt.textContent = tt.textContent.slice(0, -1); await S.w(45); }
+          await S.w(200);
+          for (const ch of w) { tt.textContent += ch; await S.w(110); }
+        };
       },
       play: async S => {
+        await S.w(200);
+        await S._scr(S.q('.sc2'), 'TEAM FLOW');
         await S.w(300);
-        await S._scr(S.q('.sc2'), 'NAME THE UI');
-        await S.w(400);
-        for (const n of [1, 3]) {
-          const s = '.mn2 span:nth-child(' + n + ')';
-          await S.to(s); S.on(s); await S._scr(S.q(s), S.q(s).textContent); await S.w(300); S.off(s);
-        }
-        S.hide();
+        await S._type('개발자를 위한');
+        S._rot(); await S.w(1300);
+        await S._type('팀을 위한');
+        S._rot(); await S.w(1300);
+        S._rot(); await S._type('디자이너를 위한');
+        await S.w(600);
+      },
+      rest: 0,
+      live: S => {
+        const sc = S.q('.sc2'); let busy = false;
+        sc.addEventListener('pointerenter', async () => { if (busy) return; busy = true; try { await S._scr(sc, 'TEAM FLOW'); } catch (e) {} busy = false; });
+        S.onTap('.hl', () => S._rot());
+        const W = ['디자이너를 위한', '개발자를 위한', '팀을 위한']; let k = 0, typing = false;
+        S.onTap('.tw', async () => { if (typing) return; typing = true; try { await S._type(W[++k % 3]); } catch (e) {} typing = false; });
       },
     },
   });
@@ -654,54 +608,46 @@
     desc: '로고나 문구가 옆으로 끊김 없이 계속 흘러가는 띠',
     aka: ['마키', '흐르는 텍스트', '로고 슬라이더', 'Logo Carousel', 'Infinite Scroll Ticker'],
     find: '옆으로 계속 흘러가는 로고 줄 끝없이 흐르는 문구 띠 고객사 로고 흐름',
-    more: '같은 내용을 두 번 이어 붙여 옆으로 계속 흘려요. 끝과 처음이 이어져 끊김이 없어요. 고객사 로고 줄과 할인 문구 띠에 써요. 마우스를 올리면 멈추게 하는 경우가 많아요. 한 줄씩 위로 바뀌는 vertical news ticker와 달라요.',
-    ask: '‘함께하는 회사’ 섹션의 로고들을 infinite marquee로 만들어 줘. 왼쪽으로 30초에 한 바퀴 흐르게 해 줘. 마우스를 올리면 멈추고, 양 끝은 흐리게 해 줘.',
-    rel: ['rolling-text', 'carousel', 'scroll-fade'],
+    more: '같은 내용을 두 번 이어 붙여 옆으로 계속 흘려요. 끝과 처음이 이어져 끊김이 없어요. 고객사 로고 줄과 할인 문구 띠에 써요. 마우스를 올리면 멈추게 하는 경우가 많아요.\n\n한 줄 공간에서 공지나 순위가 몇 초마다 위로 바뀌는 것은 vertical news ticker예요. 한국 웹에서는 ‘롤링’이라고 불러요.',
+    ask: '‘함께하는 회사’ 섹션의 로고들을 infinite marquee로 만들어 줘. 왼쪽으로 30초에 한 바퀴 흐르게 해 줘. 마우스를 올리면 멈추고, 양 끝은 흐리게 해 줘. 헤더 아래 한 줄 공지 영역은 vertical news ticker로 만들어 공지 3개를 3초마다 위로 바꿔 줘.',
+    rel: ['carousel', 'scroll-fade', 'banner'],
     parts: [
       ['.mq2', 'Track', '흐르는 띠', .15, 1],
       ['.mq2 .lg:nth-child(2)', 'Item', '항목', .5, 0],
       ['.mqw', 'Edge fade', '가장자리 흐림', .04, .5],
+      ['.rl2', 'Vertical news ticker', '롤링 공지', 1, .5],
+    ],
+    merged: [
+      { id: 'rolling-text', ko: '롤링 텍스트', part: 'Vertical news ticker', en: 'Rolling Text / News Ticker',
+        aka: ['롤링', '롤링 공지', '실시간 검색어 롤링', '티커', '전광판'],
+        find: '공지가 위로 넘어감 한줄 공지 바뀜 실시간 순위 위로 굴러감 흐르는 글자 전광판' },
     ],
     demo: {
       mouse: true,
-      html: '<div class="scr wide"><div class="t2" style="text-align:center">함께하는 회사</div><div class="mqw mt8"><div class="mq2">' + ('<span class="lg">▲ Vertex</span><span class="lg">● Orbit</span><span class="lg">■ Quadra</span><span class="lg">✦ Nova</span><span class="lg">◆ Prism</span>').repeat(2) + '</div></div></div>',
+      html: '<div class="scr wide"><div class="rl2"><b>공지</b><div class="vp"><div class="rt2"><span>12/10 새벽 서버 점검 안내</span><span>겨울 시즌 무료 배송 이벤트</span><span>개인정보 처리방침 변경 안내</span><span>12/10 새벽 서버 점검 안내</span></div></div></div><div class="t2 mt12" style="text-align:center">함께하는 회사</div><div class="mqw mt8"><div class="mq2">' + ('<span class="lg">▲ Vertex</span><span class="lg">● Orbit</span><span class="lg">■ Quadra</span><span class="lg">✦ Nova</span><span class="lg">◆ Prism</span>').repeat(2) + '</div></div></div>',
       css: '$ .mqw{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}' +
         '$ .mq2{display:flex;width:max-content;animation:mq2 12s linear infinite}$ .mqw.ps .mq2{animation-play-state:paused}@keyframes mq2{to{transform:translateX(-50%)}}' +
-        '$ .lg{padding:8px 14px;font-size:13px;font-weight:800;color:#8b95a1;white-space:nowrap;transition:color .2s}$ .mqw.ps .lg{color:#4e5968}',
+        '$ .lg{padding:8px 14px;font-size:13px;font-weight:800;color:#8b95a1;white-space:nowrap;transition:color .2s}$ .mqw.ps .lg{color:#4e5968}' +
+        '$ .rl2{display:flex;align-items:center;gap:8px;background:var(--bg2);border-radius:9px;padding:0 10px;height:30px;font-size:11px}$ .rl2 b{color:var(--b);font-size:10.5px;flex:none}' +
+        '$ .vp{height:18px;overflow:hidden;flex:1}$ .rt2 span{display:block;height:18px;line-height:18px;white-space:nowrap}',
+      init: S => {
+        S.ti = 0;
+        S.tick = async () => { const i = ++S.ti; await S.anim(400, t => S.css('.rt2', { transform: 'translateY(' + (-18 * (i - 1 + t)) + 'px)' })); if (i === 3) { S.ti = 0; S.css('.rt2', { transform: 'none' }); } };
+      },
       play: async S => {
-        await S.w(1500); await S.to('.mqw'); S.on('.mqw', 'ps'); await S.w(1300); S.off('.mqw', 'ps');
-        await S.toXY(30, 10, 500); S.hide(); await S.w(800);
+        await S.w(900); await S.tick();
+        await S.w(600); await S.to('.mqw'); S.on('.mqw', 'ps'); await S.w(1300); S.off('.mqw', 'ps');
+        await S.toXY(30, 10, 500); S.hide(); await S.tick();
+        await S.w(1000); await S.tick(); await S.w(300);
       },
       live: S => {
         const w = S.q('.mqw');
         w.addEventListener('pointerenter', () => w.classList.add('ps'));
         w.addEventListener('pointerleave', () => w.classList.remove('ps'));
+        const id = setInterval(() => S.tick().catch(() => {}), 2500);
+        return () => clearInterval(id);
       },
     },
   });
 
-  T(N, {
-    id: 'rolling-text', ko: '롤링 텍스트', en: 'Rolling Text / News Ticker',
-    ai: 'Vertical news ticker',
-    desc: '한 줄 공지나 순위가 위로 굴러가며 바뀌는 영역',
-    aka: ['롤링', '롤링 공지', '실시간 검색어 롤링', '티커', '전광판'],
-    find: '공지가 위로 넘어감 한줄 공지 바뀜 실시간 순위 위로 굴러감 흐르는 글자 전광판',
-    more: '한 줄 공간에서 공지나 순위가 몇 초마다 위로 바뀌어요. 한국 웹에서는 ‘롤링’이라고 불러요. 글자가 옆으로 계속 흘러가는 형태는 marquee라고 해요.',
-    ask: '헤더 아래 한 줄 공지 영역을 vertical news ticker로 만들어 줘. 공지 3개를 3초마다 위로 바꿔 줘.',
-    rel: ['carousel', 'banner', 'marquee'],
-    demo: {
-      html: '<div class="scr"><div class="rl2"><b>공지</b><div class="vp"><div class="rt2"><span>12/10 새벽 서버 점검 안내</span><span>겨울 시즌 무료 배송 이벤트</span><span>개인정보 처리방침 변경 안내</span><span>12/10 새벽 서버 점검 안내</span></div></div></div><div class="rk mt8"><b>인기</b><div class="vp"><div class="rt3"><span><em>1</em>패딩</span><span><em>2</em>가습기</span><span><em>3</em>전기장판</span><span><em>1</em>패딩</span></div></div></div><div class="mq mt8"><div class="mqi">오늘만 전 상품 10% 추가 할인 · 무료 배송 · 신규 가입 쿠폰 지급 오늘만 전 상품 10% 추가 할인 · 무료 배송 · 신규 가입 쿠폰 지급 </div></div></div>',
-      css: '$ .rl2,$ .rk{display:flex;align-items:center;gap:8px;background:var(--bg2);border-radius:9px;padding:0 10px;height:30px;font-size:11px}$ .rl2 b,$ .rk b{color:var(--b);font-size:10.5px;flex:none}' +
-        '$ .vp{height:18px;overflow:hidden;flex:1}$ .rt2 span,$ .rt3 span{display:block;height:18px;line-height:18px;white-space:nowrap}$ .rt3 em{font-style:normal;font-weight:800;margin-right:6px;color:var(--red)}' +
-        '$ .mq{overflow:hidden;background:var(--ink);color:#fff;border-radius:9px;height:26px;display:flex;align-items:center;font-size:10.5px;font-weight:600}$ .mqi{white-space:nowrap;animation:mq 9s linear infinite;padding-left:10px}@keyframes mq{to{transform:translateX(-50%)}}',
-      play: async S => {
-        for (let i = 1; i <= 3; i++) {
-          await S.w(1000);
-          await S.anim(400, t => { S.css('.rt2', { transform: 'translateY(' + (-18 * (i - 1 + t)) + 'px)' }); S.css('.rt3', { transform: 'translateY(' + (-18 * (i - 1 + t)) + 'px)' }); });
-        }
-        S.css('.rt2,.rt3', { transform: 'none' });
-      },
-      rest: 0,
-    },
-  });
 })();

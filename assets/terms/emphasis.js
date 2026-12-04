@@ -60,28 +60,6 @@
   });
 
   T(N, {
-    id: 'highlight', ko: '검색어 하이라이트', en: 'Search Highlight',
-    ai: 'Search term highlighting',
-    desc: '결과 속에서 검색한 단어를 색으로 칠해 강조',
-    aka: ['하이라이트', '키워드 강조', '매칭 강조', '형광펜 표시'],
-    find: '검색한 글자 노란색 강조 형광펜 표시 일치하는 부분 굵게',
-    more: '결과 안에서 검색한 단어를 색으로 칠해요. 왜 이 결과가 나왔는지 바로 알 수 있어요.',
-    ask: '검색 결과 목록에 search term highlighting을 넣어 줘. 검색어와 같은 부분을 연노랑 배경으로 칠해 줘.',
-    rel: ['search-bar', 'autocomplete'],
-    demo: {
-      html: '<div class="scr"><div class="fld">' + I.search + '<span class="tx"></span></div><div class="rs"><p>따뜻한 <span class="k">겨울</span> 니트 모음</p><p><span class="k">겨울</span>철 피부 관리 꿀팁</p><p>한 <span class="k">겨울</span>에도 끄떡없는 패딩</p></div></div>',
-      css: '$ .fld .ic{color:var(--mut);width:15px;height:15px}$ .rs{margin-top:8px}$ .rs p{margin:0;padding:6px 2px;border-bottom:1px solid var(--ln);font-size:11.5px}$ .k{border-radius:3px;transition:background .4s,box-shadow .4s}$ .rs.on .k{background:#ffe066;box-shadow:0 0 0 2px #ffe066;font-weight:700}',
-      play: async S => {
-        S.on('.fld'); S.on('.tx', 'caret');
-        await S.type('.tx', '겨울', 250);
-        await S.w(300); S.on('.rs');
-        await S.w(1800);
-        S.off('.rs'); S.txt('.tx', ''); S.off('.fld'); S.off('.tx', 'caret');
-      },
-    },
-  });
-
-  T(N, {
     id: 'price', ko: '할인 가격 표시', en: 'Price with Discount',
     ai: 'Strikethrough discount price',
     desc: '원래 가격에 취소선을 긋고 할인율과 판매가를 강조',

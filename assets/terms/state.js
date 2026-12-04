@@ -8,12 +8,27 @@
     desc: '같은 버튼이 기본·호버·눌림·비활성일 때 달라지는 모습',
     aka: ['버튼 상태', '호버 상태', '프레스 상태', '액티브 상태', 'Pressed', 'Active', '스테이트'],
     find: '마우스 올렸을 때 눌렀을 때 색 변화 버튼 상태 진해짐',
-    more: '한 요소는 여러 상태를 가져요: default, hover, pressed(active), focus, disabled. 요청할 때 바꿀 상태 이름을 정확히 말하면 결과가 정확해져요.',
+    more: '한 요소는 여러 상태를 가져요: default, hover, pressed(active), focus, disabled. 요청할 때 바꿀 상태 이름을 정확히 말하면 결과가 정확해져요. hover effect는 마우스를 올렸을 때만 생기는 변화예요. 카드가 떠오르거나 이미지가 커지기도 해요. 터치 화면에는 hover가 없어서 중요한 정보를 hover에만 두면 안 돼요. focus ring은 Tab 키로 이동할 때 선택된 요소를 감싸는 테두리예요. 접근성에 꼭 필요해서 지우지 말고 색과 두께만 바꿔요. disabled state는 지금 누를 수 없어서 흐린 상태예요. 필수 입력을 다 채우기 전까지 ‘다음’ 버튼을 disabled로 두는 경우가 흔해요.',
     ask: 'primary button의 interaction states를 바꿔 줘. hover는 한 단계 진한 파랑으로 해 줘. pressed는 크기를 98%로 줄여 줘. disabled는 회색으로 해 줘.',
-    rel: ['hover', 'focus-ring', 'disabled', 'ripple'],
+    rel: ['button', 'ripple', 'card', 'text-field'],
     parts: [
       ['.bb2', 'Button', '버튼', 1, 0],
       ['.st4', 'State name', '상태 이름', 1, .5],
+      ['.bb2', 'Hover state', '호버 효과', .2, 0, S => { S.on('.bb2', 'hv'); S.txt('.st4', '호버 (Hover)'); return () => S.txt('.st4', '기본 (Default)'); }],
+      ['.bb2', 'Pressed state', '눌림 상태', .4, 0, S => { S.on('.bb2', 'pr'); S.txt('.st4', '눌림 (Pressed)'); return () => S.txt('.st4', '기본 (Default)'); }],
+      ['.bb2', 'Focus ring', '포커스 링', .6, 0, S => { S.on('.bb2', 'fc'); S.txt('.st4', '포커스 (Focus)'); return () => S.txt('.st4', '기본 (Default)'); }],
+      ['.bb2', 'Disabled state', '비활성 상태', .8, 0, S => { S.on('.bb2', 'ds'); S.txt('.st4', '비활성 (Disabled)'); return () => S.txt('.st4', '기본 (Default)'); }],
+    ],
+    merged: [
+      { id: 'hover', ko: '호버 효과', part: 'Hover state', en: 'Hover effect',
+        aka: ['마우스오버', '롤오버', '호버', '호버 애니메이션', 'Mouse Over'],
+        find: '마우스 올리면 커짐 떠오름 색 바뀜 그림자 생김 이미지 확대 롤오버' },
+      { id: 'focus-ring', ko: '포커스 링', part: 'Focus ring',
+        aka: ['포커스 표시', '포커스 아웃라인', '포커스 상태', 'Focus Indicator'],
+        find: '탭 키 누르면 테두리 이동 키보드 이동 강조 테두리 접근성 파란 테두리' },
+      { id: 'disabled', ko: '비활성 상태', part: 'Disabled state',
+        aka: ['디세이블드', '비활성화', '딤드 버튼', '회색 버튼', '잠긴 버튼'],
+        find: '회색 버튼 못 누르는 버튼 흐린 버튼 입력하면 활성화 버튼 파래짐' },
     ],
     demo: {
       mouse: true,
@@ -43,117 +58,6 @@
   });
 
   T(N, {
-    id: 'hover', ko: '호버 효과', en: 'Hover Effect',
-    ai: 'Hover effect',
-    desc: '마우스를 올렸을 때 요소가 떠오르거나 색이 바뀌는 반응',
-    aka: ['마우스오버', '롤오버', '호버', '호버 애니메이션', 'Mouse Over'],
-    find: '마우스 올리면 커짐 떠오름 색 바뀜 그림자 생김 이미지 확대 롤오버',
-    more: '마우스 포인터가 위에 있을 때만 생기는 변화예요. 카드가 떠오르거나, 이미지가 커지거나, 숨은 버튼이 나타나요. 터치 화면에는 hover가 없어요. 그래서 중요한 정보를 hover에만 두면 안 돼요.',
-    ask: '상품 카드에 hover effect를 넣어 줘. 마우스를 올리면 이미지를 1.05배 키워 줘. 카드 아래에 ‘장바구니 담기’ 버튼을 보여 줘.',
-    rel: ['press-state', 'card', 'tooltip'],
-    parts: [
-      ['.hc2', 'Hover target', '마우스를 올릴 카드', 0, 0],
-      ['.iw .im', 'Zooming image', '커지는 이미지', 1, 0],
-      ['.qa', 'Revealed action', '나타나는 버튼', 1, 0],
-    ],
-    demo: {
-      mouse: true,
-      html: '<div class="hc2"><div class="iw"><div class="im c3"></div><span class="qa">장바구니 담기</span></div><div class="tx"><b>울 블렌드 코트</b><span>129,000원</span></div></div>',
-      css: '$ .hc2{width:150px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(30,40,70,.08);transition:all .3s}$ .hc2.on{transform:translateY(-4px);box-shadow:0 14px 26px rgba(30,40,70,.16)}' +
-        '$ .iw{position:relative;overflow:hidden;height:96px}$ .im{height:100%;transition:transform .5s}$ .hc2.on .im{transform:scale(1.08)}' +
-        '$ .qa{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(25,31,40,.85);color:#fff;text-align:center;font-size:10px;font-weight:700;padding:6px;border-radius:7px;opacity:0;transform:translateY(8px);transition:all .3s}$ .hc2.on .qa{opacity:1;transform:none}' +
-        '$ .tx{padding:8px 10px;display:flex;flex-direction:column}$ .tx b{font-size:11px}$ .tx span{font-size:10px;color:var(--mut)}',
-      play: async S => {
-        await S.to('.hc2', { x: .6, y: .4 }); S.on('.hc2'); await S.w(1600);
-        await S.toXY(S._px + 120, S._py + 20, 500); S.off('.hc2'); await S.w(500); S.hide();
-      },
-      live: S => {
-        S.hoverable('.hc2');
-      },
-    },
-  });
-
-  T(N, {
-    id: 'focus-ring', ko: '포커스 링', en: 'Focus Ring',
-    ai: 'Focus ring',
-    desc: '키보드로 이동할 때 지금 선택된 요소를 감싸는 테두리',
-    aka: ['포커스 표시', '포커스 아웃라인', '포커스 상태', 'Focus Indicator'],
-    find: '탭 키 누르면 테두리 이동 키보드 이동 강조 테두리 접근성 파란 테두리',
-    more: 'Tab 키로 이동할 때 선택된 요소를 감싸는 테두리예요. 접근성에 꼭 필요해요. 지우지 말고 색과 두께만 바꿔요.',
-    ask: '버튼과 입력칸에 focus ring을 넣어 줘. 키보드로 이동할 때만 보이게 해 줘(:focus-visible). 파란색 2px 테두리를 2px 띄워서 그려 줘.',
-    rel: ['text-field', 'button', 'disabled'],
-    parts: [
-      ['.fr', 'Focus ring', '포커스 테두리', 1, 0, S => S.qa('.f1')[0].classList.add('fr')],
-      ['.kk kbd', 'Tab key', 'Tab 키', 0, 0],
-    ],
-    demo: {
-      html: '<div class="scr"><div class="fld f1">이름</div><div class="hstack mt8"><span class="ck"></span><span class="sm">로그인 유지</span></div><div class="hstack mt8"><button class="btn f3">로그인</button><button class="btn out f4">취소</button></div><div class="kk"><kbd>Tab ⇥</kbd></div></div>',
-      css: '$ .fld{color:var(--mut)}$ .ck{width:16px;height:16px;border-radius:4px;box-shadow:inset 0 0 0 1.8px #c4cad1}' +
-        '$ .fr{outline:2.5px solid var(--b);outline-offset:2px;transition:outline-offset .15s}' +
-        '$ .kk{position:absolute;right:12px;bottom:12px}$ kbd{font:700 10px/1 inherit;background:#fff;border-radius:6px;padding:5px 8px;box-shadow:0 2px 0 #c9ced6,0 0 0 1px #d1d6db;display:inline-block;transition:transform .08s}$ kbd.p{transform:translateY(2px);box-shadow:0 0 0 #c9ced6,0 0 0 1px #d1d6db}',
-      play: async S => {
-        const els = ['.f1', '.ck', '.f3', '.f4'];
-        for (const e of els) {
-          S.on('kbd', 'p'); await S.w(120); S.off('kbd', 'p');
-          S.off('.fr', 'fr'); S.qa('.f1,.ck,.f3,.f4').forEach(x => x.classList.remove('fr'));
-          S.on(e, 'fr');
-          await S.w(700);
-        }
-        S.qa('.f1,.ck,.f3,.f4').forEach(x => x.classList.remove('fr'));
-      },
-      live: S => {
-        const els = S.qa('.f1, .ck, .f3, .f4');
-        els.forEach(e => {
-          e.tabIndex = 0; e.style.outline = 'none';
-          e.addEventListener('focus', () => { els.forEach(x => x.classList.remove('fr')); e.classList.add('fr'); });
-          e.addEventListener('blur', () => e.classList.remove('fr'));
-        });
-        S.root.addEventListener('keydown', e => { if (e.key === 'Tab') { S.on('kbd', 'p'); setTimeout(() => S.off('kbd', 'p'), 120); } });
-        els[0].focus({ preventScroll: true });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'disabled', ko: '비활성 상태', en: 'Disabled State',
-    ai: 'Disabled state',
-    desc: '조건이 안 맞아 지금은 누를 수 없게 흐려진 상태',
-    aka: ['디세이블드', '비활성화', '딤드 버튼', '회색 버튼', '잠긴 버튼'],
-    find: '회색 버튼 못 누르는 버튼 흐린 버튼 입력하면 활성화 버튼 파래짐',
-    more: '지금은 누를 수 없어서 흐리게 보이는 상태예요. 필수 입력을 다 채우기 전까지 ‘다음’ 버튼을 회색으로 두는 경우가 흔해요. 왜 누를 수 없는지 안내를 함께 두면 좋아요.',
-    ask: '‘다음’ 버튼을 이름과 전화번호를 모두 입력하기 전까지 disabled state(회색)로 둬. 다 입력하면 파란색으로 활성화해 줘.',
-    rel: ['button', 'validation', 'sticky-cta'],
-    parts: [
-      ['.nx', 'Disabled button', '누를 수 없는 버튼', 1, 0],
-      ['.a1', 'Required field', '꼭 채울 칸', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr"><div class="fld a1"><span class="tx t1x"></span><span class="ph">이름</span></div><div class="fld a2 mt8"><span class="tx t2x"></span><span class="ph">전화번호</span></div><button class="btn full mt12 nx dis">다음</button></div>',
-      css: '$ .tx:not(:empty)+.ph{display:none}$ .nx{transition:background .3s,color .3s}$ .nx.dis{background:#e5e8eb;color:#b0b8c1}',
-      play: async S => {
-        await S.tap('.nx', { nopress: true });
-        await S.w(300);
-        await S.tap('.a1'); S.on('.a1');
-        await S.type('.t1x', '이도윤', 140);
-        S.off('.a1');
-        await S.tap('.a2'); S.on('.a2');
-        await S.type('.t2x', '010-5555-1234', 70);
-        S.off('.a2');
-        await S.w(200);
-        S.off('.nx', 'dis');
-        await S.w(500);
-        await S.tap('.nx');
-        await S.w(500); S.hide();
-      },
-      live: S => {
-        const sync = () => S.q('.nx').classList.toggle('dis', !(a.value.trim() && b.value.trim()));
-        const a = S.input('.a1', '.t1x', { on: sync }), b = S.input('.a2', '.t2x', { on: sync });
-        S.pressable('.nx');
-      },
-    },
-  });
-
-  T(N, {
     id: 'success-check', ko: '완료 애니메이션', en: 'Success State / Checkmark Animation',
     ai: 'Success checkmark animation',
     desc: '작업이 끝났을 때 체크 표시가 그려지며 성공을 알림',
@@ -161,7 +65,7 @@
     find: '체크 표시 그려짐 완료 화면 성공 초록 체크 결제 완료 동그라미 체크',
     more: '작업이 끝나면 체크 표시가 그려지며 성공을 알려요. 주문과 송금 완료 화면에 써요. 아래에 다음 행동 버튼을 함께 둬요.',
     ask: '송금이 끝나면 success checkmark animation을 보여 줘. 초록 원 안에 체크 표시를 그려 줘. 아래에 ‘보냈어요’ 문구를 넣어 줘.',
-    rel: ['loading-button', 'confetti', 'toast'],
+    rel: ['button', 'confetti', 'toast'],
     demo: {
       html: '<div class="scr" style="text-align:center"><svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg><div class="t1 mt8 tt">송금을 완료했어요</div><div class="t2">김하늘님에게 50,000원</div></div>',
       css: '$ .ck{width:56px;height:56px}$ .ck circle{fill:#e6f8f1;stroke:var(--grn);stroke-width:3;stroke-dasharray:145;stroke-dashoffset:145;animation:ckc .5s ease-out forwards}' +
@@ -232,7 +136,7 @@
     find: '검은 배경 어두운 화면 밤 모드 테마 바꾸기 달 아이콘',
     more: '어두운 배경에 밝은 글자를 쓰는 테마예요. 시스템 설정을 따르거나 앱 안의 토글로 바꿔요. 배경에는 순수한 검정보다 짙은 회색을 많이 써요.',
     ask: '설정에 테마 선택(라이트/다크/시스템 설정)을 넣어 줘. dark mode에서는 배경을 #121212, 카드를 #1E1E1E로 해 줘.',
-    rel: ['toggle', 'segmented'],
+    rel: ['checkbox', 'segmented'],
     demo: {
       html: '<div class="phone thm"><div class="hd4"><b>설정</b><span class="mo">' + I.moon + '</span></div><div class="cd3"><div class="th c3"></div><div><b>홍길동</b><div class="sub2">프로필 편집</div></div></div><div class="cd3 r2"><span>알림</span><i class="tg5"></i></div><div class="cd3 r2"><span>다크 모드</span><i class="tg5 dk"></i></div></div>',
       css: '$ .thm{--pb:#f2f4f6;--pc:#fff;--pt:#191f28;--pm:#8b95a1;background:var(--pb);color:var(--pt);transition:background .4s,color .4s}$ .thm.dark{--pb:#121417;--pc:#1f2329;--pt:#eef1f5;--pm:#8d97a5}' +

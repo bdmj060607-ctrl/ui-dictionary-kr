@@ -8,23 +8,36 @@
     desc: '행과 열로 데이터를 정리하고, 머리글을 눌러 정렬하는 표',
     aka: ['데이터 테이블', '표', '그리드(데이터)', '정렬 가능한 표', 'Sortable Table'],
     find: '표 엑셀처럼 행 열 머리글 눌러서 정렬 오름차순 내림차순 화살표',
-    more: '데이터를 행(row)과 열(column)로 보여 주는 표예요. 열 머리글을 누르면 그 기준으로 정렬돼요. 화살표 아이콘으로 정렬 방향을 보여 줘요.',
-    ask: '주문 목록을 sortable data table로 만들어 줘. ‘금액’ 열 머리글을 누르면 금액순으로 정렬해 줘. 정렬 방향은 ▲▼ 아이콘으로 보여 줘.',
-    rel: ['pagination', 'filter-chip', 'list'],
+    more: '데이터를 행(row)과 열(column)로 보여 주는 표예요. 열 머리글을 누르면 그 기준으로 정렬돼요. 화살표 아이콘으로 정렬 방향을 보여 줘요. 행 앞의 체크박스로 여러 행을 고르면 bulk action bar가 나타나요. ‘2개 선택됨’과 삭제, 이동 같은 버튼이 있어요. 고른 것을 모두 풀면 사라져요.',
+    ask: '주문 목록을 sortable data table로 만들어 줘. ‘금액’ 열 머리글을 누르면 금액순으로 정렬해 줘. 정렬 방향은 ▲▼ 아이콘으로 보여 줘. 행마다 체크박스를 넣고, 하나 이상 고르면 ‘N개 선택됨’과 ‘삭제’ 버튼이 있는 bulk action bar를 띄워 줘.',
+    rel: ['pagination', 'filter-chip', 'list', 'checkbox'],
     parts: [
       ['thead', 'Header row', '머리글 행', 0, 0],
       ['.sh2', 'Sortable column header', '정렬할 수 있는 열 제목', 1, 0],
       ['.ar4', 'Sort indicator', '정렬 표시', 1, 1],
       ['tbody tr:nth-child(2)', 'Row', '행', 1, .5],
+      ['tbody tr:nth-child(1) .cb', 'Row checkbox', '행 체크박스', 0, .5],
+      ['.ba', 'Bulk action bar', '일괄 작업 바', 1, .5, S => { S.rows[0][3] = S.rows[1][3] = 1; S.draw(); return () => { S.rows.forEach(r => r[3] = 0); S.draw(); }; }],
+    ],
+    merged: [
+      { id: 'bulk-action-bar', ko: '일괄 작업 바', part: 'Bulk action bar',
+        aka: ['선택 작업 바', '일괄 처리 바', '컨텍스추얼 액션 바', 'Contextual Action Bar', 'Batch Actions'],
+        find: '여러개 체크하면 아래 위에 나타나는 바 3개 선택됨 삭제 이동 한꺼번에 처리' },
     ],
     demo: {
       mouse: true,
-      html: '<div class="scr wide" style="padding:8px"><table><thead><tr><th>상품</th><th>수량</th><th class="sh2">금액 <span class="ar4">↕</span></th></tr></thead><tbody></tbody></table></div>',
-      css: '$ table{width:100%;border-collapse:collapse;font-size:11px}$ th{text-align:left;font-size:10px;color:var(--mut);padding:7px 8px;border-bottom:1.5px solid var(--ln);font-weight:700}$ td{padding:7px 8px;border-bottom:1px solid var(--ln)}' +
-        '$ th:last-child,$ td:last-child{text-align:right}$ .sh2{border-radius:6px;transition:background .15s}$ .sh2.on{color:var(--b)}$ .sh2.hv{background:var(--bg2)}$ tbody{transition:opacity .15s}',
+      html: '<div class="scr wide" style="padding:8px 8px 48px"><table><thead><tr><th></th><th>상품</th><th>수량</th><th class="sh2">금액 <span class="ar4">↕</span></th></tr></thead><tbody></tbody></table>' +
+        '<div class="ba"><span class="cnt2">0개 선택됨</span><span class="btn sm2 gr">이동</span><span class="btn sm2" style="background:var(--red)">삭제</span></div></div>',
+      css: '$ table{width:100%;border-collapse:collapse;font-size:11px}$ th{text-align:left;font-size:10px;color:var(--mut);padding:7px 8px;border-bottom:1.5px solid var(--ln);font-weight:700}$ td{padding:7px 8px;border-bottom:1px solid var(--ln);transition:background .15s}' +
+        '$ th:first-child,$ td:first-child{width:14px;padding-right:0}$ th:last-child,$ td:last-child{text-align:right}$ .sh2{border-radius:6px;transition:background .15s}$ .sh2.on{color:var(--b)}$ .sh2.hv{background:var(--bg2)}$ tbody{transition:opacity .15s}' +
+        '$ .cb{width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1.5px #c4cad1;display:grid;place-items:center;color:#fff;transition:all .15s}$ .cb .ic{width:10px;height:10px;opacity:0}$ tr.on td{background:var(--b2)}$ tr.on .cb{background:var(--b);box-shadow:none}$ tr.on .cb .ic{opacity:1}' +
+        '$ .ba{position:absolute;left:8px;right:8px;bottom:8px;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border-radius:10px;background:var(--ink);color:#fff;transform:translateY(60px);transition:transform .25s cubic-bezier(.3,.8,.3,1)}$ .ba.on{transform:none}$ .cnt2{flex:1;font-size:11px;font-weight:700}$ .ba .gr{background:rgba(255,255,255,.14);color:#fff}',
       init: S => {
-        S.rows = [['머그컵', 2, 18000], ['담요', 1, 39000], ['캔들', 3, 27000], ['슬리퍼', 1, 12000]];
-        S.draw = () => S.q('tbody').innerHTML = S.rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2].toLocaleString() + '원</td></tr>').join('');
+        S.rows = [['머그컵', 2, 18000, 0], ['담요', 1, 39000, 0], ['캔들', 3, 27000, 0], ['슬리퍼', 1, 12000, 0]];
+        S.draw = () => {
+          S.q('tbody').innerHTML = S.rows.map(r => '<tr class="' + (r[3] ? 'on' : '') + '"><td><i class="cb">' + I.check + '</i></td><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2].toLocaleString() + '원</td></tr>').join('');
+          const n = S.rows.filter(r => r[3]).length; S.txt('.cnt2', n + '개 선택됨'); S.q('.ba').classList.toggle('on', n > 0);
+        };
         S.draw();
       },
       play: async S => {
@@ -34,9 +47,13 @@
           S.on('.sh2'); S.txt('.ar4', dir < 0 ? '▼' : '▲');
           S.css('tbody', { opacity: 0 }); await S.w(150);
           S.rows.sort((a, b) => dir * (a[2] - b[2])); S.draw(); S.css('tbody', { opacity: 1 });
-          await S.w(1100);
+          await S.w(1000);
         }
-        S.off('.sh2', 'hv'); S.hide();
+        S.off('.sh2', 'hv');
+        for (const n of [1, 3]) { await S.tap('tbody tr:nth-child(' + n + ') .cb'); S.rows[n - 1][3] = 1; S.draw(); await S.w(350); }
+        await S.to('.ba .btn:last-child'); await S.w(600); await S.tap('.ba .btn:last-child');
+        S.rows.forEach(r => r[3] = 0); S.draw();
+        await S.w(700); S.hide();
       },
       live: S => {
         let dir = 0;
@@ -46,6 +63,9 @@
           S.on('.sh2'); S.txt('.ar4', dir < 0 ? '▼' : '▲');
           S.rows.sort((a, b) => dir * (a[2] - b[2])); S.draw();
         });
+        S.q('tbody').addEventListener('click', e => { const tr = e.target.closest('tr'); if (!tr) return; const r = S.rows[[...tr.parentNode.children].indexOf(tr)]; r[3] = r[3] ? 0 : 1; S.draw(); });
+        S.q('tbody').style.cursor = 'pointer';
+        S.qa('.ba .btn').forEach(b => { b.style.cursor = 'pointer'; b.addEventListener('click', () => { S.rows.forEach(r => r[3] = 0); S.draw(); }); });
       },
     },
   });
@@ -118,7 +138,7 @@
     find: '대시보드 숫자 카드 매출 방문자 증가 화살표 전주 대비 퍼센트',
     more: '핵심 숫자 하나를 크게 보여 주는 대시보드 카드예요. 지표 이름, 지난 기간 대비 증감(▲ 초록, ▼ 빨강), 작은 추세선(sparkline)이 함께 있어요.',
     ask: '관리자 대시보드 맨 위에 KPI card 3개를 나란히 넣어 줘. 지표는 오늘 매출, 주문 수, 방문자 수야. 어제 대비 증감률을 초록/빨강 화살표로 보여 줘.',
-    rel: ['count-up', 'card', 'progress-ring'],
+    rel: ['count-up', 'card', 'progress-bar'],
     demo: {
       html: '<div class="kp"><div class="kc2"><span>오늘 매출</span><b>₩4.2M</b><em class="up">▲ 12.4%</em><svg viewBox="0 0 60 18" preserveAspectRatio="none"><path d="M0 14 L10 12 L20 13 L30 8 L40 9 L50 4 L60 2"/></svg></div><div class="kc2"><span>방문자</span><b>8,341</b><em class="dn2">▼ 3.1%</em><svg viewBox="0 0 60 18" preserveAspectRatio="none" class="r"><path d="M0 4 L10 6 L20 5 L30 9 L40 8 L50 12 L60 13"/></svg></div></div>',
       css: '$ .kp{display:flex;gap:8px}$ .kc2{width:128px;background:#fff;border-radius:12px;padding:10px;box-shadow:0 2px 8px rgba(30,40,70,.07);display:flex;flex-direction:column;gap:1px}' +
@@ -136,7 +156,7 @@
     find: '원 그래프 부채꼴 비율 나눠진 동그라미 퍼센트 점유율 원형',
     more: '원 하나를 100%로 보고 항목마다 부채꼴로 나눠요. 항목이 5개 이하일 때 읽기 쉬워요. 비슷한 크기끼리는 비교가 어려우니 값이나 %를 함께 적어요. 가운데를 비운 형태는 donut chart라고 해요. donut chart는 빈 가운데에 합계나 핵심 숫자를 적어요. 한 가지 진행률만 보여 줄 때는 progress ring이 더 맞아요.',
     ask: '지출 비율을 pie chart로 보여 줘. 항목은 식비, 교통, 쇼핑, 기타 4개야. 조각에 마우스를 올리면 그 조각을 살짝 밖으로 빼고 금액을 보여 줘. 오른쪽에 legend를 넣어 줘.',
-    rel: ['kpi-card', 'progress-ring', 'table'],
+    rel: ['kpi-card', 'progress-bar', 'table'],
     parts: [
       ['.pc svg', 'Slice', '조각', .78, .2],
       ['.lgd', 'Legend', '범례', 1, 0],
