@@ -4,10 +4,6 @@
   const CATS = window.CATS;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  /* 목록 예시 재생 여부. 이 사전은 움직임을 보여 주는 것이 목적이라 기기의 '동작 줄이기' 설정과
-     상관없이 기본으로 재생하고, 원하면 상단 버튼으로 멈출 수 있게 한다. */
-  let playing = true;
-  try { playing = localStorage.getItem('motion') !== 'off'; } catch (e) {}
   let curId = null; // 지금 상세로 보고 있는 용어
   const wide = window.matchMedia('(min-width: 1100px)'); // 이 폭 이상이면 상세를 분할 보기로
 
@@ -32,7 +28,8 @@
 
   /* 데모 CSS 모으기 */
   const css = ordered.filter(t => t.demo && t.demo.css)
-    .map(t => t.demo.css.replace(/\$/g, '.d-' + t.id)).join('\n');
+    .map(t => t.demo.css.replace(/\$/g, '.d-' + t.id)).join('\n') +
+    '\n' + Object.entries(window.POSE_CSS || {}).map(([id, c]) => c.replace(/\$/g, '.d-' + id)).join('\n');
   const st = document.createElement('style');
   st.textContent = css;
   document.head.appendChild(st);
@@ -179,55 +176,92 @@
     return swapped;
   }
 
-  /* ---------- 카드 ---------- */
+  /* ---------- 카드 ----------
+   * 예시는 대표 장면(pose)에서 멈춰 두고, 용어에 해당하는 부분(focus)만 진하게 보여 준다.
+   * 마우스를 올린 카드(터치 화면에서는 화면 가운데 카드) 하나만 처음부터 재생한다. */
+  const POSES = window.POSES || {};
+  function poseOf(t) {
+    const p = t.pose || POSES[t.id] || [];
+    return Array.isArray(p) ? { at: p[0], focus: p[1] } : p;
+  }
   function cardHTML(t) {
     return '<a class="card" href="#/' + t.id + '" data-id="' + t.id + '">' +
-      '<div class="card-hd"><div class="nm"><h3>' + esc(t.ko) +
-      '</h3><span class="en">' + esc(t.ai) + '</span></div><p class="ds">' + esc(t.desc) + '</p></div>' +
-      '<div class="stage" data-demo="' + t.id + '"></div></a>';
+      '<div class="stage" data-demo="' + t.id + '"></div>' +
+      '<div class="card-hd"><h3>' + esc(t.ko) + '</h3><span class="en">' + esc(t.ai) + '</span><p class="ds">' + esc(t.desc) + '</p></div></a>';
   }
 
   const scenes = new WeakMap();
-  const visible = new Set();
+  let active = null; // 지금 재생 중인 카드의 예시 영역
+  function sceneOf(el) {
+    let sc = scenes.get(el);
+    if (!sc) {
+      const t = byId[el.dataset.demo];
+      if (!t || !t.demo) return null;
+      sc = new Scene(el, Object.assign({ id: t.id }, t.demo));
+      scenes.set(el, sc);
+    }
+    return sc;
+  }
+  function rest(el) {
+    const sc = sceneOf(el);
+    if (!sc) return;
+    const p = poseOf(byId[el.dataset.demo]);
+    sc.pose(p.at, p.focus);
+  }
+  function play(el) {
+    if (active === el) return;
+    if (active) rest(active);
+    active = el;
+    const sc = el && sceneOf(el);
+    if (sc) sc.start();
+  }
+  function pause(el) {
+    if (active !== el) return;
+    active = null;
+    rest(el);
+  }
+
+  /* 화면 근처에 들어온 카드만 대표 장면을 그린다 */
+  const near = new Set();
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => {
       const el = en.target;
-      let sc = scenes.get(el);
-      if (en.isIntersecting) {
-        visible.add(el);
-        if (!sc) {
-          const t = byId[el.dataset.demo];
-          if (!t || !t.demo) return;
-          sc = new Scene(el, Object.assign({ id: t.id }, t.demo));
-          scenes.set(el, sc);
-          sc.render();
-        }
-        if (playing) sc.start();
-      } else {
-        visible.delete(el);
-        if (sc) sc.stop();
-      }
+      if (en.isIntersecting) { near.add(el); if (!scenes.get(el) && active !== el) rest(el); }
+      else { near.delete(el); if (active === el) pause(el); }
     });
-  }, { rootMargin: '80px 0px' });
+    pickMiddle();
+  }, { rootMargin: '200px 0px' });
 
-  const motionBtn = $('#motion');
-  function paintMotionBtn() {
-    motionBtn.setAttribute('aria-pressed', String(playing));
-    motionBtn.innerHTML = playing
-      ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>예시 멈추기'
-      : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg>예시 재생하기';
-  }
-  motionBtn.addEventListener('click', () => {
-    playing = !playing;
-    try { localStorage.setItem('motion', playing ? 'on' : 'off'); } catch (e) {}
-    paintMotionBtn();
-    visible.forEach(el => {
-      const sc = scenes.get(el);
-      if (!sc) return;
-      if (playing) sc.start(); else { sc.stop(); sc.render(); }
+  /* 마우스가 없으면 화면 가운데에 가장 가까운 카드를 재생한다 */
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let midRaf = 0;
+  function pickMiddle() {
+    if (canHover.matches || midRaf) return;
+    midRaf = requestAnimationFrame(() => {
+      midRaf = 0;
+      const c = window.innerHeight / 2;
+      let best = null, bd = Infinity;
+      near.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        const d = Math.abs((r.top + r.bottom) / 2 - c);
+        if (d < bd) { bd = d; best = el; }
+      });
+      if (best) play(best); else if (active) pause(active);
     });
+  }
+  window.addEventListener('scroll', pickMiddle, { passive: true });
+  window.addEventListener('resize', pickMiddle);
+
+  const stageOf = e => { const c = e.target.closest && e.target.closest('.card'); return c ? c.querySelector('.stage[data-demo]') : null; };
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+    const el = stageOf(e);
+    if (el) play(el); else if (active && canHover.matches) pause(active);
   });
-  paintMotionBtn();
+  document.addEventListener('pointerleave', () => { if (active && canHover.matches) pause(active); });
+  document.addEventListener('focusin', e => { const el = stageOf(e); if (el) play(el); });
+  document.addEventListener('focusout', e => { const el = stageOf(e); if (el) pause(el); });
 
   function observeAll(root) {
     root.querySelectorAll('.stage[data-demo]').forEach(el => io.observe(el));
@@ -235,10 +269,11 @@
   function unobserveAll(root) {
     root.querySelectorAll('.stage[data-demo]').forEach(el => {
       io.unobserve(el);
-      visible.delete(el);
+      near.delete(el);
       const sc = scenes.get(el);
       if (sc) sc.stop();
     });
+    active = null;
   }
 
   /* ---------- 목록 그리기 ---------- */

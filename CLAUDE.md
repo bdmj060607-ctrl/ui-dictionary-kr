@@ -15,7 +15,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 python3 -m http.server 8000        # http://localhost:8000 에서 확인
 ```
 
-용어 데이터 점검 (id 중복, `rel`이 없는 id를 가리키는지). 용어를 추가하거나 고친 뒤 실행한다.
+용어 데이터 점검 (id 중복, `rel`이 없는 id를 가리키는지, 대표 장면이 빠졌는지). 용어를 추가하거나 고친 뒤 실행한다.
 
 ```sh
 node -e '
@@ -23,7 +23,9 @@ global.window=global; const fs=require("fs");
 for (const f of ["icons.js","terms/_base.js","terms/nav.js","terms/input.js","terms/action.js","terms/feedback.js","terms/overlay.js","terms/layout.js","terms/display.js","terms/motion.js","terms/pattern.js"]) eval(fs.readFileSync("assets/"+f,"utf8"));
 const ids=new Set(), dup=[]; TERMS.forEach(t=>{ if(ids.has(t.id)) dup.push(t.id); ids.add(t.id); });
 const bad=TERMS.flatMap(t=>(t.rel||[]).filter(r=>!ids.has(r)).map(r=>t.id+"->"+r));
-console.log(TERMS.length,"terms; dup:",dup,"; broken rel:",bad);'
+eval(fs.readFileSync("assets/poses.js","utf8"));
+const noPose=TERMS.filter(t=>!POSES[t.id]).map(t=>t.id), stray=Object.keys(POSES).filter(id=>!ids.has(id));
+console.log(TERMS.length,"terms; dup:",dup,"; broken rel:",bad,"; no pose:",noPose,"; pose without term:",stray);'
 ```
 
 예시 동작은 브라우저(Playwright 등)로 직접 열어 봐야 확인된다.
@@ -32,19 +34,21 @@ console.log(TERMS.length,"terms; dup:",dup,"; broken rel:",bad);'
 
 모든 파일은 `index.html`의 `<script>` 순서대로 전역 변수를 공유한다. 모듈 시스템이 없으므로 순서가 중요하다.
 
-1. `assets/engine.js` → `window.Scene`: 예시 한 개의 재생기. `demo.play(S)`를 무한 반복한다. `S.live()`는 반복을 멈추고 같은 화면에 `demo.live(S)`로 직접 조작 이벤트를 단다(끌기는 `S.grab(el, fn)`). `S.tap/to/drag/type`(손가락·마우스 포인터), `S.on/off/tg`(클래스 토글, 기본 `on`), `S.w(ms)`, `S.anim`, `S.place`(밑줄·하이라이트 이동). 멈추면 `tok`가 바뀌어 진행 중인 `await`가 `STOP`으로 끊긴다.
+1. `assets/engine.js` → `window.Scene`: 예시 한 개의 재생기. `demo.play(S)`를 무한 반복한다. `S.live()`는 반복을 멈추고 같은 화면에 `demo.live(S)`로 직접 조작 이벤트를 단다(끌기는 `S.grab(el, fn)`). `S.tap/to/drag/type`(손가락·마우스 포인터), `S.on/off/tg`(클래스 토글, 기본 `on`), `S.w(ms)`, `S.anim`, `S.place`(밑줄·하이라이트 이동). 멈추면 `tok`가 바뀌어 진행 중인 `await`가 `STOP`으로 끊긴다. `S.pose(at, focus)`는 `play`를 시간 없이 빨리 돌려(`S.w`/`S.anim`이 시간만 더함) at ms 순간의 화면에서 멈추고, focus 바깥 요소를 흐리게(opacity × .3) 한다.
 2. `assets/icons.js` → `window.I`: 예시 HTML에 넣는 선 아이콘 문자열 (`I.search` 등).
 3. `assets/terms/_base.js` → `window.CATS`(범주 목록·순서), `window.TERMS`, 등록 함수 `T(범주, {...})`, HTML 도우미 `H.rows/H.lines`.
 4. `assets/terms/<범주>.js`: 범주별 용어 정의. 필드 설명은 README의 '용어 추가하기'를 따른다.
-5. `assets/app.js`: 목록·검색·상세 보기 전체.
+5. `assets/poses.js` → `window.POSES`(id: `[at, focus]`), `window.POSE_CSS`(id: 대표 장면에서만 쓰는 CSS). 목록 카드의 대표 장면. 처음 값은 구성 요소가 가장 많이 보이는 순간을 골라 자동으로 만든 뒤 눈으로 고쳤다. 새 용어를 넣으면 한 줄 더한다(README '대표 장면 정하기'). 범주 파일과 따로 두어 용어를 다른 범주 파일로 옮겨도 그대로 쓴다.
+6. `assets/app.js`: 목록·검색·상세 보기 전체.
    - 시작할 때 각 용어의 `demo.css`에서 `$`를 `.d-<id>`로 바꿔 한 `<style>`로 모은다. 예시 CSS는 반드시 `$`로 시작해 범위를 한정한다.
    - `ai`가 없으면 `en`을 쓰고, `en`의 `/`로 나뉜 다른 이름은 '다른 이름'에 자동으로 더한다.
-   - 카드 예시는 `IntersectionObserver`로 화면에 보일 때만 `Scene`을 만들고 재생한다.
+   - 카드는 그림 위, 이름·영어 이름·한 줄 설명 아래. 예시는 화면 근처에 들어온 카드만 `Scene`을 만들어 대표 장면(`S.pose`)을 그린다. 마우스를 올리거나 키보드 포커스가 간 카드 하나만 처음부터 재생하고, 떠나면 대표 장면으로 돌아간다. 마우스가 없는 기기(`hover: hover`가 아님)는 화면 세로 가운데에 가장 가까운 카드 하나만 재생한다.
+   - 대표 장면에서는 CSS 애니메이션을 끝난 모습으로 멈춘다(`style.css`의 `.dm.posed`).
    - 검색: 이름·다른 이름·`find`(생김새 설명)·초성·영어 이름. 한/영 전환을 잊고 친 검색어는 `toKeys`/`toHangul`로 바꿔 다시 찾는다.
    - 상세: `demo.live`가 있으면 늘 직접 해 보기, 없으면 자동 재생. `parts: [[선택자, 'English name', '한국어', ax, ay, show]]`가 있으면 '구성 요소' 목록과 번호를 보여 준다. 번호는 예시 화면(`.scr`/`.phone`) 바깥 양옆에 세로로 놓고 선으로 잇는다. ax, ay는 선이 가리킬 점(요소 크기에 대한 비율). 화면에 없는 요소는 번호에 마우스를 올리면 보이게 바꾼다: 기본은 그 요소와 조상에 `on` 클래스를 붙여 보고, 안 되면 `show(S, el)` 함수를 준다(되돌리는 함수를 돌려줄 수 있음). 마우스를 떼면 class·style을 되돌린다.
    - 라우팅은 `#/<id>` 해시. 1100px 이상은 상세가 오른쪽 분할 보기, 그보다 좁으면 시트.
-   - localStorage: `motion`(예시 멈춤 여부), `recent`(최근 본 용어 8개). 모두 try/catch로 감싼다.
-6. `assets/style.css`(사이트), `assets/demos.css`(예시 공통 부품: `.scr`, `.btn`, `.row`, `.t1` 등. 사이트 다크 모드와 상관없이 늘 밝게 유지). `style.css`의 사이트 규칙은 `.search-box .ac`, `header.top`처럼 범위를 좁힌다. 맨 클래스 이름(`.ac`, `.top`, `.sec` 등)만 쓰면 같은 이름을 쓰는 예시까지 깨진다.
+   - localStorage: `recent`(최근 본 용어 8개). try/catch로 감싼다.
+7. `assets/style.css`(사이트), `assets/demos.css`(예시 공통 부품: `.scr`, `.btn`, `.row`, `.t1` 등. 사이트 다크 모드와 상관없이 늘 밝게 유지). `style.css`의 사이트 규칙은 `.search-box .ac`, `header.top`처럼 범위를 좁힌다. 맨 클래스 이름(`.ac`, `.top`, `.sec` 등)만 쓰면 같은 이름을 쓰는 예시까지 깨진다.
 
 새 범주를 만들면 `_base.js`의 `CATS`, `index.html`의 `<script>` 태그, 위 점검 명령의 파일 목록을 함께 고친다.
 
@@ -69,4 +73,4 @@ console.log(TERMS.length,"terms; dup:",dup,"; broken rel:",bad);'
 - 영어 이름은 고정폭 글꼴로 쓴다.
 - 기능을 자랑하는 안내 문구(예: "생김새로도 찾아져요")를 넣지 않는다.
 - 사이트 안 UI(복사 버튼, 맨 위로 버튼 등)는 사전 속 해당 컴포넌트 예시와 같은 모양으로 만든다.
-- 목록 예시는 기기의 '동작 줄이기' 설정과 상관없이 기본으로 재생한다 (상단 버튼으로 멈춤).
+- 목록 예시는 대표 장면으로 멈춰 두고 용어에 해당하는 부분만 진하게 둔다. 재생은 마우스를 올린 카드 하나만 한다(터치 화면은 화면 가운데 카드). 기기의 '동작 줄이기' 설정과 상관없다.
