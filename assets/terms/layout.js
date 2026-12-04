@@ -382,7 +382,12 @@
     find: '화면 두개로 나눔 가운데 선 끌어서 크기 조절 왼쪽 목록 오른쪽 내용',
     more: '화면을 두 칸으로 나눠요. 왼쪽에 목록, 오른쪽에 상세를 두는 구성을 master-detail이라고 해요. 가운데 경계선(resize handle)을 끌어 두 칸의 너비를 바꿔요.',
     ask: '메일 화면을 resizable split view로 만들어 줘. 왼쪽은 목록, 오른쪽은 본문이야. 가운데 경계선을 끌면 목록 너비를 바꿔 줘.',
-    rel: ['side-sheet', 'lnb', 'responsive'],
+    rel: ['side-sheet', 'lnb', 'responsive', 'comparison-slider'],
+    parts: [
+      ['.lp2', 'Master pane', '목록 칸', .9, 0],
+      ['.hn', 'Resize handle', '경계선 손잡이', .5, .2],
+      ['.rp2', 'Detail pane', '상세 칸', .95, 0],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr wide" style="padding:0;height:160px;display:flex"><div class="lp2">' + H.rows([['팀 회의록', '', 'c3'], ['견적서 회신', '', 'c1'], ['주간 보고', '', 'c2']]) + '</div><div class="hn"><i></i></div><div class="rp2"><b>팀 회의록</b>' + H.lines([95, 80, 90, 70, 85]) + '</div></div>',
@@ -397,6 +402,15 @@
         await mv(.28); await S.w(300);
         await mv(.4);
         S.off('.hn'); await S.w(300); S.hide();
+      },
+      live: S => {
+        const lp = S.q('.lp2'), scr = S.q('.scr'), hn = S.q('.hn');
+        hn.style.touchAction = 'none';
+        S.grab(hn, (x, y, ph) => {
+          hn.classList.toggle('on', ph !== 'up');
+          const w = Math.max(.2, Math.min(.75, (x - scr.offsetLeft) / scr.offsetWidth));
+          lp.style.width = w * 100 + '%';
+        });
       },
     },
   });

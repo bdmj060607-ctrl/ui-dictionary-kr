@@ -242,6 +242,11 @@
     more: '나란히 있는 제목을 누르면 아래 내용이 바뀌어요. 선택된 탭 아래에서 밑줄이 따라 움직이는 형태가 흔해요. 화면 맨 아래 고정 메뉴는 bottom tab bar라고 해요.',
     ask: '목록 위에 ‘추천 / 내 주변’ tabs를 넣어 줘. 선택된 탭 아래의 밑줄이 미끄러지며 이동하게 해 줘.',
     rel: ['segmented', 'tab-bar', 'chip'],
+    parts: [
+      ['.tbs span:nth-child(1)', 'Tab', '탭', 1, 0],
+      ['.ind', 'Active indicator', '선택 표시줄', .5, 1],
+      ['.ls', 'Tab panel', '탭 내용', 1, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="t1">장소를 둘러보세요</div><div class="tbs"><span class="on">추천</span><span>내 주변</span><i class="ind"></i></div><div class="ls">' + H.rows([['모노 커피', '인기 장소', 'c4'], ['포레스트 스튜디오', '새로 오픈', 'c2']]) + '</div></div>',
       css: '$ .tbs{display:flex;position:relative;margin-top:10px;border-bottom:1px solid var(--ln)}' +
@@ -260,6 +265,18 @@
           await S.w(1000);
         }
         S.hide();
+      },
+      live: S => {
+        const sets = { 2: [['동네 빵집', '320m', 'c1'], ['한강 산책로', '1.2km', 'c3']], 1: [['모노 커피', '인기 장소', 'c4'], ['포레스트 스튜디오', '새로 오픈', 'c2']] };
+        S.qa('.tbs span').forEach((b, i) => {
+          b.style.cursor = 'pointer';
+          b.addEventListener('click', () => {
+            if (b.classList.contains('on')) return;
+            const s = '.tbs span:nth-child(' + (i + 1) + ')';
+            S.off('.tbs span'); S.on(s); S.place('.ind', s);
+            S.q('.ls').innerHTML = H.rows(sets[i + 1]);
+          });
+        });
       },
     },
   });
