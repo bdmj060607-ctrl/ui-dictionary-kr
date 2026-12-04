@@ -4,11 +4,12 @@
 
   T(N, {
     id: 'splash', ko: '스플래시 화면', en: 'Splash Screen',
+    ai: 'Splash screen',
     desc: '앱을 켤 때 로고와 함께 잠깐 보이는 첫 화면',
     aka: ['스플래시', '로딩 화면', '인트로 화면', '런치 스크린', 'Launch Screen'],
     find: '앱 켤 때 로고 화면 처음 뜨는 화면 시작 화면 로딩 로고',
-    more: '앱이 준비되는 1~2초 동안 브랜드 로고를 보여 주는 화면이에요. iOS에서는 런치 스크린이라고 해요. 너무 길면 답답하니 준비가 끝나면 바로 홈으로 넘겨요.',
-    ask: '앱 실행 시 흰 배경 가운데에 로고가 살짝 커지며 나타나는 스플래시 화면을 1초 보여 준 뒤 홈으로 페이드 전환해 줘.',
+    more: '앱을 켤 때 1~2초 동안 로고를 보여 주는 첫 화면이에요. iOS에서는 launch screen이라고 해요. 준비가 끝나면 바로 홈으로 넘어가요.',
+    ask: '앱을 실행하면 splash screen을 1초 보여 줘. 흰 배경 가운데에 로고가 살짝 커지며 나타나게 해 줘. 그다음 홈으로 fade 전환해 줘.',
     rel: ['onboarding', 'page-transition'],
     demo: {
       html: '<div class="phone"><div class="sp5"><div class="lg2"><i></i></div><b>마이노트</b></div><div class="hm"><div class="t3">홈</div>' + H.rows([['오늘 메모', '', 'c4'], ['할 일', '', 'c2']]) + '</div></div>',
@@ -22,11 +23,12 @@
 
   T(N, {
     id: 'onboarding', ko: '온보딩', en: 'Onboarding / Walkthrough',
+    ai: 'Onboarding carousel',
     desc: '처음 쓰는 사람에게 핵심 기능을 몇 장의 화면으로 소개',
     aka: ['워크스루', '튜토리얼', '인트로 슬라이드', '앱 소개 화면', '가입 안내'],
     find: '처음 설치하면 나오는 소개 화면 넘기는 설명 화면 시작하기 버튼 건너뛰기',
-    more: '앱을 처음 열었을 때 2~4장의 화면을 넘기며 핵심 가치를 소개해요. 아래에 페이지 인디케이터, 오른쪽 위에 ‘건너뛰기’, 마지막 장에 ‘시작하기’ 버튼이 있어요. 넓게는 가입부터 첫 사용까지 적응을 돕는 과정 전체를 온보딩이라고 해요.',
-    ask: '첫 실행 시 3장짜리 온보딩을 넣어 줘. 옆으로 넘기고, 아래에 점 인디케이터, 오른쪽 위에 건너뛰기, 마지막 장에 ‘시작하기’ 버튼.',
+    more: '앱을 처음 열었을 때 2~4장의 화면으로 핵심 가치를 소개해요. 아래에 page indicator dots, 오른쪽 위에 ‘건너뛰기’, 마지막 장에 ‘시작하기’ 버튼이 있어요.',
+    ask: '첫 실행 때 3장짜리 onboarding carousel을 보여 줘. 옆으로 넘기게 해 줘. 아래에 page indicator dots, 오른쪽 위에 ‘건너뛰기’, 마지막 장에 ‘시작하기’ 버튼을 넣어 줘.',
     rel: ['page-indicator', 'coachmark', 'carousel', 'splash'],
     demo: {
       html: '<div class="phone"><span class="sk2">건너뛰기</span><div class="vw"><div class="tr"><div class="sl3"><div class="il c3">' + I.cal + '</div><b>일정을 한눈에</b><span>할 일과 약속을 한 곳에서</span></div><div class="sl3"><div class="il c2">' + I.bell + '</div><b>잊지 않게 알림</b><span>중요한 순간에 알려 드려요</span></div><div class="sl3"><div class="il c4">' + I.user + '</div><b>함께 공유해요</b><span>가족, 친구와 일정 공유</span></div></div></div><div class="dts"><i class="on"></i><i></i><i></i></div><button class="btn full go2">다음</button></div>',
@@ -48,11 +50,12 @@
 
   T(N, {
     id: 'dark-mode', ko: '다크 모드', en: 'Dark Mode',
+    ai: 'Dark mode',
     desc: '배경을 어둡게, 글자를 밝게 바꾼 화면 테마',
     aka: ['다크 테마', '어두운 모드', '야간 모드', '테마 전환', '라이트/다크'],
     find: '검은 배경 어두운 화면 밤 모드 테마 바꾸기 달 아이콘',
-    more: '어두운 배경에 밝은 글자를 쓰는 테마예요. 시스템 설정을 따르거나 앱 안의 토글(해·달 아이콘)로 바꿔요. 순수한 검정(#000)보다 짙은 회색을 배경으로 쓰는 경우가 많아요.',
-    ask: '설정에 라이트/다크/시스템 설정 따르기 테마 선택을 넣고, 다크 모드에서는 배경 #121212, 카드는 #1E1E1E로 해 줘.',
+    more: '어두운 배경에 밝은 글자를 쓰는 테마예요. 시스템 설정을 따르거나 앱 안의 토글로 바꿔요. 배경에는 순수한 검정보다 짙은 회색을 많이 써요.',
+    ask: '설정에 테마 선택(라이트/다크/시스템 설정)을 넣어 줘. dark mode에서는 배경을 #121212, 카드를 #1E1E1E로 해 줘.',
     rel: ['toggle', 'segmented'],
     demo: {
       html: '<div class="phone thm"><div class="hd4"><b>설정</b><span class="mo">' + I.moon + '</span></div><div class="cd3"><div class="th c3"></div><div><b>홍길동</b><div class="sub2">프로필 편집</div></div></div><div class="cd3 r2"><span>알림</span><i class="tg5"></i></div><div class="cd3 r2"><span>다크 모드</span><i class="tg5 dk"></i></div></div>',
@@ -71,11 +74,12 @@
 
   T(N, {
     id: 'responsive', ko: '반응형 레이아웃', en: 'Responsive Layout',
+    ai: 'Responsive layout',
     desc: '화면 너비에 따라 배치가 자동으로 바뀌는 구성',
     aka: ['반응형 웹', '반응형 디자인', '브레이크포인트', '모바일 대응', '적응형 레이아웃'],
     find: '화면 줄이면 배치가 바뀜 모바일 PC 다르게 3열에서 1열로 창 크기 따라',
-    more: '창이 넓으면 여러 열, 좁으면 한 열로 다시 배치돼요. 배치가 바뀌는 너비 기준점을 ‘브레이크포인트’라고 해요(예: 768px). PC에서 보이던 GNB가 모바일에서 햄버거 메뉴로 바뀌는 것도 반응형의 일부예요.',
-    ask: '상품 목록을 반응형으로 만들어 줘. 1024px 이상은 4열, 768px 이상은 3열, 그보다 작으면 2열로.',
+    more: '화면 너비에 따라 배치가 자동으로 바뀌어요. 넓으면 여러 열, 좁으면 한 열이에요. 배치가 바뀌는 너비 기준을 breakpoint라고 해요(예: 768px).',
+    ask: '상품 목록을 responsive layout으로 만들어 줘. breakpoint는 1024px 이상 4열, 768px 이상 3열, 그보다 작으면 2열이야.',
     rel: ['grid-view', 'hamburger', 'split-view'],
     demo: {
       html: '<div class="rs2"><div class="win"><div class="hd5"><i></i><span class="mn2"><b></b><b></b><b></b></span><span class="hb2">' + I.menu + '</span></div><div class="gr"><i class="c1"></i><i class="c3"></i><i class="c2"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i></div></div><div class="bp">1280px</div></div>',
@@ -98,11 +102,12 @@
 
   T(N, {
     id: 'permission', ko: '권한 요청', en: 'Permission Request / Priming',
+    ai: 'Permission priming screen',
     desc: '알림·위치·카메라 사용 허락을 받기 전후에 띄우는 안내',
     aka: ['권한 팝업', '접근 권한 안내', '프리퍼미션', '권한 프라이밍', '알림 허용 요청'],
     find: '알림 허용 위치 권한 카메라 접근 허용 안 함 허용 팝업 접근 권한 안내',
-    more: '운영체제의 ‘허용/허용 안 함’ 창은 한 번 거절되면 다시 띄우기 어려워요. 그래서 그 전에 왜 필요한지 설명하는 앱 자체 안내(프리퍼미션, 권한 프라이밍)를 먼저 보여 주는 게 좋아요. 한국 앱은 첫 실행 때 ‘앱 접근 권한 안내’ 화면을 보여 주는 경우가 많아요.',
-    ask: '알림 권한을 바로 요청하지 말고, 먼저 ‘배송 소식을 알려 드릴까요?’ 안내 바텀 시트를 보여 준 뒤 ‘알림 받기’를 누르면 시스템 권한 창을 띄워 줘.',
+    more: '운영체제의 권한 요청 창은 한 번 거절되면 다시 띄우기 어려워요. 그래서 먼저 앱의 안내 화면으로 왜 필요한지 설명해요. 이것을 permission priming이라고 해요.',
+    ask: '알림 권한을 바로 요청하지 마. 먼저 permission priming screen을 bottom sheet로 보여 줘. 문구는 ‘배송 소식을 알려 드릴까요?’야. ‘알림 받기’를 누르면 그때 시스템 권한 창을 열어 줘.',
     rel: ['bottom-sheet', 'alert-dialog', 'onboarding'],
     demo: {
       html: '<div class="phone"><div class="pg">' + H.lines([60, 90, 80, 70]) + '</div><div class="dim"></div><div class="pp"><div class="bi">' + I.bell + '</div><b>배송 소식을 알려 드릴까요?</b><span>출발·도착 때만 알림을 보내요</span><button class="btn full sm2 al2">알림 받기</button><span class="lt">나중에</span></div><div class="os"><b>‘마켓’에서 알림을 보내고자 합니다</b><div class="ob"><span>허용 안 함</span><span class="ok4">허용</span></div></div></div>',
@@ -123,11 +128,12 @@
 
   T(N, {
     id: 'cookie-banner', ko: '쿠키 동의 배너', en: 'Cookie Consent Banner',
+    ai: 'Cookie consent banner',
     desc: '웹사이트 하단에 뜨는 쿠키 사용 동의 요청 띠',
     aka: ['쿠키 배너', '쿠키 팝업', '쿠키 동의', '개인정보 동의 배너', 'Cookie Notice'],
     find: '쿠키 허용 모두 허용 거부 웹사이트 아래 쿠키 안내 동의 배너',
-    more: '방문 기록을 저장하는 쿠키 사용에 대해 동의를 받는 배너예요. 해외(특히 유럽) 서비스에서 법적으로 요구되는 경우가 많고, ‘모두 허용 / 거부 / 설정’ 버튼이 있어요.',
-    ask: '사이트에 처음 들어오면 하단에 쿠키 동의 배너를 띄우고 ‘모두 허용’, ‘필수만 허용’, ‘설정’ 버튼을 둬. 선택하면 다시 안 뜨게 해 줘.',
+    more: '쿠키 사용 동의를 받는 배너예요. 보통 웹사이트 아래에 떠요. 유럽 서비스에서는 법으로 요구되는 경우가 많아요.',
+    ask: '사이트에 처음 들어오면 하단에 cookie consent banner를 보여 줘. 버튼은 ‘모두 허용’, ‘필수만 허용’, ‘설정’이야. 하나를 고르면 다시 보여 주지 마.',
     rel: ['banner', 'layer-popup'],
     demo: {
       html: '<div class="scr wide" style="padding:12px;height:172px"><div class="t1">마켓</div>' + H.lines([90, 70, 85, 60, 80]) + '<div class="ck2"><span class="ci">🍪</span><div class="grow"><b>쿠키를 사용해요</b><div class="sm mut">더 나은 경험을 위해 쿠키를 저장해요</div></div><div class="cb2"><button class="btn sm2 gr">필수만</button><button class="btn sm2 aa">모두 허용</button></div></div></div>',
@@ -142,11 +148,12 @@
 
   T(N, {
     id: 'pricing-table', ko: '요금제 비교표', en: 'Pricing Table',
+    ai: 'Pricing table',
     desc: '요금제 카드 여러 장을 나란히 놓고 추천 플랜을 강조',
     aka: ['가격표', '플랜 비교', '요금제 카드', '프라이싱', '구독 플랜'],
     find: '요금제 비교 베이직 프로 가격 카드 추천 플랜 강조 월간 연간',
-    more: '무료·프로·팀처럼 요금제를 카드로 나란히 놓고 기능 차이를 비교해요. 가장 추천하는 플랜은 테두리·‘인기’ 뱃지로 강조하고, 월간/연간 결제 전환 토글을 위에 두는 경우가 많아요.',
-    ask: '요금제 페이지에 무료, 프로, 팀 세 카드를 나란히 놓고 프로를 ‘가장 인기’ 뱃지와 파란 테두리로 강조해 줘. 위에 월간/연간 전환 세그먼트도.',
+    more: '요금제를 카드로 나란히 놓고 기능 차이를 비교해요. 추천 요금제는 테두리와 ‘인기’ badge로 강조해요. 위에 월간/연간 전환을 두는 경우가 많아요.',
+    ask: '요금제 페이지에 pricing table을 만들어 줘. 무료, 프로, 팀 세 카드를 나란히 놓아 줘. 프로는 ‘가장 인기’ badge와 파란 테두리로 강조해 줘. 위에 월간/연간 segmented control을 넣어 줘.',
     rel: ['segmented', 'card', 'badge'],
     demo: {
       html: '<div class="scr wide" style="padding:10px"><div class="sg2"><span class="on">월간</span><span>연간 <em>-20%</em></span></div><div class="pl"><div class="pc3"><b>무료</b><div class="pr2" data-m="0원" data-y="0원">0원</div><span>기본 기능</span></div><div class="pc3 hi"><i class="pop2">가장 인기</i><b>프로</b><div class="pr2" data-m="9,900원" data-y="7,900원">9,900원</div><span>모든 기능</span></div><div class="pc3"><b>팀</b><div class="pr2" data-m="29,000원" data-y="23,000원">29,000원</div><span>5명까지</span></div></div></div>',

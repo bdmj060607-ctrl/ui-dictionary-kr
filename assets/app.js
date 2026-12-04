@@ -22,6 +22,10 @@
     t.no = i + 1;
     t.aka = t.aka || [];
     t.rel = t.rel || [];
+    t.ai = t.ai || t.en;
+    /* en 에 적힌 다른 영어 이름도 '다른 이름'에 보여 준다 */
+    const low = t.aka.map(a => a.toLowerCase()).concat(t.ai.toLowerCase());
+    t.en.split(/\s*\/\s*/).forEach(e => { if (e && !low.includes(e.toLowerCase())) t.aka.push(e); });
     byId[t.id] = t;
   });
   const catOf = id => CATS.find(c => c.id === id);
@@ -47,7 +51,7 @@
   };
   ordered.forEach(t => {
     t._ko = norm(t.ko);
-    t._en = norm(t.en);
+    t._en = norm(t.ai + '|' + t.en);
     t._aka = norm(t.aka.join('|'));
     t._find = norm((t.find || '') + '|' + t.desc);
     t._more = norm(t.more || '');
@@ -88,8 +92,8 @@
   /* ---------- 카드 ---------- */
   function cardHTML(t) {
     return '<a class="card" href="#/' + t.id + '" data-id="' + t.id + '">' +
-      '<div class="card-hd"><div class="nm"><span class="no">' + t.no + '</span><h3>' + esc(t.ko) +
-      '</h3><span class="en">' + esc(t.en) + '</span></div><p class="ds">' + esc(t.desc) + '</p></div>' +
+      '<div class="card-hd"><div class="nm"><h3>' + esc(t.ko) +
+      '</h3><span class="en">' + esc(t.ai) + '</span></div><p class="ds">' + esc(t.desc) + '</p></div>' +
       '<div class="stage" data-demo="' + t.id + '"></div></a>';
   }
 
@@ -206,14 +210,93 @@
 
   if (window.matchMedia('(max-width: 600px)').matches) $('#q').placeholder = '이름이나 생김새로 찾기';
 
+  /* ---------- 자동완성 ---------- */
+  const AC_MAX = 6;
+  const ac = $('#ac');
+  let acItems = [], acIdx = -1;
+  function markHit(name, q) {
+    const i = name.toLowerCase().indexOf(q.trim().toLowerCase());
+    if (!q.trim() || i < 0) return esc(name);
+    const n = q.trim().length;
+    return esc(name.slice(0, i)) + '<b>' + esc(name.slice(i, i + n)) + '</b>' + esc(name.slice(i + n));
+  }
+  function renderAc() {
+    const q = $('#q').value;
+    const r = q.trim() ? (search(q) || []) : [];
+    acItems = r.slice(0, AC_MAX);
+    acIdx = -1;
+    if (!acItems.length || document.activeElement !== $('#q')) { closeAc(); return; }
+    ac.innerHTML = acItems.map((t, i) =>
+      '<li role="option" id="ac-' + i + '" data-id="' + t.id + '"><span class="ac-ko">' + markHit(t.ko, q) + '</span>' +
+      '<span class="ac-en">' + markHit(t.ai, q) + '</span><span class="ac-cat">' + esc(catOf(t.cat).name) + '</span></li>').join('');
+    ac.hidden = false;
+    $('#q').setAttribute('aria-expanded', 'true');
+  }
+  function closeAc() {
+    ac.hidden = true;
+    ac.innerHTML = '';
+    acIdx = -1;
+    $('#q').setAttribute('aria-expanded', 'false');
+    $('#q').removeAttribute('aria-activedescendant');
+  }
+  function moveAc(d) {
+    if (ac.hidden || !acItems.length) return;
+    acIdx += d;
+    if (acIdx >= acItems.length) acIdx = -1;
+    else if (acIdx < -1) acIdx = acItems.length - 1;
+    ac.querySelectorAll('li').forEach((li, i) => li.classList.toggle('on', i === acIdx));
+    if (acIdx >= 0) $('#q').setAttribute('aria-activedescendant', 'ac-' + acIdx);
+    else $('#q').removeAttribute('aria-activedescendant');
+  }
+  /* 고른 용어의 카드로 스크롤하고 잠깐 강조한다 */
+  function jumpTo(id) {
+    closeAc();
+    $('#q').value = '';
+    curCat = 'all';
+    refresh();
+    $('#q').blur();
+    const card = list.querySelector('.card[data-id="' + id + '"]');
+    if (!card) return;
+    /* 스크롤이 끝난 뒤에 강조해야 카드가 보이는 동안 깜빡인다 */
+    let done = false;
+    const flash = () => {
+      if (done) return;
+      done = true;
+      window.removeEventListener('scrollend', flash);
+      card.classList.remove('flash');
+      void card.offsetWidth;
+      card.classList.add('flash');
+      setTimeout(() => card.classList.remove('flash'), 2600);
+    };
+    const r = card.getBoundingClientRect();
+    if (r.top > 140 && r.bottom < window.innerHeight) { flash(); return; }
+    window.addEventListener('scrollend', flash);
+    setTimeout(flash, 1800); // scrollend 를 지원하지 않는 브라우저용
+    card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  ac.addEventListener('mousedown', e => e.preventDefault());
+  ac.addEventListener('click', e => {
+    const li = e.target.closest('li[data-id]');
+    if (li) jumpTo(li.dataset.id);
+  });
+  $('#q').addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (ac.hidden) renderAc(); else moveAc(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); moveAc(-1); }
+    else if (e.key === 'Enter' && !ac.hidden && acIdx >= 0) { e.preventDefault(); jumpTo(acItems[acIdx].id); }
+    else if (e.key === 'Escape' && !ac.hidden) { e.stopPropagation(); closeAc(); }
+  });
+  $('#q').addEventListener('blur', closeAc);
+  $('#q').addEventListener('focus', renderAc);
+
   let timer;
-  $('#q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(refresh, 120); });
+  $('#q').addEventListener('input', () => { renderAc(); clearTimeout(timer); timer = setTimeout(refresh, 120); });
   document.addEventListener('keydown', e => {
     if (e.key === '/' && document.activeElement !== $('#q') && ($('#detail').hidden || isSplit())) {
       e.preventDefault();
       $('#q').focus();
     } else if (e.key === 'Escape') {
-      if (!$('#detail').hidden) closeDetail();
+      if (!ac.hidden) closeAc();
+      else if (!$('#detail').hidden) closeDetail();
       else if (document.activeElement === $('#q') && $('#q').value) { $('#q').value = ''; refresh(); }
     }
   });
@@ -231,7 +314,7 @@
     el.innerHTML = '<span class="recent-lb">최근 본</span>' +
       recent.map(id => {
         const t = byId[id];
-        return '<a href="#/' + id + '"' + (id === curId ? ' class="cur" aria-current="true"' : '') + '><b>' + t.no + '</b>' + esc(t.ko) + '</a>';
+        return '<a href="#/' + id + '"' + (id === curId ? ' class="cur" aria-current="true"' : '') + '>' + esc(t.ko) + '</a>';
       }).join('') +
       '<button class="recent-clear" type="button">지우기</button>';
   }
@@ -272,9 +355,9 @@
     const prev = ordered[i - 1], next = ordered[i + 1];
     const rel = t.rel.map(id => byId[id]).filter(Boolean);
     $('#dt').innerHTML =
-      '<p class="dt-cat">' + esc(c.name) + ' · ' + t.no + '</p>' +
-      '<div class="dt-nm"><h2 id="dt-name">' + esc(t.ko) + '</h2><span class="en">' + esc(t.en) + '</span>' +
-      '<button class="name-copy" data-copy="' + esc(t.ko) + '">이름 복사</button></div>' +
+      '<p class="dt-cat">' + esc(c.name) + '</p>' +
+      '<div class="dt-nm"><h2 id="dt-name">' + esc(t.ko) + '</h2><span class="en">' + esc(t.ai) + '</span>' +
+      '<button class="name-copy" data-copy="' + esc(t.ai) + '" title="AI에게 요청할 때 쓰는 영어 이름을 복사해요">영어 이름 복사</button></div>' +
       '<p class="dt-ds">' + esc(t.desc) + '</p>' +
       '<div class="stage dt-stage" id="dt-stage"></div>' +
       (t.more ? '<div class="dt-sec"><h4>설명</h4><p>' + esc(t.more) + '</p></div>' : '') +
@@ -294,7 +377,7 @@
     applyLayout();
     pushRecent(t.id);
     $('.sheet-box').scrollTop = 0;
-    document.title = t.ko + ' (' + t.en + ') · UI 용어 사전';
+    document.title = t.ko + ' (' + t.ai + ') · UI 용어 사전';
     $('.x').focus({ preventScroll: true });
   }
 
@@ -319,7 +402,7 @@
     if (!b) return;
     e.preventDefault();
     const text = b.dataset.copy;
-    const done = () => siteToast('복사했어요');
+    const done = () => siteToast('‘' + text.slice(0, 40) + (text.length > 40 ? '…' : '') + '’ 복사했어요');
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
     else fallbackCopy(text, done);
   });

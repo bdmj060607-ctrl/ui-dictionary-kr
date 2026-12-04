@@ -4,11 +4,12 @@
 
   T(N, {
     id: 'card', ko: '카드', en: 'Card',
+    ai: 'Card',
     desc: '사진·제목·설명을 하나의 둥근 상자로 묶은 단위',
     aka: ['카드 UI', '카드형 레이아웃', '타일', '카드 컴포넌트'],
     find: '둥근 네모 박스 사진이랑 제목 묶음 그림자 있는 상자 상품 카드',
-    more: '관련 정보를 한 덩어리로 묶어 보여 주는 상자예요. 보통 둥근 모서리와 옅은 그림자가 있고, 카드 전체를 눌러 상세로 들어가요. 마우스를 올리면 살짝 떠오르는 효과를 주기도 해요.',
-    ask: '여행지 목록을 카드 형태로 바꿔 줘. 위에 사진, 아래에 제목과 가격을 넣고 모서리는 16px로 둥글게, 옅은 그림자를 줘.',
+    more: '관련 정보를 한 덩어리로 묶은 상자예요. 보통 둥근 모서리와 옅은 그림자가 있어요. 카드 전체를 누르면 상세 화면으로 가요.',
+    ask: '여행지 목록을 card 형태로 바꿔 줘. 위에는 사진, 아래에는 제목과 가격을 넣어 줘. 모서리는 16px로 둥글게 하고 옅은 그림자를 줘.',
     rel: ['list', 'grid-view', 'hover', 'skeleton'],
     demo: {
       mouse: true,
@@ -26,11 +27,12 @@
 
   T(N, {
     id: 'list', ko: '리스트', en: 'List / List Item',
+    ai: 'List view',
     desc: '같은 형식의 항목을 세로로 줄지어 놓은 것',
     aka: ['목록', '리스트 아이템', '셀', '테이블 뷰(iOS)', '리스트 뷰', '로우'],
     find: '세로 목록 한 줄씩 항목 줄줄이 메뉴 목록 설정 목록 행',
-    more: '항목 한 줄을 ‘리스트 아이템’ 또는 ‘셀(Cell)’, ‘로우(Row)’라고 불러요. 왼쪽에 아이콘·썸네일(리딩), 가운데 제목·부제, 오른쪽에 화살표·스위치·값(트레일링)을 두는 구조가 흔해요.',
-    ask: '설정 화면을 리스트로 만들어 줘. 각 항목 왼쪽에 아이콘, 가운데 제목, 오른쪽에 › 화살표를 두고 항목 사이에 구분선을 넣어 줘.',
+    more: '같은 형식의 항목을 세로로 줄지어 놓아요. 한 줄은 list item, row, cell이라고 해요. 왼쪽에 아이콘, 가운데에 제목, 오른쪽에 화살표나 스위치를 두는 구조가 흔해요.',
+    ask: '설정 화면을 list view로 만들어 줘. 항목마다 왼쪽에 아이콘, 가운데에 제목, 오른쪽에 › 화살표를 넣어 줘. 항목 사이에 divider를 넣어 줘.',
     rel: ['card', 'divider', 'swipe-action', 'grid-view'],
     demo: {
       html: '<div class="scr" style="padding:4px 12px"><div class="li"><span class="ld c3">' + I.bell + '</span><div class="grow"><b>알림</b><span>푸시, 이메일</span></div>' + I.chevR + '</div><div class="li"><span class="ld c2">' + I.lock + '</span><div class="grow"><b>보안</b><span>비밀번호, 2단계 인증</span></div>' + I.chevR + '</div><div class="li"><span class="ld c4">' + I.globe + '</span><div class="grow"><b>언어</b></div><em>한국어</em>' + I.chevR + '</div></div><div class="ann"><span class="a1">리딩</span><span class="a2">본문</span><span class="a3">트레일링</span></div>',
@@ -53,11 +55,12 @@
 
   T(N, {
     id: 'grid-view', ko: '그리드 뷰', en: 'Grid View',
+    ai: 'Grid view',
     desc: '항목을 바둑판처럼 여러 열로 배치한 보기',
     aka: ['격자형', '갤러리 뷰', '바둑판 배열', '타일 뷰', '그리드 레이아웃'],
     find: '바둑판 모양 격자 2열 3열 사진 여러개 나란히 리스트 그리드 전환',
-    more: '사진 중심 콘텐츠(상품, 앨범)는 그리드가, 글 중심 콘텐츠는 리스트가 잘 맞아요. 오른쪽 위 아이콘으로 리스트 보기와 그리드 보기를 오가는 기능도 흔해요.',
-    ask: '상품 목록 오른쪽 위에 보기 전환 아이콘을 두고, 리스트 보기와 2열 그리드 보기를 오갈 수 있게 해 줘.',
+    more: '항목을 여러 열로 나란히 배치해요. 사진 중심 내용에는 grid view가, 글 중심 내용에는 list view가 잘 맞아요. 두 보기를 아이콘으로 바꾸는 기능도 흔해요.',
+    ask: '상품 목록 오른쪽 위에 보기 전환 아이콘을 넣어 줘. 누르면 list view와 2열 grid view를 바꿔 줘.',
     rel: ['list', 'card', 'masonry', 'bento'],
     demo: {
       html: '<div class="scr" style="height:180px"><div class="between"><b>전체 상품</b><span class="vt">' + I.grid + '</span></div><div class="gv"><div class="gi"><i class="c1"></i><b>베레모</b></div><div class="gi"><i class="c3"></i><b>머플러</b></div><div class="gi"><i class="c4"></i><b>니트 장갑</b></div><div class="gi"><i class="c2"></i><b>털모자</b></div></div></div>',
@@ -81,11 +84,12 @@
 
   T(N, {
     id: 'accordion', ko: '아코디언', en: 'Accordion',
+    ai: 'Accordion',
     desc: '제목을 누르면 아래 내용이 펼쳐지고 접히는 목록',
     aka: ['접이식 메뉴', '펼침 메뉴', '익스팬더', 'Collapse', '토글 목록', 'FAQ 목록'],
     find: '누르면 펼쳐짐 접었다 폈다 자주 묻는 질문 FAQ 화살표 눌러서 내용 보기',
-    more: '악기 아코디언처럼 접혔다 펼쳐져요. FAQ처럼 내용이 많을 때 필요한 것만 펼쳐 보게 해요. 하나를 펼치면 나머지가 접히는 방식과 여러 개를 동시에 펼치는 방식이 있어요.',
-    ask: 'FAQ를 아코디언으로 만들어 줘. 질문을 누르면 답이 부드럽게 펼쳐지고 화살표가 위로 돌아가며, 다른 질문을 펼치면 이전 것은 접히게.',
+    more: '제목을 누르면 아래 내용이 펼쳐지고, 다시 누르면 접혀요. FAQ처럼 내용이 많을 때 써요. 하나만 펼치는 방식과 여러 개를 함께 펼치는 방식이 있어요.',
+    ask: 'FAQ를 accordion으로 만들어 줘. 질문을 누르면 답을 부드럽게 펼치고 화살표를 위로 돌려 줘. 다른 질문을 펼치면 이전 질문은 접어 줘.',
     rel: ['tree', 'read-more', 'list'],
     demo: {
       html: '<div class="scr"><div class="t1">자주 묻는 질문</div><div class="ac"><div class="q">배송은 얼마나 걸리나요?' + I.chevD + '</div><div class="a"><p>보통 2~3일 안에 도착해요.</p></div></div><div class="ac"><div class="q">주문을 취소할 수 있나요?' + I.chevD + '</div><div class="a"><p>배송 시작 전까지 마이페이지에서 취소할 수 있어요.</p></div></div></div>',
@@ -102,11 +106,12 @@
 
   T(N, {
     id: 'divider', ko: '디바이더', en: 'Divider / Separator',
+    ai: 'Divider',
     desc: '콘텐츠 영역 사이를 나누는 선이나 굵은 띠',
     aka: ['구분선', '세퍼레이터', '구분 띠', '섹션 구분', 'HR'],
     find: '가로줄 구분 선 회색 줄 영역 나누는 선 굵은 회색 띠',
-    more: '얇은 1px 선은 같은 그룹 안의 항목을, 8~12px 두께의 회색 띠는 큰 섹션을 나눌 때 써요. 한국 앱에서는 두꺼운 띠도 흔히 ‘구분선’이라고 불러요.',
-    ask: '홈 화면의 ‘나의 자산’과 ‘이번 주 추천’ 섹션 사이에 8px 두께의 연회색 구분 띠(디바이더)를 넣어 줘.',
+    more: '내용 사이를 나누는 선이에요. 1px 얇은 선은 같은 그룹 안의 항목을 나눠요. 8~12px 두께의 회색 띠는 큰 섹션을 나눠요.',
+    ask: '홈 화면의 ‘나의 자산’과 ‘이번 주 추천’ 섹션 사이에 8px 두께의 연회색 divider를 넣어 줘.',
     rel: ['list', 'card'],
     demo: {
       html: '<div class="scr" style="padding:0"><div class="sc"><div class="t1">홈</div><div class="t2">오늘의 내 활동을 살펴보세요</div><div class="as3"><span class="sm">나의 자산</span><b>2,480,000원</b></div></div><div class="dv"></div><div class="sc"><div class="t3">이번 주 추천</div><div class="t2">지금 확인할 만한 소식을 모았어요</div></div></div>',
@@ -122,11 +127,12 @@
 
   T(N, {
     id: 'carousel', ko: '캐러셀', en: 'Carousel / Slider',
+    ai: 'Carousel',
     desc: '여러 장의 콘텐츠를 옆으로 넘겨 보는 회전 영역',
     aka: ['슬라이더', '롤링 배너', '슬라이드 배너', '배너 슬라이드', '이미지 슬라이더', '스와이퍼'],
     find: '옆으로 넘기는 배너 자동으로 넘어가는 이미지 메인 배너 좌우 화살표 넘기기',
-    more: '회전목마(Carousel)처럼 여러 장을 한 자리에서 차례로 보여 줘요. 한국 웹에서는 메인 상단의 ‘롤링 배너’, ‘슬라이드 배너’로 흔히 불러요. 자동으로 넘어가거나, 좌우 화살표·스와이프로 넘기고, 아래 점(인디케이터)으로 위치를 알려 줘요.',
-    ask: '메인 상단에 이벤트 배너 캐러셀을 넣어 줘. 3초마다 자동으로 넘어가고, 좌우 스와이프도 되며 아래에 점 인디케이터를 둬.',
+    more: '여러 장의 내용을 한 자리에서 옆으로 넘겨 보여 줘요. 자동으로 넘어가거나 스와이프로 넘겨요. 아래 점으로 현재 위치를 알려요. 한국에서는 ‘롤링 배너’라고도 불러요.',
+    ask: '메인 상단에 이벤트 배너 carousel을 넣어 줘. 3초마다 자동으로 넘겨 줘. 좌우 스와이프도 되게 해 줘. 아래에 page indicator dots를 넣어 줘.',
     rel: ['page-indicator', 'horizontal-scroll', 'hero', 'onboarding'],
     demo: {
       html: '<div class="scr wide" style="padding:10px"><div class="vw"><div class="tr"><div class="sl2 a"><b>겨울 세일</b><span>최대 50%</span></div><div class="sl2 b"><b>신규 회원 쿠폰</b><span>첫 구매 10%</span></div><div class="sl2 c"><b>무료 배송 주간</b><span>12/1 ~ 12/7</span></div></div><span class="ar2 l">' + I.chevL + '</span><span class="ar2 r">' + I.chevR + '</span></div><div class="dts"><i class="on"></i><i></i><i></i></div></div>',
@@ -152,11 +158,12 @@
 
   T(N, {
     id: 'horizontal-scroll', ko: '가로 스크롤 목록', en: 'Horizontal Scroll List',
+    ai: 'Horizontal scroll list',
     desc: '옆으로 밀어서 보는 한 줄짜리 목록',
     aka: ['가로 스크롤', '수평 스크롤', '스크롤 스냅', '가로 리스트', '횡스크롤'],
     find: '옆으로 밀어서 보는 목록 가로로 넘기는 카드 오른쪽이 잘려 보임 스냅',
-    more: '카드가 화면 오른쪽에서 일부 잘려 보여서 옆으로 더 있다는 걸 알려 줘요. 손을 떼면 카드가 정해진 위치에 딱 맞춰 멈추는 효과를 ‘스크롤 스냅’이라고 해요. 한 장씩 꽉 차게 넘기면 캐러셀에 가까워요.',
-    ask: '홈의 ‘최근 본 상품’을 가로 스크롤 목록으로 만들고, 다음 카드가 살짝 보이게 하며 손을 떼면 카드 단위로 스냅되게 해 줘.',
+    more: '옆으로 밀어서 보는 한 줄 목록이에요. 다음 카드가 화면 오른쪽에서 일부 보여서 더 있다는 걸 알려 줘요. 손을 떼면 카드가 정해진 위치에 맞춰 멈추는 효과를 scroll snap이라고 해요.',
+    ask: '홈의 ‘최근 본 상품’을 horizontal scroll list로 만들어 줘. 다음 카드가 살짝 보이게 해 줘. 손을 떼면 카드 단위로 scroll snap되게 해 줘.',
     rel: ['carousel', 'chip', 'card'],
     demo: {
       html: '<div class="scr" style="padding:12px 0 12px 12px"><div class="t3">최근 본 상품</div><div class="vw"><div class="tr"><div class="hc"><i class="c1"></i>머그컵</div><div class="hc"><i class="c3"></i>러그</div><div class="hc"><i class="c4"></i>조명</div><div class="hc"><i class="c2"></i>화분</div><div class="hc"><i class="c5"></i>쿠션</div></div></div></div>',
@@ -180,11 +187,12 @@
 
   T(N, {
     id: 'swipe-action', ko: '스와이프 액션', en: 'Swipe Actions',
+    ai: 'Swipe actions',
     desc: '목록 항목을 옆으로 밀면 삭제 같은 버튼이 드러남',
     aka: ['밀어서 삭제', 'Swipe to Delete', '스와이프 메뉴', '숨은 버튼'],
     find: '밀어서 삭제 옆으로 밀면 빨간 삭제 버튼 왼쪽으로 밀기 리스트 밀기',
-    more: '목록 한 줄을 왼쪽으로 밀면 뒤에 숨은 ‘삭제’, ‘보관’ 버튼이 나타나요. 끝까지 밀면 바로 실행되기도 해요. iOS 메일, 메시지 앱에서 쓰는 방식이에요.',
-    ask: '알림 목록 항목을 왼쪽으로 밀면 빨간 삭제 버튼이 드러나고, 끝까지 밀면 바로 삭제되게 해 줘.',
+    more: '목록 항목을 옆으로 밀면 뒤에 숨은 ‘삭제’, ‘보관’ 버튼이 나와요. 끝까지 밀면 바로 실행되기도 해요. iOS 메일 앱이 대표적이에요.',
+    ask: '알림 목록 항목에 swipe actions를 넣어 줘. 왼쪽으로 밀면 빨간 삭제 버튼을 보여 줘. 끝까지 밀면 바로 삭제해 줘.',
     rel: ['snackbar', 'swipe', 'list'],
     demo: {
       html: '<div class="scr" style="padding:8px"><div class="sw3"><div class="bk2"><span class="ar3">' + I.box + '보관</span><span class="dl">' + I.trash + '삭제</span></div><div class="fr2">' + H.rows([['주문하신 상품이 출발했어요', '오전 10:24', 'c3']]) + '</div></div><div class="sw3 mt4"><div class="fr2">' + H.rows([['리뷰를 남기면 포인트 적립', '어제', 'c4']]) + '</div></div></div>',
@@ -204,11 +212,12 @@
 
   T(N, {
     id: 'drag-drop', ko: '드래그 앤 드롭 정렬', en: 'Drag and Drop Reorder',
+    ai: 'Drag-and-drop reordering',
     desc: '손잡이를 잡고 끌어 항목 순서를 바꾸는 방식',
     aka: ['순서 변경', '드래그 정렬', '재정렬', 'Reorder', 'Sortable'],
     find: '끌어서 순서 바꾸기 손잡이 점 여섯개 위아래로 옮기기 드래그',
-    more: '항목 옆 ⠿ 모양 손잡이(드래그 핸들)를 잡고 끌면 그 항목이 살짝 떠오르고, 다른 항목들이 비켜서 자리를 내줘요. 놓으면 그 위치로 순서가 바뀌어요.',
-    ask: '즐겨찾기 목록 오른쪽에 드래그 핸들을 두고, 잡고 끌면 순서를 바꿀 수 있게 해 줘. 끌리는 항목은 살짝 떠오르게.',
+    more: '항목 옆의 손잡이(drag handle)를 잡고 끌어 순서를 바꿔요. 끄는 항목은 살짝 떠올라요. 다른 항목은 비켜서 자리를 내줘요.',
+    ask: '즐겨찾기 목록에 drag-and-drop reordering을 넣어 줘. 항목 오른쪽에 drag handle을 둬. 끄는 항목은 살짝 떠오르게 해 줘.',
     rel: ['kanban', 'file-upload', 'list'],
     demo: {
       html: '<div class="scr" style="padding:10px"><div class="dl2"><div class="di" data-i="0"><i class="c1"></i>출근 루틴<span>' + I.grip + '</span></div><div class="di" data-i="1"><i class="c3"></i>운동 기록<span>' + I.grip + '</span></div><div class="di" data-i="2"><i class="c2"></i>장보기<span>' + I.grip + '</span></div><div class="di" data-i="3"><i class="c4"></i>독서 메모<span>' + I.grip + '</span></div></div></div>',
@@ -236,11 +245,12 @@
 
   T(N, {
     id: 'table', ko: '테이블', en: 'Data Table',
+    ai: 'Sortable data table',
     desc: '행과 열로 데이터를 정리하고, 머리글을 눌러 정렬하는 표',
     aka: ['데이터 테이블', '표', '그리드(데이터)', '정렬 가능한 표', 'Sortable Table'],
     find: '표 엑셀처럼 행 열 머리글 눌러서 정렬 오름차순 내림차순 화살표',
-    more: '관리 화면에서 주문·회원 같은 데이터를 행(Row)과 열(Column)로 보여 줘요. 열 머리글(헤더)을 누르면 그 기준으로 오름차순/내림차순 정렬되고, 화살표 아이콘으로 방향을 표시해요.',
-    ask: '주문 테이블의 ‘금액’ 열 머리글을 누르면 금액순으로 정렬되게 하고, 정렬 방향을 ▲▼ 아이콘으로 보여 줘.',
+    more: '데이터를 행(row)과 열(column)로 보여 주는 표예요. 열 머리글을 누르면 그 기준으로 정렬돼요. 화살표 아이콘으로 정렬 방향을 보여 줘요.',
+    ask: '주문 목록을 sortable data table로 만들어 줘. ‘금액’ 열 머리글을 누르면 금액순으로 정렬해 줘. 정렬 방향은 ▲▼ 아이콘으로 보여 줘.',
     rel: ['pagination', 'filter-chip', 'list'],
     demo: {
       mouse: true,
@@ -268,11 +278,12 @@
 
   T(N, {
     id: 'timeline', ko: '타임라인', en: 'Timeline',
+    ai: 'Vertical timeline',
     desc: '일어난 일을 시간 순서대로 점과 선으로 이어 보여 줌',
     aka: ['진행 내역', '히스토리', '배송 조회 단계', '활동 기록', 'Activity Feed'],
     find: '세로 선 점 시간 순서 배송 조회 진행 상황 기록 순서대로',
-    more: '세로선 위에 점을 찍어 시간 순으로 사건을 나열해요. 배송 조회, 주문 처리 과정, 활동 기록에 쓰고, 현재 단계는 강조색 점으로 보여 줘요.',
-    ask: '배송 조회 화면에 ‘결제 완료 → 상품 준비 → 배송 출발 → 배송 완료’를 세로 타임라인으로 보여 주고 현재 단계는 파란 점으로 강조해 줘.',
+    more: '세로선 위에 점을 찍어 일을 시간 순서대로 보여 줘요. 배송 조회와 활동 기록에 써요. 현재 단계는 강조색 점으로 보여 줘요.',
+    ask: '배송 조회 화면에 vertical timeline을 넣어 줘. 단계는 ‘결제 완료 → 상품 준비 → 배송 출발 → 배송 완료’야. 현재 단계는 파란 점으로 강조해 줘.',
     rel: ['step-indicator', 'list'],
     demo: {
       html: '<div class="scr"><div class="tl"><div class="ev2"><i></i><div><b>결제 완료</b><span>12.01 14:20</span></div></div><div class="ev2"><i></i><div><b>상품 준비 중</b><span>12.02 09:10</span></div></div><div class="ev2"><i></i><div><b>배송 출발</b><span>12.03 08:30</span></div></div><div class="ev2"><i></i><div><b>배송 완료</b><span>도착 예정</span></div></div></div></div>',
@@ -294,11 +305,12 @@
 
   T(N, {
     id: 'tree', ko: '트리 뷰', en: 'Tree View',
+    ai: 'Tree view',
     desc: '폴더처럼 상위·하위 항목을 들여쓰기로 펼쳐 보는 구조',
     aka: ['트리', '계층 목록', '폴더 트리', '트리 메뉴', 'Nested List'],
     find: '폴더 안에 폴더 들여쓰기 펼치기 화살표 계층 구조 파일 탐색기',
-    more: '파일 탐색기의 폴더 목록처럼 ▸를 누르면 하위 항목이 들여쓰기 되어 펼쳐져요. 조직도, 카테고리 관리, 문서 목차에 써요.',
-    ask: '사이드바의 문서 목록을 트리 뷰로 만들어서 폴더 옆 ▸를 누르면 하위 문서가 들여쓰기로 펼쳐지게 해 줘.',
+    more: '폴더처럼 상위와 하위 항목을 들여쓰기로 보여 줘요. ▸를 누르면 하위 항목이 펼쳐져요. 파일 탐색기와 문서 목차에 써요.',
+    ask: '사이드바의 문서 목록을 tree view로 만들어 줘. 폴더 옆 ▸를 누르면 하위 문서를 들여쓰기로 펼쳐 줘.',
     rel: ['accordion', 'breadcrumb', 'lnb'],
     demo: {
       mouse: true,
@@ -317,11 +329,12 @@
 
   T(N, {
     id: 'masonry', ko: '메이슨리 레이아웃', en: 'Masonry Layout',
+    ai: 'Masonry grid',
     desc: '높이가 다른 카드를 벽돌처럼 빈틈없이 쌓는 배치',
     aka: ['핀터레스트 레이아웃', '벽돌 레이아웃', '워터폴 레이아웃', '엇갈린 그리드'],
     find: '핀터레스트처럼 높이 다른 사진 엇갈려 쌓임 벽돌 배치 들쭉날쭉 그리드',
-    more: '석공(Mason)이 벽돌을 쌓듯 열마다 높이가 다른 카드를 위로 붙여 쌓아요. 핀터레스트가 대표적이라 ‘핀터레스트형’이라고도 불러요. 같은 높이로 줄을 맞추는 일반 그리드와 달라요.',
-    ask: '사진 갤러리를 2열 메이슨리 레이아웃으로 바꿔서 사진 원래 비율대로 높이가 달라도 빈틈없이 쌓이게 해 줘.',
+    more: '높이가 다른 카드를 빈틈없이 쌓아요. 열마다 카드 높이가 달라요. Pinterest가 대표적이에요. 같은 높이로 줄을 맞추는 일반 grid와 달라요.',
+    ask: '사진 갤러리를 2열 masonry grid로 바꿔 줘. 사진은 원래 비율을 유지해 줘. 높이가 달라도 빈틈없이 쌓아 줘.',
     rel: ['grid-view', 'bento', 'infinite-scroll'],
     demo: {
       html: '<div class="scr" style="padding:8px;height:180px;overflow:hidden"><div class="ms"><div class="cl3"><i class="c1" style="height:60px"></i><i class="c3" style="height:90px"></i><i class="c5" style="height:50px"></i></div><div class="cl3"><i class="c4" style="height:84px"></i><i class="c2" style="height:56px"></i><i class="c6" style="height:70px"></i></div><div class="cl3"><i class="c3" style="height:46px"></i><i class="c5" style="height:76px"></i><i class="c1" style="height:66px"></i></div></div></div>',
@@ -339,11 +352,12 @@
 
   T(N, {
     id: 'bento', ko: '벤토 그리드', en: 'Bento Grid',
+    ai: 'Bento grid',
     desc: '크기가 다른 네모 칸을 도시락처럼 짜 맞춘 배치',
     aka: ['벤토 레이아웃', '도시락 레이아웃', '타일 레이아웃', '비대칭 그리드'],
     find: '크기 다른 칸 도시락 칸막이 큰 칸 작은 칸 섞인 그리드 애플 소개 페이지',
-    more: '일본 도시락(벤토) 칸막이처럼 크고 작은 칸을 격자 위에 맞춰 넣어요. 제품 소개·포트폴리오 페이지에서 핵심 기능을 큰 칸에, 부가 정보를 작은 칸에 배치할 때 많이 써요.',
-    ask: '기능 소개 섹션을 벤토 그리드로 만들어 줘. 대표 기능은 2×2 큰 칸, 나머지는 1×1 작은 칸으로.',
+    more: '크고 작은 칸을 격자 위에 맞춰 넣는 배치예요. 핵심 기능은 큰 칸에, 부가 정보는 작은 칸에 둬요. 제품 소개 페이지에서 많이 써요.',
+    ask: '기능 소개 섹션을 bento grid로 만들어 줘. 대표 기능은 2×2 큰 칸, 나머지는 1×1 작은 칸으로 해 줘.',
     rel: ['grid-view', 'masonry', 'card'],
     demo: {
       html: '<div class="scr wide" style="padding:8px"><div class="bg2"><div class="b1"><b>빠른 송금</b><span>수수료 0원</span></div><div class="b2"><b>카드</b></div><div class="b3"><b>적금</b></div><div class="b4"><b>투자</b><span>소수점 주식</span></div><div class="b5"><b>보험</b></div></div></div>',
@@ -362,11 +376,12 @@
 
   T(N, {
     id: 'split-view', ko: '분할 화면', en: 'Split View / Resizable Panes',
+    ai: 'Resizable split view',
     desc: '화면을 두 칸으로 나누고 가운데 경계선을 끌어 크기를 조절',
     aka: ['스플릿 뷰', '리사이저', '분할 패널', '마스터-디테일', '2단 레이아웃', '리사이즈 핸들'],
     find: '화면 두개로 나눔 가운데 선 끌어서 크기 조절 왼쪽 목록 오른쪽 내용',
-    more: '왼쪽에 목록, 오른쪽에 상세를 나란히 두는 구성을 ‘마스터-디테일’이라고 해요. 가운데 경계선(리사이즈 핸들)을 끌어 양쪽 너비를 바꿀 수 있어요. 메일 앱, 코드 편집기가 대표적이에요.',
-    ask: '메일 화면을 왼쪽 목록, 오른쪽 본문의 분할 화면으로 만들고, 가운데 경계선을 끌어 목록 너비를 조절할 수 있게 해 줘.',
+    more: '화면을 두 칸으로 나눠요. 왼쪽에 목록, 오른쪽에 상세를 두는 구성을 master-detail이라고 해요. 가운데 경계선(resize handle)을 끌어 두 칸의 너비를 바꿔요.',
+    ask: '메일 화면을 resizable split view로 만들어 줘. 왼쪽은 목록, 오른쪽은 본문이야. 가운데 경계선을 끌면 목록 너비를 바꿔 줘.',
     rel: ['side-sheet', 'lnb', 'responsive'],
     demo: {
       mouse: true,
@@ -388,11 +403,12 @@
 
   T(N, {
     id: 'kanban', ko: '칸반 보드', en: 'Kanban Board',
+    ai: 'Kanban board',
     desc: '할 일 카드를 단계별 열 사이로 끌어 옮기는 보드',
     aka: ['칸반', '보드 뷰', '태스크 보드', '스크럼 보드'],
     find: '할일 진행중 완료 열 카드 옮기기 트렐로 보드 업무 관리',
-    more: '‘할 일 / 진행 중 / 완료’처럼 단계별 열(컬럼)을 두고, 업무 카드를 끌어 다음 열로 옮겨요. 트렐로, 지라, 노션 보드 보기가 대표적이에요.',
-    ask: '업무 목록을 ‘할 일 / 진행 중 / 완료’ 3열 칸반 보드로 보여 주고, 카드를 끌어서 다른 열로 옮길 수 있게 해 줘.',
+    more: '‘할 일 / 진행 중 / 완료’처럼 단계별 열을 둬요. 업무 카드를 끌어 다음 열로 옮겨요. Trello와 Jira가 대표적이에요.',
+    ask: '업무 목록을 3열 kanban board로 보여 줘. 열은 ‘할 일 / 진행 중 / 완료’야. 카드를 끌어서 다른 열로 옮기게 해 줘.',
     rel: ['drag-drop', 'card'],
     demo: {
       mouse: true,
@@ -417,11 +433,12 @@
 
   T(N, {
     id: 'hero', ko: '히어로 섹션', en: 'Hero Section',
+    ai: 'Hero section',
     desc: '페이지 맨 위에서 가장 크게 핵심 메시지를 보여 주는 영역',
     aka: ['히어로 배너', '메인 비주얼', '키 비주얼', '첫 화면', '상단 비주얼', 'Above the Fold'],
     find: '홈페이지 맨 위 큰 이미지 큰 제목 메인 이미지 첫 화면 대표 문구',
-    more: '방문자가 처음 보는 첫 화면이에요. 큰 제목(헤드라인), 짧은 설명, 핵심 버튼(CTA), 배경 이미지로 구성돼요. 한국 실무에서는 ‘메인 비주얼’, ‘키 비주얼(KV)’이라고도 해요. 스크롤 없이 보이는 첫 화면 영역은 ‘폴드 위(Above the Fold)’라고 불러요.',
-    ask: '랜딩 페이지 맨 위에 히어로 섹션을 만들어 줘. 큰 헤드라인, 한 줄 설명, ‘무료로 시작하기’ 버튼, 오른쪽에 앱 화면 이미지를 넣어서.',
+    more: '페이지 맨 위에서 핵심 메시지를 가장 크게 보여 주는 영역이에요. 큰 제목, 짧은 설명, 핵심 버튼, 배경 이미지로 구성돼요. 한국 업계에서는 ‘메인 비주얼’이라고도 불러요.',
+    ask: '랜딩 페이지 맨 위에 hero section을 만들어 줘. 큰 제목, 한 줄 설명, ‘무료로 시작하기’ 버튼을 넣어 줘. 오른쪽에는 앱 화면 이미지를 넣어 줘.',
     rel: ['carousel', 'parallax', 'button'],
     demo: {
       html: '<div class="scr wide" style="padding:0"><div class="nv"><i></i><span></span><span></span><span></span></div><div class="hr"><div class="tx2"><b class="h1">일정 관리,<br>이제 한 곳에서</b><span>팀 캘린더와 할 일을 하나로</span><button class="btn sm2 mt8">무료로 시작하기</button></div><div class="mk"></div></div></div>',
@@ -442,11 +459,12 @@
 
   T(N, {
     id: 'footer', ko: '푸터', en: 'Footer',
+    ai: 'Footer',
     desc: '페이지 맨 아래 회사 정보·약관·고객센터를 모아 둔 영역',
     aka: ['하단 정보', '바닥글', '풋터', '사이트 하단', 'FNB'],
     find: '맨 아래 회사 정보 사업자 정보 약관 개인정보 처리방침 고객센터 번호',
-    more: '한국 웹사이트 푸터에는 사업자 정보, 이용약관, 개인정보 처리방침, 고객센터 연락처가 거의 필수로 들어가요. 상단 메뉴(GNB)와 짝지어 푸터 메뉴를 FNB라고 부르기도 해요.',
-    ask: '모든 페이지 하단에 푸터를 넣어 줘. 이용약관·개인정보 처리방침 링크, 고객센터 번호, 사업자 정보를 작은 회색 글씨로.',
+    more: '페이지 맨 아래의 정보 영역이에요. 한국 웹사이트에는 사업자 정보, 이용약관, 개인정보 처리방침, 고객센터 연락처가 거의 꼭 들어가요.',
+    ask: '모든 페이지 하단에 footer를 넣어 줘. 이용약관과 개인정보 처리방침 링크, 고객센터 번호, 사업자 정보를 넣어 줘. 글씨는 작은 회색으로 해 줘.',
     rel: ['gnb', 'hero'],
     demo: {
       html: '<div class="scr wide" style="padding:0;height:170px"><div class="ct">' + '<div style="padding:12px"><b>오늘의 추천</b>' + H.lines([90, 75, 85, 60, 92, 70]) + '</div>' + '<div class="ft2"><div class="lk2"><b>이용약관</b><b>개인정보 처리방침</b><span>고객센터</span></div><div class="inf">(주)모노마켓 · 대표 김모노 · 사업자등록번호 123-45-67890<br>고객센터 1588-0000 (평일 9시~18시)</div><div class="cp3">© 2026 MONO MARKET</div></div></div></div>',

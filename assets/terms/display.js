@@ -4,11 +4,12 @@
 
   T(N, {
     id: 'avatar', ko: '아바타', en: 'Avatar',
+    ai: 'Avatar',
     desc: '사람을 나타내는 동그란 프로필 이미지',
     aka: ['프로필 사진', '프로필 이미지', '유저 아이콘', '프사'],
     find: '동그란 프로필 사진 사람 얼굴 동그라미 이니셜 동그라미',
-    more: '사진이 없으면 이름 첫 글자(이니셜)나 기본 사람 아이콘을 보여 줘요. 크기를 몇 단계(작게·중간·크게)로 정해 두고 써요.',
-    ask: '댓글 작성자 이름 왼쪽에 32px 원형 아바타를 넣고, 프로필 사진이 없으면 이름 첫 글자와 랜덤 배경색으로 보여 줘.',
+    more: '사람을 나타내는 동그란 프로필 이미지예요. 사진이 없으면 이름 첫 글자나 기본 사람 아이콘을 보여 줘요.',
+    ask: '댓글 작성자 이름 왼쪽에 32px 원형 avatar를 넣어 줘. 프로필 사진이 없으면 이름 첫 글자와 무작위 배경색으로 보여 줘.',
     rel: ['avatar-group', 'status-dot', 'badge'],
     demo: {
       html: '<div class="scr"><div class="avs"><div class="av im3 s1"></div><div class="av a2 s2">하</div><div class="av a3 s3">준</div><div class="av df s4">' + I.user + '</div></div><div class="lbl3"><span>사진</span><span>이니셜</span><span>이니셜</span><span>기본</span></div></div>',
@@ -22,11 +23,12 @@
 
   T(N, {
     id: 'avatar-group', ko: '아바타 그룹', en: 'Avatar Group / Avatar Stack',
+    ai: 'Avatar stack',
     desc: '여러 사람의 아바타를 겹쳐 놓고 나머지는 +숫자로 줄임',
     aka: ['아바타 스택', '겹친 프로필', '참여자 목록', '+3 표시'],
     find: '프로필 사진 겹쳐서 여러명 +3 참여자 겹친 동그라미 함께하는 사람',
-    more: '공간이 좁을 때 아바타를 살짝 겹쳐 나열하고, 넘치는 인원은 ‘+5’처럼 숫자 동그라미로 보여 줘요. 공동 작업자, 모임 참가자를 보여 줄 때 써요.',
-    ask: '모임 카드 아래에 참가자 아바타를 최대 4명까지 겹쳐 보여 주고, 나머지 인원은 ‘+N’ 원으로 표시해 줘.',
+    more: '여러 사람의 avatar를 살짝 겹쳐 나열해요. 넘치는 인원은 ‘+5’ 같은 숫자 원으로 보여 줘요. 참가자와 공동 작업자를 보여 줄 때 써요.',
+    ask: '모임 카드 아래에 참가자 avatar stack을 넣어 줘. 최대 4명까지 겹쳐 보여 줘. 나머지 인원은 ‘+N’ 원으로 표시해 줘.',
     rel: ['avatar', 'badge'],
     demo: {
       html: '<div class="scr"><div class="t3">주말 등산 모임</div><div class="t2">12월 13일 토요일 오전 8시</div><div class="ag mt12"><div class="av">민</div><div class="av a2">하</div><div class="av a3">준</div><div class="av a4">홍</div><div class="av mr">+5</div><span class="t2" style="margin-left:10px">9명 참여</span></div></div>',
@@ -39,11 +41,12 @@
 
   T(N, {
     id: 'chip', ko: '칩', en: 'Chip',
+    ai: 'Chip',
     desc: '짧은 정보·선택값을 담는 작은 알약 모양 요소',
     aka: ['필 버튼', '알약 버튼', '칩 버튼', 'Pill', '태그 버튼'],
     find: '알약 모양 동그란 네모 작은 버튼 선택된 키워드 둥근 라벨',
-    more: '알약(Pill) 모양의 작은 요소로, 누를 수 있다는 점이 태그와 달라요. 쓰임에 따라 필터 칩(조건 켜기), 선택 칩(하나 고르기), 입력 칩(입력값 표시, X로 삭제), 추천 칩(눌러서 바로 입력)으로 나눠요.',
-    ask: '검색창 아래에 추천 검색어를 칩으로 보여 주고, 칩을 누르면 그 검색어로 바로 검색되게 해 줘.',
+    more: '짧은 정보나 선택값을 담는 작은 알약 모양 요소예요. 누를 수 있다는 점이 tag와 달라요. 용도에 따라 filter chip, choice chip, input chip, suggestion chip으로 나눠요.',
+    ask: '검색창 아래에 추천 검색어를 chip으로 보여 줘. chip을 누르면 그 검색어로 바로 검색해 줘.',
     rel: ['filter-chip', 'tag', 'tag-input', 'segmented'],
     demo: {
       html: '<div class="scr"><div class="t2">추천 검색어</div><div class="hstack mt4 wr"><span class="chip">크리스마스 선물</span><span class="chip">패딩</span><span class="chip">가습기</span><span class="chip">핫팩</span></div><div class="fld mt12"><span class="tx"></span></div></div>',
@@ -62,11 +65,12 @@
 
   T(N, {
     id: 'tag', ko: '태그', en: 'Tag / Label',
+    ai: 'Status tag',
     desc: '상태나 분류를 알려 주는 작은 글자 상자',
     aka: ['라벨', '상태 라벨', '상태 뱃지', '플래그', '스티커'],
     find: '배송중 표시 작은 색깔 박스 상태 표시 품절 NEW BEST 라벨',
-    more: '‘배송 중’, ‘품절’, ‘NEW’처럼 상태나 분류를 짧게 붙여요. 누를 수 없는 표시용이라 칩과 구분해요. 색으로 성격(성공 초록, 경고 주황, 오류 빨강)을 나눠요. 상품 이미지 위에 붙는 것은 ‘스티커’라고도 불러요.',
-    ask: '주문 목록의 주문 상태를 색깔 태그로 표시해 줘. 결제 완료는 파랑, 배송 중은 주황, 배송 완료는 초록, 취소는 회색으로.',
+    more: '상태나 분류를 알려 주는 작은 글자 상자예요. ‘배송 중’, ‘품절’, ‘NEW’ 같은 것이에요. 누를 수 없어서 chip과 달라요. 색으로 종류를 나눠요.',
+    ask: '주문 목록의 주문 상태를 색깔 status tag로 보여 줘. 결제 완료는 파랑, 배송 중은 주황, 배송 완료는 초록, 취소는 회색으로 해 줘.',
     rel: ['chip', 'badge', 'dot-badge'],
     demo: {
       html: '<div class="scr"><div class="or"><span class="grow">주문 #2041 · 머플러</span><i class="tg2 t0">결제 완료</i></div><div class="or"><span class="grow">주문 #2040 · 장갑</span><i class="tg2 t1">배송 중</i></div><div class="or"><span class="grow">주문 #2039 · 니트</span><i class="tg2 t2">배송 완료</i></div></div>',
@@ -87,11 +91,12 @@
 
   T(N, {
     id: 'status-dot', ko: '상태 표시 점', en: 'Status Indicator / Presence Dot',
+    ai: 'Presence indicator',
     desc: '아바타 옆 작은 점으로 온라인·자리 비움 상태를 표시',
     aka: ['온라인 표시', '접속 상태', '프레즌스', '초록 불', '라이브 표시'],
     find: '초록 점 온라인 상태 접속중 표시 자리비움 노란 점 라이브 빨간 점',
-    more: '메신저나 협업 도구에서 아바타 오른쪽 아래에 작은 점을 붙여 접속 상태를 알려 줘요. 초록(온라인), 노랑(자리 비움), 빨강(방해 금지), 회색(오프라인)이 흔한 색이에요. 방송 중임을 알리는 깜빡이는 빨간 ‘LIVE’ 표시도 비슷한 역할이에요.',
-    ask: '채팅 상대 목록의 아바타 오른쪽 아래에 접속 상태 점을 붙여 줘. 온라인은 초록, 자리 비움은 노랑, 오프라인은 회색.',
+    more: 'avatar 오른쪽 아래의 작은 점으로 접속 상태를 알려요. 초록은 온라인, 노랑은 자리 비움, 빨강은 방해 금지, 회색은 오프라인이에요.',
+    ask: '채팅 상대 목록의 avatar 오른쪽 아래에 presence indicator를 붙여 줘. 온라인은 초록, 자리 비움은 노랑, 오프라인은 회색으로 해 줘.',
     rel: ['avatar', 'dot-badge', 'badge'],
     demo: {
       html: '<div class="scr"><div class="pr"><div class="aw"><div class="av">민</div><i class="sd2 on"></i></div><div class="grow"><b>민지</b><div class="sm mut st3">온라인</div></div><span class="live"><i></i>LIVE</span></div><div class="pr"><div class="aw"><div class="av a3">준</div><i class="sd2 aw2"></i></div><div class="grow"><b>준호</b><div class="sm mut">자리 비움</div></div></div><div class="pr"><div class="aw"><div class="av a5">유</div><i class="sd2"></i></div><div class="grow"><b>유나</b><div class="sm mut">3시간 전</div></div></div></div>',
@@ -108,11 +113,12 @@
 
   T(N, {
     id: 'truncate', ko: '말줄임표', en: 'Truncation / Ellipsis',
+    ai: 'Text truncation with ellipsis',
     desc: '칸을 넘치는 글자를 잘라 끝에 ‘…’을 붙이는 처리',
     aka: ['말줄임', '엘립시스', '텍스트 자르기', '줄임표 처리', '...처리', 'Line Clamp'],
     find: '글자 잘림 점점점 ... 처리 한줄로 자르기 제목 길면 잘림 두줄 말줄임',
-    more: '제목이 칸보다 길면 넘친 부분을 잘라 ‘…’을 붙여요. 한 줄만 남기거나 두세 줄까지 보여 주고 자를 수 있어요(라인 클램프). 잘린 전체 내용은 툴팁이나 상세 화면에서 보여 줘요.',
-    ask: '상품명이 길면 두 줄까지만 보여 주고 나머지는 말줄임표(…)로 처리해 줘.',
+    more: '칸보다 긴 글자를 잘라 끝에 ‘…’을 붙여요. 한 줄만 남기거나 몇 줄까지 보여 주고 자를 수 있어요(line clamp). 전체 내용은 tooltip이나 상세 화면에서 보여 줘요.',
+    ask: '상품명이 길면 두 줄까지만 보여 줘. 나머지는 ellipsis(…)로 잘라 줘(line clamp).',
     rel: ['read-more', 'tooltip'],
     demo: {
       html: '<div class="scr"><div class="pc2"><div class="th c5" style="width:50px;height:50px"></div><div class="tx3"><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터 5컬러</b><span>89,000원</span></div></div><div class="ln4"><span>1줄</span><span>2줄</span><span>전체</span></div></div>',
@@ -128,11 +134,12 @@
 
   T(N, {
     id: 'read-more', ko: '더보기 (글 펼치기)', en: 'Read More / Expandable Text',
+    ai: 'Read more toggle',
     desc: '긴 글을 접어 두고 ‘더보기’를 누르면 전체를 펼침',
     aka: ['더보기', '펼치기', '접기', '전체 보기', 'See More', 'Show More'],
     find: '글 더보기 눌러서 펼치기 긴 글 접힘 ...더보기 접기',
-    more: '긴 설명이나 리뷰를 두세 줄만 보여 주고 끝에 ‘…더보기’를 붙여요. 누르면 전체가 펼쳐지고 ‘접기’로 바뀌어요. 목록에 항목을 더 불러오는 ‘더 보기 버튼’과는 쓰임이 달라요.',
-    ask: '리뷰 본문을 3줄까지만 보여 주고 끝에 ‘더보기’를 붙여서, 누르면 전체가 펼쳐지고 ‘접기’로 바뀌게 해 줘.',
+    more: '긴 글을 몇 줄만 보여 주고 끝에 ‘더보기’를 붙여요. 누르면 전체가 펼쳐지고 ‘접기’로 바뀌어요. 목록에 항목을 더 불러오는 load more button과 달라요.',
+    ask: '리뷰 본문에 read more toggle을 넣어 줘. 처음에는 3줄만 보여 줘. ‘더보기’를 누르면 전체를 펼치고 ‘접기’로 바꿔 줘.',
     rel: ['truncate', 'accordion', 'load-more'],
     demo: {
       html: '<div class="scr"><div class="hstack"><div class="av a4" style="width:24px;height:24px">윤</div><b class="sm">윤아</b><span class="sm" style="color:#f5a623">★★★★★</span></div><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨서 만족합니다. 다른 색도 하나 더 사려고요!</p><span class="mr2">더보기</span></div>',
@@ -148,11 +155,12 @@
 
   T(N, {
     id: 'rolling-text', ko: '롤링 텍스트', en: 'Rolling Text / News Ticker',
+    ai: 'Vertical news ticker',
     desc: '한 줄 공지나 순위가 위로 굴러가며 바뀌는 영역',
     aka: ['롤링', '롤링 공지', '실시간 검색어 롤링', '티커', '마키', 'Marquee', '전광판'],
     find: '공지가 위로 넘어감 한줄 공지 바뀜 실시간 순위 위로 굴러감 흐르는 글자 전광판',
-    more: '한 줄짜리 공간에서 여러 공지나 순위를 몇 초마다 위로 굴려 보여 줘요. 한국 웹에서 ‘롤링’이라고 많이 불러요. 글자가 옆으로 계속 흘러가는 형태는 ‘마키(Marquee)’ 또는 ‘티커(Ticker)’라고 해요.',
-    ask: '헤더 아래 한 줄 공지 영역에 공지 3개를 3초마다 위로 롤링되게 보여 주고, 아래에는 흐르는 티커로 할인 소식을 보여 줘.',
+    more: '한 줄 공간에서 공지나 순위가 몇 초마다 위로 바뀌어요. 한국 웹에서는 ‘롤링’이라고 불러요. 글자가 옆으로 계속 흘러가는 형태는 marquee라고 해요.',
+    ask: '헤더 아래 한 줄 공지 영역을 vertical news ticker로 만들어 줘. 공지 3개를 3초마다 위로 바꿔 줘.',
     rel: ['carousel', 'banner'],
     demo: {
       html: '<div class="scr"><div class="rl2"><b>공지</b><div class="vp"><div class="rt2"><span>12/10 새벽 서버 점검 안내</span><span>겨울 시즌 무료 배송 이벤트</span><span>개인정보 처리방침 변경 안내</span><span>12/10 새벽 서버 점검 안내</span></div></div></div><div class="rk mt8"><b>인기</b><div class="vp"><div class="rt3"><span><em>1</em>패딩</span><span><em>2</em>가습기</span><span><em>3</em>전기장판</span><span><em>1</em>패딩</span></div></div></div><div class="mq mt8"><div class="mqi">⚡ 오늘만 전 상품 10% 추가 할인 · 무료 배송 · 신규 가입 쿠폰 지급 ⚡ 오늘만 전 상품 10% 추가 할인 · 무료 배송 · 신규 가입 쿠폰 지급 </div></div></div>',
@@ -172,11 +180,12 @@
 
   T(N, {
     id: 'count-up', ko: '카운트업 숫자', en: 'Count-up Animation / Number Ticker',
+    ai: 'Count-up number animation',
     desc: '숫자가 0부터 목표값까지 빠르게 올라가며 표시됨',
     aka: ['숫자 애니메이션', '카운터 애니메이션', '숫자 롤링', '슬롯 숫자'],
     find: '숫자 올라감 0부터 숫자 증가 애니메이션 누적 숫자 실적 숫자 촤르륵',
-    more: '통계나 성과를 강조할 때 숫자가 빠르게 올라가다 목표값에서 멈춰요. 자릿수마다 슬롯머신처럼 굴러가는 형태도 있어요. 화면에 보일 때 시작하게 만드는 게 일반적이에요.',
-    ask: '서비스 소개 페이지의 ‘누적 가입자 1,250,000명’ 숫자가 화면에 보이면 0부터 카운트업 되게 해 줘.',
+    more: '숫자가 0부터 목표값까지 빠르게 올라가요. 통계나 성과를 강조할 때 써요. 숫자가 화면에 보일 때 시작해요.',
+    ask: '서비스 소개 페이지의 ‘누적 가입자 1,250,000명’에 count-up number animation을 넣어 줘. 숫자가 화면에 보이면 0부터 올라가게 해 줘.',
     rel: ['progress-ring', 'kpi-card', 'reveal'],
     demo: {
       html: '<div class="scr" style="text-align:center"><div class="t2">누적 가입자</div><div class="big n1">0명</div><div class="hstack mt8" style="justify-content:center;gap:18px"><div><div class="t2">평점</div><b class="n2">0.0</b></div><div><div class="t2">재구매율</div><b class="n3">0%</b></div></div></div>',
@@ -190,11 +199,12 @@
 
   T(N, {
     id: 'chat-bubble', ko: '말풍선', en: 'Chat Bubble / Message Bubble',
+    ai: 'Chat bubbles',
     desc: '채팅에서 내 메시지와 상대 메시지를 담는 둥근 상자',
     aka: ['채팅 버블', '메시지 버블', '대화 말풍선', '채팅 UI'],
     find: '채팅 말풍선 카톡 대화 오른쪽 내 메시지 왼쪽 상대 메시지 읽음 표시',
-    more: '내 메시지는 오른쪽에 강조색, 상대 메시지는 왼쪽에 회색으로 놓는 게 기본이에요. 말풍선 옆에 보낸 시간, 읽음 표시(숫자 1)를 붙이고, 연속 메시지는 꼬리를 하나만 달아요.',
-    ask: '1:1 문의 화면을 채팅 말풍선 형태로 바꿔 줘. 내 메시지는 오른쪽 파란 말풍선, 상담원은 왼쪽 회색 말풍선, 옆에 보낸 시간을 작게.',
+    more: '채팅에서 메시지를 담는 둥근 상자예요. 내 메시지는 오른쪽에 강조색으로, 상대 메시지는 왼쪽에 회색으로 둬요. 옆에 보낸 시간과 읽음 표시를 붙여요.',
+    ask: '1:1 문의 화면을 chat bubbles 형태로 바꿔 줘. 내 메시지는 오른쪽 파란 말풍선, 상담원 메시지는 왼쪽 회색 말풍선이야. 옆에 보낸 시간을 작게 넣어 줘.',
     rel: ['typing-indicator', 'avatar'],
     demo: {
       html: '<div class="scr" style="height:176px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px"></div>',
@@ -214,11 +224,12 @@
 
   T(N, {
     id: 'price', ko: '할인 가격 표시', en: 'Price with Discount',
+    ai: 'Strikethrough discount price',
     desc: '원래 가격에 취소선을 긋고 할인율과 판매가를 강조',
     aka: ['취소선 가격', '정가 할인가', '할인율 표시', '세일 가격'],
     find: '취소선 가격 줄 그어진 가격 빨간 할인율 퍼센트 원가 할인가',
-    more: '한국 커머스에서 정형화된 표시예요. 원래 가격(정가)은 회색 취소선, 할인율은 빨간 굵은 글씨로 앞에, 최종 판매가는 검정 굵은 글씨로 보여 줘요.',
-    ask: '상품 카드 가격을 ‘20% 39,200원’처럼 빨간 할인율과 굵은 판매가로 보여 주고, 그 위에 정가 49,000원을 회색 취소선으로 넣어 줘.',
+    more: '한국 쇼핑몰에서 정해진 가격 표시 형식이에요. 정가는 회색 취소선으로 보여 줘요. 할인율은 빨간 굵은 글씨로 앞에 둬요. 판매가는 검정 굵은 글씨로 보여 줘요.',
+    ask: '상품 카드 가격을 strikethrough discount price로 보여 줘. 정가 49,000원은 회색 취소선으로 위에 둬. 그 아래에 빨간 ‘20%’와 굵은 ‘39,200원’을 넣어 줘.',
     rel: ['tag', 'card'],
     demo: {
       html: '<div class="scr" style="display:flex;gap:12px;align-items:center"><div class="th c4" style="width:72px;height:72px"></div><div><div class="sm">캐시미어 머플러</div><div class="og">49,000원</div><div class="hstack"><b class="rt4">20%</b><b class="sp3">39,200원</b></div><span class="tg3">오늘 출발</span></div></div>',
@@ -236,11 +247,12 @@
 
   T(N, {
     id: 'highlight', ko: '검색어 하이라이트', en: 'Search Highlight',
+    ai: 'Search term highlighting',
     desc: '결과 속에서 검색한 단어를 색으로 칠해 강조',
     aka: ['하이라이트', '키워드 강조', '매칭 강조', '형광펜 표시'],
     find: '검색한 글자 노란색 강조 형광펜 표시 일치하는 부분 굵게',
-    more: '검색 결과나 문서 안에서 사용자가 찾은 단어를 형광펜처럼 칠하거나 굵게 해서 왜 이 결과가 나왔는지 바로 보이게 해요.',
-    ask: '검색 결과 목록에서 입력한 검색어와 일치하는 부분을 연노랑 배경으로 하이라이트해 줘.',
+    more: '결과 안에서 검색한 단어를 색으로 칠해요. 왜 이 결과가 나왔는지 바로 알 수 있어요.',
+    ask: '검색 결과 목록에 search term highlighting을 넣어 줘. 검색어와 같은 부분을 연노랑 배경으로 칠해 줘.',
     rel: ['search-bar', 'autocomplete'],
     demo: {
       html: '<div class="scr"><div class="fld">' + I.search + '<span class="tx"></span></div><div class="rs"><p>따뜻한 <span class="k">겨울</span> 니트 모음</p><p><span class="k">겨울</span>철 피부 관리 꿀팁</p><p>한 <span class="k">겨울</span>에도 끄떡없는 패딩</p></div></div>',
@@ -257,11 +269,12 @@
 
   T(N, {
     id: 'kpi-card', ko: '지표 카드', en: 'Stat Card / KPI Card',
+    ai: 'KPI card',
     desc: '핵심 숫자 하나와 증감을 크게 보여 주는 대시보드 카드',
     aka: ['KPI 카드', '스탯 카드', '숫자 카드', '요약 카드', '메트릭 카드', '스코어카드'],
     find: '대시보드 숫자 카드 매출 방문자 증가 화살표 전주 대비 퍼센트',
-    more: '대시보드 맨 위에 여러 개 나란히 놓아 매출·방문자 같은 핵심 지표를 한눈에 보여 줘요. 큰 숫자, 지표 이름, 지난 기간 대비 증감(▲ 초록, ▼ 빨강), 작은 추세선(스파크라인)으로 구성돼요.',
-    ask: '관리자 대시보드 맨 위에 오늘 매출, 주문 수, 방문자 수 지표 카드를 3개 나란히 놓고, 어제 대비 증감률을 초록/빨강 화살표로 보여 줘.',
+    more: '핵심 숫자 하나를 크게 보여 주는 대시보드 카드예요. 지표 이름, 지난 기간 대비 증감(▲ 초록, ▼ 빨강), 작은 추세선(sparkline)이 함께 있어요.',
+    ask: '관리자 대시보드 맨 위에 KPI card 3개를 나란히 넣어 줘. 지표는 오늘 매출, 주문 수, 방문자 수야. 어제 대비 증감률을 초록/빨강 화살표로 보여 줘.',
     rel: ['count-up', 'card', 'progress-ring'],
     demo: {
       html: '<div class="kp"><div class="kc2"><span>오늘 매출</span><b>₩4.2M</b><em class="up">▲ 12.4%</em><svg viewBox="0 0 60 18" preserveAspectRatio="none"><path d="M0 14 L10 12 L20 13 L30 8 L40 9 L50 4 L60 2"/></svg></div><div class="kc2"><span>방문자</span><b>8,341</b><em class="dn2">▼ 3.1%</em><svg viewBox="0 0 60 18" preserveAspectRatio="none" class="r"><path d="M0 4 L10 6 L20 5 L30 9 L40 8 L50 12 L60 13"/></svg></div></div>',
@@ -274,11 +287,12 @@
 
   T(N, {
     id: 'kbd', ko: '단축키 표시', en: 'Keyboard Shortcut Hint (Kbd)',
+    ai: 'Keyboard shortcut hint',
     desc: '메뉴 옆에 키보드 단축키를 키캡 모양으로 보여 줌',
     aka: ['키캡', 'Kbd', '단축키 힌트', '키보드 단축키 라벨'],
     find: '메뉴 옆 ctrl c 단축키 표시 키보드 키 모양 커맨드 키',
-    more: '메뉴나 버튼 옆에 ⌘C, Ctrl+K 같은 단축키를 작은 키 모양(키캡)으로 표시해 숙련자가 더 빨리 쓰게 도와요. 웹 HTML의 <kbd> 태그에서 이름을 따 ‘Kbd’라고도 불러요.',
-    ask: '편집 메뉴의 각 항목 오른쪽 끝에 단축키를 회색 키캡 모양으로 표시해 줘. 맥은 ⌘, 윈도우는 Ctrl로.',
+    more: '메뉴 옆에 ⌘C, Ctrl+K 같은 단축키를 작은 키 모양으로 보여 줘요. 숙련자가 더 빨리 쓰게 도와요. HTML의 <kbd> 태그로 만들어요.',
+    ask: '편집 메뉴의 각 항목 오른쪽 끝에 keyboard shortcut hint를 넣어 줘. 회색 키 모양으로 그려 줘. Mac은 ⌘, Windows는 Ctrl로 보여 줘.',
     rel: ['command-palette', 'dropdown-menu', 'tooltip'],
     demo: {
       html: '<div class="scr" style="padding:6px;width:200px"><div class="mi2"><span>실행 취소</span><span class="ks"><kbd>⌘</kbd><kbd>Z</kbd></span></div><div class="mi2"><span>복사</span><span class="ks"><kbd>⌘</kbd><kbd>C</kbd></span></div><div class="mi2"><span>붙여넣기</span><span class="ks"><kbd>⌘</kbd><kbd>V</kbd></span></div><div class="mi2"><span>모두 선택</span><span class="ks"><kbd>⌘</kbd><kbd>A</kbd></span></div></div>',
