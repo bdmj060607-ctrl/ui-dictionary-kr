@@ -246,6 +246,7 @@ mark { background: color-mix(in srgb, var(--blue) 22%, transparent); color: inhe
 .dt-sec { margin-top: 24px; }
 .dt-sec h4 { margin: 0 0 8px; font-size: 13px; color: var(--mut); font-weight: 600; }
 .dt-sec p { margin: 0; }
+.dt-sec p + p { margin-top: 8px; }
 .aka { display: flex; flex-wrap: wrap; gap: 6px; }
 .aka span { border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; font-size: 14px; color: var(--ink2); }
 .ask {

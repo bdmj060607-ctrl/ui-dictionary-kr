@@ -8,65 +8,59 @@
     desc: '화면 가운데 떠서 닫기 전까지 뒤를 막는 창',
     aka: ['모달 창', '팝업', '다이얼로그', '대화상자', '모달 팝업'],
     find: '가운데 뜨는 창 팝업창 뒤가 어두워지는 창 닫아야 하는 창',
-    more: '화면 가운데에 뜨는 창이에요. 창이 떠 있는 동안 뒤 화면을 쓸 수 없어요. 뒤 화면은 backdrop으로 어둡게 덮어요. backdrop은 반투명 검정 막이에요. 앞의 창에 시선을 모아요. Material Design에서는 scrim이라고 하고, 한국 업계에서는 ‘딤’이라고 불러요. X, 바깥 영역, Esc 키로 닫아요. 한국에서는 modal dialog를 흔히 ‘팝업’이라고 불러요.',
-    ask: '‘쿠폰 받기’를 누르면 화면 가운데에 modal dialog를 열어 쿠폰 내용을 보여 줘. 뒤 화면은 backdrop으로 어둡게 덮어 줘. 바깥을 누르면 닫히게 해 줘.',
-    rel: ['alert-dialog', 'bottom-sheet', 'layer-popup', 'blur'],
+    more: '화면 가운데에 뜨는 창이에요. 창이 떠 있는 동안 뒤 화면을 쓸 수 없어요. 뒤 화면은 backdrop으로 어둡게 덮어요. backdrop은 반투명 검정 막이에요. Material Design에서는 scrim이라고 하고, 한국 업계에서는 ‘딤’이라고 불러요. X, 바깥 영역, Esc 키로 닫아요. 한국에서는 modal dialog를 흔히 ‘팝업’이라고 불러요. 되돌리기 어려운 행동 직전에 확인을 받는 작은 창은 confirmation dialog(alert dialog)라고 해요. 짧은 제목, 설명, ‘취소/확인’ 버튼만 있고, 위험한 행동의 버튼은 빨간색으로 강조해요. 페이지에 들어오자마자 뜨는 공지·이벤트 창은 promotional popup이에요. 아래에 ‘오늘 하루 보지 않기 | 닫기’가 있는 형태가 많아요. 한국 업계에서는 ‘레이어 팝업’이라고 불러요.',
+    ask: '‘쿠폰 받기’를 누르면 화면 가운데에 modal dialog를 열어 쿠폰 내용을 보여 줘. 뒤 화면은 backdrop으로 어둡게 덮어 줘. 바깥을 누르면 닫히게 해 줘. 게시물 삭제 버튼에는 confirmation dialog를 열어 취소(회색)와 삭제(빨간색) 버튼을 보여 줘.',
+    rel: ['bottom-sheet', 'side-sheet', 'blur', 'banner'],
     parts: [
       ['.md', 'Modal dialog', '가운데 창', 1, 0],
       ['.xx', 'Close button', '닫기 버튼', 0, 0],
       ['.ok', 'Primary action', '주요 버튼', 1, 1],
       ['.dim', 'Backdrop', '어두운 배경', .08, .92],
+      ['.al', 'Confirmation dialog', '얼럿 (확인 창)', 1, .3, S => { S.on('.dim'); S.on('.al'); }],
+      ['.al .d', 'Destructive button', '위험한 동작 버튼', 1, 1, S => { S.on('.dim'); S.on('.al'); }],
+      ['.lp', 'Promotional popup', '레이어 팝업', 1, .3, S => { S.on('.dim'); S.on('.lp'); }],
+      ['.td2', 'Don\'t show today', '오늘 하루 보지 않기', 0, 1, S => { S.on('.dim'); S.on('.lp'); }],
     ],
     merged: [
       { id: 'dim', ko: '딤', part: 'Backdrop', en: 'Scrim',
         aka: ['딤 처리', '딤드', '스크림', '오버레이', '백드롭', '어두운 배경', 'Dim', 'Backdrop overlay'],
         find: '뒤가 어두워짐 뒤가 어두워지는 화면 어둡게 검은 반투명 배경 팝업 뒤 어둡게 회색 막' },
+      { id: 'alert-dialog', ko: '얼럿', part: 'Confirmation dialog', en: 'Alert dialog',
+        aka: ['알럿', '확인창', '컨펌 창', '경고창', '확인 대화상자', '얼럿 팝업', 'Confirm Dialog'],
+        find: '정말 삭제하시겠어요 취소 확인 버튼 두개 경고 창 확인 받는 팝업' },
+      { id: 'layer-popup', ko: '레이어 팝업', part: 'Promotional popup', en: 'Promotional popup modal',
+        aka: ['공지 팝업', '이벤트 팝업', '오늘 하루 보지 않기 팝업', '프로모션 모달'],
+        find: '오늘 하루 보지 않기 이벤트 팝업 공지 팝업 들어가자마자 뜨는 창' },
     ],
     demo: {
-      html: '<div class="phone"><div class="pg"><div class="th c4" style="width:100%;height:56px"></div><button class="btn full mt8 cp2">쿠폰 받기</button>' + H.lines([90, 70]) + '</div><div class="dim"></div><div class="md"><span class="xx">' + I.x + '</span><div class="cpn">10%</div><div class="t3 mt4">첫 구매 쿠폰</div><div class="sm mut">30,000원 이상 구매 시</div><button class="btn sm2 full mt8 ok">받기</button></div></div>',
-      css: '$ .pg{padding:16px 10px}$ .cp2{height:28px}' +
-        '$ .md{position:absolute;left:12px;right:12px;top:40px;background:#fff;border-radius:14px;padding:12px;text-align:center;z-index:6;opacity:0;transform:scale(.9);transition:all .25s cubic-bezier(.3,.9,.3,1.2);pointer-events:none}$ .md.on{opacity:1;transform:none}' +
+      html: '<div class="phone"><div class="pg"><div class="th c4" style="width:100%;height:50px"></div><button class="btn full mt8 cp2">쿠폰 받기</button><button class="btn gr full mt4 del">' + I.trash + '게시물 삭제</button>' + H.lines([90, 70]) + '</div><div class="dim"></div>' +
+        '<div class="md"><span class="xx">' + I.x + '</span><div class="cpn">10%</div><div class="t3 mt4">첫 구매 쿠폰</div><div class="sm mut">30,000원 이상 구매 시</div><button class="btn sm2 full mt8 ok">받기</button></div>' +
+        '<div class="al"><b>게시물을 삭제할까요?</b><p>삭제하면 되돌릴 수 없어요.</p><div class="bt"><span class="c">취소</span><span class="d">삭제</span></div></div>' +
+        '<div class="lp"><div class="ev"><b>WINTER SALE</b><span>최대 50% 할인</span></div><div class="ft"><span class="td2">오늘 하루 보지 않기</span><span class="cl2">닫기</span></div></div></div>',
+      css: '$ .pg{padding:16px 10px}$ .cp2,$ .del{height:26px}$ .del{color:var(--red)}$ .del .ic{width:12px;height:12px}' +
+        '$ .md,$ .al,$ .lp{position:absolute;left:12px;right:12px;background:#fff;z-index:6;opacity:0;pointer-events:none;transition:all .25s cubic-bezier(.3,.9,.3,1.2)}$ .md.on,$ .al.on,$ .lp.on{opacity:1;transform:none;pointer-events:auto}' +
+        '$ .md{top:40px;border-radius:14px;padding:12px;text-align:center;transform:scale(.9)}' +
         '$ .xx{position:absolute;right:6px;top:6px;width:20px;height:20px;display:grid;place-items:center}$ .xx .ic{width:12px;height:12px}' +
-        '$ .cpn{font-size:22px;font-weight:900;color:var(--b)}',
+        '$ .cpn{font-size:22px;font-weight:900;color:var(--b)}' +
+        '$ .al{top:56px;left:16px;right:16px;border-radius:14px;text-align:center;overflow:hidden;transform:scale(1.1)}' +
+        '$ .al b{display:block;font-size:11px;padding:12px 8px 2px}$ .al p{margin:0 0 10px;font-size:9px;color:var(--mut)}' +
+        '$ .bt{display:flex;border-top:1px solid var(--ln)}$ .bt span{flex:1;padding:8px 0;font-weight:700;font-size:11px;transition:background .15s}$ .bt .c{color:#4e5968;border-right:1px solid var(--ln)}$ .bt .d{color:var(--red)}$ .bt span.pressed{background:var(--bg2)}' +
+        '$ .lp{top:30px;border-radius:10px;overflow:hidden;transform:translateY(10px)}' +
+        '$ .ev{height:90px;background:#2b4bd1;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}$ .ev b{font-size:14px;letter-spacing:.04em}$ .ev span{font-size:10px}' +
+        '$ .ft{display:flex;font-size:9px;background:#1d2129;color:#fff}$ .ft span{flex:1;text-align:center;padding:7px 0;transition:background .15s}$ .td2{border-right:1px solid rgba(255,255,255,.2)}$ .ft span.pressed{background:#3a404a}',
       play: async S => {
+        await S.w(500);
+        S.on('.dim'); S.on('.lp');
+        await S.w(1200);
+        await S.tap('.td2');
+        S.off('.lp'); S.off('.dim');
+        await S.w(500);
         await S.tap('.cp2');
         S.on('.dim'); S.on('.md');
         await S.w(1300);
         await S.tap('.ok');
         S.off('.md'); S.off('.dim');
-        await S.w(500); S.hide();
-      },
-      live: S => {
-        S.q('.dim').style.pointerEvents = 'auto';
-        const close = () => { S.off('.md'); S.off('.dim'); };
-        S.onTap('.cp2', () => { S.on('.dim'); S.on('.md'); });
-        S.onTap('.xx, .ok, .dim', close);
-      },
-    },
-  });
-
-  T(N, {
-    id: 'alert-dialog', ko: '얼럿', en: 'Alert Dialog / Confirm Dialog',
-    ai: 'Confirmation dialog',
-    desc: '중요한 확인을 받기 위해 버튼 한두 개와 함께 뜨는 작은 창',
-    aka: ['알럿', '확인창', '컨펌 창', '경고창', '확인 대화상자', '얼럿 팝업'],
-    find: '정말 삭제하시겠어요 취소 확인 버튼 두개 경고 창 확인 받는 팝업',
-    more: '되돌리기 어려운 행동 직전에 확인을 받는 작은 창이에요. 짧은 제목, 설명, ‘취소/확인’ 버튼만 있어요. 위험한 행동의 버튼은 빨간색으로 강조해요.',
-    ask: '게시물 삭제 버튼을 누르면 confirmation dialog를 열어 줘. 문구는 ‘게시물을 삭제할까요? 삭제하면 되돌릴 수 없어요.’야. 버튼은 취소(회색)와 삭제(빨간색)로 해 줘.',
-    rel: ['modal', 'action-sheet', 'slide-to-confirm'],
-    parts: [
-      ['.al b', 'Title', '제목', 1, 0],
-      ['.al p', 'Description', '설명', 1, 0],
-      ['.bt .c', 'Cancel button', '취소 버튼', 0, 1],
-      ['.bt .d', 'Destructive button', '위험한 동작 버튼', 1, 1],
-    ],
-    demo: {
-      html: '<div class="phone"><div class="pg">' + H.rows([['여행 사진', '사진 12장', 'c3']]) + '<button class="btn gr full mt8 del">' + I.trash + '삭제</button></div><div class="dim"></div><div class="al"><b>게시물을 삭제할까요?</b><p>삭제하면 되돌릴 수 없어요.</p><div class="bt"><span class="c">취소</span><span class="d">삭제</span></div></div></div>',
-      css: '$ .pg{padding:16px 8px}$ .row{padding:5px 6px}$ .th{width:22px;height:22px}$ .del{height:28px;color:var(--red)}$ .del .ic{width:13px;height:13px}' +
-        '$ .al{position:absolute;left:14px;right:14px;top:52px;background:#fff;border-radius:14px;text-align:center;z-index:6;overflow:hidden;opacity:0;transform:scale(1.1);transition:all .2s;pointer-events:none}$ .al.on{opacity:1;transform:none}' +
-        '$ .al b{display:block;font-size:11px;padding:12px 8px 2px}$ .al p{margin:0 0 10px;font-size:9px;color:var(--mut)}' +
-        '$ .bt{display:flex;border-top:1px solid var(--ln)}$ .bt span{flex:1;padding:8px 0;font-weight:700;font-size:11px;transition:background .15s}$ .bt .c{color:#4e5968;border-right:1px solid var(--ln)}$ .bt .d{color:var(--red)}$ .bt span.pressed{background:var(--bg2)}',
-      play: async S => {
+        await S.w(500);
         await S.tap('.del');
         S.on('.dim'); S.on('.al');
         await S.w(1200);
@@ -75,10 +69,12 @@
         await S.w(500); S.hide();
       },
       live: S => {
-        const close = () => { S.off('.al'); S.off('.dim'); };
+        S.q('.dim').style.pointerEvents = 'auto';
+        const close = () => { S.off('.md'); S.off('.al'); S.off('.lp'); S.off('.dim'); };
+        S.onTap('.cp2', () => { S.on('.dim'); S.on('.md'); });
         S.onTap('.del', () => { S.on('.dim'); S.on('.al'); });
-        S.onTap('.bt .c', close);
-        S.onTap('.bt .d', () => { close(); S.css('.pg .row', { opacity: .25 }); setTimeout(() => S.css('.pg .row', { opacity: 1 }), 1500); });
+        S.onTap('.xx, .ok, .dim, .bt span, .ft span', close);
+        S.on('.dim'); S.on('.lp');
       },
     },
   });
@@ -89,19 +85,31 @@
     desc: '화면 아래에서 올라오는 패널',
     aka: ['하단 시트', '바텀 팝업', '하단 팝업', '드로어(하단)', '슬라이드 업 패널'],
     find: '아래에서 올라오는 창 밑에서 올라오는 팝업 하단에서 슬라이드 위로 올라오는 패널 손잡이',
-    more: '화면 아래에서 올라오는 패널이에요. 위쪽 가운데의 짧은 막대(grab handle)를 끌어 더 펼치거나 닫아요. 모바일에서 옵션 선택과 필터에 많이 써요.',
+    more: '화면 아래에서 올라오는 패널이에요. 위쪽 가운데의 짧은 막대(grab handle)를 끌어 더 펼치거나 닫아요. 모바일에서 옵션 선택과 필터에 많이 써요. 행동 목록만 담고 맨 아래에 따로 떨어진 ‘취소’ 버튼이 있으면 action sheet라고 해요. iOS에서 자주 보여요.',
     ask: '‘옵션 선택’을 누르면 화면 아래에서 bottom sheet를 올려 줘. 위쪽에 grab handle을 넣어 줘. 아래로 끌어내리면 닫히게 해 줘.',
-    rel: ['action-sheet', 'modal', 'side-sheet'],
+    rel: ['modal', 'side-sheet', 'kebab'],
     parts: [
       ['.hd2', 'Drag handle', '끌기 손잡이', 1, 0],
       ['.bs', 'Bottom sheet', '아래 시트', 1, 0],
       ['.dim', 'Backdrop', '어두운 배경', .1, .1],
+      ['.as2', 'Action sheet', '액션 시트', 1, .3, S => { S.on('.dim'); S.on('.as2'); }],
+      ['.cn', 'Cancel button', '취소 버튼', 1, .5, S => { S.on('.dim'); S.on('.as2'); }],
+    ],
+    merged: [
+      { id: 'action-sheet', ko: '액션 시트', part: 'Action sheet',
+        aka: ['옵션 시트', '선택 시트', '공유 시트', 'iOS 액션 시트'],
+        find: '아래에서 올라오는 메뉴 목록 취소 버튼 사진 찍기 앨범에서 선택' },
     ],
     demo: {
-      html: '<div class="phone"><div class="pg"><div class="th c5" style="width:100%;height:64px"></div><div class="t3 mt8">울 코트</div><div class="sm mut">129,000원</div><button class="btn full mt8 op2">옵션 선택</button></div><div class="dim"></div><div class="bs"><i class="hd2"></i><div class="t3">사이즈</div><div class="hstack mt4"><span class="chip">S</span><span class="chip on">M</span><span class="chip">L</span></div><div class="t3 mt8">색상</div><div class="hstack mt4"><span class="chip on">차콜</span><span class="chip">베이지</span></div><button class="btn full mt8" style="height:28px">담기</button></div></div>',
+      html: '<div class="phone"><div class="pg"><div class="th c5" style="width:100%;height:64px"></div><div class="between mt8"><span class="t3">울 코트</span><span class="mo2">' + I.moreH + '</span></div><div class="sm mut">129,000원</div><button class="btn full mt8 op2">옵션 선택</button></div><div class="dim"></div><div class="bs"><i class="hd2"></i><div class="t3">사이즈</div><div class="hstack mt4"><span class="chip">S</span><span class="chip on">M</span><span class="chip">L</span></div><div class="t3 mt8">색상</div><div class="hstack mt4"><span class="chip on">차콜</span><span class="chip">베이지</span></div><button class="btn full mt8" style="height:28px">담기</button></div>' +
+        '<div class="as2"><div class="gp"><span>공유하기</span><span>찜하기</span><span class="rd">신고하기</span></div><div class="gp cn"><span>취소</span></div></div></div>',
       css: '$ .pg{padding:16px 10px}$ .op2{height:28px}' +
         '$ .bs{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:6px 10px 10px;z-index:6;transform:translateY(105%);transition:transform .35s cubic-bezier(.3,.8,.3,1)}$ .bs.on{transform:none}$ .bs.drag{transition:none}' +
-        '$ .hd2{display:block;width:30px;height:4px;border-radius:2px;background:#d1d6db;margin:0 auto 8px}$ .chip{height:22px;font-size:10px}',
+        '$ .hd2{display:block;width:30px;height:4px;border-radius:2px;background:#d1d6db;margin:0 auto 8px}$ .chip{height:22px;font-size:10px}' +
+        '$ .mo2{width:20px;height:20px;display:grid;place-items:center;color:#4e5968}$ .mo2 .ic{width:14px;height:14px}' +
+        '$ .as2{position:absolute;left:6px;right:6px;bottom:6px;z-index:6;transform:translateY(110%);transition:transform .3s cubic-bezier(.3,.8,.3,1)}$ .as2.on{transform:none}' +
+        '$ .gp{background:rgba(255,255,255,.96);border-radius:11px;overflow:hidden}$ .gp span{display:block;text-align:center;padding:7px 0;font-size:10.5px;color:var(--b);border-top:1px solid var(--ln);transition:background .15s}$ .gp span:first-child{border:0}' +
+        '$ .rd{color:var(--red) !important}$ .cn{margin-top:5px}$ .cn span{font-weight:700}$ .gp span.pressed{background:#e9ebee}',
       play: async S => {
         await S.tap('.op2');
         S.on('.dim'); S.on('.bs');
@@ -112,13 +120,21 @@
         await S.drag(0, 50, 500, t => bs.style.transform = 'translateY(' + 50 * t + 'px)');
         S.off('.bs', 'drag'); bs.style.transform = '';
         S.off('.bs'); S.off('.dim');
+        await S.w(500);
+        await S.tap('.mo2');
+        S.on('.dim'); S.on('.as2');
+        await S.w(1200);
+        await S.tap('.cn span');
+        S.off('.as2'); S.off('.dim');
         await S.w(500); S.hide();
       },
       live: S => {
         const bs = S.q('.bs'), dim = S.q('.dim');
         dim.style.pointerEvents = 'auto';
-        const close = () => { bs.style.transform = ''; S.off('.bs'); S.off('.dim'); };
+        const close = () => { bs.style.transform = ''; S.off('.bs'); S.off('.dim'); S.off('.as2'); };
         S.onTap('.op2', () => { S.on('.dim'); S.on('.bs'); });
+        S.onTap('.mo2', () => { S.on('.dim'); S.on('.as2'); });
+        S.onTap('.as2 span', close);
         S.onTap('.dim', close);
         S.onTap('.bs .chip', c => { c.parentNode.querySelectorAll('.chip').forEach(x => x.classList.remove('on')); c.classList.add('on'); });
         S.onTap('.bs .btn', close);
@@ -129,43 +145,6 @@
           dy = Math.max(0, y - y0); bs.style.transform = 'translateY(' + dy + 'px)';
           if (ph === 'up') { bs.classList.remove('drag'); if (dy > 40) close(); else bs.style.transform = ''; }
         });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'action-sheet', ko: '액션 시트', en: 'Action Sheet',
-    ai: 'Action sheet',
-    desc: '아래에서 올라오는 행동 목록과 맨 아래 ‘취소’ 버튼',
-    aka: ['옵션 시트', '선택 시트', '공유 시트', 'iOS 액션 시트'],
-    find: '아래에서 올라오는 메뉴 목록 취소 버튼 사진 찍기 앨범에서 선택',
-    more: '아래에서 올라오는 행동 목록이에요. 맨 아래에 따로 떨어진 ‘취소’ 버튼이 있어요. iOS에서 자주 보여요. bottom sheet보다 단순하고 행동 선택에만 써요.',
-    ask: '프로필 사진을 누르면 action sheet를 열어 줘. 항목은 ‘사진 찍기’, ‘앨범에서 선택’, ‘기본 이미지로 변경’, ‘취소’야.',
-    rel: ['bottom-sheet', 'kebab', 'alert-dialog'],
-    parts: [
-      ['.gp:not(.cn)', 'Action group', '동작 목록', 1, 0],
-      ['.gp .rd', 'Destructive action', '위험한 동작', 1, .5],
-      ['.cn', 'Cancel button', '취소 버튼', 1, 0],
-    ],
-    demo: {
-      html: '<div class="phone"><div class="pg" style="text-align:center"><div class="av pf2">홍</div><div class="t3 mt4">홍길동</div></div><div class="dim"></div><div class="as2"><div class="gp"><span>사진 찍기</span><span>앨범에서 선택</span><span class="rd">기본 이미지로 변경</span></div><div class="gp cn"><span>취소</span></div></div></div>',
-      css: '$ .pg{padding:30px 10px}$ .pf2{width:54px;height:54px;margin:0 auto;font-size:18px;transition:transform .12s}' +
-        '$ .as2{position:absolute;left:6px;right:6px;bottom:6px;z-index:6;transform:translateY(110%);transition:transform .3s cubic-bezier(.3,.8,.3,1)}$ .as2.on{transform:none}' +
-        '$ .gp{background:rgba(255,255,255,.96);border-radius:11px;overflow:hidden}$ .gp span{display:block;text-align:center;padding:7px 0;font-size:10.5px;color:var(--b);border-top:1px solid var(--ln);transition:background .15s}$ .gp span:first-child{border:0}' +
-        '$ .rd{color:var(--red) !important}$ .cn{margin-top:5px}$ .cn span{font-weight:700}$ .gp span.pressed{background:#e9ebee}',
-      play: async S => {
-        await S.tap('.pf2');
-        S.on('.dim'); S.on('.as2');
-        await S.w(1300);
-        await S.tap('.cn span');
-        S.off('.as2'); S.off('.dim');
-        await S.w(500); S.hide();
-      },
-      live: S => {
-        S.q('.dim').style.pointerEvents = 'auto';
-        const close = () => { S.off('.as2'); S.off('.dim'); };
-        S.onTap('.pf2', () => { S.on('.dim'); S.on('.as2'); });
-        S.onTap('.as2 span, .dim', close);
       },
     },
   });
@@ -301,41 +280,6 @@
   });
 
   T(N, {
-    id: 'layer-popup', ko: '레이어 팝업', en: 'Layer Popup (Promo Popup)',
-    ai: 'Promotional popup modal',
-    desc: '페이지에 들어오면 위에 겹쳐 뜨는 공지·이벤트 창',
-    aka: ['공지 팝업', '이벤트 팝업', '오늘 하루 보지 않기 팝업', '프로모션 모달'],
-    find: '오늘 하루 보지 않기 이벤트 팝업 공지 팝업 들어가자마자 뜨는 창',
-    more: '페이지에 들어오면 위에 겹쳐 뜨는 공지·이벤트 창이에요. 아래에 ‘오늘 하루 보지 않기 | 닫기’가 있는 형태가 많아요. 한국 업계에서는 ‘레이어 팝업’이라고 불러요.',
-    ask: '메인 페이지에 들어오면 이벤트 promotional popup modal을 열어 줘. 아래에 ‘오늘 하루 보지 않기’와 ‘닫기’를 넣어 줘. ‘오늘 하루 보지 않기’를 누르면 24시간 동안 열지 마.',
-    rel: ['modal', 'banner'],
-    parts: [
-      ['.lp', 'Popup', '팝업', 1, 0],
-      ['.td2', 'Don\'t show today', '오늘 하루 보지 않기', 0, 1],
-      ['.cl2', 'Close button', '닫기 버튼', 1, 1],
-    ],
-    demo: {
-      html: '<div class="scr wide" style="padding:12px;height:176px"><div class="t1">마켓</div>' + H.lines([80, 92, 70, 85, 60]) + '<div class="dim" style="border-radius:16px"></div><div class="lp"><div class="ev"><b>WINTER SALE</b><span>최대 50% 할인</span></div><div class="ft"><span class="td2">오늘 하루 보지 않기</span><span class="cl2">닫기</span></div></div></div>',
-      css: '$ .lp{position:absolute;left:50%;top:14px;width:150px;margin-left:-75px;background:#fff;border-radius:10px;overflow:hidden;z-index:6;opacity:0;transform:translateY(10px);transition:all .3s}$ .lp.on{opacity:1;transform:none}' +
-        '$ .ev{height:100px;background:linear-gradient(150deg,#2b4bd1,#7aa2ff);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}$ .ev b{font-size:15px;letter-spacing:.04em}$ .ev span{font-size:10px}' +
-        '$ .ft{display:flex;font-size:9.5px;background:#1d2129;color:#fff}$ .ft span{flex:1;text-align:center;padding:7px 0;transition:background .15s}$ .td2{border-right:1px solid rgba(255,255,255,.2)}$ .ft span.pressed{background:#3a404a}',
-      play: async S => {
-        await S.w(600);
-        S.on('.dim'); S.on('.lp');
-        await S.w(1300);
-        await S.tap('.td2');
-        S.off('.lp'); S.off('.dim');
-        await S.w(500); S.hide();
-      },
-      live: S => {
-        const open = () => { S.on('.dim'); S.on('.lp'); };
-        open();
-        S.onTap('.td2, .cl2', () => { S.off('.lp'); S.off('.dim'); setTimeout(open, 1500); });
-      },
-    },
-  });
-
-  T(N, {
     id: 'permission', ko: '권한 요청', en: 'Permission Request / Priming',
     ai: 'Permission priming screen',
     desc: '알림·위치·카메라 사용 허락을 받기 전후에 띄우는 안내',
@@ -343,7 +287,7 @@
     find: '알림 허용 위치 권한 카메라 접근 허용 안 함 허용 팝업 접근 권한 안내',
     more: '운영체제의 권한 요청 창은 한 번 거절되면 다시 띄우기 어려워요. 그래서 먼저 앱의 안내 화면으로 왜 필요한지 설명해요. 이것을 permission priming이라고 해요.',
     ask: '알림 권한을 바로 요청하지 마. 먼저 permission priming screen을 bottom sheet로 보여 줘. 문구는 ‘배송 소식을 알려 드릴까요?’야. ‘알림 받기’를 누르면 그때 시스템 권한 창을 열어 줘.',
-    rel: ['bottom-sheet', 'alert-dialog', 'onboarding'],
+    rel: ['bottom-sheet', 'modal', 'onboarding'],
     demo: {
       html: '<div class="phone"><div class="pg">' + H.lines([60, 90, 80, 70]) + '</div><div class="dim"></div><div class="pp"><div class="bi">' + I.bell + '</div><b>배송 소식을 알려 드릴까요?</b><span>출발·도착 때만 알림을 보내요</span><button class="btn full sm2 al2">알림 받기</button><span class="lt">나중에</span></div><div class="os"><b>‘마켓’에서 알림을 보내고자 합니다</b><div class="ob"><span>허용 안 함</span><span class="ok4">허용</span></div></div></div>',
       css: '$ .pg{padding:18px 10px}$ .pp{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:12px 10px 8px;text-align:center;z-index:6;transform:translateY(105%);transition:transform .35s cubic-bezier(.3,.8,.3,1)}$ .pp.on{transform:none}' +
@@ -535,53 +479,4 @@
     },
   });
 
-  T(N, {
-    id: 'bubble-menu', ko: '선택 툴바', en: 'Bubble Menu / Selection Toolbar',
-    ai: 'Text selection toolbar (bubble menu)',
-    desc: '글자를 드래그해 고르면 그 위에 뜨는 서식 버튼 묶음',
-    aka: ['버블 메뉴', '플로팅 서식 툴바', '인라인 툴바', 'Selection Toolbar', 'Floating Format Bar'],
-    find: '글자 선택하면 위에 뜨는 굵게 기울임 링크 버튼 드래그하면 나타나는 툴바 노션',
-    more: '문서 편집기에서 글자를 고르면 바로 위에 작은 툴바가 떠요. 굵게, 기울임, 링크 같은 서식 버튼이 있어요. 선택을 풀면 사라져요. Notion과 Medium이 대표적이에요.',
-    ask: '글 편집기에 text selection toolbar를 넣어 줘. 글자를 고르면 선택 영역 바로 위에 굵게, 기울임, 링크 버튼을 띄워 줘. 선택을 풀면 숨겨 줘.',
-    rel: ['floating-toolbar', 'context-menu', 'popover'],
-    parts: [
-      ['.bm', 'Toolbar', '툴바', 1, 0],
-      ['.bm span:nth-child(1)', 'Format button', '서식 버튼', .5, 0],
-      ['.sel2', 'Text selection', '선택한 글자', 0, 1],
-    ],
-    demo: {
-      mouse: true,
-      html: '<div class="scr wide" style="height:150px"><div class="t1">회의 메모</div><p class="tx2">이번 분기에는 <span class="sel2">가입 절차를 간단하게</span> 바꾸는 일에 집중해요. 다음 회의 전까지 시안을 공유해요.</p>' +
-        '<div class="bm"><span><b>B</b></span><span><i>I</i></span><span><u>U</u></span><span>' + I.link + '</span></div></div>',
-      css: '$ .tx2{font-size:11.5px;line-height:1.75;margin:8px 0 0;color:#333d4b}$ .sel2{transition:background .1s}$ .sel2.on{background:#cfe1fd}$ .sel2.bd{font-weight:800}' +
-        '$ .bm{position:absolute;display:flex;gap:1px;padding:3px;border-radius:8px;background:var(--ink);opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;pointer-events:none}$ .bm.on{opacity:1;transform:none;pointer-events:auto}' +
-        '$ .bm span{width:24px;height:22px;display:grid;place-items:center;border-radius:5px;color:#fff;font-size:11px}$ .bm span .ic{width:12px;height:12px}$ .bm span.hov{background:rgba(255,255,255,.18)}',
-      init: S => {
-        const e = S.q('.sel2');
-        S.css('.bm', { left: (e.offsetLeft + 20) + 'px', top: (e.offsetTop - 30) + 'px' });
-      },
-      play: async S => {
-        await S.to('.sel2', { x: 0, y: .5 }); S.down();
-        const a = S.pt('.sel2', 0, .5), b = S.pt('.sel2', 1, .5);
-        await S.anim(700, t => S._setPtr(a.x + (b.x - a.x) * t, a.y));
-        S.down(false); S.on('.sel2'); S.on('.bm');
-        await S.w(400);
-        await S.to('.bm span:nth-child(1)'); S.on('.bm span:nth-child(1)', 'hov'); await S.tap(null); S.on('.sel2', 'bd');
-        await S.w(700);
-        S.off('.bm span', 'hov');
-        await S.tap('.t1'); S.off('.bm'); S.off('.sel2');
-        await S.w(900); S.off('.sel2', 'bd'); S.hide();
-      },
-      live: S => {
-        const bm = S.q('.bm'), sel = S.q('.sel2');
-        sel.style.cursor = 'text';
-        sel.addEventListener('click', e => { e.stopPropagation(); sel.classList.add('on'); bm.classList.add('on'); });
-        S.qa('.bm span').forEach((b, i) => {
-          b.style.cursor = 'pointer';
-          b.addEventListener('click', e => { e.stopPropagation(); if (i === 0) sel.classList.toggle('bd'); if (i === 1) sel.style.fontStyle = sel.style.fontStyle ? '' : 'italic'; if (i === 2) sel.style.textDecoration = sel.style.textDecoration ? '' : 'underline'; });
-        });
-        S.root.addEventListener('click', () => { sel.classList.remove('on'); bm.classList.remove('on'); });
-      },
-    },
-  });
 })();

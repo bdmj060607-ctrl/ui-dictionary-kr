@@ -10,7 +10,7 @@
     find: '둥근 네모 박스 사진이랑 제목 묶음 그림자 있는 상자 상품 카드',
     more: '관련 정보를 한 덩어리로 묶은 상자예요. 보통 둥근 모서리와 옅은 그림자가 있어요. 카드 전체를 누르면 상세 화면으로 가요.',
     ask: '여행지 목록을 card 형태로 바꿔 줘. 위에는 사진, 아래에는 제목과 가격을 넣어 줘. 모서리는 16px로 둥글게 하고 옅은 그림자를 줘.',
-    rel: ['list', 'grid-view', 'hover', 'skeleton'],
+    rel: ['list', 'grid-view', 'press-state', 'skeleton'],
     parts: [
       ['.cd:nth-child(1)', 'Card', '카드', 0, 0],
       ['.cd:nth-child(1) .im', 'Media', '사진', 1, 0],
@@ -261,26 +261,32 @@
     desc: '사람을 나타내는 동그란 프로필 이미지',
     aka: ['프로필 사진', '프로필 이미지', '유저 아이콘', '프사'],
     find: '동그란 프로필 사진 사람 얼굴 동그라미 이니셜 동그라미',
-    more: '사람을 나타내는 동그란 프로필 이미지예요. 사진이 없으면 이름 첫 글자나 기본 사람 아이콘을 보여 줘요. 오른쪽 아래의 작은 점은 presence indicator예요. 접속 상태를 알려요. 초록은 온라인, 노랑은 자리 비움, 빨강은 방해 금지, 회색은 오프라인이에요.',
-    ask: '댓글 작성자 이름 왼쪽에 32px 원형 avatar를 넣어 줘. 프로필 사진이 없으면 이름 첫 글자와 무작위 배경색으로 보여 줘. avatar 오른쪽 아래에 presence indicator를 붙여 줘.',
-    rel: ['avatar-group', 'badge', 'chat-bubble'],
+    more: '사람을 나타내는 동그란 프로필 이미지예요. 사진이 없으면 이름 첫 글자나 기본 사람 아이콘을 보여 줘요. 오른쪽 아래의 작은 점은 presence indicator예요. 접속 상태를 알려요. 초록은 온라인, 노랑은 자리 비움, 빨강은 방해 금지, 회색은 오프라인이에요. 여러 사람은 avatar를 살짝 겹쳐 나열해요. 이것을 avatar stack이라고 해요. 넘치는 인원은 ‘+5’ 같은 숫자 원으로 줄여요. 참가자와 공동 작업자를 보여 줄 때 써요.',
+    ask: '댓글 작성자 이름 왼쪽에 32px 원형 avatar를 넣어 줘. 프로필 사진이 없으면 이름 첫 글자와 무작위 배경색으로 보여 줘. avatar 오른쪽 아래에 presence indicator를 붙여 줘. 모임 카드에는 참가자 avatar stack을 넣어 줘. 4명까지 겹쳐 보여 주고 나머지는 ‘+N’ 원으로 표시해 줘.',
+    rel: ['badge', 'chat-bubble'],
     parts: [
       ['.s1', 'Image avatar', '사진 아바타', 1, 0],
       ['.s2', 'Initials avatar', '이니셜 아바타', 1, 0],
       ['.s4', 'Fallback avatar', '기본 아바타', 1, 0],
       ['.p2 .sd2', 'Presence indicator', '상태 표시 점', 1, 1],
+      ['.ag', 'Avatar stack', '아바타 그룹', 0, .5],
+      ['.ag .mr', 'Overflow count', '나머지 인원', 1, 0],
     ],
     merged: [
       { id: 'status-dot', ko: '상태 표시 점', part: 'Presence indicator', en: 'Status indicator',
         aka: ['온라인 표시', '접속 상태', '프레즌스', '초록 불', '라이브 표시', 'Presence dot'],
         find: '초록 점 온라인 상태 접속중 표시 자리비움 노란 점 라이브 빨간 점' },
+      { id: 'avatar-group', ko: '아바타 그룹', part: 'Avatar stack', en: 'Avatar group',
+        aka: ['아바타 스택', '겹친 프로필', '참여자 목록', '+3 표시'],
+        find: '프로필 사진 겹쳐서 여러명 +3 참여자 겹친 동그라미 함께하는 사람' },
     ],
     demo: {
-      html: '<div class="scr"><div class="avs"><span class="aw"><div class="av im3 s1"></div><i class="sd2 on"></i></span><span class="aw p2"><div class="av a2 s2">하</div><i class="sd2 aw2"></i></span><span class="aw"><div class="av a3 s3">준</div><i class="sd2"></i></span><span class="aw"><div class="av df s4">' + I.user + '</div></span></div><div class="lbl3"><span>사진</span><span>이니셜</span><span>이니셜</span><span>기본</span></div></div>',
+      html: '<div class="scr"><div class="avs"><span class="aw"><div class="av im3 s1"></div><i class="sd2 on"></i></span><span class="aw p2"><div class="av a2 s2">하</div><i class="sd2 aw2"></i></span><span class="aw"><div class="av a3 s3">준</div><i class="sd2"></i></span><span class="aw"><div class="av df s4">' + I.user + '</div></span></div><div class="lbl3"><span>사진</span><span>이니셜</span><span>이니셜</span><span>기본</span></div><div class="ag"><div class="av">민</div><div class="av a2">하</div><div class="av a3">준</div><div class="av a4">홍</div><div class="av mr">+5</div><span class="t2">9명 참여</span></div></div>',
       css: '$ .avs{display:flex;justify-content:space-around;align-items:center;height:70px}$ .aw{position:relative}$ .av{transition:transform .3s cubic-bezier(.3,.9,.3,1.4)}$ .s1{width:52px;height:52px}$ .s2{width:42px;height:42px;font-size:15px}$ .s3{width:34px;height:34px}$ .s4{width:28px;height:28px}' +
         '$ .im3{background:radial-gradient(circle at 50% 38%,#ffd9c2 0 22%,transparent 23%),radial-gradient(circle at 50% 100%,#5c7cfa 0 45%,transparent 46%),#dbe4ff}$ .df{background:#e5e8eb;color:#8b95a1}$ .df .ic{width:16px;height:16px}' +
         '$ .sd2{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#b0b8c1;box-shadow:0 0 0 2px #fff;transition:background .3s}$ .s1+.sd2{right:2px;bottom:2px;width:13px;height:13px}$ .sd2.on{background:#20c997}$ .sd2.aw2{background:#fab005}' +
-        '$ .lbl3{display:flex;justify-content:space-around;font-size:10px;color:var(--mut);font-weight:600}$ .av.pop{transform:scale(1.15)}',
+        '$ .lbl3{display:flex;justify-content:space-around;font-size:10px;color:var(--mut);font-weight:600}$ .av.pop{transform:scale(1.15)}' +
+        '$ .ag{display:flex;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}$ .ag .av{width:30px;height:30px;font-size:11px;box-shadow:0 0 0 2.5px #fff;transition:margin .4s cubic-bezier(.3,.8,.3,1)}$ .ag .av+.av{margin-left:-9px}$ .ag .mr{background:#e5e8eb;color:#4e5968;font-size:10px}$ .ag .t2{margin-left:10px}$ .ag.sp .av+.av{margin-left:4px}',
       play: async S => {
         for (const n of [1, 2, 3, 4]) { S.on('.s' + n, 'pop'); await S.w(350); S.off('.s' + n, 'pop'); await S.w(150); }
         await S.w(500);
@@ -288,33 +294,13 @@
         await S.w(1200);
         S.off('.p2 .sd2'); S.on('.p2 .sd2', 'aw2');
         await S.w(500);
+        S.on('.ag', 'sp'); await S.w(1200); S.off('.ag', 'sp'); await S.w(600);
       },
       rest: 300,
-    },
-  });
-
-  T(N, {
-    id: 'avatar-group', ko: '아바타 그룹', en: 'Avatar Group / Avatar Stack',
-    ai: 'Avatar stack',
-    desc: '여러 사람의 아바타를 겹쳐 놓고 나머지는 +숫자로 줄임',
-    aka: ['아바타 스택', '겹친 프로필', '참여자 목록', '+3 표시'],
-    find: '프로필 사진 겹쳐서 여러명 +3 참여자 겹친 동그라미 함께하는 사람',
-    more: '여러 사람의 avatar를 살짝 겹쳐 나열해요. 넘치는 인원은 ‘+5’ 같은 숫자 원으로 보여 줘요. 참가자와 공동 작업자를 보여 줄 때 써요.',
-    ask: '모임 카드 아래에 참가자 avatar stack을 넣어 줘. 최대 4명까지 겹쳐 보여 줘. 나머지 인원은 ‘+N’ 원으로 표시해 줘.',
-    rel: ['avatar', 'badge'],
-    parts: [
-      ['.ag .av:nth-child(1)', 'Avatar', '프로필 사진', 0, 0],
-      ['.ag .mr', 'Overflow count', '나머지 인원', 1, 0],
-      ['.ag .av:nth-child(2)', 'Overlap', '겹친 부분', 0, 1],
-    ],
-    demo: {
-      html: '<div class="scr"><div class="t3">주말 등산 모임</div><div class="t2">12월 13일 토요일 오전 8시</div><div class="ag mt12"><div class="av">민</div><div class="av a2">하</div><div class="av a3">준</div><div class="av a4">홍</div><div class="av mr">+5</div><span class="t2" style="margin-left:10px">9명 참여</span></div></div>',
-      css: '$ .ag{display:flex;align-items:center}$ .ag .av{box-shadow:0 0 0 2.5px #fff;transition:margin .4s cubic-bezier(.3,.8,.3,1)}$ .ag .av+.av{margin-left:-9px}$ .mr{background:#e5e8eb;color:#4e5968;font-size:10px}' +
-        '$ .ag.sp .av+.av{margin-left:4px}',
-      play: async S => { await S.w(1200); S.on('.ag', 'sp'); await S.w(1200); S.off('.ag', 'sp'); await S.w(800); },
-      rest: 200,
       live: S => {
         S.hoverable('.ag', 'sp');
+        const st = ['on', 'aw2', '', 'off'];
+        S.onTap('.aw', el => { const d = el.querySelector('.sd2'); if (!d) return; const k = (st.indexOf(d.className.replace('sd2', '').trim()) + 1) % 3; d.className = 'sd2 ' + st[k]; });
       },
     },
   });
@@ -362,42 +348,27 @@
   });
 
   T(N, {
-    id: 'truncate', ko: '말줄임표', en: 'Truncation / Ellipsis',
-    ai: 'Text truncation with ellipsis',
-    desc: '칸을 넘치는 글자를 잘라 끝에 ‘…’을 붙이는 처리',
-    aka: ['말줄임', '엘립시스', '텍스트 자르기', '줄임표 처리', '...처리', 'Line Clamp'],
-    find: '글자 잘림 점점점 ... 처리 한줄로 자르기 제목 길면 잘림 두줄 말줄임',
-    more: '칸보다 긴 글자를 잘라 끝에 ‘…’을 붙여요. 한 줄만 남기거나 몇 줄까지 보여 주고 자를 수 있어요(line clamp). 전체 내용은 tooltip이나 상세 화면에서 보여 줘요.',
-    ask: '상품명이 길면 두 줄까지만 보여 줘. 나머지는 ellipsis(…)로 잘라 줘(line clamp).',
-    rel: ['read-more', 'tooltip'],
-    demo: {
-      html: '<div class="scr"><div class="pc2"><div class="th c5" style="width:50px;height:50px"></div><div class="tx3"><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터 5컬러</b><span>89,000원</span></div></div><div class="ln4"><span>1줄</span><span>2줄</span><span>전체</span></div></div>',
-      css: '$ .pc2{display:flex;gap:10px;align-items:flex-start}$ .tx3{flex:1;min-width:0}$ .nm3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;font-size:12px;line-height:1.4;transition:all .3s}$ .nm3.l2{-webkit-line-clamp:2}$ .nm3.la{-webkit-line-clamp:5}' +
-        '$ .tx3 span{display:block;font-size:11px;color:var(--mut);margin-top:3px}$ .ln4{display:flex;gap:4px;margin-top:12px}$ .ln4 span{font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--bg2);color:var(--mut);transition:all .2s}$ .ln4 span.on{background:var(--ink);color:#fff}',
-      play: async S => {
-        const set = (k, cls) => { S.off('.ln4 span'); S.on('.ln4 span:nth-child(' + k + ')'); S.q('.nm3').className = 'nm3 ' + cls; };
-        set(1, ''); await S.w(1200); set(2, 'l2'); await S.w(1200); set(3, 'la'); await S.w(1200); set(1, ''); await S.w(300);
-      },
-      rest: 400,
-    },
-  });
-
-  T(N, {
     id: 'read-more', ko: '더보기 (글 펼치기)', en: 'Read More / Expandable Text',
     ai: 'Read more toggle',
     desc: '긴 글을 접어 두고 ‘더보기’를 누르면 전체를 펼침',
     aka: ['더보기', '펼치기', '접기', '전체 보기', 'See More', 'Show More'],
     find: '글 더보기 눌러서 펼치기 긴 글 접힘 ...더보기 접기',
-    more: '긴 글을 몇 줄만 보여 주고 끝에 ‘더보기’를 붙여요. 누르면 전체가 펼쳐지고 ‘접기’로 바뀌어요. 목록에 항목을 더 불러오는 load more button과 달라요.',
-    ask: '리뷰 본문에 read more toggle을 넣어 줘. 처음에는 3줄만 보여 줘. ‘더보기’를 누르면 전체를 펼치고 ‘접기’로 바꿔 줘.',
-    rel: ['truncate', 'accordion', 'load-more'],
+    more: '긴 글을 몇 줄만 보여 주고 끝에 ‘더보기’를 붙여요. 누르면 전체가 펼쳐지고 ‘접기’로 바뀌어요. 칸보다 긴 글자를 잘라 끝에 ‘…’을 붙이는 처리는 text truncation이에요. 한 줄만 남기거나 몇 줄까지 보여 주고 자를 수 있어요(line clamp). 전체 내용은 tooltip이나 상세 화면에서 보여 줘요. 목록에 항목을 더 불러오는 load more button과 달라요.',
+    ask: '리뷰 본문에 read more toggle을 넣어 줘. 처음에는 3줄만 보여 줘. ‘더보기’를 누르면 전체를 펼치고 ‘접기’로 바꿔 줘. 상품명이 길면 한 줄로 자르고 ellipsis(…)를 붙여 줘.',
+    rel: ['accordion', 'pagination', 'tooltip'],
     parts: [
+      ['.nm3', 'Text truncation (ellipsis)', '말줄임표', 1, .5],
       ['.rv', 'Truncated text', '잘린 글', 1, 0],
       ['.mr2', 'Read more toggle', '더보기 버튼', 1, 0],
     ],
+    merged: [
+      { id: 'truncate', ko: '말줄임표', part: 'Text truncation (ellipsis)', en: 'Truncation / Ellipsis',
+        aka: ['말줄임', '엘립시스', '텍스트 자르기', '줄임표 처리', '...처리', 'Line Clamp'],
+        find: '글자 잘림 점점점 ... 처리 한줄로 자르기 제목 길면 잘림 두줄 말줄임' },
+    ],
     demo: {
-      html: '<div class="scr"><div class="hstack"><div class="av a4" style="width:24px;height:24px">윤</div><b class="sm">윤아</b><span class="sm" style="color:#f5a623">★★★★★</span></div><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨서 만족합니다. 다른 색도 하나 더 사려고요!</p><span class="mr2">더보기</span></div>',
-      css: '$ .rv{margin:8px 0 2px;font-size:11.5px;line-height:1.55;color:#333;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}$ .rv.on{-webkit-line-clamp:8}$ .mr2{font-size:11px;font-weight:700;color:var(--mut);border-radius:5px;padding:2px 3px;transition:background .15s}',
+      html: '<div class="scr"><div class="pc2"><div class="th c5"></div><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터 5컬러</b></div><div class="hstack"><div class="av a4" style="width:24px;height:24px">윤</div><b class="sm">윤아</b><span class="sm" style="color:#f5a623">★★★★★</span></div><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨서 만족합니다. 다른 색도 하나 더 사려고요!</p><span class="mr2">더보기</span></div>',
+      css: '$ .pc2{display:flex;gap:8px;align-items:center;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--ln)}$ .pc2 .th{width:28px;height:28px;flex:none}$ .nm3{flex:1;min-width:0;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}$ .rv{margin:8px 0 2px;font-size:11.5px;line-height:1.55;color:#333;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}$ .rv.on{-webkit-line-clamp:8}$ .mr2{font-size:11px;font-weight:700;color:var(--mut);border-radius:5px;padding:2px 3px;transition:background .15s}',
       play: async S => {
         await S.w(700);
         await S.tap('.mr2'); S.on('.rv'); S.txt('.mr2', '접기'); await S.w(1600);

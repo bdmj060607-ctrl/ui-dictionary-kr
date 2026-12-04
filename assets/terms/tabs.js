@@ -58,7 +58,7 @@
     find: '알약 모양 선택 일간 주간 월간 붙어있는 버튼 보기 전환',
     more: '붙어 있는 버튼 중 하나를 골라요. 선택 표시가 고른 칸으로 미끄러져요. 같은 데이터를 다른 방식으로 볼 때 써요. 완전히 다른 내용을 오갈 때는 tabs를 써요.',
     ask: '소비 내역 그래프 위에 ‘일간 / 주간 / 월간’ segmented control을 넣어 줘. 선택하면 흰 배경이 그 칸으로 미끄러지게 해 줘.',
-    rel: ['tabs', 'toggle', 'radio'],
+    rel: ['tabs', 'checkbox'],
     parts: [
       ['.sg', 'Segmented control', '묶인 버튼', 0, 0],
       ['.sg span:nth-of-type(1)', 'Segment', '선택지', .5, 0],
@@ -143,52 +143,92 @@
   });
 
   T(N, {
-    id: 'pagination', ko: '페이지네이션', en: 'Pagination',
+    id: 'pagination', ko: '페이지네이션', en: 'Pagination / Load More / Infinite Scroll',
     ai: 'Pagination',
-    desc: '긴 목록을 여러 쪽으로 나눠 번호로 넘기는 UI',
-    aka: ['페이징', '쪽 번호', '페이지 번호'],
+    desc: '긴 목록을 번호로 넘기거나, 버튼이나 스크롤로 이어서 불러오는 방식',
+    aka: ['페이징', '쪽 번호', '페이지 번호', '목록 더 불러오기'],
     find: '페이지 넘기기 쪽 넘기기 1 2 3 4 5 번호 다음 페이지 이전 페이지 숫자 버튼 게시판 아래',
-    more: '긴 목록을 쪽으로 나눠요. 번호를 눌러 쪽을 넘겨요. 게시판과 검색 결과에서 많이 써요. 계속 이어서 불러오는 방식은 infinite scroll이라고 해요.',
-    ask: '게시판 목록 아래에 pagination을 넣어 줘. 번호는 한 번에 5개를 보여 줘. 양옆에 이전/다음 화살표를 둬.',
-    rel: ['infinite-scroll', 'load-more', 'table'],
+    more: '긴 목록을 다 보여 주지 않고 나눠서 보여 주는 방법은 세 가지예요.\n\nPagination은 목록을 쪽으로 나눠요. 번호를 눌러 쪽을 넘겨요. 게시판과 검색 결과에서 많이 써요.\n\nLoad more button은 누를 때마다 다음 내용을 목록 아래에 붙여요. 사용자가 원할 때만 불러와요. 남은 개수를 함께 보여 주기도 해요.\n\nInfinite scroll은 목록 끝에 닿으면 다음 내용을 자동으로 불러와 붙여요. 불러오는 동안 목록 끝에 spinner를 보여 줘요. SNS 피드에서 흔해요.',
+    ask: '게시판 목록 아래에 pagination을 넣어 줘. 번호는 한 번에 5개를 보여 줘. 양옆에 이전/다음 화살표를 둬. 리뷰 목록은 load more button으로 3개씩 더 불러와 줘. 피드는 infinite scroll로 바꿔 줘.',
+    rel: ['table', 'spinner', 'pull-to-refresh', 'read-more'],
     parts: [
-      ['.pn span:nth-child(1)', 'Previous button', '이전 버튼', 0, 0],
-      ['.pn span.on', 'Current page', '현재 페이지', 1, 0],
-      ['.pn span:nth-child(4)', 'Page number', '쪽 번호', .5, 0],
-      ['.pn span:last-child', 'Next button', '다음 버튼', 1, 0],
+      ['.pn span:nth-child(1)', 'Previous button', '이전 버튼', 0, .5],
+      ['.pn span.on', 'Current page', '현재 페이지', .5, 1],
+      ['.pn span:last-child', 'Next button', '다음 버튼', 1, 1],
+      ['.lm', 'Load more button', '더 보기 버튼', .5, 1],
+      ['.p3 .vp', 'Infinite scroll', '무한 스크롤', 1, .3],
+      ['.ld', 'Loading indicator', '불러오는 중 표시', 1, .5, S => { S.end3(); }],
+    ],
+    merged: [
+      { id: 'load-more', ko: '더 보기 버튼', part: 'Load more button', en: 'Load More Button',
+        aka: ['목록 더 보기', 'See more'],
+        find: '더보기 버튼 누르면 아래 목록이 늘어남 펼치기 더 불러오기' },
+      { id: 'infinite-scroll', ko: '무한 스크롤', part: 'Infinite scroll', en: 'Infinite Scroll',
+        aka: ['인피니트 스크롤', '자동 불러오기', '끝없는 스크롤'],
+        find: '계속 내려도 끝이 없음 자동으로 더 불러옴 피드 스크롤 로딩' },
     ],
     demo: {
       mouse: true,
-      html: '<div class="scr"><div class="ls">' + H.rows([['공지사항 안내', '2026.12.01', 'c3'], ['배송 일정 변경', '2026.11.28', 'c1'], ['이벤트 당첨자', '2026.11.20', 'c2']]) + '</div><div class="pn"><span>' + I.chevL + '</span><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>' + I.chevR + '</span></div></div>',
-      css: '$ .ls{transition:opacity .2s}$ .row{padding:5px 8px}$ .th{width:22px;height:22px}' +
-        '$ .pn{display:flex;justify-content:center;gap:3px;margin-top:10px}' +
-        '$ .pn span{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#4e5968;transition:all .2s}' +
-        '$ .pn span .ic{width:13px;height:13px}$ .pn span.on{background:var(--ink);color:#fff}',
+      html: '<div class="scr wide"><div class="pcs">' +
+        '<div class="pc p1"><div class="t2">번호로 넘기기</div><div class="vp"><div class="ct"></div></div><div class="pn"><span>' + I.chevL + '</span><span class="on">1</span><span>2</span><span>3</span><span>' + I.chevR + '</span></div></div>' +
+        '<div class="pc p2"><div class="t2">더 보기 버튼</div><div class="vp"><div class="ct"><div class="ls"></div><div class="lm">더 보기</div></div></div></div>' +
+        '<div class="pc p3"><div class="t2">무한 스크롤</div><div class="vp"><div class="ct"><div class="ls"></div><div class="ld"><div class="spin"></div></div></div></div></div>' +
+        '</div></div>',
+      css: '$ .pcs{display:flex;gap:8px}$ .pc{flex:1;min-width:0}$ .pc .t2{font-size:9.5px;margin-bottom:4px;white-space:nowrap}' +
+        '$ .vp{height:118px;overflow:hidden;border-radius:8px;box-shadow:inset 0 0 0 1px var(--ln);position:relative}$ .ct{padding:4px;transition:transform .4s cubic-bezier(.3,.8,.3,1),opacity .2s}' +
+        '$ .mr{display:flex;align-items:center;gap:5px;height:24px;padding:0 3px;font-size:9.5px;font-weight:600}$ .mr i{width:14px;height:14px;border-radius:4px;flex:none}$ .mr.nw{animation:pgIn .35s}@keyframes pgIn{from{opacity:0;transform:translateY(6px)}}' +
+        '$ .pn{display:flex;justify-content:center;gap:1px;margin-top:6px}$ .pn span{width:17px;height:20px;border-radius:5px;display:grid;place-items:center;font-size:10px;font-weight:700;color:#4e5968;transition:all .2s}$ .pn span .ic{width:11px;height:11px}$ .pn span.on{background:var(--ink);color:#fff}' +
+        '$ .lm{margin:4px 2px 2px;height:22px;border-radius:6px;background:var(--bg2);display:grid;place-items:center;font-size:9.5px;font-weight:700;color:#4e5968}$ .lm .spin{width:11px;height:11px;border-width:2px}' +
+        '$ .ld{display:grid;place-items:center;height:26px}$ .ld .spin{width:13px;height:13px;border-width:2px}',
+      init: S => {
+        S.mk = (a, b) => { let h = ''; for (let k = a; k < b; k++) h += '<div class="mr"><i class="c' + (k % 6 + 1) + '"></i>글 ' + (k + 1) + '</div>'; return h; };
+        S.add = (sel, a, b) => { const t = document.createElement('div'); t.innerHTML = S.mk(a, b); Array.from(t.children).forEach(r => { r.classList.add('nw'); S.q(sel).appendChild(r); }); };
+        S.fit = col => { const vp = S.q(col + ' .vp'), ct = S.q(col + ' .ct'); ct.style.transform = 'translateY(' + -Math.max(0, ct.offsetHeight - vp.clientHeight) + 'px)'; };
+        S.page = i => { S.qa('.pn span').forEach((s, j) => s.classList.toggle('on', j === i + 1)); S.q('.p1 .ct').innerHTML = S.mk(i * 4, i * 4 + 4); };
+        S.end3 = () => { S.y3 = 1e4; S.scroll3(0); };
+        S.y3 = 0; S.n2 = 3; S.n3 = 5;
+        S.scroll3 = dy => {
+          const vp = S.q('.p3 .vp'), ct = S.q('.p3 .ct'), max = Math.max(0, ct.offsetHeight - vp.clientHeight);
+          S.y3 = Math.max(0, Math.min(max, S.y3 + dy)); ct.style.transform = 'translateY(' + -S.y3 + 'px)';
+          return S.y3 >= max - 4;
+        };
+        S.page(0);
+        S.q('.p2 .ls').innerHTML = S.mk(0, 3);
+        S.q('.p3 .ls').innerHTML = S.mk(0, 5);
+        S.q('.p3 .ct').style.transition = 'none';
+      },
       play: async S => {
-        const titles = [
-          [['주문 취소 방법', '2026.11.18', 'c4'], ['적립금 사용 안내', '2026.11.10', 'c5'], ['교환 신청하기', '2026.11.02', 'c6']],
-          [['회원 등급 안내', '2026.10.30', 'c2'], ['쿠폰 사용법', '2026.10.21', 'c1'], ['포장 옵션', '2026.10.15', 'c3']],
-        ];
-        for (const [n, data] of [[3, titles[0]], [4, titles[1]]]) {
-          const s = '.pn span:nth-child(' + n + ')';
-          await S.tap(s);
-          S.off('.pn span'); S.on(s);
-          S.css('.ls', { opacity: 0 }); await S.w(200);
-          S.q('.ls').innerHTML = H.rows(data); S.css('.ls', { opacity: 1 });
-          await S.w(700);
-        }
+        await S.tap('.pn span:nth-child(3)');
+        S.css('.p1 .ct', { opacity: 0 }); await S.w(200); S.page(1); S.css('.p1 .ct', { opacity: 1 });
+        await S.w(500);
+        await S.tap('.lm'); S.q('.lm').innerHTML = '<div class="spin"></div>';
+        await S.w(600);
+        S.add('.p2 .ls', 3, 6); S.q('.lm').textContent = '더 보기'; S.fit('.p2');
+        await S.w(600);
+        await S.to('.p3 .vp', { y: .7 });
+        await S.drag(0, -40, 800, t => { S.y3 = 0; S.scroll3(t * 200); }, 'out');
+        await S.w(600);
+        S.add('.p3 .ls', 5, 8);
+        await S.w(700);
         S.hide();
       },
       live: S => {
-        const sets = [['공지사항 안내', '배송 일정 변경', '이벤트 당첨자'], ['주문 취소 방법', '적립금 사용 안내', '교환 신청하기'], ['회원 등급 안내', '쿠폰 사용법', '포장 옵션'], ['반품 절차', '영수증 발급', '선물 포장'], ['1:1 문의 안내', '앱 업데이트', '이용약관 변경']];
-        const nums = S.qa('.pn span').slice(1, 6);
         let cur = 0;
-        const go = i => {
-          cur = Math.max(0, Math.min(4, i));
-          nums.forEach((n, j) => n.classList.toggle('on', j === cur));
-          S.q('.ls').innerHTML = H.rows(sets[cur].map((t, k) => [t, '2026.' + (12 - cur) + '.' + (20 - k * 7), 'c' + ((cur + k) % 6 + 1)]));
-        };
-        S.onTap('.pn span', (e, i) => go(i === 0 ? cur - 1 : i === 6 ? cur + 1 : i - 1));
+        S.onTap('.pn span', (e, i) => { cur = Math.max(0, Math.min(2, i === 0 ? cur - 1 : i === 4 ? cur + 1 : i - 1)); S.page(cur); });
+        let busy = false;
+        S.onTap('.lm', b => {
+          if (busy || S.n2 >= 12) return;
+          busy = true; b.innerHTML = '<div class="spin"></div>';
+          setTimeout(() => { S.add('.p2 .ls', S.n2, S.n2 + 3); S.n2 += 3; busy = false; b.textContent = S.n2 >= 12 ? '모두 봤어요' : '더 보기'; S.fit('.p2'); }, 600);
+        });
+        let busy3 = false;
+        S.q('.p3 .vp').style.cursor = 'grab';
+        S.scrollable('.p3 .vp', dy => {
+          if (S.scroll3(dy) && !busy3 && S.n3 < 30) {
+            busy3 = true;
+            setTimeout(() => { S.add('.p3 .ls', S.n3, S.n3 + 3); S.n3 += 3; busy3 = false; }, 700);
+          }
+        });
       },
     },
   });
@@ -285,56 +325,4 @@
     },
   });
 
-  T(N, {
-    id: 'infinite-scroll', ko: '무한 스크롤', en: 'Infinite Scroll',
-    ai: 'Infinite scroll',
-    desc: '끝까지 내리면 다음 내용이 자동으로 이어 붙는 방식',
-    aka: ['인피니트 스크롤', '자동 불러오기', '끝없는 스크롤'],
-    find: '계속 내려도 끝이 없음 자동으로 더 불러옴 피드 스크롤 로딩',
-    more: '목록 끝에 닿으면 다음 내용을 자동으로 불러와 붙여요. SNS 피드에서 흔해요. 버튼을 눌러 더 불러오는 방식은 load more button이라고 해요.',
-    ask: '상품 목록을 infinite scroll로 바꿔 줘. 목록 끝에 가까워지면 spinner를 보여 줘. 그다음 상품 20개를 이어서 불러와 줘.',
-    rel: ['load-more', 'pagination', 'spinner', 'pull-to-refresh'],
-    parts: [
-      ['.ls', 'Feed', '목록', 1, 0],
-      ['.ld', 'Loading indicator', '불러오는 중 표시', 1, .5, S => { const ct = S.q('.ct'), ph = S.q('.phone'); ct.style.transform = 'translateY(' + -Math.max(0, ct.offsetHeight - ph.clientHeight + 10) + 'px)'; }],
-    ],
-    demo: {
-      html: '<div class="phone"><div class="ct"><div class="ls">' + H.rows([['게시물 1', '', 'c1'], ['게시물 2', '', 'c2'], ['게시물 3', '', 'c3'], ['게시물 4', '', 'c4'], ['게시물 5', '', 'c5']]) + '</div><div class="ld"><div class="spin"></div></div></div></div>',
-      css: '$ .ct{padding:14px 8px 8px}$ .row{padding:6px;height:34px}$ .th{width:22px;height:22px}' +
-        '$ .ld{display:grid;place-items:center;height:34px}$ .row.nw{animation:isIn .35s}@keyframes isIn{from{opacity:0;transform:translateY(8px)}}',
-      play: async S => {
-        const ct = S.q('.ct'), ls = S.q('.ls');
-        let y = 0, n = 5;
-        await S.to('.phone', { y: .7 });
-        for (let k = 0; k < 2; k++) {
-          const y0 = y, y1 = y + 120;
-          await S.drag(0, -40, 800, t => { y = y0 + (y1 - y0) * t; ct.style.transform = 'translateY(' + -y + 'px)'; }, 'out');
-          await S.w(800);
-          const tmp = document.createElement('div');
-          tmp.innerHTML = H.rows([['게시물 ' + (++n), '', 'c6'], ['게시물 ' + (++n), '', 'c' + (k + 1)], ['게시물 ' + (++n), '', 'c4']]);
-          Array.from(tmp.children).forEach(r => { r.classList.add('nw'); ls.appendChild(r); });
-          await S.w(300);
-          await S.toXY(S._px, S._py + 40, 300);
-        }
-        S.hide();
-      },
-      live: S => {
-        const ct = S.q('.ct'), ls = S.q('.ls'), ph = S.q('.phone');
-        let y = 0, n = 5, busy = false;
-        S.scrollable('.phone', dy => {
-          const max = ct.offsetHeight - ph.clientHeight + 10;
-          y = Math.max(0, Math.min(max, y + dy)); ct.style.transform = 'translateY(' + -y + 'px)';
-          if (y > max - 20 && !busy && n < 30) {
-            busy = true;
-            setTimeout(() => {
-              const tmp = document.createElement('div');
-              tmp.innerHTML = H.rows([1, 2, 3].map(k => ['게시물 ' + (n + k), '', 'c' + ((n + k) % 6 + 1)]));
-              Array.from(tmp.children).forEach(r => { r.classList.add('nw'); ls.appendChild(r); });
-              n += 3; busy = false;
-            }, 700);
-          }
-        });
-      },
-    },
-  });
 })();

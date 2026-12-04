@@ -7,17 +7,21 @@
   T(N, {
     id: 'text-field', ko: '텍스트 필드', en: 'Text Field / Input',
     ai: 'Text input',
-    desc: '한 줄 글자를 입력받는 칸',
-    aka: ['입력창', '인풋', '입력 필드', '텍스트 박스', '텍스트 인풋'],
+    desc: '글자를 입력받는 칸 (한 줄·여러 줄)',
+    aka: ['입력창', '인풋', '입력 필드', '텍스트 박스', '텍스트 인풋', '입력칸'],
     find: '글자 입력 칸 네모 칸 입력 박스 이름 적는 곳',
-    more: '한 줄 글자를 입력하는 칸이에요. 칸을 누르면(focus) 테두리 색이 바뀌어요. placeholder는 입력 전에 칸 안에 흐리게 보이는 예시 문구예요. 입력을 시작하면 사라져요. helper text는 칸 아래의 작은 도움말이에요. 형식과 규칙을 알려 주고, 입력 중에도 사라지지 않아요. 그래서 꼭 필요한 설명은 placeholder가 아니라 라벨이나 helper text에 둬요.',
-    ask: '회원가입 화면의 이름 text input 위에 라벨을 둬. placeholder text는 ‘예: 홍길동’으로 해 줘. 비밀번호 칸 아래에는 helper text로 ‘영문, 숫자 포함 8자 이상’을 보여 줘.',
-    rel: ['floating-label', 'textarea', 'validation'],
+    more: '글자를 입력하는 칸이에요. 칸을 누르면(focus) 테두리 색이 바뀌어요. 한 줄 입력칸은 text input, 여러 줄 입력칸은 textarea라고 해요. textarea는 내용이 늘면 높이가 따라 커지게 만들 수 있어요. placeholder는 입력 전에 칸 안에 흐리게 보이는 예시 문구예요. 입력을 시작하면 사라져요. helper text는 칸 아래의 작은 도움말이에요. 입력 중에도 사라지지 않아요. 그래서 꼭 필요한 설명은 placeholder가 아니라 라벨이나 helper text에 둬요. 비밀번호 칸은 글자를 ●로 가려요. 오른쪽 눈 아이콘(password visibility toggle)을 누르면 글자가 보여요. input mask는 입력하는 동안 형식을 자동으로 맞춰요. 예: 전화번호 010-1234-5678, 금액 1,000,000. character counter는 ‘12/80’처럼 지금 글자 수와 최대 글자 수를 보여 줘요. 최대를 넘으면 빨간색으로 바꿔요.',
+    ask: '회원가입 화면의 이름 text input 위에 라벨을 둬. 비밀번호 칸 오른쪽에 password visibility toggle을 넣어 줘. 휴대폰 번호 칸에는 input mask를 넣어 010-1234-5678 형식으로 맞춰 줘. 자기소개는 textarea로 하고 오른쪽 아래에 character counter를 넣어 줘.',
+    rel: ['floating-label', 'validation', 'sign-in-form', 'otp'],
     parts: [
-      ['.lb', 'Label', '라벨', 1, .5],
+      ['.ca .lb', 'Label', '라벨', 1, .5],
       ['.f1', 'Input field', '입력칸', 1, .5],
       ['.f1 .ph, .f1 .lv-in', 'Placeholder', '플레이스홀더', .5, 1],
       ['.hp', 'Helper text', '헬퍼 텍스트', 1, .5],
+      ['.ey', 'Password visibility toggle', '비밀번호 보기 토글', 1, .5],
+      ['.mk', 'Input mask', '입력 마스크', 1, .5],
+      ['.ta', 'Textarea', '텍스트 영역', 1, .2],
+      ['.cc', 'Character counter', '글자 수 카운터', 1, .5],
     ],
     merged: [
       { id: 'placeholder', ko: '플레이스홀더', part: 'Placeholder', en: 'Placeholder text',
@@ -26,22 +30,67 @@
       { id: 'helper-text', ko: '헬퍼 텍스트', part: 'Helper text',
         aka: ['도움말 문구', '보조 텍스트', '가이드 문구', '안내 문구', '힌트 텍스트'],
         find: '칸 아래 작은 회색 글씨 입력 규칙 설명 비밀번호 조건' },
+      { id: 'password-toggle', ko: '비밀번호 보기 토글', part: 'Password visibility toggle',
+        aka: ['비밀번호 표시', '눈 아이콘', '마스킹 해제', 'Show Password'],
+        find: '눈 모양 아이콘 비밀번호 보이기 점으로 가려진 글자 마스킹' },
+      { id: 'input-mask', ko: '입력 마스크', part: 'Input mask',
+        aka: ['자동 하이픈', '자동 포맷', '포맷팅 입력', '마스킹 입력'],
+        find: '전화번호 하이픈 자동 숫자 쉼표 자동 카드번호 띄어쓰기 형식 자동' },
+      { id: 'textarea', ko: '텍스트 영역', part: 'Textarea', en: 'Auto-resizing textarea',
+        aka: ['텍스트에어리어', '멀티라인 입력', '본문 입력창', '자동 높이 입력창', '여러 줄 입력칸'],
+        find: '여러 줄 입력 긴 글 쓰는 칸 리뷰 작성 칸 늘어나는 입력칸' },
+      { id: 'char-counter', ko: '글자 수 카운터', part: 'Character counter',
+        aka: ['글자 수 제한 표시', '카운터', '문자 수 표시', '0/100'],
+        find: '글자수 0/50 숫자 세기 남은 글자 최대 글자 제한' },
     ],
     demo: {
-      html: '<div class="scr">' + lab('이메일') + '<div class="fld f1"><span class="tx"></span><span class="ph">이메일 주소 입력</span></div>' + lab('<span style="display:block;margin-top:10px">비밀번호</span>') + '<div class="fld"><span class="ph">비밀번호 입력</span></div><div class="hp">영문, 숫자 포함 8자 이상</div></div>',
-      css: BASE + '$ .tx:not(:empty)+.ph{display:none}$ .hp{margin-top:5px;font-size:10.5px;color:var(--mut)}',
+      html: '<div class="scr wide tf"><div class="ca">' + lab('이메일') + '<div class="fld f1"><span class="tx te"></span><span class="ph">이메일 주소 입력</span></div>' +
+        '<div class="lb l2">비밀번호</div><div class="fld pw"><span class="tx tp">●●●●●●●●</span><span class="ey">' + I.eye + '</span></div><div class="hp">영문, 숫자 포함 8자 이상</div>' +
+        '<div class="lb l2">휴대폰 번호</div><div class="fld mk"><span class="tx tm"></span><span class="ph">010-0000-0000</span></div></div>' +
+        '<div class="cb">' + lab('자기소개') + '<div class="ta"><span class="tx tt"></span><span class="ph">자유롭게 적어 주세요</span></div><div class="cc"><b class="n">0</b>/80</div></div></div>',
+      css: BASE + '$ .tf{display:flex;gap:12px}$ .ca,$ .cb{flex:1;min-width:0}$ .cb{display:flex;flex-direction:column}' +
+        '$ .lb{font-size:10px;margin-bottom:3px}$ .l2{margin-top:7px}$ .fld{height:28px;font-size:11px;padding:0 8px}$ .tx:not(:empty)+.ph{display:none}' +
+        '$ .tp{flex:1;letter-spacing:.08em;font-weight:600}$ .ey{color:var(--mut);display:grid;place-items:center;width:22px;height:22px;border-radius:6px;transition:transform .12s}$ .ey .ic{width:15px;height:15px}' +
+        '$ .tm{font-weight:600;font-variant-numeric:tabular-nums}$ .hp{margin-top:3px;font-size:9.5px;color:var(--mut)}' +
+        '$ .ta{flex:1;border-radius:10px;background:var(--bg2);padding:8px 9px;line-height:1.5;font-size:11px;transition:box-shadow .2s,background .2s}$ .ta.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--b)}$ .ta.on.err{box-shadow:inset 0 0 0 1.5px var(--red)}$ .ta .lv-in{height:100%}' +
+        '$ .cc{text-align:right;font-size:10px;color:var(--mut);margin-top:3px}$ .cc b{color:var(--ink)}$ .cc.err b{color:var(--red)}',
+      init: S => {
+        S.fmt = s => s.length < 4 ? s : s.length < 8 ? s.slice(0, 3) + '-' + s.slice(3) : s.slice(0, 3) + '-' + s.slice(3, 7) + '-' + s.slice(7);
+        S.cnt = n => { S.txt('.n', n); S.q('.cc').classList.toggle('err', n > 80); S.q('.ta').classList.toggle('err', n > 80); };
+      },
       play: async S => {
-        await S.tap('.f1');
-        S.on('.f1'); S.on('.tx', 'caret');
+        await S.tap('.mk');
+        S.on('.mk'); S.on('.tm', 'caret');
+        let v = '';
+        for (const c of '01012345678') { v += c; S.txt('.tm', S.fmt(v)); await S.w(110); }
         await S.w(300);
-        await S.type('.tx', 'hello@example.com', 75);
+        S.off('.mk'); S.off('.tm', 'caret');
+        await S.tap('.ta');
+        S.on('.ta'); S.on('.tt', 'caret');
+        for (const ch of '주말마다 산에 가요. 좋은 사람들과 맛있는 음식을 나누는 걸 좋아해요.') { S.q('.tt').textContent += ch; S.cnt(S.q('.tt').textContent.length); await S.w(45); }
+        await S.w(500);
+        S.off('.ta'); S.off('.tt', 'caret');
+        await S.tap('.ey');
+        S.txt('.tp', 'sky2026!'); S.q('.ey').innerHTML = I.eyeOff;
+        await S.w(1100);
+        await S.tap('.ey');
+        S.txt('.tp', '●●●●●●●●'); S.q('.ey').innerHTML = I.eye;
+        await S.w(400);
+        await S.tap('.f1');
+        S.on('.f1'); S.on('.te', 'caret');
+        await S.type('.te', 'hello@example.com', 60);
         await S.w(700);
-        S.off('.f1'); S.off('.tx', 'caret');
+        S.off('.f1'); S.off('.te', 'caret');
         S.hide();
       },
       live: S => {
-        S.input('.f1', '.tx', { type: 'email' });
-        S.input(S.qa('.fld')[1], null, { type: 'password' });
+        S.input('.f1', '.te', { type: 'email' });
+        const pw = S.input('.pw', '.tp', { type: 'password' });
+        pw.value = 'sky2026!';
+        S.onTap('.ey', e => { const show = pw.type === 'password'; pw.type = show ? 'text' : 'password'; e.innerHTML = show ? I.eyeOff : I.eye; });
+        S.input('.mk', '.tm', { on: (v, inp) => { inp.value = S.fmt(v.replace(/\D/g, '').slice(0, 11)); } }).inputMode = 'numeric';
+        S.input('.ta', '.tt', { area: true, on: v => S.cnt(v.length) });
+        S.cnt(0);
       },
     },
   });
@@ -84,174 +133,82 @@
   });
 
   T(N, {
-    id: 'textarea', ko: '텍스트 영역', en: 'Textarea',
-    ai: 'Auto-resizing textarea',
-    desc: '여러 줄 글을 쓰는 큰 입력칸',
-    aka: ['텍스트에어리어', '멀티라인 입력', '본문 입력창', '자동 높이 입력창'],
-    find: '여러 줄 입력 긴 글 쓰는 칸 리뷰 작성 칸 늘어나는 입력칸',
-    more: '여러 줄 글을 쓰는 큰 입력칸이에요. 리뷰, 문의, 메모에 써요. 내용이 늘면 칸 높이도 따라 커지게 만들 수 있어요. 칸 오른쪽 아래의 character counter는 ‘12/80’처럼 지금 글자 수와 최대 글자 수를 보여 줘요. 최대를 넘으면 빨간색으로 바뀌어요.',
-    ask: '리뷰 작성 칸을 auto-resizing textarea로 바꿔 줘. 내용이 길어지면 높이를 최대 5줄까지 늘려 줘. 오른쪽 아래에 character counter(‘현재/80’)를 넣어 줘.',
-    rel: ['text-field'],
-    parts: [
-      ['.lb', 'Label', '라벨', 1, .5],
-      ['.ta', 'Textarea', '여러 줄 입력칸', 1, .5],
-      ['.cc', 'Character counter', '글자 수 카운터', 1, .5],
-    ],
-    merged: [
-      { id: 'char-counter', ko: '글자 수 카운터', part: 'Character counter',
-        aka: ['글자 수 제한 표시', '카운터', '문자 수 표시', '0/100'],
-        find: '글자수 0/50 숫자 세기 남은 글자 최대 글자 제한' },
-    ],
-    demo: {
-      html: '<div class="scr">' + lab('리뷰 작성') + '<div class="ta"><span class="tx"></span><span class="ph">상품은 어떠셨나요?</span></div><div class="cc"><b class="n">0</b>/80</div></div>',
-      css: BASE + '$ .ta{min-height:40px;border-radius:10px;background:var(--bg2);padding:9px 10px;line-height:1.5;transition:box-shadow .2s,background .2s}$ .ta.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--b)}$ .ta.on.err{box-shadow:inset 0 0 0 1.5px var(--red)}$ .tx:not(:empty)+.ph{display:none}' +
-        '$ .cc{text-align:right;font-size:10.5px;color:var(--mut);margin-top:4px}$ .cc b{color:var(--ink)}$ .cc.err b{color:var(--red)}',
-      play: async S => {
-        await S.tap('.ta');
-        S.on('.ta'); S.on('.tx', 'caret');
-        const s = '사이즈가 딱 맞고 색감도 사진이랑 똑같아요. 배송도 빨라서 좋았고 다음에 또 구매할게요! 친구한테도 추천했어요.';
-        for (const ch of s) {
-          S.q('.tx').textContent += ch;
-          const n = S.q('.tx').textContent.length;
-          S.txt('.n', n);
-          S.q('.cc').classList.toggle('err', n > 80); S.q('.ta').classList.toggle('err', n > 80);
-          await S.w(55);
-        }
-        await S.w(1200);
-        S.off('.ta'); S.off('.tx', 'caret'); S.hide();
-      },
-      live: S => {
-        const ta = S.input('.ta', '.tx', { area: true, on: v => {
-          S.txt('.n', v.length);
-          S.q('.cc').classList.toggle('err', v.length > 80); S.q('.ta').classList.toggle('err', v.length > 80);
-        } });
-        ta.rows = 3;
-        S.txt('.n', 0); S.off('.cc', 'err'); S.off('.ta', 'err');
-      },
-    },
-  });
-
-  T(N, {
     id: 'search-bar', ko: '검색창', en: 'Search Bar',
     ai: 'Search bar',
-    desc: '돋보기 아이콘이 있는 검색어 입력칸',
+    desc: '돋보기 아이콘이 있는 검색어 입력칸과 추천 검색어',
     aka: ['서치 바', '검색 필드', '검색 박스', '서치 인풋'],
     find: '돋보기 검색 칸 찾기 입력 지우기 x 버튼',
-    more: '왼쪽에 돋보기 아이콘이 있는 입력칸이에요. 글자를 입력하면 오른쪽에 지우기(X) 버튼이 생겨요. 입력 중에 추천어가 뜨면 autocomplete라고 해요.',
-    ask: '상단에 둥근 search bar를 넣어 줘. 글자를 입력하면 오른쪽에 지우기(X) 버튼을 보여 줘.',
-    rel: ['autocomplete', 'command-palette', 'filter-chip'],
+    more: '왼쪽에 돋보기 아이콘이 있는 입력칸이에요. 글자를 입력하면 오른쪽에 지우기(X) 버튼이 생겨요. 입력하는 동안 아래에 추천어 목록이 뜨면 autocomplete라고 해요. 입력한 글자와 같은 부분은 굵게 보여 줘요. 방향키로 추천어를 고를 수 있어요. 칸이 비어 있을 때는 최근 검색어를 보여 주기도 해요. 검색 결과 안에서 검색어와 같은 부분을 색으로 칠하는 것은 search term highlighting이에요. 왜 이 결과가 나왔는지 바로 알 수 있어요.',
+    ask: '상단에 둥근 search bar를 넣어 줘. 글자를 입력하면 오른쪽에 지우기(X) 버튼을 보여 줘. 두 글자 이상 입력하면 autocomplete 목록을 최대 5개 보여 줘. 입력한 부분은 굵게 표시해 줘. 검색 결과에서는 검색어를 연노랑 배경으로 칠해 줘(search term highlighting).',
+    rel: ['command-palette', 'filter-chip'],
     parts: [
       ['.sb > .ic', 'Search icon', '돋보기 아이콘', 0, 0],
       ['.sb', 'Search input', '검색 입력칸', .5, 0],
       ['.cl', 'Clear button', '지우기 버튼', 1, 0],
       ['.rc', 'Recent searches', '최근 검색어', 1, 0],
+      ['.sg', 'Autocomplete suggestions', '자동완성', 1, .2],
+      ['.sg span:nth-child(1) b', 'Matched text', '일치한 글자', .5, 1],
+      ['.rs p:nth-child(1) .k', 'Search term highlighting', '검색어 하이라이트', 1, .5, S => { S.on('.scr', 'res'); S.on('.rs'); S.txt('.tx', '아이패드 거치대'); return () => S.txt('.tx', ''); }],
+    ],
+    merged: [
+      { id: 'autocomplete', ko: '자동완성', part: 'Autocomplete suggestions', en: 'Autocomplete',
+        aka: ['오토컴플리트', '추천 검색어', '검색어 제안', '타입어헤드', 'Typeahead', '콤보박스'],
+        find: '입력하면 아래 추천 목록 검색어 추천 연관 검색어 미리 보여줌' },
+      { id: 'highlight', ko: '검색어 하이라이트', part: 'Search term highlighting', en: 'Search Highlight',
+        aka: ['하이라이트', '키워드 강조', '매칭 강조', '형광펜 표시'],
+        find: '검색한 글자 노란색 강조 형광펜 표시 일치하는 부분 굵게' },
     ],
     demo: {
-      html: '<div class="scr"><div class="fld sb">' + I.search + '<span class="tx"></span><span class="ph">무엇을 찾으세요?</span><span class="cl">' + I.x + '</span></div><div class="mt12 rc"><span class="t2">최근 검색</span><div class="hstack mt4"><span class="chip">겨울 코트</span><span class="chip">러닝화</span></div></div></div>',
+      html: '<div class="scr" style="height:172px"><div class="fld sb">' + I.search + '<span class="tx"></span><span class="ph">무엇을 찾으세요?</span><span class="cl">' + I.x + '</span></div>' +
+        '<div class="mt12 rc"><span class="t2">최근 검색</span><div class="hstack mt4"><span class="chip">겨울 코트</span><span class="chip">러닝화</span></div></div>' +
+        '<div class="rs mt8"></div><div class="sg"><span><b>아이</b>폰 케이스</span><span><b>아이</b>패드 거치대</span><span><b>아이</b>스크림 메이커</span></div></div>',
       css: '$ .sb{border-radius:17px}$ .sb .ic{color:var(--mut);width:15px;height:15px}$ .tx:not(:empty)+.ph{display:none}' +
-        '$ .cl{margin-left:auto;width:18px;height:18px;border-radius:50%;background:#c4cad1;color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.5);transition:all .2s}$ .cl .ic{width:11px;height:11px;color:#fff;stroke-width:3}$ .cl.on{opacity:1;transform:none}',
+        '$ .cl{margin-left:auto;width:18px;height:18px;border-radius:50%;background:#c4cad1;color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.5);transition:all .2s}$ .cl .ic{width:11px;height:11px;color:#fff;stroke-width:3}$ .cl.on{opacity:1;transform:none}' +
+        '$ .sg{position:absolute;left:16px;right:16px;top:54px;background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.04);padding:4px;opacity:0;transform:translateY(-4px);transition:all .2s;pointer-events:none;z-index:2}$ .sg.on{opacity:1;transform:none;pointer-events:auto}' +
+        '$ .sg span{display:block;padding:6px 8px;border-radius:7px;color:#4e5968}$ .sg b{color:var(--ink)}$ .sg span.sel{background:var(--bg2)}' +
+        '$ .rs{display:none}$ .scr.res .rc{display:none}$ .scr.res .rs{display:block}$ .rs p{margin:0;padding:6px 2px;border-bottom:1px solid var(--ln);font-size:11.5px}$ .k{border-radius:3px;transition:background .4s,box-shadow .4s}$ .rs.on .k{background:#ffe066;box-shadow:0 0 0 2px #ffe066;font-weight:700}',
+      init: S => {
+        S.res = q => { S.q('.rs').innerHTML = [q + ' 알루미늄', '접이식 ' + q, q + ' 침대용'].map(t => '<p>' + t.replace(q, '<span class="k">' + q + '</span>') + '</p>').join(''); };
+        S.res('아이패드 거치대');
+      },
       play: async S => {
         await S.tap('.sb');
         S.on('.sb'); S.on('.tx', 'caret');
         await S.w(300);
         S.on('.cl');
-        await S.type('.tx', '운동화', 180);
-        await S.w(900);
-        await S.tap('.cl');
-        S.txt('.tx', ''); S.off('.cl');
-        await S.w(600);
-        S.off('.sb'); S.off('.tx', 'caret'); S.hide();
-      },
-      live: S => {
-        const inp = S.input('.sb', '.tx', { on: v => S.q('.cl').classList.toggle('on', !!v) });
-        S.onTap('.cl', () => { inp.value = ''; S.off('.cl'); inp.focus(); });
-        S.onTap('.rc .chip', c => { inp.value = c.textContent; S.on('.cl'); });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'autocomplete', ko: '자동완성', en: 'Autocomplete',
-    ai: 'Autocomplete',
-    desc: '입력하는 동안 아래에 추천 검색어가 뜨는 기능',
-    aka: ['오토컴플리트', '추천 검색어', '검색어 제안', '타입어헤드', 'Typeahead', '콤보박스'],
-    find: '입력하면 아래 추천 목록 검색어 추천 연관 검색어 미리 보여줌',
-    more: '입력하는 동안 아래에 추천어 목록이 떠요. 입력한 글자와 같은 부분은 굵게 보여 줘요. 방향키로 추천어를 고를 수 있어요.',
-    ask: '검색창에 두 글자 이상 입력하면 autocomplete 목록을 보여 줘. 추천어는 최대 5개야. 입력한 부분은 굵게 표시해 줘.',
-    rel: ['search-bar', 'select', 'command-palette'],
-    parts: [
-      ['.fld', 'Input', '입력칸', 1, 0],
-      ['.sg', 'Suggestion list', '추천 목록', 1, .1],
-      ['.sg span:nth-child(1)', 'Suggestion', '추천 항목', 0, 0],
-      ['.sg span:nth-child(1) b', 'Matched text', '일치한 글자', .5, 1],
-    ],
-    demo: {
-      html: '<div class="scr" style="height:172px"><div class="fld">' + I.search + '<span class="tx"></span><span class="ph">검색어 입력</span></div><div class="sg"><span><b>아이</b>폰 케이스</span><span><b>아이</b>패드 거치대</span><span><b>아이</b>스크림 메이커</span></div></div>',
-      css: '$ .fld .ic{color:var(--mut);width:15px;height:15px}$ .tx:not(:empty)+.ph{display:none}' +
-        '$ .sg{margin-top:4px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.04);padding:4px;opacity:0;transform:translateY(-4px);transition:all .2s}$ .sg.on{opacity:1;transform:none}' +
-        '$ .sg span{display:block;padding:6px 8px;border-radius:7px;color:#4e5968}$ .sg b{color:var(--ink)}$ .sg span.sel{background:var(--bg2)}',
-      play: async S => {
-        await S.tap('.fld');
-        S.on('.fld'); S.on('.tx', 'caret');
         await S.type('.tx', '아이', 250);
         S.on('.sg');
         await S.w(700);
         for (const n of [1, 2]) { S.off('.sg span', 'sel'); S.on('.sg span:nth-child(' + n + ')', 'sel'); await S.w(450); }
         await S.tap('.sg span:nth-child(2)');
         S.txt('.tx', '아이패드 거치대'); S.off('.sg');
-        await S.w(800);
-        S.off('.fld'); S.off('.tx', 'caret'); S.hide();
+        S.on('.scr', 'res'); await S.w(300); S.on('.rs');
+        await S.w(1500);
+        await S.tap('.cl');
+        S.txt('.tx', ''); S.off('.cl'); S.off('.rs'); S.off('.scr', 'res');
+        await S.w(600);
+        S.off('.sb'); S.off('.tx', 'caret'); S.hide();
       },
       live: S => {
-        const L = ['아이폰 케이스', '아이패드 거치대', '아이스크림 메이커', '아이섀도 팔레트', '아이스박스', '아기 물티슈'];
+        const L = ['아이폰 케이스', '아이패드 거치대', '아이스크림 메이커', '아이섀도 팔레트', '아이스박스', '아기 물티슈', '겨울 코트', '러닝화', '운동화'];
         const sg = S.q('.sg');
         const show = v => {
           const r = v ? L.filter(x => x.includes(v)).slice(0, 4) : [];
           sg.innerHTML = r.map(x => '<span>' + x.replace(v, '<b>' + v + '</b>') + '</span>').join('');
           sg.classList.toggle('on', r.length > 0);
+          S.q('.cl').classList.toggle('on', !!v);
           sg.querySelectorAll('span').forEach(sp => {
             sp.style.cursor = 'pointer';
             sp.addEventListener('pointerenter', () => sp.classList.add('sel'));
             sp.addEventListener('pointerleave', () => sp.classList.remove('sel'));
-            sp.addEventListener('pointerdown', e => { e.preventDefault(); inp.value = sp.textContent; sg.classList.remove('on'); });
+            sp.addEventListener('pointerdown', e => { e.preventDefault(); pick(sp.textContent); });
           });
         };
-        const inp = S.input('.fld', '.tx', { on: show, blur: () => sg.classList.remove('on') });
-        inp.value = '아이'; show('아이');
-      },
-    },
-  });
-
-  T(N, {
-    id: 'password-toggle', ko: '비밀번호 보기 토글', en: 'Password Visibility Toggle',
-    ai: 'Password visibility toggle',
-    desc: '눈 아이콘을 눌러 가려진 비밀번호를 보였다 숨김',
-    aka: ['비밀번호 표시', '눈 아이콘', '마스킹 해제', 'Show Password'],
-    find: '눈 모양 아이콘 비밀번호 보이기 점으로 가려진 글자 마스킹',
-    more: '비밀번호는 기본으로 ●●●로 가려져요. 오른쪽 눈 아이콘을 누르면 글자가 보여요. 다시 누르면 다시 가려져요.',
-    ask: '비밀번호 입력칸 오른쪽에 password visibility toggle(눈 아이콘)을 넣어 줘.',
-    rel: ['text-field'],
-    parts: [
-      ['.fld', 'Password field', '비밀번호 칸', 0, 0],
-      ['.ey', 'Visibility toggle', '보기 버튼', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr">' + lab('비밀번호') + '<div class="fld on"><span class="tx"></span><span class="ey">' + I.eye + '</span></div></div>',
-      css: BASE + '$ .tx{flex:1;letter-spacing:.08em;font-weight:600}$ .ey{color:var(--mut);display:grid;place-items:center;width:26px;height:26px;border-radius:7px;transition:transform .12s}',
-      init: S => { S.txt('.tx', '●●●●●●●●'); },
-      play: async S => {
-        await S.w(500);
-        await S.tap('.ey');
-        S.txt('.tx', 'sky2026!'); S.q('.ey').innerHTML = I.eyeOff;
-        await S.w(1300);
-        await S.tap('.ey');
-        S.txt('.tx', '●●●●●●●●'); S.q('.ey').innerHTML = I.eye;
-        await S.w(500); S.hide();
-      },
-      live: S => {
-        const inp = S.input('.fld', '.tx', { type: 'password', keep: true });
-        inp.value = 'sky2026!';
-        S.onTap('.ey', e => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; e.innerHTML = show ? I.eyeOff : I.eye; });
+        const pick = v => { inp.value = v; sg.classList.remove('on'); S.on('.cl'); S.res(v); S.on('.scr', 'res'); setTimeout(() => S.on('.rs'), 50); };
+        const inp = S.input('.sb', '.tx', { on: show, blur: () => sg.classList.remove('on') });
+        S.onTap('.cl', () => { inp.value = ''; S.off('.cl'); sg.classList.remove('on'); S.off('.rs'); S.off('.scr', 'res'); inp.focus(); });
+        S.onTap('.rc .chip', c => pick(c.textContent));
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter' && inp.value.trim()) pick(inp.value.trim()); });
       },
     },
   });
@@ -264,7 +221,7 @@
     find: '숫자 칸 6개 인증번호 문자 인증 코드 한칸씩 비밀번호 4자리',
     more: '인증번호를 한 칸에 한 자리씩 받아요. 한 칸을 채우면 다음 칸으로 자동 이동해요. 다 채우면 자동으로 확인하는 경우가 많아요.',
     ask: '문자 인증 화면에 6칸 OTP input을 만들어 줘. 한 자리를 입력하면 다음 칸으로 이동해 줘. 6칸을 다 채우면 자동으로 확인해 줘.',
-    rel: ['input-mask', 'text-field', 'validation'],
+    rel: ['text-field', 'validation'],
     parts: [
       ['.ot i:nth-child(1)', 'Digit box', '숫자 칸', 0, 0],
       ['.ot i.cur', 'Active box', '지금 입력할 칸', 1, 0],
@@ -347,43 +304,6 @@
   });
 
   T(N, {
-    id: 'input-mask', ko: '입력 마스크', en: 'Input Mask',
-    ai: 'Input mask',
-    desc: '숫자만 쳐도 하이픈·쉼표 같은 형식이 자동으로 붙음',
-    aka: ['자동 하이픈', '자동 포맷', '포맷팅 입력', '마스킹 입력'],
-    find: '전화번호 하이픈 자동 숫자 쉼표 자동 카드번호 띄어쓰기 형식 자동',
-    more: '입력하는 동안 형식을 자동으로 맞춰요. 예: 전화번호 010-1234-5678, 금액 1,000,000. 비밀번호를 ●로 가리는 것과는 다른 뜻이에요.',
-    ask: '휴대폰 번호 칸에 input mask를 넣어 줘. 숫자만 입력해도 010-1234-5678 형식으로 하이픈을 넣어 줘.',
-    rel: ['text-field', 'otp'],
-    parts: [
-      ['.fld', 'Masked input', '형식이 정해진 입력칸', 1, 0],
-      ['.m2', 'Number input with separator', '천 단위 쉼표 입력칸', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr">' + lab('휴대폰 번호') + '<div class="fld on"><span class="tx caret"></span></div>' + lab('<span style="display:block;margin-top:10px">송금액</span>') + '<div class="fld m2"><span class="tx2"></span><span class="mut" style="margin-left:auto">원</span></div></div>',
-      css: BASE + '$ .tx,$ .tx2{font-weight:600;font-variant-numeric:tabular-nums}',
-      play: async S => {
-        const d = '01012345678';
-        let v = '';
-        const fmt = s => s.length < 4 ? s : s.length < 8 ? s.slice(0, 3) + '-' + s.slice(3) : s.slice(0, 3) + '-' + s.slice(3, 7) + '-' + s.slice(7);
-        for (const c of d) { v += c; S.txt('.tx', fmt(v)); await S.w(140); }
-        await S.w(300);
-        S.off('.fld'); S.off('.tx', 'caret'); S.on('.m2'); S.on('.tx2', 'caret');
-        v = '';
-        for (const c of '1500000') { v += c; S.txt('.tx2', Number(v).toLocaleString()); await S.w(150); }
-        await S.w(1000);
-      },
-      live: S => {
-        const fmt = s => s.length < 4 ? s : s.length < 8 ? s.slice(0, 3) + '-' + s.slice(3) : s.slice(0, 3) + '-' + s.slice(3, 7) + '-' + s.slice(7);
-        S.off('.fld');
-        S.input(S.qa('.fld')[0], '.tx', { ph: '010-0000-0000', on: (v, inp) => { inp.value = fmt(v.replace(/\D/g, '').slice(0, 11)); } }).inputMode = 'numeric';
-        S.input('.m2', '.tx2', { ph: '0', on: (v, inp) => { const d = v.replace(/\D/g, '').slice(0, 10); inp.value = d ? Number(d).toLocaleString() : ''; } }).inputMode = 'numeric';
-        S.q('.m2 .lv-in').style.textAlign = 'right';
-      },
-    },
-  });
-
-  T(N, {
     id: 'tag-input', ko: '태그 입력', en: 'Tag Input / Chip Input',
     ai: 'Tag input',
     desc: '입력한 단어가 엔터를 치면 칩으로 바뀌는 입력칸',
@@ -391,7 +311,7 @@
     find: '엔터 치면 태그로 변함 해시태그 여러 키워드 입력 x 눌러 삭제',
     more: '단어를 입력하고 Enter를 누르면 칩으로 바뀌어요. 한 칸에 여러 값을 받아요. 칩의 X를 누르면 지워져요.',
     ask: '게시글 태그 입력칸을 tag input으로 바꿔 줘. 단어를 입력하고 Enter를 누르면 칩으로 바꿔 줘. 칩의 X를 누르면 지워 줘.',
-    rel: ['chip', 'text-field', 'autocomplete'],
+    rel: ['chip', 'text-field', 'search-bar'],
     parts: [
       ['.ti', 'Tag input', '태그 입력칸', 1, 0],
       ['.c', 'Tag chip', '태그', 0, 0],
@@ -435,65 +355,6 @@
   });
 
   T(N, {
-    id: 'time-field', ko: '시간 입력 필드', en: 'Time Field / Segmented Time Input',
-    ai: 'Segmented time input',
-    desc: '시·분·오전오후 칸을 하나씩 골라 숫자를 입력하거나 화살표로 바꾸는 입력칸',
-    aka: ['시간 입력', '타임 필드', '시간 선택', 'Time Input', 'Time Field'],
-    find: '시 분 칸 나뉜 시간 입력 숫자 위아래 화살표 오전 오후 입력칸',
-    more: '한 칸 안에 시, 분, 오전/오후 칸이 나뉘어 있어요. 칸을 누르고 숫자를 치거나 위·아래 화살표 키로 바꿔요. 키보드 입력이 빠른 데스크톱에 맞아요. 모바일에서는 wheel picker를 많이 써요.',
-    ask: '예약 시간 입력을 segmented time input으로 만들어 줘. 시, 분, 오전/오후 칸을 나눠 줘. 칸을 고르면 위·아래 화살표 키로 값을 바꾸게 해 줘. 분은 5분 단위야.',
-    rel: ['wheel-picker', 'clock-dial', 'date-picker', 'input-mask'],
-    parts: [
-      ['.tf .sg:nth-child(1)', 'Hour segment', '시 칸', .5, -.9],
-      ['.tf .sg:nth-child(3)', 'Minute segment', '분 칸', .5, -.9],
-      ['.tf .sg:nth-child(4)', 'AM/PM segment', '오전·오후 칸', .5, -.9],
-      ['.tf .ic', 'Clock icon', '시계 아이콘', .5, -.9],
-    ],
-    demo: {
-      mouse: true,
-      html: '<div class="scr"><div class="t2">예약 시간</div><div class="tf mt4"><span class="sg">09</span><span class="cl2">:</span><span class="sg">30</span><span class="sg ap">오전</span>' + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + '</div><div class="t2 mt8">↑ ↓ 키로 바꿀 수 있어요</div></div>',
-      css: '$ .tf{display:flex;align-items:center;gap:1px;height:38px;padding:0 10px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--ln);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;width:170px}' +
-        '$ .tf .ic{margin-left:auto;width:15px;height:15px;color:var(--mut)}$ .sg{padding:2px 3px;border-radius:4px;transition:background .15s}$ .sg.ap{font-size:12px;margin-left:6px}$ .sg.on{background:var(--b);color:#fff}$ .cl2{color:var(--mut)}$ .tf.on{box-shadow:inset 0 0 0 1.5px var(--b)}',
-      play: async S => {
-        const set = (n, v) => S.txt('.sg:nth-child(' + n + ')', v);
-        await S.tap('.sg:nth-child(1)'); S.on('.tf'); S.on('.sg:nth-child(1)');
-        for (const v of ['10', '11']) { await S.w(380); set(1, v); }
-        await S.w(300); await S.tap('.sg:nth-child(3)'); S.off('.sg'); S.on('.sg:nth-child(3)');
-        for (const v of ['35', '40', '45']) { await S.w(320); set(3, v); }
-        await S.w(300); await S.tap('.sg:nth-child(4)'); S.off('.sg'); S.on('.sg:nth-child(4)');
-        await S.w(400); set(4, '오후');
-        await S.w(900); S.off('.sg'); S.off('.tf');
-        await S.w(400); set(1, '09'); set(3, '30'); set(4, '오전'); S.hide();
-      },
-      live: S => {
-        const segs = S.qa('.sg'), tf = S.q('.tf');
-        let cur = -1, typed = '';
-        const lim = [[1, 12], null, [0, 55]];
-        const pick = i => { cur = i; typed = ''; segs.forEach((s, j) => s.classList.toggle('on', j === i)); tf.classList.toggle('on', i >= 0); if (i >= 0) segs[i].focus(); };
-        const step = d => {
-          const s = segs[cur];
-          if (cur === 2) { s.textContent = s.textContent === '오전' ? '오후' : '오전'; return; }
-          const [lo, hi] = cur === 0 ? [1, 12] : [0, 55], inc = cur === 0 ? 1 : 5;
-          let v = +s.textContent + d * inc; if (v > hi) v = lo; if (v < lo) v = hi;
-          s.textContent = String(v).padStart(2, '0');
-        };
-        segs.forEach((s, i) => {
-          s.tabIndex = 0; s.style.cursor = 'pointer'; s.style.outline = 'none';
-          s.addEventListener('click', e => { e.stopPropagation(); pick(i); });
-          s.addEventListener('keydown', e => {
-            if (e.key === 'ArrowUp') { step(1); e.preventDefault(); }
-            else if (e.key === 'ArrowDown') { step(-1); e.preventDefault(); }
-            else if (e.key === 'ArrowRight' || e.key === 'Tab') { if (i < 2) { pick(i + 1); e.preventDefault(); } }
-            else if (e.key === 'ArrowLeft') { if (i > 0) pick(i - 1); e.preventDefault(); }
-            else if (/^\d$/.test(e.key) && i < 2) { typed = (typed + e.key).slice(-2); s.textContent = typed.padStart(2, '0'); }
-          });
-        });
-        S.root.addEventListener('click', () => pick(-1));
-      },
-    },
-  });
-
-  T(N, {
     id: 'sign-in-form', ko: '로그인 폼', en: 'Sign-in Form',
     ai: 'Sign-in form',
     desc: '이메일과 비밀번호, 소셜 로그인 버튼으로 이루어진 로그인 화면',
@@ -501,7 +362,7 @@
     find: '이메일 비밀번호 로그인 버튼 구글로 계속하기 또는 회원가입 링크 로그인 화면',
     more: '보통 위에서 아래로 놓여요. 소셜 로그인 버튼, ‘또는’ 구분선, 이메일과 비밀번호 칸, 로그인 버튼, 비밀번호 찾기와 회원가입 링크예요. 비밀번호 칸에는 보기 버튼을 둬요.',
     ask: '로그인 화면을 sign-in form으로 만들어 줘. 맨 위에 ‘Google로 계속하기’ 버튼을 넣어 줘. 그 아래에 ‘또는’ 구분선, 이메일과 비밀번호 칸, 로그인 버튼을 차례로 넣어 줘. 맨 아래에 회원가입 링크를 넣어 줘.',
-    rel: ['text-field', 'password-toggle', 'validation', 'otp'],
+    rel: ['text-field', 'validation', 'otp'],
     parts: [
       ['.so', 'Social sign-in button', '소셜 로그인', 1, .5],
       ['.or', 'Divider', '구분선', .5, .5],
@@ -551,23 +412,45 @@
   T(N, {
     id: 'select', ko: '셀렉트 박스', en: 'Select / Dropdown',
     ai: 'Select dropdown',
-    desc: '눌러서 펼친 목록 중 값 하나를 고르는 입력칸',
+    desc: '눌러서 펼친 목록 중 값을 고르는 입력칸 (하나·여러 개)',
     aka: ['드롭다운', '셀렉트', '선택 상자', '콤보 박스', '피커'],
     find: '목록에서 하나 고르기 화살표 칸 펼쳐서 선택 옵션 선택',
-    more: '칸을 누르면 목록이 펼쳐지고, 값 하나를 골라 넣어요. 보통 오른쪽에 ▾ 화살표가 있어요. 명령을 실행하는 dropdown menu와는 용도가 달라요.',
+    more: '칸을 누르면 목록이 펼쳐지고, 값 하나를 골라 넣어요. 보통 오른쪽에 ▾ 화살표가 있어요. 명령을 실행하는 dropdown menu와는 용도가 달라요. 여러 개를 고를 수 있으면 multi-select dropdown이라고 해요. 목록 항목마다 checkbox가 있어요. 고른 값은 입력칸에 chip으로 쌓이거나 ‘2개 선택됨’처럼 개수로 보여요. 자유롭게 새 값을 입력하는 tag input과 달리 정해진 목록에서만 골라요.',
     ask: '배송 메모 입력을 select dropdown으로 바꿔 줘. 보기는 ‘문 앞에 놓아 주세요’, ‘경비실에 맡겨 주세요’, ‘직접 입력’이야.',
-    rel: ['dropdown-menu', 'radio', 'wheel-picker', 'bottom-sheet'],
+    rel: ['dropdown-menu', 'checkbox', 'tag-input', 'date-picker'],
     parts: [
-      ['.se', 'Select trigger', '여는 칸', 1, 0],
+      ['.se', 'Select trigger', '여는 칸', 1, .5],
       ['.se .ic', 'Chevron', '펼침 화살표', .5, 1],
       ['.op', 'Option list', '선택 목록', 1, 0],
-      ['.op span:nth-child(1)', 'Option', '선택지', 0, 0],
+      ['.op span:nth-child(1)', 'Option', '선택지', 0, .5],
+      ['.mf', 'Multi-select dropdown', '다중 선택 드롭다운', 1, .5],
+      ['.mf .chip', 'Selected chip', '고른 값', .5, 0, S => { const vs = S.q('.vs'), h = vs.innerHTML; vs.innerHTML = '<span class="chip">디자인<i>×</i></span><span class="chip">개발<i>×</i></span>'; return () => { vs.innerHTML = h; }; }],
+    ],
+    merged: [
+      { id: 'multi-select', ko: '다중 선택 드롭다운', part: 'Multi-select dropdown',
+        aka: ['멀티 셀렉트', '다중 선택', '체크박스 드롭다운', 'Multiselect', 'Multi-select Combobox'],
+        find: '여러개 고르는 드롭다운 체크해서 여러개 선택 선택한 것 칩으로 표시 2개 선택됨' },
     ],
     demo: {
-      html: '<div class="scr" style="height:176px">' + lab('배송 메모') + '<div class="fld se"><span class="vl ph">선택해 주세요</span>' + I.chevD + '</div><div class="op"><span>문 앞에 놓아 주세요</span><span>경비실에 맡겨 주세요</span><span>배송 전 연락 주세요</span></div></div>',
-      css: BASE + '$ .se{justify-content:space-between;cursor:pointer}$ .se .ic{width:14px;height:14px;color:var(--mut);transition:transform .2s}$ .se.on .ic{transform:rotate(180deg)}' +
-        '$ .op{margin-top:4px;border-radius:10px;padding:4px;box-shadow:0 6px 18px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.04);opacity:0;transform:translateY(-4px);transition:all .2s;background:#fff}$ .op.on{opacity:1;transform:none}' +
-        '$ .op span{display:block;padding:6px 8px;border-radius:7px}$ .op span.sel{background:var(--b2);color:var(--b);font-weight:700}$ .vl.v{color:var(--ink)}',
+      html: '<div class="scr" style="height:180px">' + lab('배송 메모') + '<div class="fld se"><span class="vl ph">선택해 주세요</span>' + I.chevD + '</div>' +
+        '<div class="lb l2">관심 분야</div><div class="fld mf"><span class="vs"><span class="ph">여러 개 고를 수 있어요</span></span>' + I.chevD + '</div>' +
+        '<div class="op"><span>문 앞에 놓아 주세요</span><span>경비실에 맡겨 주세요</span><span>배송 전 연락 주세요</span></div>' +
+        '<div class="ms">' + ['디자인', '개발', '마케팅'].map(o => '<div class="mo"><i class="ck">' + I.check + '</i>' + o + '</div>').join('') + '</div></div>',
+      css: BASE + '$ .l2{margin-top:10px}$ .fld{cursor:pointer;justify-content:space-between}$ .fld>.ic{width:14px;height:14px;color:var(--mut);flex:none;transition:transform .2s}$ .fld.on>.ic{transform:rotate(180deg)}' +
+        '$ .op,$ .ms{position:absolute;left:16px;right:16px;z-index:2;border-radius:10px;padding:4px;box-shadow:0 6px 18px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.04);opacity:0;transform:translateY(-4px);transition:all .2s;background:#fff;pointer-events:none}$ .op.on,$ .ms.on{opacity:1;transform:none;pointer-events:auto}' +
+        '$ .op span{display:block;padding:6px 8px;border-radius:7px}$ .op span.sel{background:var(--b2);color:var(--b);font-weight:700}$ .vl.v{color:var(--ink)}' +
+        '$ .mf{height:auto;min-height:34px;padding:4px 10px}$ .vs{flex:1;display:flex;gap:4px;flex-wrap:wrap;align-items:center;min-width:0}' +
+        '$ .chip{height:22px;padding:0 6px 0 8px;font-size:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--ln);color:var(--ink)}$ .chip i{font-style:normal;color:var(--mut);margin-left:2px}' +
+        '$ .mo{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer}$ .ck{width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1.5px #c4cad1;display:grid;place-items:center;color:#fff;transition:all .15s}$ .ck .ic{width:10px;height:10px;opacity:0}$ .mo.on .ck{background:var(--b);box-shadow:none}$ .mo.on .ck .ic{opacity:1}',
+      init: S => {
+        const se = S.q('.se'), mf = S.q('.mf'), ms = S.q('.ms');
+        S.q('.op').style.top = (se.offsetTop + se.offsetHeight + 4) + 'px';
+        ms.style.top = (mf.offsetTop - ms.offsetHeight - 4) + 'px';
+        S.sync = () => {
+          const v = S.qa('.mo.on').map(o => o.textContent);
+          S.q('.vs').innerHTML = v.length ? v.map(x => '<span class="chip">' + x + '<i data-x="' + x + '">×</i></span>').join('') : '<span class="ph">여러 개 고를 수 있어요</span>';
+        };
+      },
       play: async S => {
         await S.tap('.se');
         S.on('.se'); S.on('.op');
@@ -577,196 +460,109 @@
         await S.w(250);
         S.txt('.vl', '경비실에 맡겨 주세요'); S.on('.vl', 'v'); S.off('.vl', 'ph');
         S.off('.op'); S.off('.se');
+        await S.w(500);
+        await S.tap('.mf'); S.on('.mf'); S.on('.ms');
+        for (const n of [1, 3]) { await S.tap('.mo:nth-child(' + n + ')'); S.tg('.mo:nth-child(' + n + ')'); S.sync(); await S.w(300); }
+        await S.w(500);
+        await S.tap('.lb'); S.off('.ms'); S.off('.mf');
         await S.w(800); S.hide();
       },
       live: S => {
-        S.onTap('.se', () => { S.tg('.se'); S.tg('.op'); });
+        const close = () => { S.off('.op'); S.off('.ms'); S.off('.fld'); };
+        S.onTap('.se', () => { const on = !S.q('.op').classList.contains('on'); close(); if (on) { S.on('.se'); S.on('.op'); } });
         S.onTap('.op span', sp => {
           S.off('.op span', 'sel'); sp.classList.add('sel');
           S.txt('.vl', sp.textContent); S.on('.vl', 'v'); S.off('.vl', 'ph');
-          S.off('.op'); S.off('.se');
+          close();
         });
-        S.root.addEventListener('click', () => { S.off('.op'); S.off('.se'); });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'multi-select', ko: '다중 선택 드롭다운', en: 'Multi-select',
-    ai: 'Multi-select dropdown',
-    desc: '목록을 열어 여러 항목에 체크하면 입력칸에 칩으로 쌓이는 선택 상자',
-    aka: ['멀티 셀렉트', '다중 선택', '체크박스 드롭다운', 'Multiselect', 'Multi-select Combobox'],
-    find: '여러개 고르는 드롭다운 체크해서 여러개 선택 선택한 것 칩으로 표시 2개 선택됨',
-    more: 'select와 비슷하지만 여러 개를 고를 수 있어요. 목록 항목마다 checkbox가 있어요. 고른 값은 입력칸에 chip으로 쌓이거나 ‘2개 선택됨’처럼 개수로 보여요. 자유롭게 새 값을 입력하는 tag input과 달리 정해진 목록에서만 골라요.',
-    ask: '담당 부서 선택을 multi-select dropdown으로 바꿔 줘. 목록 항목마다 checkbox를 넣어 줘. 고른 부서는 입력칸 안에 x가 있는 chip으로 보여 줘.',
-    rel: ['select', 'tag-input', 'checkbox', 'filter-chip'],
-    parts: [
-      ['.fld', 'Field', '입력칸', 1, 0],
-      ['.fld .chip', 'Selected chip', '고른 값', .5, 0, S => { const vs = S.q('.vs'), h = vs.innerHTML; vs.innerHTML = '<span class="chip">디자인<i>×</i></span><span class="chip">개발<i>×</i></span>'; return () => { vs.innerHTML = h; }; }],
-      ['.ms .op:nth-child(2) .cb', 'Checkbox', '체크박스', 0, 0],
-      ['.ms', 'Option list', '선택 목록', 1, 0],
-    ],
-    demo: {
-      mouse: true,
-      html: '<div class="scr wide" style="height:186px"><div class="t2">담당 부서</div><div class="fld mt4"><span class="vs"><span class="ph">부서 선택</span></span>' + I.chevD + '</div>' +
-        '<div class="ms">' + ['디자인', '개발', '마케팅', '영업'].map(o => '<div class="op"><i class="cb">' + I.check + '</i>' + o + '</div>').join('') + '</div></div>',
-      css: '$ .fld{height:auto;min-height:34px;padding:4px 8px;flex-wrap:nowrap}$ .vs{flex:1;display:flex;gap:4px;flex-wrap:wrap;align-items:center;min-width:0}$ .vs .ph{font-size:11.5px}$ .fld>.ic{width:13px;height:13px;color:var(--mut)}' +
-        '$ .chip{height:22px;padding:0 6px 0 8px;font-size:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--ln);color:var(--ink)}$ .chip i{font-style:normal;color:var(--mut);margin-left:2px}' +
-        '$ .ms{position:absolute;left:14px;right:14px;top:78px;background:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(20,30,60,.18);padding:4px;opacity:0;transition:opacity .15s;pointer-events:none}$ .ms.on{opacity:1;pointer-events:auto}' +
-        '$ .op{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:600}$ .cb{width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1.5px #c4cad1;display:grid;place-items:center;color:#fff;transition:all .15s}$ .cb .ic{width:10px;height:10px;opacity:0}$ .op.on .cb{background:var(--b);box-shadow:none}$ .op.on .cb .ic{opacity:1}',
-      play: async S => {
-        const sync = () => {
-          const v = S.qa('.op.on').map(o => o.textContent);
-          S.q('.vs').innerHTML = v.length ? v.map(x => '<span class="chip">' + x + '<i>×</i></span>').join('') : '<span class="ph">부서 선택</span>';
-        };
-        await S.tap('.fld'); S.on('.fld'); S.on('.ms');
-        for (const n of [1, 2, 4]) { await S.tap('.op:nth-child(' + n + ')'); S.tg('.op:nth-child(' + n + ')'); sync(); await S.w(250); }
-        await S.w(400);
-        await S.tap('.op:nth-child(2)'); S.tg('.op:nth-child(2)'); sync();
-        await S.w(500);
-        await S.tap('.t2'); S.off('.ms'); S.off('.fld');
-        await S.w(900); S.hide();
-      },
-      live: S => {
-        const ms = S.q('.ms'), fld = S.q('.fld');
-        const sync = () => {
-          const v = S.qa('.op.on').map(o => o.textContent);
-          S.q('.vs').innerHTML = v.length ? v.map(x => '<span class="chip">' + x + '<i data-x="' + x + '">×</i></span>').join('') : '<span class="ph">부서 선택</span>';
-        };
-        fld.style.cursor = 'pointer';
-        fld.addEventListener('click', e => {
-          e.stopPropagation();
+        S.onTap('.mf', (f, i, e) => {
           const x = e.target.dataset && e.target.dataset.x;
-          if (x) { S.qa('.op').forEach(o => { if (o.textContent === x) o.classList.remove('on'); }); sync(); return; }
-          ms.classList.toggle('on'); fld.classList.toggle('on');
+          if (x) { S.qa('.mo').forEach(o => { if (o.textContent === x) o.classList.remove('on'); }); S.sync(); return; }
+          const on = !S.q('.ms').classList.contains('on'); close(); if (on) { S.on('.mf'); S.on('.ms'); }
         });
-        S.qa('.op').forEach(o => { o.style.cursor = 'pointer'; o.addEventListener('click', e => { e.stopPropagation(); o.classList.toggle('on'); sync(); }); });
-        S.root.addEventListener('click', () => { ms.classList.remove('on'); fld.classList.remove('on'); });
+        S.onTap('.mo', o => { o.classList.toggle('on'); S.sync(); });
+        S.root.addEventListener('click', close);
       },
     },
   });
 
   T(N, {
-    id: 'checkbox', ko: '체크박스', en: 'Checkbox',
-    ai: 'Checkbox',
-    desc: '여러 개를 각각 켜고 끌 수 있는 네모 선택 칸',
-    aka: ['체크 박스', '선택 상자', '전체 동의(체크박스)'],
+    id: 'checkbox', ko: '체크박스·라디오·토글', en: 'Checkbox / Radio Button / Toggle Switch',
+    ai: 'Selection controls',
+    desc: '여러 개 고르기, 하나만 고르기, 켜고 끄기를 하는 선택 칸',
+    aka: ['체크박스', '체크 박스', '선택 상자', '전체 동의(체크박스)', '선택 컨트롤'],
     find: '네모 체크 여러개 선택 약관 동의 전체 동의 v 표시',
-    more: '여러 항목을 각각 켜고 꺼요. 여러 개를 동시에 고를 수 있어요. ‘전체 동의’처럼 하위 항목을 한 번에 켜는 상위 checkbox도 흔해요. 일부만 켜지면 ‘–’ 모양(indeterminate)으로 보여 줘요.',
-    ask: '약관 동의 화면에 ‘전체 동의’ checkbox를 넣어 줘. 하위 항목이 모두 켜지면 ‘전체 동의’도 자동으로 켜 줘.',
-    rel: ['radio', 'toggle', 'chip'],
+    more: 'Checkbox는 여러 항목을 각각 켜고 꺼요. 여러 개를 동시에 고를 수 있어요. ‘전체 동의’처럼 하위 항목을 한 번에 켜는 상위 checkbox도 흔해요. 일부만 켜지면 ‘–’ 모양(indeterminate)으로 보여 줘요.\n\nRadio button은 여러 보기 중 하나만 골라요. 하나를 누르면 나머지는 꺼져요. 보기가 적을 때 써요. 보기가 많으면 select dropdown을 써요. 보기마다 설명이 길면 줄 전체를 테두리 있는 카드로 만들어요. 이것을 radio cards(choice cards)라고 해요.\n\nToggle switch는 켜짐과 꺼짐을 바꾸는 스위치예요. 누르는 즉시 설정이 적용될 때 써요. ‘저장’을 눌러야 적용되는 항목에는 checkbox가 더 맞아요.',
+    ask: '약관 동의 화면에 ‘전체 동의’ checkbox를 넣어 줘. 하위 항목이 모두 켜지면 ‘전체 동의’도 자동으로 켜 줘. 배송 방법은 radio buttons로 바꿔 줘. 푸시 알림 항목은 toggle switch로 바꿔 줘.',
+    rel: ['chip', 'segmented', 'select', 'dark-mode'],
     parts: [
-      ['.all i', 'Select-all checkbox', '전체 선택 체크박스', 1, 0],
-      ['.it:nth-child(3) i', 'Checkbox', '체크박스', 0, 0],
-      ['.it:nth-child(3)', 'Label', '라벨', 1, .5],
+      ['.all i', 'Select-all checkbox', '전체 선택 체크박스', 0, .5],
+      ['.it:nth-child(3) i', 'Checkbox', '체크박스', 0, .5],
+      ['.it:nth-child(3)', 'Label', '라벨', 0, 1],
+      ['.rd:nth-child(3) i', 'Radio button', '라디오 버튼', 1, 0],
+      ['.rd.on', 'Radio card', '선택 카드', 1, .5],
+      ['.sw .tg', 'Toggle switch', '토글 스위치', 1, .5],
+      ['.sw .tg b', 'Thumb', '손잡이', .5, 1],
+    ],
+    merged: [
+      { id: 'radio', ko: '라디오 버튼', part: 'Radio button', en: 'Radio Button',
+        aka: ['라디오', '단일 선택', '옵션 버튼'],
+        find: '동그라미 선택 하나만 고르기 원 안에 점 보기 중 하나' },
+      { id: 'choice-cards', ko: '선택 카드', part: 'Radio card', en: 'Choice cards',
+        aka: ['카드형 라디오', '옵션 카드', '선택 타일', 'Selectable Cards', 'Option Cards'],
+        find: '카드 눌러서 하나 고르기 요금제 선택 상자 테두리 파랗게 큰 선택지 라디오 대신 카드' },
+      { id: 'toggle', ko: '토글 스위치', part: 'Toggle switch', en: 'Toggle Switch',
+        aka: ['스위치', '토글', 'On/Off 스위치', '토글 버튼'],
+        find: '켜고 끄는 스위치 동그라미가 옆으로 이동 알림 켜기 on off' },
     ],
     demo: {
-      html: '<div class="scr"><div class="cb all"><i></i><b>전체 동의</b></div><div class="sep"></div><div class="cb it"><i></i>이용약관 동의 (필수)</div><div class="cb it"><i></i>개인정보 수집 동의 (필수)</div><div class="cb it"><i></i>마케팅 수신 동의 (선택)</div></div>',
-      css: '$ .cb{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:11.5px}$ .cb b{font-size:13px}' +
-        '$ .cb i{width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.8px #c4cad1;display:grid;place-items:center;transition:all .15s;flex:none}' +
+      html: '<div class="scr wide"><div class="gd"><div class="ca"><div class="cb all"><i></i><b>전체 동의</b></div><div class="sep"></div><div class="cb it"><i></i>이용약관 (필수)</div><div class="cb it"><i></i>개인정보 (필수)</div><div class="cb it"><i></i>마케팅 (선택)</div></div>' +
+        '<div class="cr"><div class="rd on"><i></i><span class="grow">일반 배송</span></div><div class="rd"><i></i><span class="grow">빠른 배송</span></div><div class="rd"><i></i><span class="grow">새벽 배송</span></div></div></div>' +
+        '<div class="sw"><span class="grow">푸시 알림</span><i class="tg on"><b></b></i></div></div>',
+      css: '$ .gd{display:flex;gap:12px}$ .ca,$ .cr{flex:1;min-width:0}' +
+        '$ .cb{display:flex;align-items:center;gap:7px;padding:5px 0;font-size:11px}$ .cb b{font-size:12.5px}' +
+        '$ .cb i{width:17px;height:17px;border-radius:5px;box-shadow:inset 0 0 0 1.8px #c4cad1;display:grid;place-items:center;transition:all .15s;flex:none}' +
         '$ .cb.on i{background:var(--b);box-shadow:none}$ .cb.on i::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-1px) rotate(-45deg)}' +
         '$ .cb.mid i{background:var(--b);box-shadow:none}$ .cb.mid i::after{content:"";width:8px;height:2px;background:#fff;border-radius:1px}' +
-        '$ .sep{height:1px;background:var(--ln);margin:4px 0}',
-      play: async S => {
-        const its = S.qa('.it');
-        const sync = () => {
-          const n = its.filter(e => e.classList.contains('on')).length;
+        '$ .sep{height:1px;background:var(--ln);margin:4px 0}' +
+        '$ .rd{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:9px;box-shadow:inset 0 0 0 1px var(--ln);font-size:11px;transition:box-shadow .2s,background .2s}$ .rd+.rd{margin-top:5px}' +
+        '$ .rd i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.8px #c4cad1;transition:box-shadow .2s;flex:none}' +
+        '$ .rd.on{box-shadow:inset 0 0 0 1.5px var(--b);background:#f5f9ff}$ .rd.on i{box-shadow:inset 0 0 0 5px var(--b)}' +
+        '$ .sw{display:flex;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid var(--ln);font-weight:600;font-size:12px}' +
+        '$ .tg{width:38px;height:22px;border-radius:11px;background:#d1d6db;position:relative;transition:background .25s;flex:none}' +
+        '$ .tg b{position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s cubic-bezier(.3,.8,.3,1.2)}' +
+        '$ .tg.on{background:var(--b)}$ .tg.on b{transform:translateX(16px)}',
+      init: S => {
+        S.sync = () => {
+          const its = S.qa('.it'), n = its.filter(e => e.classList.contains('on')).length;
           S.off('.all'); S.off('.all', 'mid');
           if (n === its.length) S.on('.all'); else if (n) S.on('.all', 'mid');
         };
-        for (const e of its.slice(0, 2)) { await S.tap(e.querySelector('i')); e.classList.add('on'); sync(); await S.w(300); }
-        await S.w(400);
-        await S.tap(its[2].querySelector('i')); its[2].classList.add('on'); sync();
-        await S.w(800);
-        await S.tap('.all i'); its.forEach(e => e.classList.remove('on')); sync();
+      },
+      play: async S => {
+        const its = S.qa('.it');
+        for (const e of its.slice(0, 2)) { await S.tap(e.querySelector('i')); e.classList.add('on'); S.sync(); await S.w(300); }
+        await S.w(300);
+        await S.tap(its[2].querySelector('i')); its[2].classList.add('on'); S.sync();
+        await S.w(500);
+        for (const n of [2, 3]) { await S.tap('.rd:nth-child(' + n + ') i'); S.off('.rd'); S.on('.rd:nth-child(' + n + ')'); await S.w(450); }
+        await S.tap('.sw .tg', { nopress: true }); S.tg('.sw .tg'); await S.w(600);
+        await S.tap('.sw .tg', { nopress: true }); S.tg('.sw .tg'); await S.w(300);
+        await S.tap('.rd:nth-child(1) i'); S.off('.rd'); S.on('.rd:nth-child(1)'); await S.w(300);
+        await S.tap('.all i'); its.forEach(e => e.classList.remove('on')); S.sync();
         await S.w(500); S.hide();
       },
       live: S => {
         const its = S.qa('.it');
-        const sync = () => {
-          const n = its.filter(e => e.classList.contains('on')).length;
-          S.off('.all'); S.off('.all', 'mid');
-          if (n === its.length) S.on('.all'); else if (n) S.on('.all', 'mid');
-        };
-        S.onTap('.it', e => { e.classList.toggle('on'); sync(); });
-        S.onTap('.all', () => { const all = its.every(e => e.classList.contains('on')); its.forEach(e => e.classList.toggle('on', !all)); sync(); });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'radio', ko: '라디오 버튼', en: 'Radio Button',
-    ai: 'Radio buttons',
-    desc: '여러 보기 중 딱 하나만 고르는 동그란 선택 칸',
-    aka: ['라디오', '단일 선택', '옵션 버튼'],
-    find: '동그라미 선택 하나만 고르기 원 안에 점 보기 중 하나',
-    more: '여러 보기 중 하나만 골라요. 하나를 누르면 나머지는 꺼져요. 보기가 적을 때 써요. 보기가 많으면 select dropdown을 써요.',
-    ask: '배송 방법을 radio buttons로 바꿔 줘. 보기는 일반, 빠른, 새벽 배송이야. 기본값은 일반 배송으로 해 줘.',
-    rel: ['checkbox', 'segmented', 'select'],
-    parts: [
-      ['.rd.on i', 'Selected radio', '고른 라디오', 0, 0],
-      ['.rd:nth-child(3) i', 'Radio button', '라디오 버튼', 0, 0],
-      ['.rd:nth-child(3) .grow', 'Label', '라벨', .5, 0],
-    ],
-    demo: {
-      html: '<div class="scr"><div class="t3" style="margin-bottom:6px">배송 방법</div><div class="rd on"><i></i><span class="grow">일반 배송</span><span class="sm mut">무료</span></div><div class="rd"><i></i><span class="grow">빠른 배송</span><span class="sm mut">+2,500원</span></div><div class="rd"><i></i><span class="grow">새벽 배송</span><span class="sm mut">+3,000원</span></div></div>',
-      css: '$ .rd{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:9px;box-shadow:inset 0 0 0 1px var(--ln);margin-top:5px;transition:box-shadow .2s,background .2s}' +
-        '$ .rd i{width:17px;height:17px;border-radius:50%;box-shadow:inset 0 0 0 1.8px #c4cad1;transition:box-shadow .2s;flex:none}' +
-        '$ .rd.on{box-shadow:inset 0 0 0 1.5px var(--b);background:#f5f9ff}$ .rd.on i{box-shadow:inset 0 0 0 5px var(--b)}',
-      play: async S => {
-        for (const n of [3, 4, 2]) {
-          const s = '.rd:nth-child(' + n + ')';
-          await S.tap(s + ' i');
-          S.off('.rd'); S.on(s);
-          await S.w(600);
-        }
-        S.hide();
-      },
-      live: S => {
+        S.onTap('.it', e => { e.classList.toggle('on'); S.sync(); });
+        S.onTap('.all', () => { const all = its.every(e => e.classList.contains('on')); its.forEach(e => e.classList.toggle('on', !all)); S.sync(); });
         S.onTap('.rd', r => { S.off('.rd'); r.classList.add('on'); });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'toggle', ko: '토글 스위치', en: 'Toggle Switch',
-    ai: 'Toggle switch',
-    desc: '켜짐·꺼짐을 즉시 바꾸는 미닫이 스위치',
-    aka: ['스위치', '토글', 'On/Off 스위치', '토글 버튼'],
-    find: '켜고 끄는 스위치 동그라미가 옆으로 이동 알림 켜기 on off',
-    more: '켜짐과 꺼짐을 바꾸는 스위치예요. 누르는 즉시 설정이 적용될 때 써요. ‘저장’을 눌러야 적용되는 항목에는 checkbox가 더 맞아요.',
-    ask: '설정 화면의 알림 항목을 toggle switch로 바꿔 줘. 켜지면 파란색, 꺼지면 회색으로 해 줘.',
-    rel: ['checkbox', 'segmented', 'dark-mode'],
-    parts: [
-      ['.sw:nth-child(1) span', 'Label', '라벨', -.03, -.25],
-      ['.sw:nth-child(1) .tg', 'Track', '트랙', -.15, .5],
-      ['.sw:nth-child(1) .tg b', 'Thumb', '손잡이', .5, 1],
-    ],
-    demo: {
-      html: '<div class="scr"><div class="sw"><span class="grow">푸시 알림</span><i class="tg on"><b></b></i></div><div class="sw"><span class="grow">마케팅 알림</span><i class="tg"><b></b></i></div><div class="sw"><span class="grow">야간 방해 금지</span><i class="tg"><b></b></i></div></div>',
-      css: '$ .sw{display:flex;align-items:center;padding:8px 2px;font-weight:600}$ .sw+.sw{border-top:1px solid var(--ln)}' +
-        '$ .tg{width:38px;height:22px;border-radius:11px;background:#d1d6db;position:relative;transition:background .25s;flex:none}' +
-        '$ .tg b{position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s cubic-bezier(.3,.8,.3,1.2)}' +
-        '$ .tg.on{background:var(--b)}$ .tg.on b{transform:translateX(16px)}',
-      play: async S => {
-        for (const n of [2, 3, 1, 3]) {
-          const s = '.sw:nth-child(' + n + ') .tg';
-          await S.tap(s, { nopress: true });
-          S.tg(s);
-          await S.w(450);
-        }
-        S.hide();
-      },
-      live: S => {
-        S.qa('.sw').forEach(r => {
-          const tg = r.querySelector('.tg');
-          r.setAttribute('role', 'switch'); r.tabIndex = 0;
-          const sync = () => r.setAttribute('aria-checked', String(tg.classList.contains('on')));
-          sync();
-          r.style.cursor = 'pointer';
-          r.addEventListener('click', () => { tg.classList.toggle('on'); sync(); });
-          r.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); r.click(); } });
-        });
+        const r = S.q('.sw'), tg = r.querySelector('.tg');
+        r.setAttribute('role', 'switch'); r.tabIndex = 0;
+        const sync = () => r.setAttribute('aria-checked', String(tg.classList.contains('on')));
+        sync(); r.style.cursor = 'pointer';
+        r.addEventListener('click', () => { tg.classList.toggle('on'); sync(); });
+        r.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); r.click(); } });
       },
     },
   });
@@ -855,7 +651,7 @@
     find: '마이너스 플러스 수량 조절 개수 숫자 올리기 내리기 장바구니 수량',
     more: '− 버튼과 + 버튼으로 숫자를 하나씩 바꿔요. 장바구니 수량, 인원 수에 써요. 최솟값이면 − 버튼을 비활성으로 만들어요.',
     ask: '장바구니 상품마다 quantity stepper(− 숫자 +)를 넣어 줘. 수량이 1이면 − 버튼을 비활성으로 해 줘.',
-    rel: ['slider', 'step-indicator', 'disabled'],
+    rel: ['slider', 'step-indicator', 'press-state'],
     parts: [
       ['.mi', 'Decrement button', '빼기 버튼', 0, 0],
       ['.n', 'Value', '수량', .5, 0],
@@ -884,31 +680,76 @@
   });
 
   T(N, {
-    id: 'date-picker', ko: '데이트 피커', en: 'Date Picker',
-    ai: 'Date picker',
-    desc: '달력을 펼쳐 날짜를 고르는 입력',
-    aka: ['날짜 선택기', '캘린더 피커', '달력 선택', 'Date Picker'],
-    find: '달력 날짜 고르기 캘린더 팝업 예약 날짜 선택',
-    more: '날짜 칸을 누르면 달력이 열려요. 날짜를 누르면 칸에 들어가요. 시작일과 종료일을 함께 고르면 date range picker라고 해요.',
-    ask: '예약 날짜 칸을 누르면 date picker를 열어 줘. 오늘 이전 날짜는 흐리게 하고 고를 수 없게 해 줘.',
-    rel: ['wheel-picker', 'select', 'popover'],
+    id: 'date-picker', ko: '날짜·시간 선택', en: 'Date Picker / Time Picker',
+    ai: 'Date and time picker',
+    desc: '달력이나 시간 칸, 휠, 시계 다이얼로 날짜와 시간을 고르는 입력',
+    aka: ['데이트 피커', '타임 피커', '날짜 선택기', '시간 선택기', '캘린더 피커', '달력 선택', 'Date Picker', 'Time Picker'],
+    find: '달력 날짜 고르기 캘린더 팝업 예약 날짜 선택 시간 고르기',
+    more: '날짜 칸을 누르면 달력이 열려요. 날짜를 누르면 칸에 들어가요. 시작일과 종료일을 함께 고르면 date range picker라고 해요.\n\n시간 칸은 시, 분, 오전/오후 칸으로 나뉘어 있어요(segmented time input). 칸을 누르고 숫자를 치거나 위·아래 화살표 키로 바꿔요. 키보드 입력이 빠른 데스크톱에 맞아요.\n\n모바일에서는 시계 아이콘을 누르면 시간 선택기가 열려요. 여러 열을 위아래로 굴려 가운데 줄의 값을 고르는 것은 wheel picker예요. iOS 알람 시간 설정이 대표적이에요. 원판 둘레의 숫자를 누르거나 바늘을 끌어 고르는 것은 clock dial이에요. Android의 Material 시간 선택기가 대표적이에요. 시를 고르면 분 고르기로 넘어가요.',
+    ask: '예약 날짜 칸을 누르면 date picker를 열어 줘. 오늘 이전 날짜는 흐리게 하고 고를 수 없게 해 줘. 시간은 segmented time input으로 만들고 분은 5분 단위로 해 줘. 모바일에서는 iOS 스타일 wheel picker로 시간을 고르게 해 줘.',
+    rel: ['select', 'popover', 'bottom-sheet', 'text-field'],
     parts: [
-      ['.dp', 'Date input', '날짜 입력칸', 1, 0],
-      ['.cal', 'Calendar', '달력', 1, 0],
-      ['.cal .t3', 'Month navigation', '월 이동', .5, 0],
-      ['.td', 'Today', '오늘', 1, 0],
+      ['.dp', 'Date input', '날짜 입력칸', 0, .5],
+      ['.cal .t3', 'Month navigation', '월 이동', 0, .5],
+      ['.cal', 'Calendar', '달력', 0, .6],
+      ['.td', 'Today', '오늘', 0, .5],
+      ['.tf', 'Segmented time input', '시간 입력 필드', 1, .5],
+      ['.tf .sg:nth-child(1)', 'Hour segment', '시 칸', .5, 0],
+      ['.wp', 'Wheel picker', '휠 피커', 0, .5],
+      ['.dial', 'Clock dial', '시계 다이얼', 1, .5],
+      ['.hand', 'Clock hand', '바늘', 1, .5],
+    ],
+    merged: [
+      { id: 'time-field', ko: '시간 입력 필드', part: 'Segmented time input', en: 'Time Field / Segmented Time Input',
+        aka: ['시간 입력', '타임 필드', 'Time Input', 'Time Field'],
+        find: '시 분 칸 나뉜 시간 입력 숫자 위아래 화살표 오전 오후 입력칸' },
+      { id: 'wheel-picker', ko: '휠 피커', part: 'Wheel picker', en: 'Wheel Picker',
+        aka: ['드럼 피커', '스크롤 피커', '룰렛 피커', 'iOS 피커'],
+        find: '돌려서 고르는 위아래 굴리기 시간 선택 아이폰 알람 시간 룰렛' },
+      { id: 'clock-dial', ko: '시계 다이얼', part: 'Clock dial', en: 'Clock Dial Time Picker',
+        aka: ['아날로그 시간 선택', '다이얼 피커', '시계형 피커', 'Analog Time Picker', 'Dial Picker'],
+        find: '시계 모양 원 숫자 바늘 돌려서 시간 고르기 안드로이드 시간 선택 동그란 시계' },
     ],
     demo: {
-      html: '<div class="scr" style="height:186px">' + lab('체크인 날짜') + '<div class="fld dp">' + I.cal + '<span class="vl ph">날짜 선택</span></div><div class="cal"><div class="between t3"><span>' + I.chevL + '</span>2026년 12월<span>' + I.chevR + '</span></div><div class="g"></div></div></div>',
-      css: BASE + '$ .dp .ic{width:14px;height:14px;color:var(--mut)}$ .vl.v{color:var(--ink);font-weight:600}' +
-        '$ .cal{position:absolute;left:14px;right:14px;top:70px;background:#fff;border-radius:12px;padding:8px;box-shadow:0 10px 26px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.04);opacity:0;transform:translateY(-6px);transition:all .2s}$ .cal.on{opacity:1;transform:none}' +
-        '$ .cal .t3{font-size:11px}$ .cal .t3 .ic{width:12px;height:12px}' +
-        '$ .g{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;margin-top:4px;text-align:center;font-size:9px}$ .g span{height:15px;line-height:15px;border-radius:5px;transition:all .15s}$ .g .ps{color:#c4cad1}$ .g .sel{background:var(--b);color:#fff;font-weight:700}$ .g .td{color:var(--b);font-weight:800}',
+      mouse: true,
+      html: '<div class="scr wide" style="height:236px"><div class="fr2"><div class="c-d">' + lab('체크인 날짜') + '<div class="fld dp">' + I.cal + '<span class="vl ph">날짜 선택</span></div></div>' +
+        '<div class="c-t">' + lab('시간') + '<div class="tf"><span class="sg"></span><span class="cl2">:</span><span class="sg"></span><span class="sg ap"></span><svg class="ic ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div></div></div>' +
+        '<div class="pop cal"><div class="between t3"><span>' + I.chevL + '</span>2026년 12월<span>' + I.chevR + '</span></div><div class="g"></div></div>' +
+        '<div class="pop tp"><div class="wp"><i class="band"></i><div class="wc"><div class="cv"></div></div><div class="wc"><div class="cv"></div></div><div class="wc"><div class="cv"></div></div></div><div class="dial"><i class="hand"></i><i class="ctr"></i></div></div></div>',
+      css: BASE + '$ .fr2{display:flex;gap:10px}$ .c-d{flex:1;min-width:0}$ .c-t{flex:1.15;min-width:0}$ .dp .ic{width:14px;height:14px;color:var(--mut)}$ .vl{white-space:nowrap;overflow:hidden}$ .vl.v{color:var(--ink);font-weight:600}' +
+        '$ .tf{display:flex;align-items:center;gap:1px;height:38px;padding:0 8px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--ln);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}' +
+        '$ .tf .ck{margin-left:auto;width:15px;height:15px;color:var(--mut);flex:none}$ .sg{padding:2px 2px;border-radius:4px;white-space:nowrap;transition:background .15s}$ .sg.ap{font-size:11px;margin-left:4px}$ .sg.on{background:var(--b);color:#fff}$ .cl2{color:var(--mut)}$ .tf.on{box-shadow:inset 0 0 0 1.5px var(--b)}' +
+        '$ .pop{position:absolute;left:14px;right:14px;top:78px;background:#fff;border-radius:12px;padding:8px;box-shadow:0 10px 26px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.04);opacity:0;transform:translateY(-6px);transition:all .2s;pointer-events:none}$ .pop.on{opacity:1;transform:none;pointer-events:auto}' +
+        '$ .cal{right:120px}$ .cal .t3{font-size:11px}$ .cal .t3 .ic{width:12px;height:12px}' +
+        '$ .g{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;margin-top:4px;text-align:center;font-size:9px}$ .g span{height:16px;line-height:16px;border-radius:5px;transition:all .15s}$ .g .ps{color:#c4cad1}$ .g .sel{background:var(--b);color:#fff;font-weight:700}$ .g .td{color:var(--b);font-weight:800}' +
+        '$ .tp{display:flex;gap:10px;align-items:center}' +
+        '$ .wp{position:relative;flex:1;display:flex;height:110px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}' +
+        '$ .band{position:absolute;left:0;right:0;top:44px;height:22px;background:var(--bg2);border-radius:7px}' +
+        '$ .wc{flex:1;position:relative;touch-action:none;cursor:ns-resize}$ .cv{position:absolute;left:0;right:0;top:44px}$ .cv span{display:block;height:22px;line-height:22px;text-align:center;font-size:13px;font-weight:600}' +
+        '$ .dial{position:relative;width:110px;height:110px;flex:none;border-radius:50%;background:var(--bg2);touch-action:none}$ .n{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:600;z-index:2;transition:background .15s,color .15s}$ .n.on{background:var(--b);color:#fff}' +
+        '$ .hand{position:absolute;left:50%;top:50%;width:2px;height:40px;margin-left:-1px;background:var(--b);transform-origin:50% 0;z-index:1;transition:transform .2s}$ .ctr{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--b)}',
       init: S => {
         let h = '';
         for (let i = 0; i < 2; i++) h += '<span></span>';
         for (let d = 1; d <= 28; d++) h += '<span class="' + (d < 4 ? 'ps' : d === 4 ? 'td' : '') + '" data-d="' + d + '">' + d + '</span>';
         S.q('.g').innerHTML = h;
+        const cols = [['오전', '오후'], Array.from({ length: 12 }, (_, i) => String(i + 1)), Array.from({ length: 12 }, (_, i) => String(i * 5).padStart(2, '0'))];
+        S.qa('.cv').forEach((c, i) => c.innerHTML = cols[i].map(v => '<span>' + v + '</span>').join(''));
+        let n = '';
+        for (let i = 1; i <= 12; i++) { const a = i / 12 * Math.PI * 2; n += '<span class="n" data-v="' + i + '" style="left:' + (55 + 40 * Math.sin(a)) + 'px;top:' + (55 - 40 * Math.cos(a)) + 'px"></span>'; }
+        S.q('.dial').insertAdjacentHTML('beforeend', n);
+        S.t = { ap: 0, h: 9, m: 6 }; S.dm = 'h';
+        S.wheelAt = (i, p) => { S.qa('.cv')[i].style.transform = 'translateY(' + (-22 * p) + 'px)'; };
+        S.handAt = v => { S.q('.hand').style.transform = 'rotate(' + (180 + v / 12 * 360) + 'deg)'; };
+        S.draw = () => {
+          const sg = S.qa('.sg'), t = S.t;
+          sg[0].textContent = String(t.h).padStart(2, '0'); sg[1].textContent = String(t.m * 5).padStart(2, '0'); sg[2].textContent = t.ap ? '오후' : '오전';
+          [t.ap, t.h - 1, t.m].forEach((p, i) => S.wheelAt(i, p));
+          const v = S.dm === 'h' ? t.h : (t.m || 12);
+          S.qa('.n').forEach(e => { e.textContent = S.dm === 'h' ? e.dataset.v : String((+e.dataset.v % 12) * 5).padStart(2, '0'); e.classList.toggle('on', +e.dataset.v === v); });
+          S.handAt(v);
+        };
+        S.draw();
       },
       play: async S => {
         await S.tap('.dp');
@@ -916,145 +757,94 @@
         await S.w(500);
         await S.tap('[data-d="18"]');
         S.on('[data-d="18"]', 'sel');
-        await S.w(350);
-        S.txt('.vl', '2026. 12. 18 (금)'); S.off('.vl', 'ph'); S.on('.vl', 'v');
+        await S.w(300);
+        S.txt('.vl', '12. 18 (금)'); S.off('.vl', 'ph'); S.on('.vl', 'v');
         S.off('.cal'); S.off('.dp');
-        await S.w(900); S.hide();
+        await S.w(400);
+        await S.tap('.sg:nth-child(1)'); S.on('.tf'); S.on('.sg:nth-child(1)');
+        for (const v of [10, 11]) { await S.w(350); S.t.h = v; S.draw(); }
+        await S.w(250); await S.tap('.sg:nth-child(3)'); S.off('.sg'); S.on('.sg:nth-child(3)');
+        for (const v of [7, 8]) { await S.w(320); S.t.m = v; S.draw(); }
+        await S.w(400); S.off('.sg'); S.off('.tf');
+        await S.tap('.tf .ck'); S.on('.tp');
+        await S.w(500);
+        const cl = S.qa('.wc')[1];
+        await S.to(cl);
+        await S.drag(0, 32, 800, t => { const p = 10 - 4 * t; S.wheelAt(1, p); S.handAt(p + 1); }, 'out');
+        S.t.h = 7; S.draw();
+        await S.w(400);
+        await S.tap('.n[data-v="3"]'); S.t.h = 3; S.draw();
+        await S.w(900);
+        S.off('.tp');
+        await S.w(500);
+        S.t = { ap: 0, h: 9, m: 6 }; S.draw(); S.off('.g span', 'sel'); S.txt('.vl', '날짜 선택'); S.on('.vl', 'ph'); S.off('.vl', 'v'); S.hide();
       },
       live: S => {
         const W = ['일', '월', '화', '수', '목', '금', '토'];
-        S.onTap('.dp', () => { S.tg('.dp'); S.tg('.cal'); });
+        const close = () => { S.off('.pop'); S.off('.dp'); S.off('.tf'); S.off('.sg'); };
+        S.qa('.pop').forEach(p => p.addEventListener('click', e => e.stopPropagation()));
+        S.onTap('.dp', () => { const on = !S.q('.cal').classList.contains('on'); close(); if (on) { S.on('.dp'); S.on('.cal'); } });
         S.onTap('.g [data-d]', d => {
           if (d.classList.contains('ps')) return;
           S.off('.g span', 'sel'); d.classList.add('sel');
           const n = +d.dataset.d;
-          S.txt('.vl', '2026. 12. ' + String(n).padStart(2, '0') + ' (' + W[(n + 1) % 7] + ')'); S.off('.vl', 'ph'); S.on('.vl', 'v');
-          setTimeout(() => { S.off('.cal'); S.off('.dp'); }, 200);
+          S.txt('.vl', '12. ' + String(n).padStart(2, '0') + ' (' + W[(n + 1) % 7] + ')'); S.off('.vl', 'ph'); S.on('.vl', 'v');
+          setTimeout(close, 200);
         });
-        S.root.addEventListener('click', () => { S.off('.cal'); S.off('.dp'); });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'wheel-picker', ko: '휠 피커', en: 'Wheel Picker',
-    ai: 'Wheel picker',
-    desc: '돌림판처럼 위아래로 굴려 값을 고르는 선택기',
-    aka: ['드럼 피커', '스크롤 피커', '룰렛 피커', 'iOS 피커', '타임 피커'],
-    find: '돌려서 고르는 위아래 굴리기 시간 선택 아이폰 알람 시간 룰렛',
-    more: '여러 열을 위아래로 굴려 가운데 줄의 값을 골라요. iOS 알람 시간 설정이 대표적이에요. 시간과 생년월일 입력에 많이 써요.',
-    ask: '알람 시간 선택을 iOS 스타일 wheel picker로 바꿔 줘. 열은 오전/오후, 시, 분 세 개야.',
-    rel: ['date-picker', 'select', 'bottom-sheet'],
-    parts: [
-      ['.band', 'Selection band', '고른 줄 표시', 1, .5],
-      ['.cl:nth-of-type(2)', 'Wheel column', '돌아가는 열', .5, 0],
-    ],
-    demo: {
-      html: '<div class="scr"><div class="t3" style="text-align:center;margin-bottom:6px">알람 시간</div><div class="wp"><i class="band"></i><div class="cl"><div class="cv"></div></div><div class="cl"><div class="cv"></div></div><div class="cl"><div class="cv"></div></div></div></div>',
-      css: '$ .wp{position:relative;display:flex;height:110px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}' +
-        '$ .band{position:absolute;left:0;right:0;top:44px;height:22px;background:var(--bg2);border-radius:7px}' +
-        '$ .cl{flex:1;position:relative}$ .cv{position:absolute;left:0;right:0;top:44px}$ .cv span{display:block;height:22px;line-height:22px;text-align:center;font-size:14px;font-weight:600}',
-      init: S => {
-        const cols = [['오전', '오후'], Array.from({ length: 12 }, (_, i) => String(i + 1)), Array.from({ length: 12 }, (_, i) => String(i * 5).padStart(2, '0'))];
-        S.qa('.cv').forEach((c, i) => c.innerHTML = cols[i].map(v => '<span>' + v + '</span>').join(''));
-        S.pos = [0, 6, 0];
-        S.qa('.cv').forEach((c, i) => c.style.transform = 'translateY(' + (-22 * S.pos[i]) + 'px)');
-      },
-      play: async S => {
-        const cv = S.qa('.cv');
-        const roll = async (i, to, d) => {
-          const p0 = S.pos[i];
-          await S.to(S.qa('.cl')[i]);
-          await S.drag(0, (p0 - to) * 8, d, t => { const p = p0 + (to - p0) * t; cv[i].style.transform = 'translateY(' + (-22 * p) + 'px)'; }, 'out');
-          S.pos[i] = to;
+        S.onTap('.tf .ck', () => { const on = !S.q('.tp').classList.contains('on'); close(); if (on) { S.dm = 'h'; S.draw(); S.on('.tp'); } });
+        /* 시간 칸: 누르고 화살표 키나 숫자로 바꾸기 */
+        const segs = S.qa('.sg'), tf = S.q('.tf');
+        let cur = -1, typed = '';
+        const pick = i => { cur = i; typed = ''; segs.forEach((s, j) => s.classList.toggle('on', j === i)); tf.classList.toggle('on', i >= 0); if (i >= 0) segs[i].focus(); };
+        const step = d => {
+          const t = S.t;
+          if (cur === 2) t.ap = 1 - t.ap; else if (cur === 0) t.h = (t.h + d + 11) % 12 + 1; else t.m = (t.m + d + 12) % 12;
+          S.draw();
         };
-        await roll(1, 2, 900);
-        await roll(2, 6, 900);
-        await roll(0, 1, 500);
-        await S.w(500); S.hide();
-      },
-      live: S => {
-        const cv = S.qa('.cv'), max = [1, 11, 11];
-        S.qa('.cl').forEach((cl, i) => {
-          let p0 = 0, y0 = 0;
-          cl.style.touchAction = 'none'; cl.style.cursor = 'ns-resize';
-          const put = p => { cv[i].style.transform = 'translateY(' + (-22 * p) + 'px)'; };
-          S.grab(cl, (x, y, ph) => {
-            if (ph === 'down') { p0 = S.pos[i]; y0 = y; cv[i].style.transition = 'none'; return; }
-            const p = Math.max(0, Math.min(max[i], p0 - (y - y0) / 22));
-            put(p);
-            if (ph === 'up') { S.pos[i] = Math.round(p); cv[i].style.transition = 'transform .2s'; put(S.pos[i]); }
+        segs.forEach((s, i) => {
+          s.tabIndex = 0; s.style.cursor = 'pointer'; s.style.outline = 'none';
+          s.addEventListener('click', e => { e.stopPropagation(); S.off('.pop'); S.off('.dp'); pick(i); });
+          s.addEventListener('keydown', e => {
+            if (e.key === 'ArrowUp') { step(1); e.preventDefault(); }
+            else if (e.key === 'ArrowDown') { step(-1); e.preventDefault(); }
+            else if (e.key === 'ArrowRight' || e.key === 'Tab') { if (i < 2) { pick(i + 1); e.preventDefault(); } }
+            else if (e.key === 'ArrowLeft') { if (i > 0) pick(i - 1); e.preventDefault(); }
+            else if (/^\d$/.test(e.key) && i < 2) {
+              typed = (typed + e.key).slice(-2); const v = +typed;
+              if (i === 0 && v >= 1 && v <= 12) S.t.h = v; if (i === 1 && v <= 55) S.t.m = Math.round(v / 5);
+              S.draw();
+            }
           });
-          S.wheel(cl, e => { S.pos[i] = Math.max(0, Math.min(max[i], S.pos[i] + Math.sign(e.deltaY))); cv[i].style.transition = 'transform .15s'; put(S.pos[i]); });
         });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'clock-dial', ko: '시계 다이얼', en: 'Clock Dial Time Picker',
-    ai: 'Clock dial time picker',
-    desc: '시계 모양 원판에서 바늘을 숫자로 끌어 시간을 고르는 선택기',
-    aka: ['아날로그 시간 선택', '다이얼 피커', '시계형 피커', 'Analog Time Picker', 'Dial Picker'],
-    find: '시계 모양 원 숫자 바늘 돌려서 시간 고르기 안드로이드 시간 선택 동그란 시계',
-    more: '원판 둘레에 1~12가 있어요. 숫자를 누르거나 바늘을 끌어 시를 고르면 분 고르기로 넘어가요. Android의 Material 시간 선택기가 대표적이에요.',
-    ask: '알람 시간 설정에 clock dial time picker를 써 줘. 시를 고르면 바로 분 다이얼로 바꿔 줘. 위에는 고른 시간을 크게 보여 줘.',
-    rel: ['time-field', 'wheel-picker', 'date-picker'],
-    parts: [
-      ['.cd2 .hdx', 'Time display', '고른 시간', 1, 0],
-      ['.dial', 'Dial face', '원판', .85, .1],
-      ['.hand', 'Clock hand', '바늘', 1, 0],
-      ['.dial .n.on', 'Selected value', '고른 숫자', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr cd2" style="width:200px"><div class="hdx"><span class="hh2 on">7</span>:<span class="mm2">00</span></div><div class="dial"><i class="hand"></i><i class="ctr"></i></div></div>',
-      css: '$ .hdx{text-align:center;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}$ .hdx span{padding:0 4px;border-radius:6px;color:var(--mut)}$ .hdx span.on{color:var(--b);background:var(--b2)}' +
-        '$ .dial{position:relative;width:132px;height:132px;margin:8px auto 0;border-radius:50%;background:var(--bg2);touch-action:none}$ .n{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:600;z-index:2;transition:background .15s,color .15s}$ .n.on{background:var(--b);color:#fff}' +
-        '$ .hand{position:absolute;left:50%;top:50%;width:2px;height:50px;margin-left:-1px;background:var(--b);transform-origin:50% 0;z-index:1}$ .ctr{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--b)}',
-      init: S => {
-        const d = S.q('.dial');
-        let h = '';
-        for (let i = 1; i <= 12; i++) { const a = i / 12 * Math.PI * 2; h += '<span class="n" data-v="' + i + '" style="left:' + (66 + 50 * Math.sin(a)) + 'px;top:' + (66 - 50 * Math.cos(a)) + 'px">' + i + '</span>'; }
-        d.insertAdjacentHTML('beforeend', h);
-        S._dialSet = (v, mode) => {
-          S.qa('.n').forEach(n => n.classList.toggle('on', +n.dataset.v === v));
-          S.q('.hand').style.transform = 'rotate(' + (180 + v / 12 * 360) + 'deg)';
-          if (mode === 'm') S.txt('.mm2', String(v === 12 ? 0 : v * 5).padStart(2, '0')); else S.txt('.hh2', v);
-        };
-        S._dialMode = m => {
-          S.qa('.n').forEach(n => { n.textContent = m === 'm' ? String((+n.dataset.v % 12) * 5).padStart(2, '0') : n.dataset.v; });
-          S.off('.hdx span'); S.on(m === 'm' ? '.mm2' : '.hh2');
-        };
-        S._dialSet(7, 'h');
-      },
-      play: async S => {
-        await S.to('.n[data-v="7"]'); S.down();
-        const a0 = 7, a1 = 10;
-        await S.anim(700, t => {
-          const v = a0 + (a1 - a0) * t, a = v / 12 * Math.PI * 2, R = S.pt('.dial');
-          S._setPtr(R.x + 50 * Math.sin(a), R.y - 50 * Math.cos(a));
-          S.q('.hand').style.transform = 'rotate(' + (180 + v / 12 * 360) + 'deg)';
+        /* 휠: 열마다 끌거나 휠로 굴리기 */
+        const max = [1, 11, 11];
+        S.qa('.wc').forEach((cl, i) => {
+          let p0 = 0, y0 = 0;
+          const pos = () => [S.t.ap, S.t.h - 1, S.t.m][i];
+          const set = p => { if (i === 0) S.t.ap = p; else if (i === 1) S.t.h = p + 1; else S.t.m = p; S.draw(); };
+          S.grab(cl, (x, y, ph) => {
+            if (ph === 'down') { p0 = pos(); y0 = y; return; }
+            const p = Math.max(0, Math.min(max[i], p0 - (y - y0) / 22));
+            S.wheelAt(i, p);
+            if (ph === 'up') set(Math.round(p));
+          });
+          S.wheel(cl, e => set(Math.max(0, Math.min(max[i], pos() + Math.sign(e.deltaY)))));
         });
-        S._dialSet(10, 'h'); S.down(false);
-        await S.w(500); S._dialMode('m'); S._dialSet(12, 'm'); S.q('.n.on') && S.off('.n');
-        await S.w(400);
-        await S.tap('.n[data-v="6"]'); S._dialSet(6, 'm');
-        await S.w(1100);
-        S._dialMode('h'); S._dialSet(7, 'h'); S.txt('.mm2', '00'); S.hide();
-      },
-      live: S => {
+        /* 시계 다이얼: 시를 고르면 분으로 넘어감 */
         const d = S.q('.dial');
-        let mode = 'h';
         const at = (x, y) => {
           const R = d.getBoundingClientRect(), RR = S.root.getBoundingClientRect();
           const cx = R.left - RR.left + R.width / 2, cy = R.top - RR.top + R.height / 2;
           let v = Math.round(Math.atan2(x - cx, cy - y) / (Math.PI * 2) * 12); if (v <= 0) v += 12;
           return v;
         };
-        S.grab(d, (x, y, ph) => { S._dialSet(at(x, y), mode); if (ph === 'up' && mode === 'h') { mode = 'm'; S._dialMode('m'); S._dialSet(12, 'm'); S.off('.n'); } });
-        S.q('.hh2').style.cursor = S.q('.mm2').style.cursor = 'pointer';
-        S.q('.hh2').addEventListener('click', () => { mode = 'h'; S._dialMode('h'); S._dialSet(+S.q('.hh2').textContent, 'h'); });
-        S.q('.mm2').addEventListener('click', () => { mode = 'm'; S._dialMode('m'); });
+        S.grab(d, (x, y, ph) => {
+          const v = at(x, y);
+          if (S.dm === 'h') S.t.h = v; else S.t.m = v % 12;
+          if (ph === 'up') S.dm = S.dm === 'h' ? 'm' : 'h';
+          S.draw();
+        });
+        S.root.addEventListener('click', () => { close(); pick(-1); });
       },
     },
   });
@@ -1067,7 +857,7 @@
     find: '색 고르기 동그라미 색깔 선택 상품 색상 옵션',
     more: '정해 둔 색 견본(swatch) 중 하나를 골라요. 고른 색은 바깥 링으로 표시해요. 색을 자유롭게 고르는 판도 color picker라고 해요.',
     ask: '상품 색상 선택을 동그란 color swatch picker로 바꿔 줘. 선택된 색은 바깥 링으로 표시해 줘.',
-    rel: ['radio', 'chip'],
+    rel: ['checkbox', 'chip'],
     parts: [
       ['.sw2 i:nth-child(2)', 'Color swatch', '색 견본', .5, 0],
       ['.sw2 i.on', 'Selected swatch', '고른 색', 0, 0],
@@ -1178,41 +968,6 @@
           const on = S.qa('.chip.on').map(x => x.dataset.f).filter(f => N[f]);
           S.txt('.cn', '상품 ' + on.reduce((n, f) => Math.round(n * N[f] / 100), 128) + '개');
         });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'choice-cards', ko: '선택 카드', en: 'Choice Cards / Radio Cards',
-    ai: 'Radio cards (choice cards)',
-    desc: '라디오 버튼 대신 큰 카드 중 하나를 눌러 고르는 선택지',
-    aka: ['카드형 라디오', '옵션 카드', '선택 타일', 'Selectable Cards', 'Option Cards'],
-    find: '카드 눌러서 하나 고르기 요금제 선택 상자 테두리 파랗게 큰 선택지 라디오 대신 카드',
-    more: '선택지마다 설명이 길 때 써요. 카드 전체가 눌러지는 영역이에요. 고른 카드는 테두리와 체크 표시로 구분해요. 동작은 radio button과 같아요. 한 번에 하나만 고를 수 있어요.',
-    ask: '배송 방법 선택을 radio cards로 바꿔 줘. 카드마다 이름, 도착일, 가격을 넣어 줘. 고른 카드는 파란 테두리와 오른쪽 위 체크 표시로 보여 줘.',
-    rel: ['radio', 'card', 'pricing-table', 'segmented'],
-    parts: [
-      ['.cc2:nth-child(2)', 'Card option', '카드 선택지', 1, 0],
-      ['.cc2.on .rd', 'Selection indicator', '선택 표시', 1, 0],
-      ['.cc2:nth-child(2) b', 'Title', '제목', 0, 0],
-      ['.cc2:nth-child(2) span', 'Description', '설명', 0, 1],
-    ],
-    demo: {
-      html: '<div class="scr"><div class="t1">배송 방법</div><div class="cl mt8">' +
-        [['일반 배송', '3일 후 도착 · 무료'], ['빠른 배송', '내일 도착 · 3,000원'], ['새벽 배송', '내일 7시 전 · 5,000원']].map((c, i) => '<div class="cc2' + (i === 0 ? ' on' : '') + '"><div><b>' + c[0] + '</b><span>' + c[1] + '</span></div><i class="rd"></i></div>').join('') + '</div></div>',
-      css: '$ .cl{display:flex;flex-direction:column;gap:6px}$ .cc2{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--ln);transition:box-shadow .2s,background .2s}' +
-        '$ .cc2 div{display:flex;flex-direction:column;gap:1px}$ .cc2 b{font-size:12px}$ .cc2 span{font-size:10px;color:var(--mut)}$ .cc2.on{box-shadow:inset 0 0 0 2px var(--b);background:#f5f9ff}' +
-        '$ .rd{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c4cad1;transition:all .2s;flex:none}$ .cc2.on .rd{box-shadow:inset 0 0 0 5px var(--b)}',
-      play: async S => {
-        for (const n of [2, 3, 1]) {
-          const s = '.cc2:nth-child(' + n + ')';
-          await S.tap(s); S.off('.cc2'); S.on(s);
-          await S.w(700);
-        }
-        S.hide();
-      },
-      live: S => {
-        S.qa('.cc2').forEach(c => { c.style.cursor = 'pointer'; c.addEventListener('click', () => { S.off('.cc2'); c.classList.add('on'); }); });
       },
     },
   });
