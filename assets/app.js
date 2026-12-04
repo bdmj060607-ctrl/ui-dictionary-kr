@@ -4,7 +4,10 @@
   const CATS = window.CATS;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 목록 예시 재생 여부. 이 사전은 움직임을 보여 주는 것이 목적이라 기기의 '동작 줄이기' 설정과
+     상관없이 기본으로 재생하고, 원하면 상단 버튼으로 멈출 수 있게 한다. */
+  let playing = true;
+  try { playing = localStorage.getItem('motion') !== 'off'; } catch (e) {}
 
   /* ---------- 데이터 정리 ---------- */
   const byId = {};
@@ -89,24 +92,46 @@
   }
 
   const scenes = new WeakMap();
+  const visible = new Set();
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => {
       const el = en.target;
       let sc = scenes.get(el);
       if (en.isIntersecting) {
+        visible.add(el);
         if (!sc) {
           const t = byId[el.dataset.demo];
           if (!t || !t.demo) return;
           sc = new Scene(el, Object.assign({ id: t.id }, t.demo));
           scenes.set(el, sc);
-          if (reduce) sc.render();
+          sc.render();
         }
-        if (!reduce) sc.start();
-      } else if (sc) {
-        sc.stop();
+        if (playing) sc.start();
+      } else {
+        visible.delete(el);
+        if (sc) sc.stop();
       }
     });
   }, { rootMargin: '80px 0px' });
+
+  const motionBtn = $('#motion');
+  function paintMotionBtn() {
+    motionBtn.setAttribute('aria-pressed', String(playing));
+    motionBtn.innerHTML = playing
+      ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>예시 멈추기'
+      : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg>예시 재생하기';
+  }
+  motionBtn.addEventListener('click', () => {
+    playing = !playing;
+    try { localStorage.setItem('motion', playing ? 'on' : 'off'); } catch (e) {}
+    paintMotionBtn();
+    visible.forEach(el => {
+      const sc = scenes.get(el);
+      if (!sc) return;
+      if (playing) sc.start(); else { sc.stop(); sc.render(); }
+    });
+  });
+  paintMotionBtn();
 
   function observeAll(root) {
     root.querySelectorAll('.stage[data-demo]').forEach(el => io.observe(el));
@@ -114,6 +139,7 @@
   function unobserveAll(root) {
     root.querySelectorAll('.stage[data-demo]').forEach(el => {
       io.unobserve(el);
+      visible.delete(el);
       const sc = scenes.get(el);
       if (sc) sc.stop();
     });

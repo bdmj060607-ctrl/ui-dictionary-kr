@@ -58,6 +58,13 @@ button { font: inherit; color: inherit; }
 h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
 .tag { margin: 2px 0 0; color: var(--ink2); font-size: 15px; }
 .stats { margin: 0; color: var(--mut); font-size: 14px; }
+.side { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.motion-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.motion-btn:hover { border-color: var(--mut); }
+.motion-btn svg { width: 14px; height: 14px; }
 
 /* 검색 + 범주 */
 .bar-sticky {
