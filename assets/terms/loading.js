@@ -1,0 +1,106 @@
+/* 로딩 */
+(function () {
+  const N = 'loading';
+
+  T(N, {
+    id: 'progress-bar', ko: '프로그레스 바', en: 'Progress Bar',
+    ai: 'Progress bar',
+    desc: '작업이 얼마나 진행됐는지 채워지는 막대',
+    aka: ['진행 바', '진행률 표시줄', '로딩 바', '게이지 바'],
+    find: '채워지는 막대 진행률 퍼센트 다운로드 진행 업로드 몇 퍼센트',
+    more: '작업이 얼마나 진행됐는지 막대가 채워지며 보여 줘요. 업로드와 설치처럼 끝이 정해진 작업에 써요. 걸리는 시간을 모르면 막대가 계속 움직이는 indeterminate 형태를 써요.',
+    ask: '사진 업로드 중에 파일마다 progress bar와 퍼센트를 보여 줘. 업로드가 끝나면 초록 체크로 바꿔 줘.',
+    rel: ['progress-ring', 'spinner', 'step-indicator', 'scroll-progress'],
+    demo: {
+      html: '<div class="scr"><div class="between"><span class="t3">사진 업로드 중</span><b class="pc">0%</b></div><div class="pb"><i></i></div><div class="t2 mt4 rm">24장 중 0장</div><div class="t3 mt12">불확정 진행 바</div><div class="pb ind"><i></i></div></div>',
+      css: '$ .pb{height:8px;border-radius:4px;background:var(--ln);margin-top:8px;overflow:hidden;position:relative}$ .pb i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--b);width:0}' +
+        '$ .pb.ok i{background:var(--grn)}$ .ind i{width:35%;animation:pbInd 1.3s ease-in-out infinite}@keyframes pbInd{from{left:-35%}to{left:100%}}$ .pc{font-variant-numeric:tabular-nums}',
+      play: async S => {
+        await S.anim(2600, t => { const p = Math.round(t * 100); S.css('.pb:not(.ind) i', { width: p + '%' }); S.txt('.pc', p + '%'); S.txt('.rm', '24장 중 ' + Math.round(t * 24) + '장'); }, 'lin');
+        S.on('.pb:not(.ind)', 'ok'); S.txt('.rm', '업로드 완료');
+        await S.w(800);
+      },
+    },
+  });
+
+  T(N, {
+    id: 'progress-ring', ko: '원형 프로그레스', en: 'Circular Progress / Progress Ring',
+    ai: 'Circular progress indicator',
+    desc: '동그란 테두리가 채워지며 진행률을 보여 줌',
+    aka: ['프로그레스 링', '도넛 차트', '원형 게이지', '진행 링'],
+    find: '동그라미 채워짐 원형 진행 퍼센트 원 목표 달성률 링',
+    more: '원의 테두리가 채워지며 진행률을 보여 줘요. 가운데에 숫자를 넣기 좋아요. 목표 달성률과 저장 공간 사용량에 써요.',
+    ask: '오늘 걸음 수 목표 달성률을 circular progress indicator로 보여 줘. 가운데에 퍼센트를 크게 표시해 줘.',
+    rel: ['progress-bar', 'count-up', 'spinner'],
+    demo: {
+      html: '<div class="scr" style="display:flex;align-items:center;gap:16px"><svg class="rg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" class="bg"/><circle cx="40" cy="40" r="32" class="fg"/></svg><div><div class="t2">오늘 걸음</div><div class="big n">0%</div><div class="t2 st">0 / 8,000보</div></div></div>',
+      css: '$ .rg{width:84px;height:84px;transform:rotate(-90deg)}$ .rg circle{fill:none;stroke-width:9}$ .bg{stroke:var(--ln)}$ .fg{stroke:var(--b);stroke-linecap:round;stroke-dasharray:201;stroke-dashoffset:201}$ .n{font-variant-numeric:tabular-nums}',
+      play: async S => {
+        await S.anim(1800, t => { const p = t * .78; S.css('.fg', { strokeDashoffset: 201 * (1 - p) }); S.txt('.n', Math.round(p * 100) + '%'); S.txt('.st', Math.round(p * 8000).toLocaleString() + ' / 8,000보'); }, 'out');
+        await S.w(1200);
+      },
+    },
+  });
+
+  T(N, {
+    id: 'spinner', ko: '스피너', en: 'Spinner / Loading Indicator',
+    ai: 'Loading spinner',
+    desc: '기다리는 동안 빙글빙글 도는 로딩 표시',
+    aka: ['로딩 인디케이터', '로더', '뺑뺑이', '로딩 아이콘', 'Activity Indicator'],
+    find: '빙글빙글 도는 동그라미 로딩중 기다리는 표시 돌아가는 원',
+    more: '기다리는 동안 계속 도는 로딩 표시예요. 걸리는 시간을 모르는 짧은 대기에 써요. 기다림이 길면 skeleton이나 progress bar가 더 좋아요.',
+    ask: '목록을 불러오는 동안 화면 가운데에 작은 loading spinner를 보여 줘. 다 불러오면 없애 줘.',
+    rel: ['skeleton', 'progress-bar', 'loading-button'],
+    demo: {
+      html: '<div class="scr"><div class="sps"><div class="spin s1"></div><div class="dots"><i></i><i></i><i></i></div><div class="ios"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="lbl2"><span>원형</span><span>점 세 개</span><span>iOS형</span></div></div>',
+      css: '$ .sps{display:flex;justify-content:space-around;align-items:center;height:60px}$ .s1{width:28px;height:28px;border-width:3px}' +
+        '$ .dots{display:flex;gap:5px}$ .dots i{width:8px;height:8px;border-radius:50%;background:var(--b);animation:dt 1s infinite}$ .dots i:nth-child(2){animation-delay:.15s}$ .dots i:nth-child(3){animation-delay:.3s}@keyframes dt{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-6px);opacity:1}}' +
+        '$ .ios{position:relative;width:30px;height:30px;animation:spin .8s steps(8) infinite}$ .ios i{position:absolute;left:13.5px;top:1px;width:3px;height:9px;border-radius:2px;background:#4e5968;transform-origin:1.5px 14px}$ .ios i:nth-child(1){transform:rotate(0deg);opacity:0.18}$ .ios i:nth-child(2){transform:rotate(45deg);opacity:0.30}$ .ios i:nth-child(3){transform:rotate(90deg);opacity:0.41}$ .ios i:nth-child(4){transform:rotate(135deg);opacity:0.53}$ .ios i:nth-child(5){transform:rotate(180deg);opacity:0.65}$ .ios i:nth-child(6){transform:rotate(225deg);opacity:0.77}$ .ios i:nth-child(7){transform:rotate(270deg);opacity:0.88}$ .ios i:nth-child(8){transform:rotate(315deg);opacity:1.00}' +
+        '$ .lbl2{display:flex;justify-content:space-around;font-size:10px;color:var(--mut);font-weight:600}',
+      play: async S => { await S.w(3000); },
+      rest: 0,
+    },
+  });
+
+  T(N, {
+    id: 'skeleton', ko: '스켈레톤', en: 'Skeleton Screen',
+    ai: 'Skeleton loader',
+    desc: '내용이 뜨기 전 자리에 회색 상자가 반짝이며 미리 보임',
+    aka: ['스켈레톤 UI', '스켈레톤 로딩', '시머', 'Shimmer', '플레이스홀더 로딩', '고스트 로딩'],
+    find: '로딩 중 회색 박스 반짝이는 회색 네모 뼈대 미리보기 로딩 반짝임',
+    more: '내용이 오기 전에 같은 모양의 회색 상자를 먼저 보여 줘요. 상자 위로 빛이 지나가는 효과(shimmer)를 줘요. spinner보다 덜 지루하고 화면이 덜 흔들려요.',
+    ask: '피드를 불러오는 동안 카드 모양 skeleton loader를 3개 보여 줘. 왼쪽에서 오른쪽으로 지나가는 shimmer 효과를 넣어 줘.',
+    rel: ['spinner', 'progress-bar', 'card'],
+    demo: {
+      html: '<div class="scr"><div class="sk"><div class="r"><i class="a"></i><div class="grow"><i class="l" style="width:60%"></i><i class="l" style="width:35%"></i></div></div><i class="im"></i><i class="l" style="width:90%"></i><i class="l" style="width:70%"></i></div><div class="rl"><div class="r"><div class="av a3">지</div><div class="grow"><div class="t3">지우</div><div class="sm mut">10분 전</div></div></div><div class="im c2"></div><div class="sm">첫눈 오는 날 산책했어요</div></div></div>',
+      css: '$ .sk,$ .rl{transition:opacity .3s}$ .rl{position:absolute;inset:14px;opacity:0}$ .on.rl{opacity:1}$ .sk.off{opacity:0}' +
+        '$ .r{display:flex;gap:8px;align-items:center}$ .sk i{display:block;border-radius:6px;background:linear-gradient(90deg,#eceef1 25%,#f8f9fa 45%,#eceef1 65%);background-size:300% 100%;animation:shm 1.3s linear infinite}' +
+        '$ .a{width:30px;height:30px;border-radius:50% !important;flex:none}$ .l{height:9px;margin-top:6px}$ .im{height:62px;margin-top:8px;border-radius:10px}' +
+        '@keyframes shm{from{background-position:100% 0}to{background-position:0 0}}',
+      play: async S => {
+        await S.w(2000);
+        S.on('.sk', 'off'); S.on('.rl');
+        await S.w(1400);
+      },
+    },
+  });
+
+  T(N, {
+    id: 'splash', ko: '스플래시 화면', en: 'Splash Screen',
+    ai: 'Splash screen',
+    desc: '앱을 켤 때 로고와 함께 잠깐 보이는 첫 화면',
+    aka: ['스플래시', '로딩 화면', '인트로 화면', '런치 스크린', 'Launch Screen'],
+    find: '앱 켤 때 로고 화면 처음 뜨는 화면 시작 화면 로딩 로고',
+    more: '앱을 켤 때 1~2초 동안 로고를 보여 주는 첫 화면이에요. iOS에서는 launch screen이라고 해요. 준비가 끝나면 바로 홈으로 넘어가요.',
+    ask: '앱을 실행하면 splash screen을 1초 보여 줘. 흰 배경 가운데에 로고가 살짝 커지며 나타나게 해 줘. 그다음 홈으로 fade 전환해 줘.',
+    rel: ['onboarding', 'page-transition'],
+    demo: {
+      html: '<div class="phone"><div class="sp5"><div class="lg2"><i></i></div><b>마이노트</b></div><div class="hm"><div class="t3">홈</div>' + H.rows([['오늘 메모', '', 'c4'], ['할 일', '', 'c2']]) + '</div></div>',
+      css: '$ .sp5{position:absolute;inset:0;background:var(--b);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;z-index:2;transition:opacity .45s}$ .sp5 b{font-size:12px;opacity:0;transition:opacity .4s .3s}' +
+        '$ .lg2{width:44px;height:44px;border-radius:13px;background:#fff;display:grid;place-items:center;transform:scale(.6);opacity:0;transition:all .5s cubic-bezier(.3,.9,.3,1.4)}$ .lg2 i{width:20px;height:20px;border-radius:6px;background:var(--b)}' +
+        '$ .sp5.on .lg2{transform:none;opacity:1}$ .sp5.on b{opacity:1}$ .sp5.out{opacity:0}$ .hm{padding:18px 8px}$ .row{padding:5px 6px;margin-top:6px}$ .th{width:22px;height:22px}',
+      play: async S => { S.on('.sp5'); await S.w(1500); S.on('.sp5', 'out'); await S.w(1300); },
+      rest: 300,
+    },
+  });
+})();
