@@ -1,0 +1,71 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## 프로젝트
+
+한국어 UI 용어 사전. 웹·앱 UI 용어(현재 147개, 9개 범주)마다 JS로 반복 재생되는 예시가 붙어 있다. 게임 UI는 범위 밖이다.
+사이트는 GitHub Pages(`main` 브랜치 루트)로 배포된다: https://bdmj060607-ctrl.github.io/ui-dictionary-kr/
+
+## 명령
+
+빌드, 패키지, 테스트 도구가 없다. 정적 파일을 그대로 연다.
+
+```sh
+python3 -m http.server 8000        # http://localhost:8000 에서 확인
+```
+
+용어 데이터 점검 (id 중복, `rel`이 없는 id를 가리키는지). 용어를 추가하거나 고친 뒤 실행한다.
+
+```sh
+node -e '
+global.window=global; const fs=require("fs");
+for (const f of ["icons.js","terms/_base.js","terms/nav.js","terms/input.js","terms/action.js","terms/feedback.js","terms/overlay.js","terms/layout.js","terms/display.js","terms/motion.js","terms/pattern.js"]) eval(fs.readFileSync("assets/"+f,"utf8"));
+const ids=new Set(), dup=[]; TERMS.forEach(t=>{ if(ids.has(t.id)) dup.push(t.id); ids.add(t.id); });
+const bad=TERMS.flatMap(t=>(t.rel||[]).filter(r=>!ids.has(r)).map(r=>t.id+"->"+r));
+console.log(TERMS.length,"terms; dup:",dup,"; broken rel:",bad);'
+```
+
+예시 동작은 브라우저(Playwright 등)로 직접 열어 봐야 확인된다.
+
+## 구조
+
+모든 파일은 `index.html`의 `<script>` 순서대로 전역 변수를 공유한다. 모듈 시스템이 없으므로 순서가 중요하다.
+
+1. `assets/engine.js` → `window.Scene`: 예시 한 개의 재생기. `demo.play(S)`를 무한 반복한다. `S.tap/to/drag/type`(손가락·마우스 포인터), `S.on/off/tg`(클래스 토글, 기본 `on`), `S.w(ms)`, `S.anim`, `S.place`(밑줄·하이라이트 이동). 멈추면 `tok`가 바뀌어 진행 중인 `await`가 `STOP`으로 끊긴다.
+2. `assets/icons.js` → `window.I`: 예시 HTML에 넣는 선 아이콘 문자열 (`I.search` 등).
+3. `assets/terms/_base.js` → `window.CATS`(범주 목록·순서), `window.TERMS`, 등록 함수 `T(범주, {...})`, HTML 도우미 `H.rows/H.lines`.
+4. `assets/terms/<범주>.js`: 범주별 용어 정의. 필드 설명은 README의 '용어 추가하기'를 따른다.
+5. `assets/app.js`: 목록·검색·상세 보기 전체.
+   - 시작할 때 각 용어의 `demo.css`에서 `$`를 `.d-<id>`로 바꿔 한 `<style>`로 모은다. 예시 CSS는 반드시 `$`로 시작해 범위를 한정한다.
+   - `ai`가 없으면 `en`을 쓰고, `en`의 `/`로 나뉜 다른 이름은 '다른 이름'에 자동으로 더한다.
+   - 카드 예시는 `IntersectionObserver`로 화면에 보일 때만 `Scene`을 만들고 재생한다.
+   - 검색: 이름·다른 이름·`find`(생김새 설명)·초성·영어 이름. 한/영 전환을 잊고 친 검색어는 `toKeys`/`toHangul`로 바꿔 다시 찾는다.
+   - 라우팅은 `#/<id>` 해시. 1100px 이상은 상세가 오른쪽 분할 보기, 그보다 좁으면 시트.
+   - localStorage: `motion`(예시 멈춤 여부), `recent`(최근 본 용어 8개). 모두 try/catch로 감싼다.
+6. `assets/style.css`(사이트), `assets/demos.css`(예시 공통 부품: `.scr`, `.btn`, `.row`, `.t1` 등. 사이트 다크 모드와 상관없이 늘 밝게 유지).
+
+새 범주를 만들면 `_base.js`의 `CATS`, `index.html`의 `<script>` 태그, 위 점검 명령의 파일 목록을 함께 고친다.
+
+## 배포와 캐시
+
+- `.nojekyll`을 지우지 말 것. 없으면 Pages가 밑줄로 시작하는 `_base.js`를 배포하지 않는다.
+- Pages는 파일을 10분 캐시한다. CSS나 JS를 고치면 `index.html`의 모든 `?v=날짜-번호` 값을 함께 올린다.
+- 병합 후 실제 사이트 화면에서 바뀐 것을 확인한 뒤에만 "고쳐졌다"고 보고한다. 배포 성공만으로는 부족하다.
+- PR 병합은 저장소 주인이 직접 한다.
+
+## 내용 규칙
+
+- 용어를 듣는 대상은 AI 모델이다. 복사되는 값(`ai`)과 `ask` 요청 문장의 UI 이름은 AI가 바로 이해하는 표준 영어 이름을 쓴다. 한국에서만 쓰는 업계 용어(GNB, 딤, 레이어 팝업 등)는 설명에서 소개만 한다.
+- 문장은 README '문장 규칙'(ASD-STE100 약 80%)을 따른다: 한 문장에 한 내용, 짧게, 같은 대상은 같은 말로.
+- 카드 번호는 보여 주지 않는다.
+- 예시 속 사람 이름은 일반 가명(홍길동 등)만 쓴다. 실제 사람의 이름, 이니셜, 계정은 어디에도 쓰지 않는다.
+
+## 디자인 규칙
+
+- 'AI가 만든 티'를 피한다: 그림자, 알약 모양, 글래스, 그라데이션, 장식 이모지 없이 1px 선과 글자 크기로 구분한다.
+- 파랑(`#3182f6`)은 선택 상태와 링크에만 쓴다. 페이지 배경은 중립적인 푸른 회색 `#eef1f6`.
+- 영어 이름은 고정폭 글꼴로 쓴다.
+- 기능을 자랑하는 안내 문구(예: "생김새로도 찾아져요")를 넣지 않는다.
+- 사이트 안 UI(복사 버튼, 맨 위로 버튼 등)는 사전 속 해당 컴포넌트 예시와 같은 모양으로 만든다.
+- 목록 예시는 기기의 '동작 줄이기' 설정과 상관없이 기본으로 재생한다 (상단 버튼으로 멈춤).
