@@ -11,6 +11,12 @@
     more: '모든 페이지 맨 위에 있는 주 메뉴예요. 한국 웹 업계에서는 GNB라고 불러요. AI에게는 top navigation bar라고 말하세요.',
     ask: 'top navigation bar의 메뉴에 마우스를 올리면 그 메뉴 아래로 밑줄이 이동하게 해 줘.',
     rel: ['lnb', 'megamenu', 'sticky-header'],
+    parts: [
+      ['.lg', 'Logo', '로고', 0, 0],
+      ['.mn span:nth-child(2)', 'Nav link', '메뉴', .5, 0],
+      ['.ind', 'Active indicator', '현재 위치 표시', .5, 1],
+      ['.hd > .ic:last-child', 'Utility icons', '검색·계정 아이콘', 1, 0],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr wide" style="padding:0"><div class="hd"><div class="lg"></div><div class="mn"><span>홈</span><span>쇼핑</span><span>이벤트</span><span>고객센터</span><i class="ind"></i></div>' + I.search + I.user + '</div><div class="bd"><div class="t1">이번 주 추천</div>' + H.lines([90, 70, 80]) + '</div></div>',
@@ -32,6 +38,9 @@
         await S.tap('.mn span:nth-child(2)');
         S.hide();
       },
+      live: S => {
+        S.onTap('.mn span', s => { S.off('.mn span'); s.classList.add('on'); S.place('.ind', s); });
+      },
     },
   });
 
@@ -44,6 +53,11 @@
     more: '한 섹션 안의 세부 페이지를 오가는 메뉴예요. 보통 왼쪽에 세로 목록으로 있어요. 한국 웹 업계에서는 LNB라고 불러요.',
     ask: '마이페이지 왼쪽에 sidebar navigation을 넣어 줘. 항목은 주문 내역, 쿠폰, 포인트, 회원 정보야. 현재 페이지 항목은 배경색으로 강조해 줘.',
     rel: ['gnb', 'tabs', 'drawer'],
+    parts: [
+      ['.as', 'Sidebar', '옆 메뉴', 1, 0],
+      ['.hl', 'Active item', '고른 항목', 1, .5],
+      ['.mc', 'Content area', '내용 영역', 1, 0],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr wide" style="padding:0"><div class="tp"><div class="lg"></div><span>마이페이지</span></div><div class="bx"><div class="as"><i class="hl"></i><span>주문 내역</span><span>쿠폰</span><span>포인트</span><span>회원 정보</span></div><div class="mc"><div class="t1 tt">주문 내역</div>' + H.lines([90, 75, 85, 60]) + '</div></div></div>',
@@ -66,6 +80,12 @@
         }
         S.hide();
       },
+      live: S => {
+        S.onTap('.as span', s => {
+          S.off('.as span'); s.classList.add('on'); S.place('.hl', s, { v: true });
+          S.txt('.tt', s.textContent);
+        });
+      },
     },
   });
 
@@ -78,6 +98,11 @@
     more: '앱의 주요 화면 3~5개를 오가는 메뉴예요. 화면 맨 아래에 고정돼요. iOS에서는 tab bar, Android에서는 bottom navigation이라고 해요. 화면 안의 내용만 바꾸는 탭(tabs)과는 달라요.',
     ask: '앱 하단에 bottom tab bar를 고정해 줘. 항목은 홈, 검색, 찜, 마이 4개야. 선택된 항목은 아이콘과 글자를 진하게 해 줘.',
     rel: ['tabs', 'gnb', 'fab'],
+    parts: [
+      ['.tb', 'Tab bar', '탭 바', 1, 0],
+      ['.tb span:nth-child(2)', 'Tab item', '탭', .5, 0],
+      ['.tb span.on .ic', 'Active icon', '고른 탭 아이콘', 1, 0],
+    ],
     demo: {
       html: '<div class="phone"><div class="stat"><span>9:41</span><span>●●●</span></div><div class="pg"><div class="t1 tt">홈</div>' + H.lines([90, 70, 80, 55]) + '</div><div class="tb"><span>' + I.home + '홈</span><span>' + I.search + '검색</span><span>' + I.heart + '찜</span><span>' + I.user + '마이</span></div></div>',
       css: '$ .pg{padding:10px 12px}$ .tt{transition:opacity .15s}' +
@@ -96,6 +121,9 @@
         }
         S.hide();
       },
+      live: S => {
+        S.onTap('.tb span', s => { S.off('.tb span'); s.classList.add('on'); S.txt('.tt', s.textContent); });
+      },
     },
   });
 
@@ -108,6 +136,10 @@
     more: '가로줄 세 개 아이콘이에요. 누르면 숨은 메뉴가 열려요. 열리면 아이콘이 X로 바뀌기도 해요.',
     ask: '모바일 화면에서는 상단 메뉴를 hamburger menu로 접어 줘. 누르면 아이콘을 X로 바꾸고 메뉴를 펼쳐 줘.',
     rel: ['drawer', 'kebab', 'gnb'],
+    parts: [
+      ['.hb', 'Hamburger button', '세 줄 버튼', 0, 0],
+      ['.mnu', 'Menu panel', '펼쳐진 메뉴', 1, 0],
+    ],
     demo: {
       html: '<div class="scr" style="padding:0;height:168px"><div class="hd"><b class="hb"><i></i><i></i><i></i></b><span class="t3">마켓</span>' + I.cart + '</div><div class="mnu"><span>신상품</span><span>베스트</span><span>할인</span><span>브랜드</span></div><div class="bd">' + H.lines([90, 70, 80, 60]) + '</div></div>',
       css: '$ .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#4e5968;position:relative;z-index:2;background:#fff}' +
@@ -127,6 +159,10 @@
         await S.w(500);
         S.hide();
       },
+      live: S => {
+        S.onTap('.hb', () => { S.tg('.hb'); S.tg('.mnu'); });
+        S.onTap('.mnu span', () => { S.off('.hb'); S.off('.mnu'); });
+      },
     },
   });
 
@@ -139,6 +175,11 @@
     more: '평소에는 숨어 있는 메뉴 패널이에요. hamburger menu를 누르면 옆에서 나와요. 뒤 화면은 어둡게 덮여요. 오른쪽에서 나오는 정보 패널은 side panel이라고 해요.',
     ask: 'hamburger menu를 누르면 왼쪽에서 navigation drawer가 나오게 해 줘. 너비는 화면의 80%로 해 줘. 바깥 backdrop을 누르면 닫히게 해 줘.',
     rel: ['hamburger', 'side-sheet', 'dim'],
+    parts: [
+      ['.mb', 'Menu button', '메뉴 버튼', 1, 0],
+      ['.dr', 'Drawer', '옆 서랍', 1, 0],
+      ['.dim', 'Backdrop', '어두운 배경', .9, .5],
+    ],
     demo: {
       html: '<div class="phone"><div class="stat"><span>9:41</span><span>●●●</span></div><div class="hd"><span class="mb">' + I.menu + '</span><b>홈</b></div><div class="pg">' + H.lines([90, 70, 80, 60, 75]) + '</div><div class="dim"></div><div class="dr"><div class="pf"><div class="av">홍</div><div><b>홍길동</b><div class="sm mut">내 정보</div></div></div><span>' + I.home + '홈</span><span>' + I.bookmark + '저장함</span><span>' + I.bell + '알림</span><span>' + I.sliders + '설정</span></div></div>',
       css: '$ .hd{display:flex;gap:8px;align-items:center;padding:6px 10px;font-size:12px}$ .mb{width:24px;height:24px;display:grid;place-items:center;border-radius:6px}' +
@@ -156,6 +197,12 @@
         await S.w(400);
         S.hide();
       },
+      live: S => {
+        S.onTap('.mb', () => { S.on('.dr'); S.on('.dim'); });
+        S.q('.dim').style.pointerEvents = 'auto';
+        S.onTap('.dim', () => { S.off('.dr'); S.off('.dim'); });
+        S.onTap('.dr span', () => { S.off('.dr'); S.off('.dim'); });
+      },
     },
   });
 
@@ -168,6 +215,11 @@
     more: '‘홈 › 패션 › 원피스’처럼 지금 위치까지의 경로를 보여 줘요. 앞 단계를 누르면 그 페이지로 돌아가요.',
     ask: '상품 상세 페이지 제목 위에 breadcrumbs를 넣어 줘. 형식은 ‘홈 › 카테고리 › 상품명’이야. 각 단계를 누르면 그 페이지로 이동하게 해 줘.',
     rel: ['lnb', 'app-bar', 'tree'],
+    parts: [
+      ['.bc span:nth-child(1)', 'Ancestor link', '상위 단계 링크', 0, 0],
+      ['.bc span.cur', 'Current page', '현재 페이지', 1, 0],
+      ['.bc span:nth-child(2)', 'Separator', '구분 기호', 0, 1],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr wide"><div class="bc"><span class="on">홈</span><span>패션</span><span>여성</span><span>원피스</span></div><div class="t1 mt8 tt">홈</div>' + H.lines([85, 65, 75]) + '</div>',
@@ -196,6 +248,14 @@
         await S.w(600);
         S.hide();
       },
+      live: S => {
+        const sp = S.qa('.bc span');
+        sp.forEach(e => e.classList.add('on'));
+        const cur = i => { sp.forEach((e, j) => { e.classList.toggle('on', j <= i); e.classList.toggle('cur', j === i); }); S.txt('.tt', sp[i].textContent); };
+        cur(3);
+        S.hoverable('.bc span', 'hov');
+        S.onTap('.bc span', (e, i) => { if (i < 3) cur(i); setTimeout(() => cur(3), 1500); });
+      },
     },
   });
 
@@ -208,6 +268,12 @@
     more: '긴 목록을 쪽으로 나눠요. 번호를 눌러 쪽을 넘겨요. 게시판과 검색 결과에서 많이 써요. 계속 이어서 불러오는 방식은 infinite scroll이라고 해요.',
     ask: '게시판 목록 아래에 pagination을 넣어 줘. 번호는 한 번에 5개를 보여 줘. 양옆에 이전/다음 화살표를 둬.',
     rel: ['infinite-scroll', 'load-more', 'table'],
+    parts: [
+      ['.pn span:nth-child(1)', 'Previous button', '이전 버튼', 0, 0],
+      ['.pn span.on', 'Current page', '현재 페이지', 1, 0],
+      ['.pn span:nth-child(4)', 'Page number', '쪽 번호', .5, 0],
+      ['.pn span:last-child', 'Next button', '다음 버튼', 1, 0],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr"><div class="ls">' + H.rows([['공지사항 안내', '2026.12.01', 'c3'], ['배송 일정 변경', '2026.11.28', 'c1'], ['이벤트 당첨자', '2026.11.20', 'c2']]) + '</div><div class="pn"><span>' + I.chevL + '</span><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>' + I.chevR + '</span></div></div>',
@@ -229,6 +295,17 @@
           await S.w(700);
         }
         S.hide();
+      },
+      live: S => {
+        const sets = [['공지사항 안내', '배송 일정 변경', '이벤트 당첨자'], ['주문 취소 방법', '적립금 사용 안내', '교환 신청하기'], ['회원 등급 안내', '쿠폰 사용법', '포장 옵션'], ['반품 절차', '영수증 발급', '선물 포장'], ['1:1 문의 안내', '앱 업데이트', '이용약관 변경']];
+        const nums = S.qa('.pn span').slice(1, 6);
+        let cur = 0;
+        const go = i => {
+          cur = Math.max(0, Math.min(4, i));
+          nums.forEach((n, j) => n.classList.toggle('on', j === cur));
+          S.q('.ls').innerHTML = H.rows(sets[cur].map((t, k) => [t, '2026.' + (12 - cur) + '.' + (20 - k * 7), 'c' + ((cur + k) % 6 + 1)]));
+        };
+        S.onTap('.pn span', (e, i) => go(i === 0 ? cur - 1 : i === 6 ? cur + 1 : i - 1));
       },
     },
   });
@@ -290,6 +367,11 @@
     more: '붙어 있는 버튼 중 하나를 골라요. 선택 표시가 고른 칸으로 미끄러져요. 같은 데이터를 다른 방식으로 볼 때 써요. 완전히 다른 내용을 오갈 때는 tabs를 써요.',
     ask: '소비 내역 그래프 위에 ‘일간 / 주간 / 월간’ segmented control을 넣어 줘. 선택하면 흰 배경이 그 칸으로 미끄러지게 해 줘.',
     rel: ['tabs', 'toggle', 'radio'],
+    parts: [
+      ['.sg', 'Segmented control', '묶인 버튼', 0, 0],
+      ['.sg span:nth-of-type(1)', 'Segment', '선택지', .5, 0],
+      ['.pill', 'Selected segment', '고른 칸', 1, 1],
+    ],
     demo: {
       html: '<div class="scr"><div class="t1">소비 내역</div><div class="t2">기간별 소비를 확인해 보세요</div><div class="sg"><i class="pill"></i><span>일간</span><span class="on">주간</span><span>월간</span></div><div class="t2 mt8">선택한 기간의 소비</div><div class="big amt">780,000원</div></div>',
       css: '$ .sg{position:relative;display:flex;background:var(--bg2);border-radius:10px;padding:3px;margin-top:10px}' +
@@ -308,6 +390,10 @@
         }
         S.hide();
       },
+      live: S => {
+        const V = ['42,500원', '780,000원', '3,120,000원'];
+        S.onTap('.sg span', (s, i) => { S.off('.sg span'); s.classList.add('on'); S.place('.pill', s); S.txt('.amt', V[i]); });
+      },
     },
   });
 
@@ -320,6 +406,12 @@
     more: '버튼을 누르면 아래로 명령 목록이 펼쳐져요. 값을 고르는 select와 모양이 비슷해요. 그러나 dropdown menu는 할 일을 고르는 데 써요.',
     ask: '‘새로 만들기’ 버튼 바로 아래에 dropdown menu를 열어 줘. 항목은 문서, 폴더, 파일 업로드야.',
     rel: ['select', 'kebab', 'context-menu', 'split-button'],
+    parts: [
+      ['.bt', 'Trigger button', '여는 버튼', 1, 0],
+      ['.dd', 'Menu', '메뉴', 1, 0],
+      ['.dd span:nth-child(2)', 'Menu item', '메뉴 항목', 1, .5],
+      ['.dd span:nth-child(1) .ic', 'Item icon', '항목 아이콘', 0, 0],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr" style="height:170px"><button class="btn bt">' + I.plus + '새로 만들기' + I.chevD + '</button><div class="dd"><span>' + I.file + '문서</span><span>' + I.folder + '폴더</span><span>' + I.upload + '파일 업로드</span></div></div>',
@@ -339,6 +431,12 @@
         S.off('.dd'); S.off('.bt');
         await S.w(500); S.hide();
       },
+      live: S => {
+        S.onTap('.bt', () => { S.tg('.bt'); S.tg('.dd'); });
+        S.hoverable('.dd span', 'hv');
+        S.onTap('.dd span', () => { S.off('.dd'); S.off('.bt'); });
+        S.root.addEventListener('click', () => { S.off('.dd'); S.off('.bt'); });
+      },
     },
   });
 
@@ -351,6 +449,12 @@
     more: '상단 메뉴에 마우스를 올리면 넓은 패널이 내려와요. 패널 안에 하위 메뉴가 여러 열로 있어요. 하위 메뉴가 많은 쇼핑몰에서 많이 써요.',
     ask: 'top navigation bar의 ‘카테고리’에 마우스를 올리면 mega menu가 내려오게 해 줘. 화면 폭 전체를 쓰고, 패션, 뷰티, 리빙 세 열로 나눠 줘.',
     rel: ['gnb', 'dropdown-menu'],
+    parts: [
+      ['.ct', 'Trigger', '여는 메뉴', .5, 0],
+      ['.mm', 'Mega menu panel', '큰 메뉴 판', 1, 0],
+      ['.mm div:nth-child(2) b', 'Column heading', '열 제목', 1, 0],
+      ['.mm div:nth-child(2) span:nth-of-type(1)', 'Link', '링크', 1, .5],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr wide" style="padding:0;height:170px"><div class="hd"><div class="lg"></div><span class="ct">카테고리</span><span>브랜드</span><span>이벤트</span></div><div class="mm"><div><b>패션</b><span>아우터</span><span>상의</span><span>하의</span></div><div><b>뷰티</b><span>스킨케어</span><span>메이크업</span><span>향수</span></div><div><b>리빙</b><span>가구</span><span>조명</span><span>주방</span></div></div><div class="bd">' + H.lines([90, 70, 80]) + '</div></div>',
@@ -370,6 +474,14 @@
         S.off('.ct'); S.off('.mm');
         await S.w(400); S.hide();
       },
+      live: S => {
+        const ct = S.q('.ct'), mm = S.q('.mm');
+        let t;
+        const open = () => { clearTimeout(t); ct.classList.add('on'); mm.classList.add('on'); };
+        const close = () => { t = setTimeout(() => { ct.classList.remove('on'); mm.classList.remove('on'); }, 200); };
+        [ct, mm].forEach(e => { e.addEventListener('pointerenter', open); e.addEventListener('pointerleave', close); });
+        S.qa('.mm span').forEach(s => { s.style.cursor = 'pointer'; s.addEventListener('pointerenter', () => s.style.color = 'var(--b)'); s.addEventListener('pointerleave', () => s.style.color = ''); });
+      },
     },
   });
 
@@ -382,6 +494,10 @@
     more: '스크롤해도 헤더가 화면 맨 위에 남아요. 스크롤이 시작되면 그림자나 배경을 더하는 경우가 많아요.',
     ask: '헤더를 sticky header로 만들어 줘. 스크롤이 시작되면 헤더 아래에 옅은 그림자를 넣어 줘.',
     rel: ['large-title', 'gnb', 'sticky-cta'],
+    parts: [
+      ['.hd', 'Sticky header', '붙어 있는 헤더', 1, 0],
+      ['.ct', 'Scrolling content', '스크롤되는 내용', 1, .3],
+    ],
     demo: {
       html: '<div class="phone"><div class="hd"><b>피드</b>' + I.bell + '</div><div class="ct">' + H.rows([['오늘의 소식', '방금', 'c1'], ['새 댓글 3개', '5분 전', 'c2'], ['주간 리포트', '1시간 전', 'c3'], ['사진 12장 추가', '어제', 'c4'], ['친구 요청', '어제', 'c5'], ['이벤트 안내', '2일 전', 'c6'], ['업데이트', '3일 전', 'c1']]) + '</div></div>',
       css: '$ .hd{position:absolute;top:0;left:0;right:0;height:38px;padding:14px 12px 0;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.92);z-index:2;transition:box-shadow .25s}' +
@@ -398,6 +514,10 @@
         S.off('.hd');
         S.hide();
       },
+      live: S => {
+        let y = 0;
+        S.scrollable('.phone', dy => { y = Math.max(-170, Math.min(0, y - dy)); S.q('.ct').style.transform = 'translateY(' + y + 'px)'; S.q('.hd').classList.toggle('on', y < -4); });
+      },
     },
   });
 
@@ -410,6 +530,10 @@
     more: '처음에는 제목이 크게 보여요. 스크롤하면 제목이 작아져 상단 바 가운데로 들어가요. iOS에서는 large title, Android에서는 collapsing toolbar라고 해요.',
     ask: '설정 화면 제목을 collapsing header로 만들어 줘. 처음에는 크게 보여 주고, 스크롤하면 작아지며 상단 바 가운데로 들어가게 해 줘.',
     rel: ['sticky-header', 'app-bar', 'parallax'],
+    parts: [
+      ['.lt', 'Large title', '큰 제목', 1, 0],
+      ['.nb', 'Navigation bar', '상단 바', 1, 0],
+    ],
     demo: {
       html: '<div class="phone"><div class="nb"><span class="sm2">설정</span></div><div class="ct"><div class="lt">설정</div>' + H.rows([['알림', '', 'c3'], ['개인정보', '', 'c2'], ['화면', '', 'c4'], ['소리', '', 'c1'], ['언어', '', 'c5'], ['도움말', '', 'c6']]) + '</div></div>',
       css: '$ .nb{position:absolute;top:0;left:0;right:0;height:36px;padding-top:12px;display:grid;place-items:center;z-index:2;background:rgba(255,255,255,0);transition:background .2s,box-shadow .2s}' +
@@ -436,6 +560,17 @@
           if (u > .5) S.on('.nb'); else S.off('.nb');
         }, 'out');
         S.hide();
+      },
+      live: S => {
+        const ct = S.q('.ct'), lt = S.q('.lt');
+        let y = 0;
+        S.scrollable('.phone', dy => {
+          y = Math.max(0, Math.min(120, y + dy));
+          const t = Math.min(1, y / 60);
+          ct.style.transform = 'translateY(' + -y + 'px)';
+          lt.style.opacity = String(1 - t * 1.4); lt.style.transform = 'scale(' + (1 - .3 * t) + ')';
+          S.q('.nb').classList.toggle('on', t > .5);
+        });
       },
     },
   });
@@ -476,6 +611,12 @@
     more: '여러 단계 중 지금 몇 번째인지 보여 줘요. 끝난 단계는 체크 표시, 현재 단계는 강조색으로 보여 줘요. 회원가입과 결제 과정에서 많이 써요. 숫자를 올리고 내리는 quantity stepper와는 달라요.',
     ask: '결제 화면 위에 3단계 stepper를 넣어 줘. 단계는 ‘정보 입력 → 결제 → 완료’야. 끝난 단계는 체크 표시로 바꿔 줘.',
     rel: ['progress-bar', 'onboarding', 'quantity-stepper'],
+    parts: [
+      ['.st:nth-child(1) i', 'Step marker', '단계 번호', 0, 0],
+      ['.st:nth-child(1) span', 'Step label', '단계 이름', 1, 1],
+      ['.ln', 'Connector', '연결선', .5, 0],
+      ['.st.on i', 'Current step', '지금 단계', 1, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="sp"><div class="st on"><i>1</i><span>정보 입력</span></div><div class="ln"><b></b></div><div class="st"><i>2</i><span>결제</span></div><div class="ln"><b></b></div><div class="st"><i>3</i><span>완료</span></div></div><div class="bd">' + H.lines([90, 65]) + '</div><button class="btn full nx">다음</button></div>',
       css: '$ .sp{display:flex;align-items:flex-start}$ .st{display:flex;flex-direction:column;align-items:center;gap:4px;width:54px;font-size:10px;font-weight:700;color:var(--mut)}' +
@@ -495,6 +636,21 @@
           await S.w(700);
         }
         S.hide();
+      },
+      live: S => {
+        const st = S.qa('.st'), ln = S.qa('.ln');
+        let i = 0;
+        S.onTap('.nx', () => {
+          if (i >= 2) {
+            i = 0;
+            st.forEach((s, j) => { s.className = 'st' + (j === 0 ? ' on' : ''); s.querySelector('i').textContent = j + 1; });
+            ln.forEach(l => l.classList.remove('on')); S.txt('.nx', '다음'); return;
+          }
+          st[i].classList.remove('on'); st[i].classList.add('ok'); st[i].querySelector('i').innerHTML = I.check;
+          ln[i].classList.add('on'); i++;
+          st[i].classList.add('on');
+          S.txt('.nx', i === 2 ? '처음으로' : '다음');
+        });
       },
     },
   });
@@ -547,6 +703,10 @@
     more: '세로 점 세 개(⋮) 버튼이에요. 누르면 수정, 삭제 같은 추가 옵션이 나와요. 점이 가로로 있으면 meatball menu라고 해요.',
     ask: '댓글마다 오른쪽 끝에 kebab menu(⋮)를 넣어 줘. 누르면 수정과 삭제가 있는 작은 메뉴를 열어 줘.',
     rel: ['meatball', 'dropdown-menu', 'hamburger', 'action-sheet'],
+    parts: [
+      ['.kb', 'Kebab button (⋮)', '세로 점 세 개 버튼', 1, 0],
+      ['.pm', 'Overflow menu', '숨은 메뉴', 1, 0],
+    ],
     demo: {
       html: '<div class="scr" style="height:170px"><div class="cm"><div class="av a3">민</div><div class="grow"><div class="t3">민지</div><div class="sm mut">사진 너무 예뻐요!</div></div><span class="kb">' + I.moreV + '</span></div><div class="cm mt8"><div class="av a2">준</div><div class="grow"><div class="t3">준호</div><div class="sm mut">저도 가 보고 싶네요</div></div><span class="kb">' + I.moreV + '</span></div><div class="pm"><span>' + I.edit + '수정</span><span class="rd">' + I.trash + '삭제</span></div></div>',
       css: '$ .cm{display:flex;gap:8px;align-items:center}$ .kb{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;color:#4e5968;transition:background .2s,transform .12s}$ .kb.on{background:var(--bg2)}' +
@@ -560,6 +720,11 @@
         S.off('.pm'); S.off('.kb');
         await S.w(400); S.hide();
       },
+      live: S => {
+        S.onTap('.kb', k => { const on = !S.q('.pm').classList.contains('on'); S.off('.kb'); S.q('.pm').classList.toggle('on', on); k.classList.toggle('on', on); });
+        S.onTap('.pm span', () => { S.off('.pm'); S.off('.kb'); });
+        S.root.addEventListener('click', () => { S.off('.pm'); S.off('.kb'); });
+      },
     },
   });
 
@@ -572,6 +737,10 @@
     more: '가로 점 세 개(⋯) 버튼이에요. 역할은 kebab menu와 같아요. 카드 오른쪽 위와 iOS 앱에서 자주 보여요.',
     ask: '게시물 카드 오른쪽 위에 meatball menu(⋯)를 넣어 줘. 누르면 공유, 저장, 신고 옵션을 보여 줘.',
     rel: ['kebab', 'action-sheet', 'popover'],
+    parts: [
+      ['.mb', 'Meatball button (⋯)', '가로 점 세 개 버튼', 1, 0],
+      ['.pm', 'Overflow menu', '숨은 메뉴', 1, 0],
+    ],
     demo: {
       html: '<div class="scr" style="height:174px"><div class="hstack"><div class="av a5">하</div><div class="grow"><div class="t3">하늘사진관</div><div class="sm mut">2시간 전</div></div><span class="mb">' + I.moreH + '</span></div><div class="im c3"></div><div class="pm"><span>' + I.share + '공유</span><span>' + I.bookmark + '저장</span><span class="rd">' + I.alert + '신고</span></div></div>',
       css: '$ .mb{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;color:#4e5968;transition:background .2s,transform .12s}$ .mb.on{background:var(--bg2)}' +
@@ -586,6 +755,11 @@
         S.off('.pm'); S.off('.mb');
         await S.w(400); S.hide();
       },
+      live: S => {
+        S.onTap('.mb', () => { S.tg('.mb'); S.tg('.pm'); });
+        S.onTap('.pm span', () => { S.off('.pm'); S.off('.mb'); });
+        S.root.addEventListener('click', () => { S.off('.pm'); S.off('.mb'); });
+      },
     },
   });
 
@@ -598,6 +772,12 @@
     more: '누른 대상에 맞는 명령만 보여 주는 메뉴예요. 데스크톱에서는 오른쪽 클릭으로, 모바일에서는 길게 눌러서 열어요.',
     ask: '파일 아이콘을 오른쪽 클릭하면 마우스 위치에 context menu를 열어 줘. 항목은 열기, 이름 바꾸기, 삭제야.',
     rel: ['long-press', 'dropdown-menu', 'kebab'],
+    parts: [
+      ['.f.on', 'Target item', '우클릭한 항목', 0, 0],
+      ['.cx', 'Context menu', '우클릭 메뉴', 1, 0],
+      ['.cx i', 'Separator', '구분선', 1, .5],
+      ['.cx .rd', 'Destructive action', '위험한 동작', 1, .5],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr wide" style="height:170px"><div class="fs"><div class="f"><span>' + I.folder + '</span>사진</div><div class="f"><span>' + I.file + '</span>기획서</div><div class="f"><span>' + I.image + '</span>로고</div><div class="f"><span>' + I.file + '</span>메모</div></div><div class="rc">우클릭</div><div class="cx"><span>열기</span><span>이름 바꾸기</span><span>복사</span><i></i><span class="rd">삭제</span></div></div>',
@@ -624,6 +804,21 @@
         S.off('.cx'); f.classList.remove('on');
         await S.w(400); S.hide();
       },
+      live: S => {
+        const cx = S.q('.cx');
+        S.qa('.f').forEach(f => f.addEventListener('contextmenu', e => {
+          e.preventDefault();
+          const R = S.q('.scr').getBoundingClientRect();
+          S.off('.f'); f.classList.add('on');
+          cx.style.left = Math.min(e.clientX - R.left, R.width - 118) + 'px'; cx.style.top = Math.min(e.clientY - R.top, R.height - 110) + 'px';
+          cx.classList.add('on');
+        }));
+        S.hoverable('.cx span', 'hv');
+        const close = () => { cx.classList.remove('on'); S.off('.f'); };
+        S.onTap('.cx span', close);
+        S.root.addEventListener('click', close);
+        S.txt('.rc', '오른쪽 클릭'); S.on('.rc'); S.css('.rc', { left: '14px', top: 'auto', bottom: '10px' });
+      },
     },
   });
 
@@ -636,6 +831,12 @@
     more: '단축키(⌘K 또는 Ctrl+K)를 누르면 화면 가운데에 검색창이 떠요. 기능 이름을 입력해 바로 실행해요. VS Code, Notion, Slack에서 써요.',
     ask: 'Ctrl+K(Mac은 ⌘K)를 누르면 화면 중앙에 command palette를 열어 줘. 입력한 글자에 맞춰 명령 목록을 걸러 줘.',
     rel: ['search-bar', 'autocomplete', 'modal'],
+    parts: [
+      ['.cp', 'Command palette', '명령 창', 1, 0],
+      ['.ip', 'Search input', '검색칸', 1, .5],
+      ['.ls span.sel', 'Highlighted command', '고른 명령', 1, .5],
+      ['.dim', 'Backdrop', '어두운 배경', .05, .95],
+    ],
     demo: {
       html: '<div class="scr wide" style="height:174px;padding:12px">' + H.lines([60, 90, 75, 85, 70, 80]) + '<div class="kk"><kbd>⌘</kbd><kbd>K</kbd></div><div class="dim"></div><div class="cp"><div class="ip">' + I.search + '<span class="tx caret"></span><span class="ph">명령어 검색</span></div><div class="ls"><span data-k="새 문서 만들기">' + I.file + '새 문서 만들기</span><span data-k="설정 열기">' + I.sliders + '설정 열기</span><span data-k="설정: 테마 바꾸기">' + I.moon + '설정: 테마 바꾸기</span><span data-k="공유 링크 복사">' + I.link + '공유 링크 복사</span></div></div></div>',
       css: '$ .kk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);display:flex;gap:4px;opacity:0;transition:all .2s;z-index:7}$ .kk.on{opacity:1;transform:translate(-50%,-50%) scale(1)}' +
@@ -665,6 +866,27 @@
         await S.w(700);
         S.off('.cp'); S.off('.dim');
       },
+      live: S => {
+        const open = () => { S.on('.dim'); S.on('.cp'); S.off('.kk'); setTimeout(() => inp.focus(), 50); };
+        const filter = v => {
+          S.qa('.ls span').forEach(e => e.classList.toggle('hide', !e.dataset.k.includes(v)));
+          S.off('.ls span', 'sel');
+          const f = S.qa('.ls span').find(e => !e.classList.contains('hide')); if (f) f.classList.add('sel');
+        };
+        const inp = S.input('.ip', '.tx', { keep: true, on: filter });
+        inp.addEventListener('keydown', e => {
+          const vis = S.qa('.ls span').filter(x => !x.classList.contains('hide'));
+          let i = vis.findIndex(x => x.classList.contains('sel'));
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); i = (i + (e.key === 'ArrowDown' ? 1 : -1) + vis.length) % vis.length; S.off('.ls span', 'sel'); vis[i].classList.add('sel'); }
+          if (e.key === 'Escape') { S.off('.cp'); S.off('.dim'); S.on('.kk'); }
+          if (e.key === 'Enter') { S.off('.cp'); S.off('.dim'); S.on('.kk'); }
+        });
+        S.onTap('.ls span', () => { S.off('.cp'); S.off('.dim'); S.on('.kk'); });
+        S.on('.kk'); S.onTap('.kk', open);
+        S.root.tabIndex = -1;
+        S.root.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); } });
+        filter('');
+      },
     },
   });
 
@@ -677,6 +899,10 @@
     more: '스크롤을 많이 내리면 오른쪽 아래에 나타나요. 누르면 페이지 맨 위로 부드럽게 이동해요. 맨 위에 도착하면 다시 사라져요.',
     ask: '페이지를 한 화면 이상 내리면 오른쪽 아래에 back-to-top button을 보여 줘. 누르면 맨 위로 부드럽게 스크롤해 줘.',
     rel: ['fab', 'infinite-scroll', 'scroll-progress'],
+    parts: [
+      ['.tp', 'Back-to-top button', '맨 위로 버튼', 0, 0],
+      ['.ct', 'Scrolling content', '스크롤되는 내용', 1, 0],
+    ],
     demo: {
       html: '<div class="phone"><div class="ct"><div class="t1" style="padding:4px 4px 6px">쇼핑</div>' + H.rows([['겨울 코트', '89,000원', 'c6'], ['목도리', '19,000원', 'c1'], ['장갑', '15,000원', 'c3'], ['니트', '39,000원', 'c4'], ['부츠', '79,000원', 'c5'], ['모자', '22,000원', 'c2'], ['양말', '7,000원', 'c1'], ['가방', '59,000원', 'c3'], ['벨트', '25,000원', 'c6']]) + '</div><span class="tp">' + I.arrowUp + '</span></div>',
       css: '$ .ct{padding:14px 8px 8px}$ .row{padding:5px 6px}$ .th{width:22px;height:22px}' +
@@ -692,6 +918,14 @@
         S.off('.tp');
         await S.w(300); S.hide();
       },
+      live: S => {
+        let y = 0;
+        const ct = S.q('.ct');
+        const set = v => { y = Math.max(-260, Math.min(0, v)); ct.style.transform = 'translateY(' + y + 'px)'; S.q('.tp').classList.toggle('on', y < -60); };
+        S.scrollable('.phone', dy => { ct.style.transition = ''; set(y - dy); });
+        S.onTap('.tp', () => { ct.style.transition = 'transform .6s cubic-bezier(.3,.7,.2,1)'; set(0); });
+        S.pressable('.tp');
+      },
     },
   });
 
@@ -704,6 +938,10 @@
     more: '목록 끝에 닿으면 다음 내용을 자동으로 불러와 붙여요. SNS 피드에서 흔해요. 버튼을 눌러 더 불러오는 방식은 load more button이라고 해요.',
     ask: '상품 목록을 infinite scroll로 바꿔 줘. 목록 끝에 가까워지면 spinner를 보여 줘. 그다음 상품 20개를 이어서 불러와 줘.',
     rel: ['load-more', 'pagination', 'spinner', 'pull-to-refresh'],
+    parts: [
+      ['.ls', 'Feed', '목록', 1, 0],
+      ['.ld', 'Loading indicator', '불러오는 중 표시', 1, .5],
+    ],
     demo: {
       html: '<div class="phone"><div class="ct"><div class="ls">' + H.rows([['게시물 1', '', 'c1'], ['게시물 2', '', 'c2'], ['게시물 3', '', 'c3'], ['게시물 4', '', 'c4'], ['게시물 5', '', 'c5']]) + '</div><div class="ld"><div class="spin"></div></div></div></div>',
       css: '$ .ct{padding:14px 8px 8px}$ .row{padding:6px;height:34px}$ .th{width:22px;height:22px}' +
@@ -724,6 +962,23 @@
         }
         S.hide();
       },
+      live: S => {
+        const ct = S.q('.ct'), ls = S.q('.ls'), ph = S.q('.phone');
+        let y = 0, n = 5, busy = false;
+        S.scrollable('.phone', dy => {
+          const max = ct.offsetHeight - ph.clientHeight + 10;
+          y = Math.max(0, Math.min(max, y + dy)); ct.style.transform = 'translateY(' + -y + 'px)';
+          if (y > max - 20 && !busy && n < 30) {
+            busy = true;
+            setTimeout(() => {
+              const tmp = document.createElement('div');
+              tmp.innerHTML = H.rows([1, 2, 3].map(k => ['게시물 ' + (n + k), '', 'c' + ((n + k) % 6 + 1)]));
+              Array.from(tmp.children).forEach(r => { r.classList.add('nw'); ls.appendChild(r); });
+              n += 3; busy = false;
+            }, 700);
+          }
+        });
+      },
     },
   });
 
@@ -736,6 +991,11 @@
     more: '누를 때마다 다음 내용을 목록 아래에 붙여요. infinite scroll과 달리 사용자가 원할 때만 불러와요. 남은 개수를 함께 보여 주기도 해요.',
     ask: '리뷰 목록은 처음에 3개만 보여 줘. 아래에 load more button을 넣어 줘. 누를 때마다 리뷰 3개를 더 불러와 줘.',
     rel: ['infinite-scroll', 'pagination', 'read-more'],
+    parts: [
+      ['.lm', 'Load more button', '더 보기 버튼', 1, 0],
+      ['.lm .sm', 'Progress count', '본 개수', 1, 1],
+      ['.ls', 'Loaded items', '불러온 목록', 1, 0],
+    ],
     demo: {
       html: '<div class="scr" style="height:180px"><div class="ct"><div class="t3" style="margin-bottom:6px">리뷰 12개</div><div class="ls">' + H.rows([['배송 빨라요', '★★★★★', 'c1'], ['색이 예뻐요', '★★★★☆', 'c2']]) + '</div><button class="btn gr full mt8 lm">더 보기 <span class="sm">(2/12)</span></button></div></div>',
       css: '$ .row{padding:5px 7px}$ .th{width:20px;height:20px}$ .ct{transition:transform .4s}$ .row.nw{animation:lmIn .35s}@keyframes lmIn{from{opacity:0;transform:translateY(-6px)}}',
@@ -749,6 +1009,22 @@
         S.q('.lm').innerHTML = '더 보기 <span class="sm">(4/12)</span>';
         S.css('.ct', { transform: 'translateY(-56px)' });
         await S.w(900); S.hide();
+      },
+      live: S => {
+        const more = [['사이즈 딱 맞아요', '★★★★★', 'c3'], ['재구매 의사 있어요', '★★★★★', 'c4'], ['포장이 꼼꼼해요', '★★★★☆', 'c5'], ['생각보다 커요', '★★★☆☆', 'c6']];
+        let n = 2, busy = false;
+        S.onTap('.lm', b => {
+          if (busy || n >= 6) return;
+          busy = true; b.innerHTML = '<div class="spin"></div>';
+          setTimeout(() => {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = H.rows(more.slice(n - 2, n));
+            Array.from(tmp.children).forEach(r => { r.classList.add('nw'); S.q('.ls').appendChild(r); });
+            n += 2; busy = false;
+            b.innerHTML = n >= 6 ? '모두 봤어요' : '더 보기 <span class="sm">(' + n + '/12)</span>';
+            S.css('.ct', { transform: 'translateY(' + (-56 * (n - 2) / 2) + 'px)' });
+          }, 700);
+        });
       },
     },
   });
@@ -791,7 +1067,7 @@
         S.qa('.ni').forEach(n => { n.style.cursor = 'pointer'; n.addEventListener('click', () => { S.off('.ni'); n.classList.add('on'); }); });
         const pg = S.q('.pg'), scr = S.q('.scr');
         let y = 0;
-        scr.addEventListener('wheel', e => { e.preventDefault(); y = Math.max(-90, Math.min(0, y - e.deltaY * .4)); pg.style.transform = 'translateY(' + y + 'px)'; }, { passive: false });
+        S.wheel(scr, e => { y = Math.max(-90, Math.min(0, y - e.deltaY * .4)); pg.style.transform = 'translateY(' + y + 'px)'; });
       },
     },
   });
@@ -873,7 +1149,7 @@
         let y = 0, last = 0;
         ph.style.touchAction = 'none';
         const move = dy => { y = Math.max(-160, Math.min(0, y + dy)); ct.style.transform = 'translateY(' + y + 'px)'; if (dy < 0 && y < -10) hd.classList.add('hid'); if (dy > 0) hd.classList.remove('hid'); };
-        ph.addEventListener('wheel', e => { e.preventDefault(); move(-e.deltaY * .4); }, { passive: false });
+        S.wheel(ph, e => { move(-e.deltaY * .4); });
         S.grab(ph, (x, yy, phs) => { if (phs !== 'down') move(yy - last); last = yy; });
       },
     },
@@ -1076,7 +1352,7 @@
     rel: ['submenu', 'drawer', 'page-transition'],
     parts: [
       ['.lv2 .bk', 'Back button', '뒤로 버튼', 1, .5],
-      ['.lv1 .it:nth-child(2)', 'Menu item', '메뉴 항목', 1, 0],
+      ['.lv1 .it:nth-child(2)', 'Menu item', '메뉴 항목', 0, .5],
       ['.lv1 .it:nth-child(2) em', 'Chevron', '다음 단계 표시', .5, 0],
     ],
     demo: {

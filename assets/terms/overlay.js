@@ -11,6 +11,12 @@
     more: '화면 가운데에 뜨는 창이에요. 창이 떠 있는 동안 뒤 화면을 쓸 수 없어요. 뒤 화면은 보통 backdrop으로 어둡게 덮어요. X, 바깥 영역, Esc 키로 닫아요. 한국에서는 흔히 ‘팝업’이라고 불러요.',
     ask: '‘쿠폰 받기’를 누르면 화면 가운데에 modal dialog를 열어 쿠폰 내용을 보여 줘. 뒤 화면은 backdrop으로 어둡게 덮어 줘. 바깥을 누르면 닫히게 해 줘.',
     rel: ['alert-dialog', 'bottom-sheet', 'dim', 'layer-popup'],
+    parts: [
+      ['.md', 'Modal dialog', '가운데 창', 1, 0],
+      ['.xx', 'Close button', '닫기 버튼', 0, 0],
+      ['.ok', 'Primary action', '주요 버튼', 1, 1],
+      ['.dim', 'Backdrop', '어두운 배경', .08, .92],
+    ],
     demo: {
       html: '<div class="phone"><div class="pg"><div class="th c4" style="width:100%;height:56px"></div><button class="btn full mt8 cp2">쿠폰 받기</button>' + H.lines([90, 70]) + '</div><div class="dim"></div><div class="md"><span class="xx">' + I.x + '</span><div class="cpn">10%</div><div class="t3 mt4">첫 구매 쿠폰</div><div class="sm mut">30,000원 이상 구매 시</div><button class="btn sm2 full mt8 ok">받기</button></div></div>',
       css: '$ .pg{padding:16px 10px}$ .cp2{height:28px}' +
@@ -25,6 +31,12 @@
         S.off('.md'); S.off('.dim');
         await S.w(500); S.hide();
       },
+      live: S => {
+        S.q('.dim').style.pointerEvents = 'auto';
+        const close = () => { S.off('.md'); S.off('.dim'); };
+        S.onTap('.cp2', () => { S.on('.dim'); S.on('.md'); });
+        S.onTap('.xx, .ok, .dim', close);
+      },
     },
   });
 
@@ -37,6 +49,12 @@
     more: '되돌리기 어려운 행동 직전에 확인을 받는 작은 창이에요. 짧은 제목, 설명, ‘취소/확인’ 버튼만 있어요. 위험한 행동의 버튼은 빨간색으로 강조해요.',
     ask: '게시물 삭제 버튼을 누르면 confirmation dialog를 열어 줘. 문구는 ‘게시물을 삭제할까요? 삭제하면 되돌릴 수 없어요.’야. 버튼은 취소(회색)와 삭제(빨간색)로 해 줘.',
     rel: ['modal', 'action-sheet', 'slide-to-confirm'],
+    parts: [
+      ['.al b', 'Title', '제목', 1, 0],
+      ['.al p', 'Description', '설명', 1, 0],
+      ['.bt .c', 'Cancel button', '취소 버튼', 0, 1],
+      ['.bt .d', 'Destructive button', '위험한 동작 버튼', 1, 1],
+    ],
     demo: {
       html: '<div class="phone"><div class="pg">' + H.rows([['여행 사진', '사진 12장', 'c3']]) + '<button class="btn gr full mt8 del">' + I.trash + '삭제</button></div><div class="dim"></div><div class="al"><b>게시물을 삭제할까요?</b><p>삭제하면 되돌릴 수 없어요.</p><div class="bt"><span class="c">취소</span><span class="d">삭제</span></div></div></div>',
       css: '$ .pg{padding:16px 8px}$ .row{padding:5px 6px}$ .th{width:22px;height:22px}$ .del{height:28px;color:var(--red)}$ .del .ic{width:13px;height:13px}' +
@@ -51,6 +69,12 @@
         S.off('.al'); S.off('.dim');
         await S.w(500); S.hide();
       },
+      live: S => {
+        const close = () => { S.off('.al'); S.off('.dim'); };
+        S.onTap('.del', () => { S.on('.dim'); S.on('.al'); });
+        S.onTap('.bt .c', close);
+        S.onTap('.bt .d', () => { close(); S.css('.pg .row', { opacity: .25 }); setTimeout(() => S.css('.pg .row', { opacity: 1 }), 1500); });
+      },
     },
   });
 
@@ -63,6 +87,11 @@
     more: '화면 아래에서 올라오는 패널이에요. 위쪽 가운데의 짧은 막대(grab handle)를 끌어 더 펼치거나 닫아요. 모바일에서 옵션 선택과 필터에 많이 써요.',
     ask: '‘옵션 선택’을 누르면 화면 아래에서 bottom sheet를 올려 줘. 위쪽에 grab handle을 넣어 줘. 아래로 끌어내리면 닫히게 해 줘.',
     rel: ['action-sheet', 'modal', 'side-sheet', 'dim'],
+    parts: [
+      ['.hd2', 'Drag handle', '끌기 손잡이', 1, 0],
+      ['.bs', 'Bottom sheet', '아래 시트', 1, 0],
+      ['.dim', 'Backdrop', '어두운 배경', .1, .1],
+    ],
     demo: {
       html: '<div class="phone"><div class="pg"><div class="th c5" style="width:100%;height:64px"></div><div class="t3 mt8">울 코트</div><div class="sm mut">129,000원</div><button class="btn full mt8 op2">옵션 선택</button></div><div class="dim"></div><div class="bs"><i class="hd2"></i><div class="t3">사이즈</div><div class="hstack mt4"><span class="chip">S</span><span class="chip on">M</span><span class="chip">L</span></div><div class="t3 mt8">색상</div><div class="hstack mt4"><span class="chip on">차콜</span><span class="chip">베이지</span></div><button class="btn full mt8" style="height:28px">담기</button></div></div>',
       css: '$ .pg{padding:16px 10px}$ .op2{height:28px}' +
@@ -80,6 +109,22 @@
         S.off('.bs'); S.off('.dim');
         await S.w(500); S.hide();
       },
+      live: S => {
+        const bs = S.q('.bs'), dim = S.q('.dim');
+        dim.style.pointerEvents = 'auto';
+        const close = () => { bs.style.transform = ''; S.off('.bs'); S.off('.dim'); };
+        S.onTap('.op2', () => { S.on('.dim'); S.on('.bs'); });
+        S.onTap('.dim', close);
+        S.onTap('.bs .chip', c => { c.parentNode.querySelectorAll('.chip').forEach(x => x.classList.remove('on')); c.classList.add('on'); });
+        S.onTap('.bs .btn', close);
+        let y0 = 0, dy = 0;
+        S.q('.hd2').style.cursor = 'grab'; bs.style.touchAction = 'none';
+        S.grab('.hd2', (x, y, ph) => {
+          if (ph === 'down') { y0 = y; bs.classList.add('drag'); return; }
+          dy = Math.max(0, y - y0); bs.style.transform = 'translateY(' + dy + 'px)';
+          if (ph === 'up') { bs.classList.remove('drag'); if (dy > 40) close(); else bs.style.transform = ''; }
+        });
+      },
     },
   });
 
@@ -92,6 +137,11 @@
     more: '아래에서 올라오는 행동 목록이에요. 맨 아래에 따로 떨어진 ‘취소’ 버튼이 있어요. iOS에서 자주 보여요. bottom sheet보다 단순하고 행동 선택에만 써요.',
     ask: '프로필 사진을 누르면 action sheet를 열어 줘. 항목은 ‘사진 찍기’, ‘앨범에서 선택’, ‘기본 이미지로 변경’, ‘취소’야.',
     rel: ['bottom-sheet', 'kebab', 'alert-dialog'],
+    parts: [
+      ['.gp:not(.cn)', 'Action group', '동작 목록', 1, 0],
+      ['.gp .rd', 'Destructive action', '위험한 동작', 1, .5],
+      ['.cn', 'Cancel button', '취소 버튼', 1, 0],
+    ],
     demo: {
       html: '<div class="phone"><div class="pg" style="text-align:center"><div class="av pf2">홍</div><div class="t3 mt4">홍길동</div></div><div class="dim"></div><div class="as2"><div class="gp"><span>사진 찍기</span><span>앨범에서 선택</span><span class="rd">기본 이미지로 변경</span></div><div class="gp cn"><span>취소</span></div></div></div>',
       css: '$ .pg{padding:30px 10px}$ .pf2{width:54px;height:54px;margin:0 auto;font-size:18px;transition:transform .12s}' +
@@ -106,6 +156,12 @@
         S.off('.as2'); S.off('.dim');
         await S.w(500); S.hide();
       },
+      live: S => {
+        S.q('.dim').style.pointerEvents = 'auto';
+        const close = () => { S.off('.as2'); S.off('.dim'); };
+        S.onTap('.pf2', () => { S.on('.dim'); S.on('.as2'); });
+        S.onTap('.as2 span, .dim', close);
+      },
     },
   });
 
@@ -118,6 +174,11 @@
     more: '화면 옆(주로 오른쪽)에서 나오는 패널이에요. 목록을 그대로 둔 채 상세 정보나 필터를 보여 줘요. 데스크톱 관리 도구에서 많이 써요. Material Design에서는 side sheet라고 해요.',
     ask: '주문 목록에서 행을 클릭하면 오른쪽에서 side panel을 열어 주문 상세를 보여 줘. 목록은 그대로 보이게 해 줘.',
     rel: ['drawer', 'bottom-sheet', 'split-view'],
+    parts: [
+      ['.ss', 'Side sheet', '옆 패널', 0, 0],
+      ['.ss .xx', 'Close button', '닫기 버튼', 1, 0],
+      ['.tr2.sel', 'Selected row', '고른 행', 0, 0],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr wide" style="padding:0;height:172px"><div class="tb2"><b>주문 관리</b></div><div class="ls"><div class="tr2"><span>#1024</span><span>김*수</span><span class="st2">배송중</span></div><div class="tr2 sel"><span>#1023</span><span>이*진</span><span class="st2">결제완료</span></div><div class="tr2"><span>#1022</span><span>박*호</span><span class="st2">배송완료</span></div></div><div class="ss"><div class="between"><b>주문 #1023</b><span class="xx">' + I.x + '</span></div><div class="sm mut mt4">이*진 · 결제완료</div>' + H.lines([90, 70, 80, 60]) + '<button class="btn sm2 full mt8">배송 시작</button></div></div>',
@@ -132,6 +193,10 @@
         S.off('.ss'); S.off('.sel');
         await S.w(500); S.hide();
       },
+      live: S => {
+        S.onTap('.tr2', r => { S.off('.tr2'); r.classList.add('on'); S.q('.ss b').textContent = '주문 ' + r.children[0].textContent; S.q('.ss .sm').textContent = r.children[1].textContent + ' · ' + r.children[2].textContent; S.on('.ss'); });
+        S.onTap('.xx', () => { S.off('.ss'); S.off('.tr2'); });
+      },
     },
   });
 
@@ -144,6 +209,10 @@
     more: '팝업 뒤 화면을 반투명 검정으로 덮는 막이에요. 앞의 창에 시선을 모아요. 웹 개발에서는 backdrop, Material Design에서는 scrim이라고 해요. 한국 업계에서는 ‘딤’이라고 불러요.',
     ask: 'bottom sheet가 열리면 뒤 화면을 검정 40% backdrop overlay로 덮어 줘. backdrop을 누르면 시트를 닫아 줘.',
     rel: ['modal', 'bottom-sheet', 'blur'],
+    parts: [
+      ['.dim', 'Backdrop overlay', '어두운 배경', .1, .1],
+      ['.md', 'Dialog above backdrop', '위에 뜬 창', 1, 0],
+    ],
     demo: {
       html: '<div class="phone"><div class="pg"><div class="t3">홈</div>' + H.rows([['오늘의 할 일', '', 'c2'], ['장보기 목록', '', 'c4'], ['운동 기록', '', 'c1']]) + '</div><div class="dim"></div><div class="lb4">← 딤 (Dim)</div><div class="md"><div class="t3">알림을 켤까요?</div><div class="sm mut">새 소식을 바로 알려 드려요</div></div></div>',
       css: '$ .pg{padding:16px 8px}$ .row{padding:5px 6px}$ .th{width:22px;height:22px}' +
@@ -158,6 +227,13 @@
         S.off('.lb4'); S.off('.dim'); S.off('.md');
         await S.w(500); S.hide();
       },
+      live: S => {
+        S.q('.dim').style.pointerEvents = 'auto';
+        S.off('.lb4');
+        const open = () => { S.on('.dim'); S.on('.md'); };
+        open();
+        S.onTap('.dim', () => { S.off('.dim'); S.off('.md'); setTimeout(open, 1200); });
+      },
     },
   });
 
@@ -170,6 +246,12 @@
     more: '작은 사진을 누르면 어두운 배경 위에 크게 보여 줘요. 좌우로 넘겨 다른 사진을 봐요.',
     ask: '리뷰 사진 썸네일을 누르면 lightbox로 크게 열어 줘. 좌우로 넘기면 다른 사진을 보여 줘. X를 누르면 닫아 줘.',
     rel: ['modal', 'pinch-zoom', 'shared-element', 'carousel'],
+    parts: [
+      ['.lbx', 'Lightbox', '크게 보기 화면', 1, 0],
+      ['.im2', 'Enlarged image', '큰 이미지', 1, 0],
+      ['.lbx .xx', 'Close button', '닫기 버튼', 0, 0],
+      ['.cn2', 'Counter', '순서 표시', 1, .5],
+    ],
     demo: {
       html: '<div class="scr"><div class="t3">리뷰 사진</div><div class="hstack mt8"><div class="th c1 t1x" style="width:56px;height:56px"></div><div class="th c3" style="width:56px;height:56px"></div><div class="th c2" style="width:56px;height:56px"></div></div><div class="lbx"><span class="xx">' + I.x + '</span><div class="im2 c1"></div><div class="cn2">1 / 3</div></div></div>',
       css: '$ .lbx{position:absolute;inset:0;background:rgba(10,12,16,.92);z-index:6;display:grid;place-items:center;opacity:0;transition:opacity .25s;pointer-events:none}$ .lbx.on{opacity:1}' +
@@ -188,6 +270,20 @@
         S.off('.lbx');
         await S.w(500); S.hide();
       },
+      live: S => {
+        const C = ['c1', 'c3', 'c2'];
+        let i = 0;
+        const show = n => { i = (n + 3) % 3; S.q('.im2').className = 'im2 ' + C[i]; S.txt('.cn2', (i + 1) + ' / 3'); };
+        S.onTap('.hstack .th', (t, n) => { show(n); S.on('.lbx'); });
+        S.onTap('.lbx .xx', () => S.off('.lbx'));
+        let x0 = 0;
+        const im = S.q('.im2'); im.style.touchAction = 'none';
+        S.grab(im, (x, y, ph) => {
+          if (ph === 'down') { x0 = x; return; }
+          im.style.transform = 'translateX(' + (x - x0) + 'px)';
+          if (ph === 'up') { im.style.transform = ''; if (Math.abs(x - x0) > 30) show(i + (x < x0 ? 1 : -1)); }
+        });
+      },
     },
   });
 
@@ -200,6 +296,11 @@
     more: '페이지에 들어오면 위에 겹쳐 뜨는 공지·이벤트 창이에요. 아래에 ‘오늘 하루 보지 않기 | 닫기’가 있는 형태가 많아요. 한국 업계에서는 ‘레이어 팝업’이라고 불러요.',
     ask: '메인 페이지에 들어오면 이벤트 promotional popup modal을 열어 줘. 아래에 ‘오늘 하루 보지 않기’와 ‘닫기’를 넣어 줘. ‘오늘 하루 보지 않기’를 누르면 24시간 동안 열지 마.',
     rel: ['modal', 'dim', 'banner'],
+    parts: [
+      ['.lp', 'Popup', '팝업', 1, 0],
+      ['.td2', 'Don\'t show today', '오늘 하루 보지 않기', 0, 1],
+      ['.cl2', 'Close button', '닫기 버튼', 1, 1],
+    ],
     demo: {
       html: '<div class="scr wide" style="padding:12px;height:176px"><div class="t1">마켓</div>' + H.lines([80, 92, 70, 85, 60]) + '<div class="dim" style="border-radius:16px"></div><div class="lp"><div class="ev"><b>WINTER SALE</b><span>최대 50% 할인</span></div><div class="ft"><span class="td2">오늘 하루 보지 않기</span><span class="cl2">닫기</span></div></div></div>',
       css: '$ .lp{position:absolute;left:50%;top:14px;width:150px;margin-left:-75px;background:#fff;border-radius:10px;overflow:hidden;z-index:6;opacity:0;transform:translateY(10px);transition:all .3s}$ .lp.on{opacity:1;transform:none}' +
@@ -213,6 +314,11 @@
         S.off('.lp'); S.off('.dim');
         await S.w(500); S.hide();
       },
+      live: S => {
+        const open = () => { S.on('.dim'); S.on('.lp'); };
+        open();
+        S.onTap('.td2, .cl2', () => { S.off('.lp'); S.off('.dim'); setTimeout(open, 1500); });
+      },
     },
   });
 
@@ -225,6 +331,11 @@
     more: '마우스를 올리면 뜨는 짧은 설명이에요. 마우스가 벗어나면 사라져요. 안에 버튼이나 링크가 있으면 popover라고 해요.',
     ask: '수수료 옆에 ⓘ 아이콘을 넣어 줘. 마우스를 올리면 위쪽에 tooltip을 보여 줘. 문구는 ‘결제 금액의 3%가 부과돼요’야.',
     rel: ['popover', 'coachmark', 'icon-button'],
+    parts: [
+      ['.if', 'Trigger icon', '안내 아이콘', 1, 0],
+      ['.tt2', 'Tooltip', '툴팁', 1, 0],
+      ['.sh', 'Icon button with tooltip', '툴팁이 붙은 아이콘 버튼', 1, 0],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr" style="padding-top:44px"><div class="between"><span class="hstack">수수료 <span class="if">' + I.info + '</span></span><b>1,500원</b></div><div class="between mt8"><span>총 결제 금액</span><b>51,500원</b></div><div class="tt2">결제 금액의 3%가 부과돼요</div><div class="ed hstack mt12"><span class="ib2">' + I.edit + '</span><span class="ib2 sh">' + I.share + '</span></div><div class="tt3">공유하기</div></div>',
@@ -239,6 +350,16 @@
         S.off('.tt2'); await S.to('.sh'); S.on('.tt3'); await S.w(1200);
         S.off('.tt3'); await S.toXY(S._px + 30, S._py + 30, 300); S.hide();
       },
+      live: S => {
+        const place = (tip, el) => { const p0 = S.pt(el, .5, 0), o = S.pt('.scr', 0, 0); const p = { x: p0.x - o.x, y: p0.y - o.y }; const t = S.q(tip); t.style.left = Math.max(6, p.x - t.offsetWidth / 2) + 'px'; t.style.top = (p.y - t.offsetHeight - 8) + 'px'; };
+        place('.tt2', '.if'); place('.tt3', '.sh');
+        let t;
+        [['.if', '.tt2'], ['.sh', '.tt3']].forEach(([a, b]) => {
+          const e = S.q(a);
+          e.addEventListener('pointerenter', () => { clearTimeout(t); t = setTimeout(() => S.on(b), 300); });
+          e.addEventListener('pointerleave', () => { clearTimeout(t); S.off(b); });
+        });
+      },
     },
   });
 
@@ -251,6 +372,11 @@
     more: '누른 요소 옆에 뜨는 작은 패널이에요. tooltip보다 크고, 버튼이나 링크를 넣을 수 있어요. 바깥을 누르면 닫혀요. 뒤 화면을 막지 않는 점이 modal과 달라요.',
     ask: '프로필 사진을 누르면 아래에 popover를 열어 줘. 안에 이름, 이메일, ‘로그아웃’ 버튼을 넣어 줘.',
     rel: ['tooltip', 'dropdown-menu', 'modal'],
+    parts: [
+      ['.me2', 'Trigger', '여는 버튼', 0, 0],
+      ['.po', 'Popover', '팝오버', 1, 0],
+      ['.po .ln2', 'Divider', '구분선', 1, .5],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr" style="height:172px"><div class="between"><b>대시보드</b><span class="av a5 me2">홍</span></div><div class="po"><div class="hstack"><span class="av a5" style="width:26px;height:26px">홍</span><div><b>홍길동</b><div class="sm mut">내 계정</div></div></div><div class="ln2"></div><span class="it2">' + I.sliders + '설정</span><span class="it2 lo">로그아웃</span></div>' + H.lines([90, 70, 80]) + '</div>',
@@ -266,6 +392,11 @@
         S.off('.po'); S.off('.me2');
         await S.w(500); S.hide();
       },
+      live: S => {
+        S.onTap('.me2', () => { S.tg('.me2'); S.tg('.po'); });
+        S.q('.po').addEventListener('click', e => e.stopPropagation());
+        S.root.addEventListener('click', () => { S.off('.po'); S.off('.me2'); });
+      },
     },
   });
 
@@ -278,6 +409,12 @@
     more: '처음 쓰는 사람에게 기능 위치를 알려 주는 안내예요. 화면을 어둡게 덮고 알려 줄 버튼만 밝게 보여 줘요(spotlight). 여러 단계로 이어지면 product tour라고 해요.',
     ask: '앱을 처음 열면 하단 ‘기록하기’ 버튼에 coach mark를 보여 줘. ‘다음’을 누르면 검색 버튼 안내로 넘어가게 해 줘.',
     rel: ['tooltip', 'onboarding', 'dim'],
+    parts: [
+      ['.spot', 'Spotlight', '강조 구멍', 1, 0],
+      ['.cm2', 'Coach mark', '안내 말풍선', 1, 0],
+      ['.cmn', 'Step count', '단계 표시', 0, 1],
+      ['.nx2', 'Next button', '다음 버튼', 1, 1],
+    ],
     demo: {
       html: '<div class="phone"><div class="hd3"><b>가계부</b><span class="sr">' + I.search + '</span></div><div class="pg">' + H.rows([['점심 식사', '-9,000원', 'c1'], ['월급', '+3,200,000원', 'c2']]) + '</div><span class="ad">' + I.plus + '</span><i class="spot"></i><div class="cm2"><b class="cmt">여기서 기록을 추가해요</b><div class="between mt4"><span class="sm mut cmn">1/2</span><span class="nx2">다음</span></div></div></div>',
       css: '$ .hd3{display:flex;justify-content:space-between;align-items:center;padding:16px 10px 6px}$ .sr{width:26px;height:26px;display:grid;place-items:center}$ .sr .ic{width:15px;height:15px}' +
@@ -301,6 +438,17 @@
         await S.tap('.nx2');
         S.off('.spot'); S.off('.cm2');
         await S.w(500); S.hide();
+      },
+      live: S => {
+        const spotTo = (sel, d) => { const p = S.pt(sel); S.css('.spot', { left: p.x - (d / 2) + 'px', top: p.y - (d / 2) + 'px', width: d + 'px', height: d + 'px' }); };
+        let step = 0;
+        const draw = () => {
+          if (step === 0) { spotTo('.ad', 46); S.css('.cm2', { top: '86px' }); S.txt('.cmt', '여기서 기록을 추가해요'); S.txt('.cmn', '1/2'); S.txt('.nx2', '다음'); S.on('.spot'); S.on('.cm2'); }
+          else if (step === 1) { spotTo('.sr', 36); S.css('.cm2', { top: '52px' }); S.txt('.cmt', '지출 내역을 검색할 수 있어요'); S.txt('.cmn', '2/2'); S.txt('.nx2', '완료'); }
+          else { S.off('.spot'); S.off('.cm2'); setTimeout(() => { step = 0; draw(); }, 1500); }
+        };
+        draw();
+        S.onTap('.nx2', () => { step++; draw(); });
       },
     },
   });

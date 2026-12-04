@@ -230,14 +230,15 @@ mark { background: color-mix(in srgb, var(--blue) 22%, transparent); color: inhe
 /* 구성 요소 번호 */
 .anat { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 10px; }
 .anat .pm {
-  position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%;
-  display: grid; place-items: center; background: #17171a; color: #fff; box-shadow: 0 0 0 2px #fff;
-  font: 600 10.5px/1 var(--mono); z-index: 2;
+  position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(23, 23, 26, .42); color: #fff;
+  font: 600 9px/1 var(--mono); z-index: 2; transition: background .15s;
 }
 .anat .pm.hot { background: var(--blue); }
+.anat .pm[hidden] { display: none; }
 .anat .pr { position: absolute; display: none; border: 1.5px dashed var(--blue); border-radius: 6px; }
 .parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.parts li { display: flex; align-items: baseline; gap: 10px; padding: 5px 6px; margin: 0 -6px; border-radius: 6px; cursor: default; }
+.parts li { display: flex; align-items: center; gap: 10px; padding: 5px 6px; margin: 0 -6px; border-radius: 6px; cursor: default; }
 .parts li:hover { background: var(--stage); }
 .parts .pn {
   flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; align-self: center;
@@ -246,6 +247,7 @@ mark { background: color-mix(in srgb, var(--blue) 22%, transparent); color: inhe
 .parts li:hover .pn { background: var(--blue); border-color: var(--blue); color: #fff; }
 .parts code { font: 13px var(--mono); color: var(--ink); }
 .parts .pk { color: var(--mut); font-size: 13.5px; }
+.parts .cp-btn { margin-left: auto; height: 24px; padding: 0 7px; font-size: 12px; }
 .dt-sec { margin-top: 24px; }
 .dt-sec h4 { margin: 0 0 8px; font-size: 13px; color: var(--mut); font-weight: 600; }
 .dt-sec p { margin: 0; }

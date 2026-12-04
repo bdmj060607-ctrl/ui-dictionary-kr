@@ -30,12 +30,20 @@
     more: '여러 사람의 avatar를 살짝 겹쳐 나열해요. 넘치는 인원은 ‘+5’ 같은 숫자 원으로 보여 줘요. 참가자와 공동 작업자를 보여 줄 때 써요.',
     ask: '모임 카드 아래에 참가자 avatar stack을 넣어 줘. 최대 4명까지 겹쳐 보여 줘. 나머지 인원은 ‘+N’ 원으로 표시해 줘.',
     rel: ['avatar', 'badge'],
+    parts: [
+      ['.ag .av:nth-child(1)', 'Avatar', '프로필 사진', 0, 0],
+      ['.ag .mr', 'Overflow count', '나머지 인원', 1, 0],
+      ['.ag .av:nth-child(2)', 'Overlap', '겹친 부분', 0, 1],
+    ],
     demo: {
       html: '<div class="scr"><div class="t3">주말 등산 모임</div><div class="t2">12월 13일 토요일 오전 8시</div><div class="ag mt12"><div class="av">민</div><div class="av a2">하</div><div class="av a3">준</div><div class="av a4">홍</div><div class="av mr">+5</div><span class="t2" style="margin-left:10px">9명 참여</span></div></div>',
       css: '$ .ag{display:flex;align-items:center}$ .ag .av{box-shadow:0 0 0 2.5px #fff;transition:margin .4s cubic-bezier(.3,.8,.3,1)}$ .ag .av+.av{margin-left:-9px}$ .mr{background:#e5e8eb;color:#4e5968;font-size:10px}' +
         '$ .ag.sp .av+.av{margin-left:4px}',
       play: async S => { await S.w(1200); S.on('.ag', 'sp'); await S.w(1200); S.off('.ag', 'sp'); await S.w(800); },
       rest: 200,
+      live: S => {
+        S.hoverable('.ag', 'sp');
+      },
     },
   });
 
@@ -48,6 +56,10 @@
     more: '짧은 정보나 선택값을 담는 작은 알약 모양 요소예요. 누를 수 있다는 점이 tag와 달라요. 용도에 따라 filter chip, choice chip, input chip, suggestion chip으로 나눠요.',
     ask: '검색창 아래에 추천 검색어를 chip으로 보여 줘. chip을 누르면 그 검색어로 바로 검색해 줘.',
     rel: ['filter-chip', 'tag', 'tag-input', 'segmented'],
+    parts: [
+      ['.chip:nth-child(1)', 'Chip', '칩', 0, 0],
+      ['.fld', 'Input filled by chip', '칩을 누르면 채워지는 칸', 1, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="t2">추천 검색어</div><div class="hstack mt4 wr"><span class="chip">크리스마스 선물</span><span class="chip">패딩</span><span class="chip">가습기</span><span class="chip">핫팩</span></div><div class="fld mt12"><span class="tx"></span></div></div>',
       css: '$ .wr{flex-wrap:wrap}',
@@ -59,6 +71,9 @@
           await S.w(800); S.off(s); S.off('.fld');
         }
         S.txt('.tx', ''); S.hide();
+      },
+      live: S => {
+        S.onTap('.chip', c => { S.off('.chip'); c.classList.add('on'); S.txt('.tx', c.textContent); S.on('.fld'); setTimeout(() => { c.classList.remove('on'); S.off('.fld'); }, 900); });
       },
     },
   });
@@ -141,6 +156,10 @@
     more: '긴 글을 몇 줄만 보여 주고 끝에 ‘더보기’를 붙여요. 누르면 전체가 펼쳐지고 ‘접기’로 바뀌어요. 목록에 항목을 더 불러오는 load more button과 달라요.',
     ask: '리뷰 본문에 read more toggle을 넣어 줘. 처음에는 3줄만 보여 줘. ‘더보기’를 누르면 전체를 펼치고 ‘접기’로 바꿔 줘.',
     rel: ['truncate', 'accordion', 'load-more'],
+    parts: [
+      ['.rv', 'Truncated text', '잘린 글', 1, 0],
+      ['.mr2', 'Read more toggle', '더보기 버튼', 1, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="hstack"><div class="av a4" style="width:24px;height:24px">윤</div><b class="sm">윤아</b><span class="sm" style="color:#f5a623">★★★★★</span></div><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨서 만족합니다. 다른 색도 하나 더 사려고요!</p><span class="mr2">더보기</span></div>',
       css: '$ .rv{margin:8px 0 2px;font-size:11.5px;line-height:1.55;color:#333;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}$ .rv.on{-webkit-line-clamp:8}$ .mr2{font-size:11px;font-weight:700;color:var(--mut);border-radius:5px;padding:2px 3px;transition:background .15s}',
@@ -149,6 +168,9 @@
         await S.tap('.mr2'); S.on('.rv'); S.txt('.mr2', '접기'); await S.w(1600);
         await S.tap('.mr2'); S.off('.rv'); S.txt('.mr2', '더보기'); await S.w(400);
         S.hide();
+      },
+      live: S => {
+        S.onTap('.mr2', () => { const on = !S.q('.rv').classList.contains('on'); S.q('.rv').classList.toggle('on', on); S.txt('.mr2', on ? '접기' : '더보기'); });
       },
     },
   });
@@ -572,7 +594,7 @@
     ask: '‘함께하는 회사’ 섹션의 로고들을 infinite marquee로 만들어 줘. 왼쪽으로 30초에 한 바퀴 흐르게 해 줘. 마우스를 올리면 멈추고, 양 끝은 흐리게 해 줘.',
     rel: ['rolling-text', 'carousel', 'scroll-fade'],
     parts: [
-      ['.mq2', 'Track', '흐르는 띠', 1, 0],
+      ['.mq2', 'Track', '흐르는 띠', .15, 1],
       ['.mq2 .lg:nth-child(2)', 'Item', '항목', .5, 0],
       ['.mqw', 'Edge fade', '가장자리 흐림', .04, .5],
     ],

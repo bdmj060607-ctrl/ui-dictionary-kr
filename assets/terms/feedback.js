@@ -11,6 +11,10 @@
     more: '잠깐 나타났다가 저절로 사라지는 알림이에요. ‘저장했어요’처럼 결과만 알려 줘요. 버튼이 없어요. ‘실행 취소’ 버튼이 붙으면 snackbar라고 해요.',
     ask: '저장 버튼을 누르면 화면 아래에 ‘저장했어요’ toast notification을 2초 동안 보여 줘. 그다음 서서히 사라지게 해 줘.',
     rel: ['snackbar', 'banner', 'push-notification'],
+    parts: [
+      ['.ts', 'Toast', '토스트', 1, 0],
+      ['.ts .ic', 'Status icon', '상태 아이콘', 0, 0],
+    ],
     demo: {
       html: '<div class="phone"><div class="pg"><div class="t3">프로필 편집</div><div class="fld mt8">홍길동</div><div class="fld mt8 mut">한 줄 소개</div><button class="btn full mt8 sv">저장</button></div><div class="ts">' + I.check + '저장했어요</div></div>',
       css: '$ .pg{padding:16px 10px}$ .fld{height:28px;font-size:11px}$ .sv{height:28px}' +
@@ -24,6 +28,10 @@
         S.off('.ts');
         await S.w(300);
       },
+      live: S => {
+        let t;
+        S.onTap('.sv', () => { S.off('.ts'); void S.q('.ts').offsetWidth; S.on('.ts'); clearTimeout(t); t = setTimeout(() => S.off('.ts'), 1800); });
+      },
     },
   });
 
@@ -36,6 +44,11 @@
     more: 'toast처럼 화면 아래에 잠깐 떠요. 다른 점은 오른쪽에 ‘실행 취소’ 같은 버튼이 하나 있다는 거예요. Material Design에서 쓰는 이름이에요.',
     ask: '메일을 삭제하면 화면 아래에 snackbar를 4초 동안 보여 줘. 문구는 ‘메일을 삭제했어요’, 버튼은 ‘실행 취소’야. 버튼을 누르면 메일을 복구해 줘.',
     rel: ['toast', 'swipe-action', 'banner'],
+    parts: [
+      ['.sb', 'Snackbar', '스낵바', 0, 0],
+      ['.sb span', 'Message', '안내 문구', .5, 0],
+      ['.ud', 'Action button', '실행 취소 버튼', 1, 0],
+    ],
     demo: {
       html: '<div class="phone"><div class="pg"><div class="t3" style="margin-bottom:6px">받은 메일</div><div class="ls">' + H.rows([['배송 시작 안내', '', 'c3'], ['12월 뉴스레터', '', 'c1'], ['결제 영수증', '', 'c2']]) + '</div></div><div class="sb"><span>메일을 삭제했어요</span><b class="ud">실행 취소</b></div></div>',
       css: '$ .pg{padding:16px 8px}$ .row{padding:5px 6px;transition:all .3s;max-height:40px;overflow:hidden}$ .th{width:22px;height:22px}$ .row.gone{max-height:0;padding:0 6px;margin:0;opacity:0}' +
@@ -53,6 +66,15 @@
         S.off('.sb');
         await S.w(600); S.hide();
       },
+      live: S => {
+        let gone = null, t;
+        S.onTap('.row', r => {
+          if (gone) { gone.remove(); }
+          r.style.transition = 'transform .25s'; r.style.transform = 'translateX(-120px)'; r.classList.add('gone'); gone = r;
+          S.on('.sb'); clearTimeout(t); t = setTimeout(() => { S.off('.sb'); }, 4000);
+        });
+        S.onTap('.ud', () => { if (gone) { gone.classList.remove('gone'); gone.style.transform = ''; gone = null; } S.off('.sb'); });
+      },
     },
   });
 
@@ -65,6 +87,11 @@
     more: '화면 위쪽이나 내용 사이에 띠처럼 고정되는 안내예요. 사용자가 닫을 때까지 남아요. 색으로 종류를 나눠요: 정보는 파랑, 경고는 노랑, 오류는 빨강, 성공은 초록이에요.',
     ask: '대시보드 맨 위에 노란 경고 alert banner를 넣어 줘. 문구는 ‘12월 10일 새벽 2시~4시 점검 예정’이야. 오른쪽 X를 누르면 닫히게 해 줘.',
     rel: ['toast', 'snackbar', 'empty-state'],
+    parts: [
+      ['.bn', 'Alert banner', '배너', 1, 0],
+      ['.bn > .ic', 'Status icon', '상태 아이콘', 0, 0],
+      ['.bn .xx', 'Dismiss button', '닫기 버튼', 1, 1],
+    ],
     demo: {
       html: '<div class="scr"><div class="bn">' + I.alert + '<span class="grow">12월 10일 새벽 2~4시 서버 점검이 있어요</span><span class="xx">' + I.x + '</span></div><div class="bd"><div class="t1">대시보드</div>' + H.lines([90, 70, 80]) + '</div></div>',
       css: '$ .bn{display:flex;gap:7px;align-items:center;padding:9px 10px;border-radius:10px;background:#fff6dc;color:#8a5a00;font-size:10.5px;font-weight:600;transition:all .35s;max-height:60px;overflow:hidden}' +
@@ -78,6 +105,9 @@
         await S.w(1000);
         S.off('.bn', 'off'); S.on('.bn', 'in');
         S.hide();
+      },
+      live: S => {
+        S.onTap('.xx', () => { S.on('.bn', 'off'); setTimeout(() => { S.off('.bn', 'off'); S.on('.bn', 'in'); }, 1500); });
       },
     },
   });
@@ -190,6 +220,11 @@
     more: '불러오기에 실패했을 때의 화면이에요. 무엇이 잘못됐는지 쉬운 말로 알려 줘요. ‘다시 시도’ 버튼을 함께 둬요. 없는 주소의 화면은 404 page라고 해요.',
     ask: '목록 불러오기에 실패하면 error state를 보여 줘. 문구는 ‘연결이 불안정해요’, 버튼은 ‘다시 시도’야. 버튼을 누르면 목록을 다시 불러와 줘.',
     rel: ['empty-state', 'spinner', 'banner'],
+    parts: [
+      ['.ic2', 'Illustration', '그림', 1, 0],
+      ['.er .t3', 'Message', '안내 문구', 1, 0],
+      ['.rt', 'Retry button', '다시 시도 버튼', 1, 0],
+    ],
     demo: {
       html: '<div class="scr" style="text-align:center;height:160px"><div class="er"><div class="ic2">' + I.wifi + '</div><div class="t3 mt8">연결이 불안정해요</div><div class="t2">네트워크 상태를 확인해 주세요</div><button class="btn out mt8 rt">' + I.refresh + '다시 시도</button></div><div class="ok3">' + H.rows([['새 소식 3개', '', 'c2'], ['오늘의 추천', '', 'c3']]) + '</div></div>',
       css: '$ .ic2{width:44px;height:44px;margin:0 auto;border-radius:50%;background:#fff0f1;display:grid;place-items:center;color:var(--red)}$ .ic2 .ic{width:22px;height:22px}$ .rt .ic{width:13px;height:13px}' +
@@ -202,6 +237,13 @@
         await S.w(900);
         S.on('.er', 'off'); S.on('.ok3');
         await S.w(1200);
+      },
+      live: S => {
+        S.onTap('.rt', b => {
+          b.innerHTML = '<div class="spin"></div>';
+          setTimeout(() => { S.on('.er', 'off'); S.on('.ok3'); }, 900);
+          setTimeout(() => { S.off('.er', 'off'); S.off('.ok3'); b.innerHTML = I.refresh + '다시 시도'; }, 3000);
+        });
       },
     },
   });
@@ -265,6 +307,10 @@
     more: '목록 맨 위에서 아래로 끌면 spinner가 나타나요. 손을 놓으면 최신 내용으로 바뀌어요. 모바일 피드와 메일함의 표준 동작이에요.',
     ask: '알림 목록에 pull to refresh를 넣어 줘. 끌어내리면 위에 spinner를 보여 줘. 손을 놓으면 새 알림을 맨 위에 추가해 줘.',
     rel: ['infinite-scroll', 'spinner', 'overscroll'],
+    parts: [
+      ['.sp2', 'Refresh indicator', '새로고침 표시', 1, 0],
+      ['.ct', 'List', '목록', 1, 0],
+    ],
     demo: {
       html: '<div class="phone"><div class="sp2"><div class="spin"></div></div><div class="ct"><div class="t3" style="padding:0 4px 6px">알림</div><div class="ls">' + H.rows([['주문이 접수됐어요', '1시간 전', 'c3'], ['쿠폰이 도착했어요', '어제', 'c4'], ['리뷰를 남겨 주세요', '2일 전', 'c1']]) + '</div></div></div>',
       css: '$ .sp2{position:absolute;top:16px;left:0;right:0;display:grid;place-items:center;opacity:0}$ .sp2 .spin{animation:none}$ .sp2.go .spin{animation:spin .8s linear infinite}' +
@@ -281,6 +327,30 @@
         S.q('.ls').insertBefore(r, S.q('.ls').firstChild);
         await S.anim(350, t => { ct.style.transform = 'translateY(' + 44 * (1 - t) + 'px)'; sp.style.opacity = 1 - t; });
         await S.w(900);
+      },
+      live: S => {
+        const ct = S.q('.ct'), sp = S.q('.sp2'), si = sp.querySelector('.spin'), ph = S.q('.phone');
+        let y0 = 0, busy = false;
+        ph.style.touchAction = 'none'; ph.style.cursor = 'grab';
+        const NEW = [['새 댓글이 달렸어요', '방금', 'c2'], ['친구가 사진을 올렸어요', '방금', 'c5'], ['배송이 완료됐어요', '방금', 'c3']];
+        let k = 0;
+        S.grab(ph, (x, y, phs) => {
+          if (busy) return;
+          if (phs === 'down') { y0 = y; ct.style.transition = sp.style.transition = 'none'; return; }
+          const d = Math.max(0, Math.min(60, (y - y0) * .6));
+          ct.style.transform = 'translateY(' + d + 'px)'; sp.style.opacity = d / 44; si.style.transform = 'rotate(' + d * 7 + 'deg)';
+          if (phs === 'up') {
+            ct.style.transition = 'transform .3s'; sp.style.transition = 'opacity .3s';
+            if (d >= 40) {
+              busy = true; sp.classList.add('go'); ct.style.transform = 'translateY(44px)';
+              setTimeout(() => {
+                const tmp = document.createElement('div'); tmp.innerHTML = H.rows([NEW[k++ % 3]]);
+                const r = tmp.firstChild; r.classList.add('nw'); S.q('.ls').insertBefore(r, S.q('.ls').firstChild);
+                sp.classList.remove('go'); ct.style.transform = ''; sp.style.opacity = 0; busy = false;
+              }, 900);
+            } else { ct.style.transform = ''; sp.style.opacity = 0; }
+          }
+        });
       },
     },
   });
@@ -318,6 +388,10 @@
     more: '옆으로 넘기는 화면에서 지금 몇 번째인지 점으로 보여 줘요. 현재 점을 길쭉한 알약 모양으로 늘리는 형태도 많아요. ‘1/5’처럼 숫자로 보여 주기도 해요.',
     ask: '추천 배너 carousel 아래에 page indicator dots를 넣어 줘. 현재 페이지의 점은 길쭉한 알약 모양으로 해 줘.',
     rel: ['carousel', 'onboarding', 'step-indicator'],
+    parts: [
+      ['.dts', 'Page indicator', '쪽 표시 점', 1, .5],
+      ['.dts i.on', 'Current dot', '지금 쪽', .5, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="t1">추천 콘텐츠</div><div class="t2">당신을 위한 새로운 발견</div><div class="vw"><div class="tr"><div class="pg c3"><b>이달의 추천</b></div><div class="pg c1"><b>겨울 소품</b></div><div class="pg c2"><b>새로 나온 책</b></div><div class="pg c5"><b>주말 클래스</b></div></div></div><div class="dts"><i class="on"></i><i></i><i></i><i></i></div><div class="cnt">1/4</div></div>',
       css: '$ .vw{overflow:hidden;border-radius:12px;margin-top:8px;position:relative}$ .tr{display:flex;transition:transform .45s cubic-bezier(.3,.8,.3,1)}$ .pg{flex:none;width:100%;height:76px;padding:10px;display:flex;align-items:flex-end;color:#1d2129}' +
@@ -333,6 +407,14 @@
         await S.w(400);
       },
       rest: 0,
+      live: S => {
+        let i = 0;
+        const go = n => { i = (n + 4) % 4; S.css('.tr', { transform: 'translateX(' + (-100 * i) + '%)' }); S.qa('.dts i').forEach((d, k) => d.classList.toggle('on', k === i)); S.txt('.cnt', (i + 1) + '/4'); };
+        S.onTap('.dts i', (d, k) => go(k));
+        const vw = S.q('.vw'); vw.style.touchAction = 'pan-y'; vw.style.cursor = 'grab';
+        let x0 = 0;
+        S.grab(vw, (x, y, ph) => { if (ph === 'down') x0 = x; if (ph === 'up' && Math.abs(x - x0) > 30) go(i + (x < x0 ? 1 : -1)); });
+      },
     },
   });
 
@@ -381,6 +463,10 @@
     more: '긴 글을 내릴수록 화면 맨 위의 얇은 막대가 채워져요. 남은 분량을 알 수 있어요.',
     ask: '블로그 글 화면 맨 위에 3px 두께의 reading progress bar를 붙여 줘. 읽은 만큼 파란색으로 채워 줘.',
     rel: ['progress-bar', 'scrollspy', 'sticky-header'],
+    parts: [
+      ['.pb', 'Progress track', '진행 막대 자리', .9, 1],
+      ['.pb i', 'Progress fill', '읽은 만큼 채워진 부분', 1, 1],
+    ],
     demo: {
       html: '<div class="phone"><div class="pb"><i></i></div><div class="ct"><div class="t3">겨울 여행지 5곳</div><div class="sm mut">5분 읽기</div><div class="th c3" style="width:100%;height:50px;margin-top:6px"></div>' + H.lines([95, 85, 90, 70, 92, 80, 88, 60, 90, 85, 75, 90, 66]) + '</div></div>',
       css: '$ .pb{position:absolute;top:0;left:0;right:0;height:3px;background:var(--ln);z-index:2}$ .pb i{display:block;height:100%;width:0;background:var(--b)}$ .ct{padding:12px 10px}',
@@ -393,6 +479,10 @@
           if (a === 0) await S.to('.phone', { y: .6, d: 300 });
         }
         S.hide();
+      },
+      live: S => {
+        let p = 0;
+        S.scrollable('.phone', dy => { p = Math.max(0, Math.min(1, p + dy / 300)); S.q('.ct').style.transform = 'translateY(' + (-150 * p) + 'px)'; S.css('.pb i', { width: p * 100 + '%' }); });
       },
     },
   });

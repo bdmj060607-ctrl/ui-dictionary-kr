@@ -13,6 +13,11 @@
     more: '한 줄 글자를 입력하는 칸이에요. 라벨, 입력 영역, placeholder, helper text로 구성돼요. 칸을 누르면(focus) 테두리 색이 바뀌어요.',
     ask: '회원가입 화면의 이름 text input 위에 라벨을 둬. 칸에 focus가 가면 테두리를 파란색으로 바꿔 줘.',
     rel: ['placeholder', 'floating-label', 'textarea', 'validation'],
+    parts: [
+      ['.lb', 'Label', '라벨', 1, .5],
+      ['.f1', 'Input field', '입력칸', 1, .5],
+      ['.f1 .ph, .f1 .lv-in', 'Placeholder', '안내 글자', .5, 1],
+    ],
     demo: {
       html: '<div class="scr">' + lab('이메일') + '<div class="fld f1"><span class="tx"></span><span class="ph">이메일 주소 입력</span></div>' + lab('<span style="display:block;margin-top:10px">비밀번호</span>') + '<div class="fld"><span class="ph">8자 이상</span></div></div>',
       css: BASE + '$ .tx:not(:empty)+.ph{display:none}',
@@ -24,6 +29,10 @@
         await S.w(700);
         S.off('.f1'); S.off('.tx', 'caret');
         S.hide();
+      },
+      live: S => {
+        S.input('.f1', '.tx', { type: 'email' });
+        S.input(S.qa('.fld')[1], null, { type: 'password' });
       },
     },
   });
@@ -37,6 +46,10 @@
     more: '입력 전에 칸 안에 흐리게 보이는 예시 문구예요. 입력을 시작하면 사라져요. 그래서 꼭 필요한 설명은 라벨이나 helper text에 둬요.',
     ask: '이름 입력칸의 placeholder text를 ‘예: 홍길동’으로 바꿔 줘. 글자색은 더 연한 회색으로 해 줘.',
     rel: ['text-field', 'helper-text', 'floating-label'],
+    parts: [
+      ['.ph, .fld .lv-in', 'Placeholder', '안내 글자', .5, 1],
+      ['.fld', 'Input field', '입력칸', 0, 0],
+    ],
     demo: {
       html: '<div class="scr">' + lab('이름') + '<div class="fld"><span class="tx"></span><span class="ph">예: 홍길동</span></div><div class="an"><span>↑</span> 플레이스홀더</div></div>',
       css: BASE + '$ .tx:not(:empty)+.ph{display:none}$ .ph{transition:opacity .2s}' +
@@ -54,6 +67,9 @@
         await S.w(600);
         S.off('.fld'); S.off('.tx', 'caret'); S.hide();
       },
+      live: S => {
+        S.input('.fld', '.tx', { on: v => S.q('.an').classList.toggle('off', !!v) });
+      },
     },
   });
 
@@ -66,6 +82,10 @@
     more: '처음에는 라벨이 칸 안에 있어요. 칸에 focus가 가면 라벨이 작아지며 칸 위쪽으로 올라가요. 입력 중에도 칸 이름이 보여요.',
     ask: '로그인 입력칸을 floating label 스타일로 바꿔 줘. focus가 가면 라벨이 작아지며 테두리 위로 올라가게 해 줘.',
     rel: ['placeholder', 'text-field'],
+    parts: [
+      ['.fb label', 'Floating label', '떠오르는 라벨', 1, 0],
+      ['.fb', 'Input field', '입력칸', 1, 1],
+    ],
     demo: {
       html: '<div class="scr"><div class="fb"><label>휴대폰 번호</label><span class="tx"></span></div><div class="fb mt8"><label>비밀번호</label></div></div>',
       css: '$ .fb{position:relative;height:44px;border-radius:10px;box-shadow:inset 0 0 0 1.5px #d1d6db;padding:18px 12px 0;transition:box-shadow .2s}' +
@@ -82,6 +102,11 @@
         S.off('.fb');
         await S.w(400); S.hide();
       },
+      live: S => {
+        S.qa('.fb').forEach(fb => {
+          const inp = S.input(fb, '.tx', { keep: true, blur: v => { if (!v) fb.classList.remove('on'); } });
+        });
+      },
     },
   });
 
@@ -94,6 +119,10 @@
     more: '여러 줄 글을 쓰는 큰 입력칸이에요. 리뷰, 문의, 메모에 써요. 내용이 늘면 칸 높이도 따라 커지게 만들 수 있어요.',
     ask: '리뷰 작성 칸을 auto-resizing textarea로 바꿔 줘. 내용이 길어지면 높이를 최대 5줄까지 늘려 줘.',
     rel: ['text-field', 'char-counter'],
+    parts: [
+      ['.ta', 'Textarea', '여러 줄 입력칸', 1, .5],
+      ['.lb', 'Label', '라벨', 1, .5],
+    ],
     demo: {
       html: '<div class="scr">' + lab('리뷰 작성') + '<div class="ta"><span class="tx"></span><span class="ph">상품은 어떠셨나요?</span></div></div>',
       css: BASE + '$ .ta{min-height:40px;border-radius:10px;background:var(--bg2);padding:9px 10px;line-height:1.5;transition:box-shadow .2s,background .2s}$ .ta.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--b)}$ .tx:not(:empty)+.ph{display:none}',
@@ -103,6 +132,10 @@
         await S.type('.tx', '사이즈가 딱 맞고 색감도 사진이랑 똑같아요. 배송도 빨라서 좋았고 다음에 또 구매할게요!', 55);
         await S.w(900);
         S.off('.ta'); S.off('.tx', 'caret'); S.hide();
+      },
+      live: S => {
+        const ta = S.input('.ta', '.tx', { area: true });
+        ta.rows = 3;
       },
     },
   });
@@ -116,6 +149,12 @@
     more: '왼쪽에 돋보기 아이콘이 있는 입력칸이에요. 글자를 입력하면 오른쪽에 지우기(X) 버튼이 생겨요. 입력 중에 추천어가 뜨면 autocomplete라고 해요.',
     ask: '상단에 둥근 search bar를 넣어 줘. 글자를 입력하면 오른쪽에 지우기(X) 버튼을 보여 줘.',
     rel: ['autocomplete', 'command-palette', 'filter-chip'],
+    parts: [
+      ['.sb > .ic', 'Search icon', '돋보기 아이콘', 0, 0],
+      ['.sb', 'Search input', '검색 입력칸', .5, 0],
+      ['.cl', 'Clear button', '지우기 버튼', 1, 0],
+      ['.rc', 'Recent searches', '최근 검색어', 1, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="fld sb">' + I.search + '<span class="tx"></span><span class="ph">무엇을 찾으세요?</span><span class="cl">' + I.x + '</span></div><div class="mt12 rc"><span class="t2">최근 검색</span><div class="hstack mt4"><span class="chip">겨울 코트</span><span class="chip">러닝화</span></div></div></div>',
       css: '$ .sb{border-radius:17px}$ .sb .ic{color:var(--mut);width:15px;height:15px}$ .tx:not(:empty)+.ph{display:none}' +
@@ -132,6 +171,11 @@
         await S.w(600);
         S.off('.sb'); S.off('.tx', 'caret'); S.hide();
       },
+      live: S => {
+        const inp = S.input('.sb', '.tx', { on: v => S.q('.cl').classList.toggle('on', !!v) });
+        S.onTap('.cl', () => { inp.value = ''; S.off('.cl'); inp.focus(); });
+        S.onTap('.rc .chip', c => { inp.value = c.textContent; S.on('.cl'); });
+      },
     },
   });
 
@@ -144,6 +188,12 @@
     more: '입력하는 동안 아래에 추천어 목록이 떠요. 입력한 글자와 같은 부분은 굵게 보여 줘요. 방향키로 추천어를 고를 수 있어요.',
     ask: '검색창에 두 글자 이상 입력하면 autocomplete 목록을 보여 줘. 추천어는 최대 5개야. 입력한 부분은 굵게 표시해 줘.',
     rel: ['search-bar', 'select', 'command-palette'],
+    parts: [
+      ['.fld', 'Input', '입력칸', 1, 0],
+      ['.sg', 'Suggestion list', '추천 목록', 1, .1],
+      ['.sg span:nth-child(1)', 'Suggestion', '추천 항목', 0, 0],
+      ['.sg span:nth-child(1) b', 'Matched text', '일치한 글자', .5, 1],
+    ],
     demo: {
       html: '<div class="scr" style="height:172px"><div class="fld">' + I.search + '<span class="tx"></span><span class="ph">검색어 입력</span></div><div class="sg"><span><b>아이</b>폰 케이스</span><span><b>아이</b>패드 거치대</span><span><b>아이</b>스크림 메이커</span></div></div>',
       css: '$ .fld .ic{color:var(--mut);width:15px;height:15px}$ .tx:not(:empty)+.ph{display:none}' +
@@ -161,6 +211,23 @@
         await S.w(800);
         S.off('.fld'); S.off('.tx', 'caret'); S.hide();
       },
+      live: S => {
+        const L = ['아이폰 케이스', '아이패드 거치대', '아이스크림 메이커', '아이섀도 팔레트', '아이스박스', '아기 물티슈'];
+        const sg = S.q('.sg');
+        const show = v => {
+          const r = v ? L.filter(x => x.includes(v)).slice(0, 4) : [];
+          sg.innerHTML = r.map(x => '<span>' + x.replace(v, '<b>' + v + '</b>') + '</span>').join('');
+          sg.classList.toggle('on', r.length > 0);
+          sg.querySelectorAll('span').forEach(sp => {
+            sp.style.cursor = 'pointer';
+            sp.addEventListener('pointerenter', () => sp.classList.add('sel'));
+            sp.addEventListener('pointerleave', () => sp.classList.remove('sel'));
+            sp.addEventListener('pointerdown', e => { e.preventDefault(); inp.value = sp.textContent; sg.classList.remove('on'); });
+          });
+        };
+        const inp = S.input('.fld', '.tx', { on: show, blur: () => sg.classList.remove('on') });
+        inp.value = '아이'; show('아이');
+      },
     },
   });
 
@@ -173,6 +240,12 @@
     more: '칸을 누르면 목록이 펼쳐지고, 값 하나를 골라 넣어요. 보통 오른쪽에 ▾ 화살표가 있어요. 명령을 실행하는 dropdown menu와는 용도가 달라요.',
     ask: '배송 메모 입력을 select dropdown으로 바꿔 줘. 보기는 ‘문 앞에 놓아 주세요’, ‘경비실에 맡겨 주세요’, ‘직접 입력’이야.',
     rel: ['dropdown-menu', 'radio', 'wheel-picker', 'bottom-sheet'],
+    parts: [
+      ['.se', 'Select trigger', '여는 칸', 1, 0],
+      ['.se .ic', 'Chevron', '펼침 화살표', .5, 1],
+      ['.op', 'Option list', '선택 목록', 1, 0],
+      ['.op span:nth-child(1)', 'Option', '선택지', 0, 0],
+    ],
     demo: {
       html: '<div class="scr" style="height:176px">' + lab('배송 메모') + '<div class="fld se"><span class="vl ph">선택해 주세요</span>' + I.chevD + '</div><div class="op"><span>문 앞에 놓아 주세요</span><span>경비실에 맡겨 주세요</span><span>배송 전 연락 주세요</span></div></div>',
       css: BASE + '$ .se{justify-content:space-between;cursor:pointer}$ .se .ic{width:14px;height:14px;color:var(--mut);transition:transform .2s}$ .se.on .ic{transform:rotate(180deg)}' +
@@ -189,6 +262,15 @@
         S.off('.op'); S.off('.se');
         await S.w(800); S.hide();
       },
+      live: S => {
+        S.onTap('.se', () => { S.tg('.se'); S.tg('.op'); });
+        S.onTap('.op span', sp => {
+          S.off('.op span', 'sel'); sp.classList.add('sel');
+          S.txt('.vl', sp.textContent); S.on('.vl', 'v'); S.off('.vl', 'ph');
+          S.off('.op'); S.off('.se');
+        });
+        S.root.addEventListener('click', () => { S.off('.op'); S.off('.se'); });
+      },
     },
   });
 
@@ -201,6 +283,11 @@
     more: '여러 항목을 각각 켜고 꺼요. 여러 개를 동시에 고를 수 있어요. ‘전체 동의’처럼 하위 항목을 한 번에 켜는 상위 checkbox도 흔해요. 일부만 켜지면 ‘–’ 모양(indeterminate)으로 보여 줘요.',
     ask: '약관 동의 화면에 ‘전체 동의’ checkbox를 넣어 줘. 하위 항목이 모두 켜지면 ‘전체 동의’도 자동으로 켜 줘.',
     rel: ['radio', 'toggle', 'chip'],
+    parts: [
+      ['.all i', 'Select-all checkbox', '전체 선택 체크박스', 1, 0],
+      ['.it:nth-child(3) i', 'Checkbox', '체크박스', 0, 0],
+      ['.it:nth-child(3)', 'Label', '라벨', 1, .5],
+    ],
     demo: {
       html: '<div class="scr"><div class="cb all"><i></i><b>전체 동의</b></div><div class="sep"></div><div class="cb it"><i></i>이용약관 동의 (필수)</div><div class="cb it"><i></i>개인정보 수집 동의 (필수)</div><div class="cb it"><i></i>마케팅 수신 동의 (선택)</div></div>',
       css: '$ .cb{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:11.5px}$ .cb b{font-size:13px}' +
@@ -222,6 +309,16 @@
         await S.tap('.all i'); its.forEach(e => e.classList.remove('on')); sync();
         await S.w(500); S.hide();
       },
+      live: S => {
+        const its = S.qa('.it');
+        const sync = () => {
+          const n = its.filter(e => e.classList.contains('on')).length;
+          S.off('.all'); S.off('.all', 'mid');
+          if (n === its.length) S.on('.all'); else if (n) S.on('.all', 'mid');
+        };
+        S.onTap('.it', e => { e.classList.toggle('on'); sync(); });
+        S.onTap('.all', () => { const all = its.every(e => e.classList.contains('on')); its.forEach(e => e.classList.toggle('on', !all)); sync(); });
+      },
     },
   });
 
@@ -234,6 +331,11 @@
     more: '여러 보기 중 하나만 골라요. 하나를 누르면 나머지는 꺼져요. 보기가 적을 때 써요. 보기가 많으면 select dropdown을 써요.',
     ask: '배송 방법을 radio buttons로 바꿔 줘. 보기는 일반, 빠른, 새벽 배송이야. 기본값은 일반 배송으로 해 줘.',
     rel: ['checkbox', 'segmented', 'select'],
+    parts: [
+      ['.rd.on i', 'Selected radio', '고른 라디오', 0, 0],
+      ['.rd:nth-child(3) i', 'Radio button', '라디오 버튼', 0, 0],
+      ['.rd:nth-child(3) .grow', 'Label', '라벨', .5, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="t3" style="margin-bottom:6px">배송 방법</div><div class="rd on"><i></i><span class="grow">일반 배송</span><span class="sm mut">무료</span></div><div class="rd"><i></i><span class="grow">빠른 배송</span><span class="sm mut">+2,500원</span></div><div class="rd"><i></i><span class="grow">새벽 배송</span><span class="sm mut">+3,000원</span></div></div>',
       css: '$ .rd{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:9px;box-shadow:inset 0 0 0 1px var(--ln);margin-top:5px;transition:box-shadow .2s,background .2s}' +
@@ -247,6 +349,9 @@
           await S.w(600);
         }
         S.hide();
+      },
+      live: S => {
+        S.onTap('.rd', r => { S.off('.rd'); r.classList.add('on'); });
       },
     },
   });
@@ -303,6 +408,12 @@
     more: '막대 위의 동그란 손잡이(thumb)를 끌어 값을 바꿔요. 대략적인 조절에 좋아요. 영상 재생 위치를 옮기는 막대는 scrubber라고 해요.',
     ask: '밝기 설정에 0~100 slider를 넣어 줘. 손잡이를 끄는 동안 현재 값을 손잡이 위에 말풍선으로 보여 줘.',
     rel: ['range-slider', 'quantity-stepper', 'progress-bar'],
+    parts: [
+      ['.trk', 'Track', '트랙', 0, 0],
+      ['.fill', 'Filled track', '채워진 부분', .5, 1],
+      ['.th2', 'Thumb', '손잡이', 1, 0],
+      ['.vv', 'Value label', '값', 1, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="between"><span class="t3">밝기</span><b class="vv">30</b></div><div class="trk"><i class="fill"></i><i class="th2"><em class="tip">30</em></i></div><div class="between sm mut"><span>' + I.moon + '</span><span>' + I.sun + '</span></div></div>',
       css: '$ .trk{position:relative;height:6px;border-radius:3px;background:var(--ln);margin:22px 9px 10px}' +
@@ -324,6 +435,16 @@
         S.down(false); S.off('.th2');
         await S.w(500); S.hide();
       },
+      live: S => {
+        const trk = S.q('.trk');
+        S.set(30);
+        S.q('.scr').style.touchAction = 'none';
+        S.grab('.scr', (x, y, ph) => {
+          const r = trk.getBoundingClientRect(), R = S.root.getBoundingClientRect();
+          S.set(Math.max(0, Math.min(100, (x - (r.left - R.left)) / r.width * 100)));
+          S.q('.th2').classList.toggle('on', ph !== 'up');
+        });
+      },
     },
   });
 
@@ -336,6 +457,12 @@
     more: '손잡이 두 개로 최솟값과 최댓값을 함께 골라요. 두 손잡이 사이 구간만 강조색으로 칠해요. 가격과 기간 필터에 써요.',
     ask: '상품 필터에 가격 range slider를 넣어 줘. 범위는 0원부터 20만 원까지야.',
     rel: ['slider', 'filter-chip'],
+    parts: [
+      ['.a', 'Start thumb', '시작 손잡이', 0, 0],
+      ['.b', 'End thumb', '끝 손잡이', 1, 0],
+      ['.fill', 'Selected range', '고른 범위', .5, 1],
+      ['.vv', 'Value label', '값', 1, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="t3">가격</div><div class="t2 vv">2만 원 ~ 14만 원</div><div class="trk"><i class="fill"></i><i class="th2 a"></i><i class="th2 b"></i></div><div class="between sm mut"><span>0원</span><span>20만 원</span></div></div>',
       css: '$ .trk{position:relative;height:6px;border-radius:3px;background:var(--ln);margin:20px 9px 10px}' +
@@ -353,6 +480,18 @@
         await S.to('.b'); await mv(1, 55, 800); await S.w(500);
         S.hide();
       },
+      live: S => {
+        const trk = S.q('.trk');
+        let k = 0;
+        S.q('.scr').style.touchAction = 'none';
+        S.grab('.scr', (x, y, ph) => {
+          const r = trk.getBoundingClientRect(), R = S.root.getBoundingClientRect();
+          const v = Math.max(0, Math.min(100, (x - (r.left - R.left)) / r.width * 100));
+          if (ph === 'down') k = Math.abs(v - S.r[0]) <= Math.abs(v - S.r[1]) ? 0 : 1;
+          S.r[k] = k === 0 ? Math.min(v, S.r[1] - 5) : Math.max(v, S.r[0] + 5);
+          S.set();
+        });
+      },
     },
   });
 
@@ -365,6 +504,11 @@
     more: '− 버튼과 + 버튼으로 숫자를 하나씩 바꿔요. 장바구니 수량, 인원 수에 써요. 최솟값이면 − 버튼을 비활성으로 만들어요.',
     ask: '장바구니 상품마다 quantity stepper(− 숫자 +)를 넣어 줘. 수량이 1이면 − 버튼을 비활성으로 해 줘.',
     rel: ['slider', 'step-indicator', 'disabled'],
+    parts: [
+      ['.mi', 'Decrement button', '빼기 버튼', 0, 0],
+      ['.n', 'Value', '수량', .5, 0],
+      ['.pl', 'Increment button', '더하기 버튼', 1, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="hstack"><div class="th c4" style="width:40px;height:40px"></div><div class="grow"><div class="t3">유기농 귤 3kg</div><div class="t2 pr">15,900원</div></div></div><div class="between mt12"><span class="t2">수량</span><div class="qs"><span class="mi off">' + I.minus + '</span><b class="n">1</b><span class="pl">' + I.plus + '</span></div></div></div>',
       css: '$ .qs{display:flex;align-items:center;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--ln)}$ .qs span{width:30px;height:30px;display:grid;place-items:center;transition:opacity .2s,transform .12s}$ .qs .ic{width:14px;height:14px}' +
@@ -376,6 +520,13 @@
         await S.w(500);
         for (let i = 0; i < 2; i++) { await S.tap('.mi'); n--; upd(); await S.w(200); }
         await S.w(500); S.hide();
+      },
+      live: S => {
+        let n = 1;
+        const upd = () => { S.txt('.n', n); S.txt('.pr', (15900 * n).toLocaleString() + '원'); S.q('.mi').classList.toggle('off', n === 1); S.off('.n', 'bump'); void S.q('.n').offsetWidth; S.on('.n', 'bump'); };
+        S.pressable('.pl, .mi');
+        S.onTap('.pl', () => { if (n < 9) { n++; upd(); } });
+        S.onTap('.mi', () => { if (n > 1) { n--; upd(); } });
       },
     },
   });
@@ -389,6 +540,12 @@
     more: '날짜 칸을 누르면 달력이 열려요. 날짜를 누르면 칸에 들어가요. 시작일과 종료일을 함께 고르면 date range picker라고 해요.',
     ask: '예약 날짜 칸을 누르면 date picker를 열어 줘. 오늘 이전 날짜는 흐리게 하고 고를 수 없게 해 줘.',
     rel: ['wheel-picker', 'select', 'popover'],
+    parts: [
+      ['.dp', 'Date input', '날짜 입력칸', 1, 0],
+      ['.cal', 'Calendar', '달력', 1, 0],
+      ['.cal .t3', 'Month navigation', '월 이동', .5, 0],
+      ['.td', 'Today', '오늘', 1, 0],
+    ],
     demo: {
       html: '<div class="scr" style="height:186px">' + lab('체크인 날짜') + '<div class="fld dp">' + I.cal + '<span class="vl ph">날짜 선택</span></div><div class="cal"><div class="between t3"><span>' + I.chevL + '</span>2026년 12월<span>' + I.chevR + '</span></div><div class="g"></div></div></div>',
       css: BASE + '$ .dp .ic{width:14px;height:14px;color:var(--mut)}$ .vl.v{color:var(--ink);font-weight:600}' +
@@ -412,6 +569,18 @@
         S.off('.cal'); S.off('.dp');
         await S.w(900); S.hide();
       },
+      live: S => {
+        const W = ['일', '월', '화', '수', '목', '금', '토'];
+        S.onTap('.dp', () => { S.tg('.dp'); S.tg('.cal'); });
+        S.onTap('.g [data-d]', d => {
+          if (d.classList.contains('ps')) return;
+          S.off('.g span', 'sel'); d.classList.add('sel');
+          const n = +d.dataset.d;
+          S.txt('.vl', '2026. 12. ' + String(n).padStart(2, '0') + ' (' + W[(n + 1) % 7] + ')'); S.off('.vl', 'ph'); S.on('.vl', 'v');
+          setTimeout(() => { S.off('.cal'); S.off('.dp'); }, 200);
+        });
+        S.root.addEventListener('click', () => { S.off('.cal'); S.off('.dp'); });
+      },
     },
   });
 
@@ -424,6 +593,10 @@
     more: '여러 열을 위아래로 굴려 가운데 줄의 값을 골라요. iOS 알람 시간 설정이 대표적이에요. 시간과 생년월일 입력에 많이 써요.',
     ask: '알람 시간 선택을 iOS 스타일 wheel picker로 바꿔 줘. 열은 오전/오후, 시, 분 세 개야.',
     rel: ['date-picker', 'select', 'bottom-sheet'],
+    parts: [
+      ['.band', 'Selection band', '고른 줄 표시', 1, .5],
+      ['.cl:nth-of-type(2)', 'Wheel column', '돌아가는 열', .5, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="t3" style="text-align:center;margin-bottom:6px">알람 시간</div><div class="wp"><i class="band"></i><div class="cl"><div class="cv"></div></div><div class="cl"><div class="cv"></div></div><div class="cl"><div class="cv"></div></div></div></div>',
       css: '$ .wp{position:relative;display:flex;height:110px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}' +
@@ -448,6 +621,21 @@
         await roll(0, 1, 500);
         await S.w(500); S.hide();
       },
+      live: S => {
+        const cv = S.qa('.cv'), max = [1, 11, 11];
+        S.qa('.cl').forEach((cl, i) => {
+          let p0 = 0, y0 = 0;
+          cl.style.touchAction = 'none'; cl.style.cursor = 'ns-resize';
+          const put = p => { cv[i].style.transform = 'translateY(' + (-22 * p) + 'px)'; };
+          S.grab(cl, (x, y, ph) => {
+            if (ph === 'down') { p0 = S.pos[i]; y0 = y; cv[i].style.transition = 'none'; return; }
+            const p = Math.max(0, Math.min(max[i], p0 - (y - y0) / 22));
+            put(p);
+            if (ph === 'up') { S.pos[i] = Math.round(p); cv[i].style.transition = 'transform .2s'; put(S.pos[i]); }
+          });
+          S.wheel(cl, e => { S.pos[i] = Math.max(0, Math.min(max[i], S.pos[i] + Math.sign(e.deltaY))); cv[i].style.transition = 'transform .15s'; put(S.pos[i]); });
+        });
+      },
     },
   });
 
@@ -460,6 +648,11 @@
     more: '점선 상자에 파일을 끌어다 놓아 올려요. 파일을 끌어오면 상자가 강조돼요. 상자를 누르면 파일 선택 창도 열려요.',
     ask: '첨부 파일 영역을 file dropzone으로 만들어 줘. 파일을 끌어오면 테두리를 파란색으로 바꿔 줘. 파일을 놓으면 progress bar와 함께 업로드해 줘.',
     rel: ['drag-drop', 'progress-bar'],
+    parts: [
+      ['.dz', 'Dropzone', '파일 놓는 영역', 1, 0],
+      ['.fi', 'File item', '올린 파일', 1, 0],
+      ['.pb', 'Progress bar', '진행 막대', .5, 1],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr"><div class="dz">' + I.upload + '<span>파일을 끌어다 놓으세요</span></div><div class="fi"><span class="fic">' + I.file + '</span><div class="grow"><div class="t3">기획안.pdf</div><div class="pb"><i></i></div></div></div><div class="fl">' + I.file + '<span>기획안.pdf</span></div></div>',
@@ -486,6 +679,20 @@
         S.q('.fic').innerHTML = I.check; S.css('.fic', { color: 'var(--grn)' });
         await S.w(700); S.hide();
       },
+      live: S => {
+        const dz = S.q('.dz');
+        const up = () => {
+          S.on('.fi'); S.css('.pb i', { width: '0%', transition: 'none' });
+          S.q('.fic').innerHTML = I.file; S.css('.fic', { color: '' });
+          requestAnimationFrame(() => { S.css('.pb i', { transition: 'width 1.1s linear', width: '100%' }); });
+          setTimeout(() => { S.q('.fic').innerHTML = I.check; S.css('.fic', { color: 'var(--grn)' }); }, 1150);
+        };
+        dz.style.cursor = 'pointer';
+        dz.addEventListener('click', up);
+        dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('on'); });
+        dz.addEventListener('dragleave', () => dz.classList.remove('on'));
+        dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('on'); const f = e.dataTransfer.files[0]; if (f) S.q('.fi .t3').textContent = f.name; up(); });
+      },
     },
   });
 
@@ -498,6 +705,11 @@
     more: '단어를 입력하고 Enter를 누르면 칩으로 바뀌어요. 한 칸에 여러 값을 받아요. 칩의 X를 누르면 지워져요.',
     ask: '게시글 태그 입력칸을 tag input으로 바꿔 줘. 단어를 입력하고 Enter를 누르면 칩으로 바꿔 줘. 칩의 X를 누르면 지워 줘.',
     rel: ['chip', 'text-field', 'autocomplete'],
+    parts: [
+      ['.ti', 'Tag input', '태그 입력칸', 1, 0],
+      ['.c', 'Tag chip', '태그', 0, 0],
+      ['.c i', 'Remove button', '지우기 버튼', 1, 0],
+    ],
     demo: {
       html: '<div class="scr">' + lab('태그') + '<div class="ti"><span class="chip c">여행<i>' + I.x + '</i></span><span class="tx caret"></span></div><div class="kb2"><kbd>Enter ↵</kbd></div></div>',
       css: BASE + '$ .ti{min-height:38px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--b);padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}' +
@@ -519,6 +731,19 @@
         await S.w(250); S.q('.c:nth-child(2)').remove();
         await S.w(600); S.hide();
       },
+      live: S => {
+        const ti = S.q('.ti');
+        const bind = c => c.querySelector('i').addEventListener('click', e => { e.stopPropagation(); c.remove(); });
+        S.qa('.c').forEach(bind);
+        S.input('.ti', '.tx', { ph: '입력 후 Enter', enter: (v, inp) => {
+          v = v.trim(); if (!v) return;
+          const c = document.createElement('span');
+          c.className = 'chip c'; c.innerHTML = v + '<i>' + I.x + '</i>';
+          ti.insertBefore(c, inp); bind(c); inp.value = '';
+          S.on('kbd', 'p'); setTimeout(() => S.off('kbd', 'p'), 150);
+        } });
+        S.q('.lv-in').style.minWidth = '60px';
+      },
     },
   });
 
@@ -531,6 +756,11 @@
     more: '보통 별 5개로 점수를 매겨요. 마우스를 올리면 그 위치까지 별이 미리 채워져요. 누르면 점수가 정해져요.',
     ask: '리뷰 작성에 star rating 입력을 넣어 줘. 마우스를 올린 위치까지 별을 미리 채워 줘. 점수에 맞는 문구(‘별로예요’~‘최고예요’)도 보여 줘.',
     rel: ['slider', 'toggle-button'],
+    parts: [
+      ['.st .ic:nth-child(1)', 'Star', '별', 0, 0],
+      ['.st', 'Rating control', '별점 막대', 1, 0],
+      ['.lb2', 'Rating label', '점수 설명', 1, .5],
+    ],
     demo: {
       mouse: true,
       html: '<div class="scr" style="text-align:center"><div class="t3">상품은 어떠셨나요?</div><div class="st">' + I.star.repeat(5) + '</div><div class="t2 lb2">별점을 선택해 주세요</div></div>',
@@ -551,6 +781,18 @@
         await S.toXY(S._px + 20, S._py + 40, 400);
         await S.w(700); S.hide();
       },
+      live: S => {
+        const stars = S.qa('.st .ic');
+        const words = ['별로예요', '그저 그래요', '괜찮아요', '좋아요', '최고예요'];
+        let val = 0;
+        const fill = n => { stars.forEach((s, i) => s.classList.toggle('on', i < n)); S.txt('.lb2', n ? words[n - 1] : '별점을 선택해 주세요'); };
+        stars.forEach((s, i) => {
+          s.style.cursor = 'pointer';
+          s.addEventListener('pointerenter', () => fill(i + 1));
+          s.addEventListener('click', () => { val = i + 1; fill(val); stars.slice(0, val).forEach(x => x.classList.add('pop')); setTimeout(() => stars.forEach(x => x.classList.remove('pop')), 180); });
+        });
+        S.q('.st').addEventListener('pointerleave', () => fill(val));
+      },
     },
   });
 
@@ -563,6 +805,12 @@
     more: '정해 둔 색 견본(swatch) 중 하나를 골라요. 고른 색은 바깥 링으로 표시해요. 색을 자유롭게 고르는 판도 color picker라고 해요.',
     ask: '상품 색상 선택을 동그란 color swatch picker로 바꿔 줘. 선택된 색은 바깥 링으로 표시해 줘.',
     rel: ['radio', 'chip'],
+    parts: [
+      ['.sw2 i:nth-child(2)', 'Color swatch', '색 견본', .5, 0],
+      ['.sw2 i.on', 'Selected swatch', '고른 색', 0, 0],
+      ['.pv', 'Preview', '미리보기', 1, 0],
+      ['.nm2', 'Color name', '색 이름', 1, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="pv"><div class="cup"></div></div><div class="between mt8"><span class="t3">색상: <span class="nm2">크림</span></span></div><div class="sw2"><i style="--c:#efe3c8" data-n="크림" class="on"></i><i style="--c:#2f3a56" data-n="네이비"></i><i style="--c:#c8553d" data-n="테라코타"></i><i style="--c:#7c9c76" data-n="세이지"></i><i style="--c:#1d1d1f" data-n="블랙"></i></div></div>',
       css: '$ .pv{height:70px;border-radius:12px;background:var(--bg2);display:grid;place-items:center}$ .cup{width:44px;height:46px;border-radius:6px 6px 14px 14px;background:var(--c,#efe3c8);transition:background .3s;box-shadow:inset -6px 0 0 rgba(0,0,0,.08)}' +
@@ -578,6 +826,13 @@
         }
         S.hide();
       },
+      live: S => {
+        S.onTap('.sw2 i', s => {
+          S.off('.sw2 i'); s.classList.add('on');
+          S.q('.cup').style.setProperty('--c', s.style.getPropertyValue('--c'));
+          S.txt('.nm2', s.dataset.n);
+        });
+      },
     },
   });
 
@@ -590,6 +845,10 @@
     more: '비밀번호는 기본으로 ●●●로 가려져요. 오른쪽 눈 아이콘을 누르면 글자가 보여요. 다시 누르면 다시 가려져요.',
     ask: '비밀번호 입력칸 오른쪽에 password visibility toggle(눈 아이콘)을 넣어 줘.',
     rel: ['text-field', 'helper-text'],
+    parts: [
+      ['.fld', 'Password field', '비밀번호 칸', 0, 0],
+      ['.ey', 'Visibility toggle', '보기 버튼', 1, 0],
+    ],
     demo: {
       html: '<div class="scr">' + lab('비밀번호') + '<div class="fld on"><span class="tx"></span><span class="ey">' + I.eye + '</span></div></div>',
       css: BASE + '$ .tx{flex:1;letter-spacing:.08em;font-weight:600}$ .ey{color:var(--mut);display:grid;place-items:center;width:26px;height:26px;border-radius:7px;transition:transform .12s}',
@@ -603,6 +862,11 @@
         S.txt('.tx', '●●●●●●●●'); S.q('.ey').innerHTML = I.eye;
         await S.w(500); S.hide();
       },
+      live: S => {
+        const inp = S.input('.fld', '.tx', { type: 'password', keep: true });
+        inp.value = 'sky2026!';
+        S.onTap('.ey', e => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; e.innerHTML = show ? I.eyeOff : I.eye; });
+      },
     },
   });
 
@@ -615,6 +879,11 @@
     more: '인증번호를 한 칸에 한 자리씩 받아요. 한 칸을 채우면 다음 칸으로 자동 이동해요. 다 채우면 자동으로 확인하는 경우가 많아요.',
     ask: '문자 인증 화면에 6칸 OTP input을 만들어 줘. 한 자리를 입력하면 다음 칸으로 이동해 줘. 6칸을 다 채우면 자동으로 확인해 줘.',
     rel: ['input-mask', 'text-field', 'validation'],
+    parts: [
+      ['.ot i:nth-child(1)', 'Digit box', '숫자 칸', 0, 0],
+      ['.ot i.cur', 'Active box', '지금 입력할 칸', 1, 0],
+      ['.ok2', 'Success message', '완료 문구', 1, .5],
+    ],
     demo: {
       html: '<div class="scr" style="text-align:center"><div class="t3">인증번호를 입력해 주세요</div><div class="t2">010-****-5678로 보냈어요</div><div class="ot"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ok2">' + I.check + '인증되었어요</div></div>',
       css: '$ .ot{display:flex;justify-content:center;gap:6px;margin:12px 0 8px}$ .ot i{width:30px;height:38px;border-radius:8px;background:var(--bg2);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px;transition:all .15s}' +
@@ -634,6 +903,20 @@
         bx.forEach(b => b.classList.add('ok')); S.on('.ok2');
         await S.w(900);
       },
+      live: S => {
+        const bx = S.qa('.ot i'), ot = S.q('.ot');
+        let code = '';
+        const draw = () => { bx.forEach((b, i) => { b.textContent = code[i] || ''; b.classList.toggle('cur', i === code.length); b.classList.toggle('ok', code.length === 6); }); S.q('.ok2').classList.toggle('on', code.length === 6); };
+        ot.tabIndex = 0; ot.style.outline = 'none'; ot.style.cursor = 'text';
+        ot.addEventListener('click', () => ot.focus());
+        ot.addEventListener('keydown', e => {
+          if (/^\d$/.test(e.key) && code.length < 6) code += e.key;
+          else if (e.key === 'Backspace') code = code.slice(0, -1);
+          else return;
+          e.preventDefault(); draw();
+        });
+        draw(); ot.focus({ preventScroll: true });
+      },
     },
   });
 
@@ -646,6 +929,10 @@
     more: '입력값이 규칙에 맞지 않으면 칸 테두리가 빨갛게 바뀌어요. 칸 아래에 무엇이 틀렸는지 보여 줘요. 맞으면 초록 체크로 바꾸기도 해요.',
     ask: '이메일 칸에 inline validation error를 넣어 줘. 칸에서 focus가 빠질 때 형식을 검사해 줘. 틀리면 테두리를 빨갛게 하고 아래에 ‘올바른 이메일 형식이 아니에요’를 보여 줘.',
     rel: ['helper-text', 'text-field', 'shake'],
+    parts: [
+      ['.fld', 'Input field', '입력칸', 1, 0],
+      ['.msg', 'Validation message', '검사 결과 문구', 1, .5],
+    ],
     demo: {
       html: '<div class="scr">' + lab('이메일') + '<div class="fld"><span class="tx"></span></div><div class="msg"></div></div>',
       css: BASE + '$ .msg.e{color:var(--red)}$ .msg.g{color:var(--grn)}',
@@ -661,6 +948,15 @@
         await S.w(1000);
         S.off('.tx', 'caret'); S.hide();
       },
+      live: S => {
+        const check = v => {
+          const ok = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v);
+          S.q('.fld').classList.toggle('err', !!v && !ok);
+          S.q('.msg').className = 'msg ' + (!v ? '' : ok ? 'g' : 'e');
+          S.txt('.msg', !v ? '' : ok ? '✓ 사용할 수 있는 이메일이에요' : '올바른 이메일 형식이 아니에요');
+        };
+        S.input('.fld', '.tx', { type: 'email', ph: '이메일 입력', on: check });
+      },
     },
   });
 
@@ -673,6 +969,11 @@
     more: '입력칸 아래의 작은 도움말이에요. 형식과 규칙을 미리 알려 줘요. 입력 중에도 사라지지 않아요.',
     ask: '비밀번호 칸 아래에 helper text로 조건을 보여 줘. 조건은 ‘영문, 숫자, 8자 이상’이야. 조건을 만족한 항목은 초록 체크로 바꿔 줘.',
     rel: ['validation', 'placeholder', 'char-counter'],
+    parts: [
+      ['.fld', 'Input field', '입력칸', 1, 0],
+      ['.hp', 'Helper text', '도움말', 1, .5],
+      ['.hp [data-k=l]', 'Rule check', '조건 표시', 1, 0],
+    ],
     demo: {
       html: '<div class="scr">' + lab('새 비밀번호') + '<div class="fld on"><span class="tx caret"></span></div><div class="hp"><span data-k="a">' + I.check + '영문</span><span data-k="n">' + I.check + '숫자</span><span data-k="l">' + I.check + '8자 이상</span></div></div>',
       css: BASE + '$ .tx{letter-spacing:.1em}$ .hp{display:flex;gap:10px;margin-top:6px;font-size:10.5px;color:var(--mut);font-weight:600}$ .hp span{display:flex;align-items:center;gap:2px;transition:color .2s}$ .hp .ic{width:11px;height:11px;stroke-width:3}$ .hp span.on{color:var(--grn)}',
@@ -688,6 +989,13 @@
         }
         await S.w(900);
       },
+      live: S => {
+        S.input('.fld', '.tx', { type: 'password', keep: true, ph: '비밀번호 입력', on: v => {
+          S.q('[data-k=a]').classList.toggle('on', /[a-z]/i.test(v));
+          S.q('[data-k=n]').classList.toggle('on', /\d/.test(v));
+          S.q('[data-k=l]').classList.toggle('on', v.length >= 8);
+        } });
+      },
     },
   });
 
@@ -700,6 +1008,10 @@
     more: '‘12/50’처럼 현재 글자 수와 최대 글자 수를 보여 줘요. 보통 칸 오른쪽 아래에 있어요. 최대를 넘으면 빨간색으로 바뀌어요.',
     ask: '자기소개 입력칸 오른쪽 아래에 character counter(‘현재/50’)를 넣어 줘. 50자를 넘으면 숫자를 빨간색으로 해 줘.',
     rel: ['textarea', 'helper-text'],
+    parts: [
+      ['.ta', 'Textarea', '입력칸', 1, 0],
+      ['.cc', 'Character counter', '글자 수', 1, 1],
+    ],
     demo: {
       html: '<div class="scr">' + lab('한 줄 소개') + '<div class="ta"><span class="tx caret"></span></div><div class="cc"><b class="n">0</b>/40</div></div>',
       css: BASE + '$ .ta{min-height:40px;border-radius:10px;padding:9px 10px;box-shadow:inset 0 0 0 1.5px var(--b);line-height:1.5}$ .ta.err{box-shadow:inset 0 0 0 1.5px var(--red)}' +
@@ -715,6 +1027,13 @@
         }
         await S.w(1200);
       },
+      live: S => {
+        S.input('.ta', '.tx', { area: true, ph: '한 줄 소개', on: v => {
+          S.txt('.n', v.length);
+          S.q('.cc').classList.toggle('err', v.length > 40); S.q('.ta').classList.toggle('err', v.length > 40);
+        } });
+        S.txt('.n', 0); S.off('.cc', 'err'); S.off('.ta', 'err');
+      },
     },
   });
 
@@ -727,6 +1046,10 @@
     more: '입력하는 동안 형식을 자동으로 맞춰요. 예: 전화번호 010-1234-5678, 금액 1,000,000. 비밀번호를 ●로 가리는 것과는 다른 뜻이에요.',
     ask: '휴대폰 번호 칸에 input mask를 넣어 줘. 숫자만 입력해도 010-1234-5678 형식으로 하이픈을 넣어 줘.',
     rel: ['text-field', 'otp'],
+    parts: [
+      ['.fld', 'Masked input', '형식이 정해진 입력칸', 1, 0],
+      ['.m2', 'Number input with separator', '천 단위 쉼표 입력칸', 1, 0],
+    ],
     demo: {
       html: '<div class="scr">' + lab('휴대폰 번호') + '<div class="fld on"><span class="tx caret"></span></div>' + lab('<span style="display:block;margin-top:10px">송금액</span>') + '<div class="fld m2"><span class="tx2"></span><span class="mut" style="margin-left:auto">원</span></div></div>',
       css: BASE + '$ .tx,$ .tx2{font-weight:600;font-variant-numeric:tabular-nums}',
@@ -741,6 +1064,13 @@
         for (const c of '1500000') { v += c; S.txt('.tx2', Number(v).toLocaleString()); await S.w(150); }
         await S.w(1000);
       },
+      live: S => {
+        const fmt = s => s.length < 4 ? s : s.length < 8 ? s.slice(0, 3) + '-' + s.slice(3) : s.slice(0, 3) + '-' + s.slice(3, 7) + '-' + s.slice(7);
+        S.off('.fld');
+        S.input(S.qa('.fld')[0], '.tx', { ph: '010-0000-0000', on: (v, inp) => { inp.value = fmt(v.replace(/\D/g, '').slice(0, 11)); } }).inputMode = 'numeric';
+        S.input('.m2', '.tx2', { ph: '0', on: (v, inp) => { const d = v.replace(/\D/g, '').slice(0, 10); inp.value = d ? Number(d).toLocaleString() : ''; } }).inputMode = 'numeric';
+        S.q('.m2 .lv-in').style.textAlign = 'right';
+      },
     },
   });
 
@@ -753,6 +1083,10 @@
     more: 'Tab 키로 이동할 때 선택된 요소를 감싸는 테두리예요. 접근성에 꼭 필요해요. 지우지 말고 색과 두께만 바꿔요.',
     ask: '버튼과 입력칸에 focus ring을 넣어 줘. 키보드로 이동할 때만 보이게 해 줘(:focus-visible). 파란색 2px 테두리를 2px 띄워서 그려 줘.',
     rel: ['text-field', 'button', 'disabled'],
+    parts: [
+      ['.fr', 'Focus ring', '포커스 테두리', 1, 0],
+      ['.kk kbd', 'Tab key', 'Tab 키', 0, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="fld f1">이름</div><div class="hstack mt8"><span class="ck"></span><span class="sm">로그인 유지</span></div><div class="hstack mt8"><button class="btn f3">로그인</button><button class="btn out f4">취소</button></div><div class="kk"><kbd>Tab ⇥</kbd></div></div>',
       css: '$ .fld{color:var(--mut)}$ .ck{width:16px;height:16px;border-radius:4px;box-shadow:inset 0 0 0 1.8px #c4cad1}' +
@@ -768,6 +1102,16 @@
         }
         S.qa('.f1,.ck,.f3,.f4').forEach(x => x.classList.remove('fr'));
       },
+      live: S => {
+        const els = S.qa('.f1, .ck, .f3, .f4');
+        els.forEach(e => {
+          e.tabIndex = 0; e.style.outline = 'none';
+          e.addEventListener('focus', () => { els.forEach(x => x.classList.remove('fr')); e.classList.add('fr'); });
+          e.addEventListener('blur', () => e.classList.remove('fr'));
+        });
+        S.root.addEventListener('keydown', e => { if (e.key === 'Tab') { S.on('kbd', 'p'); setTimeout(() => S.off('kbd', 'p'), 120); } });
+        els[0].focus({ preventScroll: true });
+      },
     },
   });
 
@@ -780,6 +1124,10 @@
     more: '지금은 누를 수 없어서 흐리게 보이는 상태예요. 필수 입력을 다 채우기 전까지 ‘다음’ 버튼을 회색으로 두는 경우가 흔해요. 왜 누를 수 없는지 안내를 함께 두면 좋아요.',
     ask: '‘다음’ 버튼을 이름과 전화번호를 모두 입력하기 전까지 disabled state(회색)로 둬. 다 입력하면 파란색으로 활성화해 줘.',
     rel: ['button', 'validation', 'sticky-cta'],
+    parts: [
+      ['.nx', 'Disabled button', '누를 수 없는 버튼', 1, 0],
+      ['.a1', 'Required field', '꼭 채울 칸', 1, 0],
+    ],
     demo: {
       html: '<div class="scr"><div class="fld a1"><span class="tx t1x"></span><span class="ph">이름</span></div><div class="fld a2 mt8"><span class="tx t2x"></span><span class="ph">전화번호</span></div><button class="btn full mt12 nx dis">다음</button></div>',
       css: '$ .tx:not(:empty)+.ph{display:none}$ .nx{transition:background .3s,color .3s}$ .nx.dis{background:#e5e8eb;color:#b0b8c1}',
@@ -798,6 +1146,11 @@
         await S.tap('.nx');
         await S.w(500); S.hide();
       },
+      live: S => {
+        const sync = () => S.q('.nx').classList.toggle('dis', !(a.value.trim() && b.value.trim()));
+        const a = S.input('.a1', '.t1x', { on: sync }), b = S.input('.a2', '.t2x', { on: sync });
+        S.pressable('.nx');
+      },
     },
   });
 
@@ -810,6 +1163,11 @@
     more: '목록 위에 가로로 놓인 칩이에요. 칩을 눌러 조건을 켜고 꺼요. 여러 개를 동시에 켤 수 있어요. 켜진 칩은 색이 채워져요.',
     ask: '상품 목록 위에 filter chips를 가로 스크롤로 넣어 줘. 칩은 ‘무료배송’, ‘할인 중’, ‘오늘 출발’이야. 켜진 칩은 검은 배경으로 해 줘.',
     rel: ['chip', 'segmented', 'range-slider', 'checkbox'],
+    parts: [
+      ['.chip[data-f=a]', 'Filter chip', '필터 칩', 1, 0],
+      ['.chip[data-f=f]', 'Filter settings', '필터 설정', 0, 0],
+      ['.cn', 'Result count', '결과 수', 1, .5],
+    ],
     demo: {
       html: '<div class="scr"><div class="hstack fc"><span class="chip" data-f="f">' + I.sliders + '</span><span class="chip" data-f="a">무료배송</span><span class="chip" data-f="b">할인 중</span><span class="chip" data-f="c">오늘 출발</span></div><div class="t2 mt8 cn">상품 128개</div><div class="ls">' + H.rows([['기모 후드티', '무료배송 · 20%', 'c5'], ['코듀로이 팬츠', '오늘 출발', 'c4']]) + '</div></div>',
       css: '$ .fc .chip .ic{width:13px;height:13px}$ .ls{margin-top:6px}$ .row{padding:5px 7px}$ .th{width:22px;height:22px}$ .chip{transition:all .2s}$ .chip.on::before{content:"✓";font-size:10px}$ .chip[data-f=f].on::before{content:none}',
@@ -818,6 +1176,14 @@
         await S.tap('[data-f=b]'); S.on('[data-f=b]'); S.txt('.cn', '상품 21개'); await S.w(800);
         await S.tap('[data-f=a]'); S.off('[data-f=a]'); S.txt('.cn', '상품 47개'); await S.w(600);
         S.hide();
+      },
+      live: S => {
+        const N = { a: 40, b: 25, c: 30 };
+        S.onTap('.chip', c => {
+          c.classList.toggle('on');
+          const on = S.qa('.chip.on').map(x => x.dataset.f).filter(f => N[f]);
+          S.txt('.cn', '상품 ' + on.reduce((n, f) => Math.round(n * N[f] / 100), 128) + '개');
+        });
       },
     },
   });
