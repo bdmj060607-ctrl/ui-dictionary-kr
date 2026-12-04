@@ -8,6 +8,8 @@
      상관없이 기본으로 재생하고, 원하면 상단 버튼으로 멈출 수 있게 한다. */
   let playing = true;
   try { playing = localStorage.getItem('motion') !== 'off'; } catch (e) {}
+  let curId = null; // 지금 상세로 보고 있는 용어
+  const wide = window.matchMedia('(min-width: 1100px)'); // 이 폭 이상이면 상세를 분할 보기로
 
   /* ---------- 데이터 정리 ---------- */
   const byId = {};
@@ -159,6 +161,7 @@
     $('#info').hidden = true;
     $('#empty').hidden = true;
     observeAll(list);
+    markSelected();
   }
 
   function renderResults(q, items) {
@@ -168,6 +171,7 @@
     $('#empty').hidden = items.length > 0;
     list.innerHTML = items.length ? '<section class="sec" style="margin-top:14px"><div class="grid">' + items.map(cardHTML).join('') + '</div></section>' : '';
     observeAll(list);
+    markSelected();
   }
 
   function refresh() {
@@ -205,7 +209,7 @@
   let timer;
   $('#q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(refresh, 120); });
   document.addEventListener('keydown', e => {
-    if (e.key === '/' && document.activeElement !== $('#q') && $('#detail').hidden) {
+    if (e.key === '/' && document.activeElement !== $('#q') && ($('#detail').hidden || isSplit())) {
       e.preventDefault();
       $('#q').focus();
     } else if (e.key === 'Escape') {
@@ -216,9 +220,51 @@
 
   $('#stats').textContent = '용어 ' + ordered.length + '개 · 범주 ' + CATS.length + '개 · 모든 예시가 실제로 움직여요';
 
+  /* ---------- 최근 본 카드 ---------- */
+  const RECENT_MAX = 8;
+  let recent = [];
+  try { recent = JSON.parse(localStorage.getItem('recent') || '[]').filter(id => byId[id]).slice(0, RECENT_MAX); } catch (e) { recent = []; }
+  function saveRecent() { try { localStorage.setItem('recent', JSON.stringify(recent)); } catch (e) {} }
+  function renderRecent(curId) {
+    const el = $('#recent');
+    el.hidden = recent.length === 0;
+    el.innerHTML = '<span class="recent-lb">최근 본</span>' +
+      recent.map(id => {
+        const t = byId[id];
+        return '<a href="#/' + id + '"' + (id === curId ? ' class="cur" aria-current="true"' : '') + '><b>' + t.no + '</b>' + esc(t.ko) + '</a>';
+      }).join('') +
+      '<button class="recent-clear" type="button">지우기</button>';
+  }
+  function pushRecent(id) {
+    recent = [id].concat(recent.filter(x => x !== id)).slice(0, RECENT_MAX);
+    saveRecent();
+    renderRecent(id);
+  }
+  $('#recent').addEventListener('click', e => {
+    if (!e.target.closest('.recent-clear')) return;
+    recent = [];
+    saveRecent();
+    renderRecent();
+  });
+  renderRecent();
+
   /* ---------- 상세 보기 ---------- */
   let dtScene = null;
   let lastScroll = 0;
+  function isSplit() { return wide.matches; }
+  function markSelected() {
+    document.querySelectorAll('.card.sel').forEach(c => c.classList.remove('sel'));
+    if (curId && isSplit()) document.querySelectorAll('.card[data-id="' + curId + '"]').forEach(c => c.classList.add('sel'));
+  }
+  /* 상세가 열려 있는 동안 화면 폭이 바뀌면 분할 보기와 겹쳐 보기를 바꾼다 */
+  function applyLayout() {
+    const open = !$('#detail').hidden;
+    document.body.classList.toggle('split', open && isSplit());
+    document.body.classList.toggle('locked', open && !isSplit());
+    $('.sheet-box').setAttribute('aria-modal', String(!isSplit()));
+    markSelected();
+  }
+  wide.addEventListener('change', applyLayout);
 
   function openDetail(t) {
     const c = catOf(t.cat);
@@ -243,8 +289,10 @@
     if ($('#detail').hidden) {
       lastScroll = window.scrollY;
       $('#detail').hidden = false;
-      document.body.classList.add('locked');
     }
+    curId = t.id;
+    applyLayout();
+    pushRecent(t.id);
     $('.sheet-box').scrollTop = 0;
     document.title = t.ko + ' (' + t.en + ') · UI 용어 사전';
     $('.x').focus({ preventScroll: true });
@@ -252,11 +300,14 @@
 
   function closeDetail() {
     if (dtScene) { dtScene.stop(); dtScene = null; }
+    const wasSplit = document.body.classList.contains('split');
     $('#detail').hidden = true;
-    document.body.classList.remove('locked');
+    curId = null;
+    applyLayout();
+    renderRecent();
     document.title = 'UI 용어 사전';
     if (location.hash) history.pushState('', document.title, location.pathname + location.search);
-    window.scrollTo(0, lastScroll);
+    if (!wasSplit) window.scrollTo(0, lastScroll);
   }
 
   $('#detail').addEventListener('click', e => {
