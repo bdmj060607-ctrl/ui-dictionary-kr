@@ -158,7 +158,7 @@ h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line
 .nm h3 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
 .en { color: var(--mut); font-size: 13px; }
 .ds { margin: 6px 0 0; color: var(--ink2); font-size: 14px; }
-.stage { position: relative; height: 210px; margin: 0 10px 10px; background: var(--stage); border-radius: 16px; overflow: hidden; }
+.stage { position: relative; height: 210px; margin: 0 10px 10px; background: var(--stage); border-radius: 16px; overflow: hidden; isolation: isolate; }
 mark { background: color-mix(in srgb, var(--blue) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
 
 /* 빈 결과 */
