@@ -773,10 +773,10 @@
     ask: '파일 아이콘을 오른쪽 클릭하면 마우스 위치에 context menu를 열어 줘. 항목은 열기, 이름 바꾸기, 삭제야.',
     rel: ['long-press', 'dropdown-menu', 'kebab'],
     parts: [
-      ['.f.on', 'Target item', '우클릭한 항목', 0, 0],
-      ['.cx', 'Context menu', '우클릭 메뉴', 1, 0],
-      ['.cx i', 'Separator', '구분선', 1, .5],
-      ['.cx .rd', 'Destructive action', '위험한 동작', 1, .5],
+      ['.f:nth-child(2)', 'Target item', '우클릭한 항목', 0, 0],
+      ['.cx', 'Context menu', '우클릭 메뉴', 1, 0, S => { const f = S.qa('.f')[1], p = S.pt(f, .5, .4), o = S.pt('.scr', 0, 0); f.classList.add('on'); S.css('.cx', { left: p.x - o.x + 2 + 'px', top: p.y - o.y + 4 + 'px' }); S.on('.cx'); }],
+      ['.cx i', 'Separator', '구분선', 1, .5, S => { const f = S.qa('.f')[1], p = S.pt(f, .5, .4), o = S.pt('.scr', 0, 0); f.classList.add('on'); S.css('.cx', { left: p.x - o.x + 2 + 'px', top: p.y - o.y + 4 + 'px' }); S.on('.cx'); }],
+      ['.cx .rd', 'Destructive action', '위험한 동작', 1, .5, S => { const f = S.qa('.f')[1], p = S.pt(f, .5, .4), o = S.pt('.scr', 0, 0); f.classList.add('on'); S.css('.cx', { left: p.x - o.x + 2 + 'px', top: p.y - o.y + 4 + 'px' }); S.on('.cx'); }],
     ],
     demo: {
       mouse: true,
@@ -789,7 +789,8 @@
       play: async S => {
         const f = S.qa('.f')[1];
         await S.to(f, { y: .4 });
-        const p = S.pt(f, .5, .4);
+        const p = S.pt(f, .5, .4), o = S.pt('.scr', 0, 0);
+        p.x -= o.x; p.y -= o.y;
         S.css('.rc', { left: p.x + 12 + 'px', top: p.y - 22 + 'px' }); S.on('.rc');
         await S.tap(null);
         f.classList.add('on');
@@ -940,7 +941,7 @@
     rel: ['load-more', 'pagination', 'spinner', 'pull-to-refresh'],
     parts: [
       ['.ls', 'Feed', '목록', 1, 0],
-      ['.ld', 'Loading indicator', '불러오는 중 표시', 1, .5],
+      ['.ld', 'Loading indicator', '불러오는 중 표시', 1, .5, S => { const ct = S.q('.ct'), ph = S.q('.phone'); ct.style.transform = 'translateY(' + -Math.max(0, ct.offsetHeight - ph.clientHeight + 10) + 'px)'; }],
     ],
     demo: {
       html: '<div class="phone"><div class="ct"><div class="ls">' + H.rows([['게시물 1', '', 'c1'], ['게시물 2', '', 'c2'], ['게시물 3', '', 'c3'], ['게시물 4', '', 'c4'], ['게시물 5', '', 'c5']]) + '</div><div class="ld"><div class="spin"></div></div></div></div>',
@@ -1297,7 +1298,7 @@
     parts: [
       ['.fld', 'Input', '입력칸', 1, 0],
       ['.cc .col:nth-child(1)', 'Column', '단계 열', .5, 0],
-      ['.cc .col:nth-child(1) .on', 'Selected option', '고른 항목', 1, .5],
+      ['.cc .col:nth-child(1) span:nth-child(1)', 'Selected option', '고른 항목', 1, .5, S => { S.on('.fld'); S.on('.cc'); S.on('.col:nth-child(1) span:nth-child(1)'); S.css('.c2x', { display: 'flex' }); }],
     ],
     demo: {
       mouse: true,
@@ -1351,7 +1352,7 @@
     ask: '모바일 카테고리 메뉴를 drill-down menu로 만들어 줘. 항목을 누르면 하위 목록을 오른쪽에서 밀어 넣어 줘. 맨 위에 ‘‹ 상위 이름’ 뒤로 버튼을 넣어 줘.',
     rel: ['submenu', 'drawer', 'page-transition'],
     parts: [
-      ['.lv2 .bk', 'Back button', '뒤로 버튼', 1, .5],
+      ['.lv2 .bk', 'Back button', '뒤로 버튼', 1, .5, S => S.on('.vp2', 'dn')],
       ['.lv1 .it:nth-child(2)', 'Menu item', '메뉴 항목', 0, .5],
       ['.lv1 .it:nth-child(2) em', 'Chevron', '다음 단계 표시', .5, 0],
     ],

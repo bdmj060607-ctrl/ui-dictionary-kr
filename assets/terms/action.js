@@ -207,7 +207,7 @@
     rel: ['spinner', 'button', 'success-check'],
     parts: [
       ['.pay', 'Button', '버튼', 1, 0],
-      ['.pay .spin', 'Spinner', '처리 중 표시', 1, 0],
+      ['.pay .spin', 'Spinner', '처리 중 표시', 1, 0, S => { const b = S.q('.pay'), h = b.innerHTML; b.innerHTML = '<div class="spin"></div>처리 중'; return () => { b.innerHTML = h; }; }],
     ],
     demo: {
       html: '<div class="scr"><div class="between"><span class="t2">총 결제 금액</span><b>48,000원</b></div><button class="btn full mt12 pay">48,000원 결제하기</button></div>',
