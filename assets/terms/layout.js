@@ -494,4 +494,41 @@
       },
     },
   });
+
+  T(N, {
+    id: 'scroll-fade', ko: '스크롤 끝 흐림', en: 'Scroll-Edge Fade / Scroll Shadow',
+    ai: 'Scroll-edge fade (scroll shadow)',
+    desc: '목록 끝을 흐리게 하거나 그림자를 넣어 더 스크롤할 내용이 있다고 알림',
+    aka: ['스크롤 그림자', '페이드 아웃 가장자리', '스크롤 힌트', 'Scroll Shadow', 'Fade Mask'],
+    find: '목록 끝이 흐려짐 아래 더 있다는 표시 가장자리 그라데이션 스크롤 그림자 잘린 느낌',
+    more: '스크롤되는 영역의 끝을 흐리게 해요. 내용이 더 있다는 신호예요. 맨 끝까지 내리면 흐림이 사라져요. 맨 위에서 내려오면 위쪽에도 흐림이 생겨요. CSS의 mask-image로 만들어요.',
+    ask: '설정 목록에 scroll-edge fade를 넣어 줘. 아래에 더 내용이 있으면 아래 24px를 흐리게 해 줘. 맨 아래에 닿으면 흐림을 없애 줘. 위로 스크롤할 내용이 있으면 위쪽도 흐리게 해 줘.',
+    rel: ['horizontal-scroll', 'list', 'scroll-progress'],
+    parts: [
+      ['.sf', 'Scroll container', '스크롤 영역', 1, 0],
+      ['.sf', 'Bottom fade', '아래쪽 흐림', .5, .92],
+    ],
+    demo: {
+      html: '<div class="scr"><div class="t1">새 기능</div><div class="sf mt8 bot"><div class="sfi">' + ['다크 모드', '빠른 검색', '공유 폴더', '오프라인 저장', '새 편집기', '단축키 설정', '팀 초대', '알림 묶기'].map((x, i) => '<div class="li2"><i class="th c' + (i % 6 + 1) + '"></i>' + x + '</div>').join('') + '</div></div></div>',
+      css: '$ .sf{height:120px;overflow:hidden;position:relative;touch-action:none}$ .sfi{transition:transform .1s linear}$ .li2{display:flex;align-items:center;gap:8px;padding:6px 2px;font-size:11.5px;font-weight:600;border-bottom:1px solid var(--ln)}$ .li2 .th{width:18px;height:18px;border-radius:5px}' +
+        '$ .sf.bot{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}$ .sf.top{-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}' +
+        '$ .sf.top.bot{-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}',
+      play: async S => {
+        const sf = S.q('.sf'), inn = S.q('.sfi'), max = inn.offsetHeight - sf.offsetHeight;
+        const set = y => { inn.style.transform = 'translateY(' + -y + 'px)'; sf.classList.toggle('top', y > 2); sf.classList.toggle('bot', y < max - 2); };
+        await S.to('.sf', { y: .7 });
+        await S.drag(0, -50, 1000, t => set(max * t), 'out');
+        await S.w(800);
+        await S.drag(0, 50, 1000, t => set(max * (1 - t)), 'out');
+        S.hide();
+      },
+      live: S => {
+        const sf = S.q('.sf'), inn = S.q('.sfi'), max = inn.offsetHeight - sf.offsetHeight;
+        let y = 0, last = 0;
+        const set = v => { y = Math.max(0, Math.min(max, v)); inn.style.transform = 'translateY(' + -y + 'px)'; sf.classList.toggle('top', y > 2); sf.classList.toggle('bot', y < max - 2); };
+        sf.addEventListener('wheel', e => { e.preventDefault(); set(y + e.deltaY * .4); }, { passive: false });
+        S.grab(sf, (x, yy, ph) => { if (ph !== 'down') set(y - (yy - last)); last = yy; });
+      },
+    },
+  });
 })();

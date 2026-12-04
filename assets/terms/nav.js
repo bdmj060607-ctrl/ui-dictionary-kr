@@ -752,4 +752,349 @@
       },
     },
   });
+
+  T(N, {
+    id: 'floating-navbar', ko: '플로팅 내비게이션 바', en: 'Floating Navbar',
+    ai: 'Floating navbar',
+    desc: '화면 가장자리에서 떨어져 둥글게 떠 있는 상단 메뉴',
+    aka: ['플로팅 헤더', '알약형 내비게이션', 'Pill Navbar', 'Floating Header'],
+    find: '위에 떠 있는 둥근 메뉴 바 알약 모양 상단 메뉴 가장자리에서 떨어진 헤더',
+    more: '상단 메뉴를 화면 끝에 붙이지 않고 조금 띄워요. 모서리를 둥글게 하고 그림자를 줘요. 스크롤해도 같은 자리에 떠 있어요. 랜딩 페이지에서 자주 써요.',
+    ask: '사이트 상단 메뉴를 floating navbar로 바꿔 줘. 화면 위에서 12px 띄우고 모서리를 완전히 둥글게 해 줘. 스크롤하면 반투명 흰 배경을 넣어 줘.',
+    rel: ['gnb', 'sticky-header', 'floating-toolbar'],
+    parts: [
+      ['.fn', 'Container', '바', 1, 0],
+      ['.fn b', 'Logo', '로고', 0, 0],
+      ['.fn .ni:nth-child(2)', 'Nav link', '메뉴 링크', .5, 0],
+      ['.fn .btn', 'CTA button', '행동 버튼', 1, 1],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="padding:0;height:170px"><div class="pg"><div class="hero2"><div class="t1">일정을 한곳에서</div><div class="t2 mt4">팀 캘린더와 할 일을 함께 관리해요</div></div>' + H.lines([90, 75, 85, 60, 92, 70, 80, 66]) + '</div>' +
+        '<div class="fn"><b>Plan</b><span class="nl"><span class="ni on">기능</span><span class="ni">요금</span><span class="ni">고객</span></span><span class="btn sm2">시작</span></div></div>',
+      css: '$ .pg{padding:52px 14px 14px}$ .hero2{padding:8px 0 6px}' +
+        '$ .fn{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:5px 5px 5px 12px;border-radius:20px;background:rgba(255,255,255,.9);box-shadow:0 2px 10px rgba(20,30,60,.14);white-space:nowrap;transition:box-shadow .3s}' +
+        '$ .fn b{font-size:11px}$ .nl{display:flex;gap:2px}$ .ni{font-size:10px;font-weight:600;color:var(--mut);padding:4px 7px;border-radius:10px;transition:all .2s}$ .ni.on{color:var(--ink);background:var(--bg2)}$ .fn .btn{height:24px;border-radius:12px}',
+      play: async S => {
+        const pg = S.q('.pg');
+        await S.to('.scr', { y: .7 });
+        await S.drag(0, -40, 900, t => pg.style.transform = 'translateY(' + (-70 * t) + 'px)', 'out');
+        await S.w(400);
+        await S.tap('.ni:nth-child(2)'); S.off('.ni'); S.on('.ni:nth-child(2)');
+        await S.w(700);
+        await S.to('.scr', { y: .6 });
+        await S.drag(0, 40, 800, t => pg.style.transform = 'translateY(' + (-70 + 70 * t) + 'px)', 'out');
+        S.off('.ni'); S.on('.ni:nth-child(1)');
+        S.hide();
+      },
+      live: S => {
+        S.qa('.ni').forEach(n => { n.style.cursor = 'pointer'; n.addEventListener('click', () => { S.off('.ni'); n.classList.add('on'); }); });
+        const pg = S.q('.pg'), scr = S.q('.scr');
+        let y = 0;
+        scr.addEventListener('wheel', e => { e.preventDefault(); y = Math.max(-90, Math.min(0, y - e.deltaY * .4)); pg.style.transform = 'translateY(' + y + 'px)'; }, { passive: false });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'floating-toolbar', ko: '플로팅 툴바', en: 'Floating Toolbar',
+    ai: 'Floating toolbar',
+    desc: '편집 화면 위에 떠 있는 도구 버튼 묶음',
+    aka: ['도구 막대', '툴 팔레트', '하단 툴바', 'Tool Palette', 'Dock'],
+    find: '그림판 도구 모음 떠있는 아이콘 묶음 펜 선택 도구 아래쪽 떠 있는 바',
+    more: '편집 화면 위에 도구 버튼을 한 줄로 띄워 둬요. 고른 도구는 진하게 표시해요. 디자인 툴과 화이트보드에서 흔해요. 페이지 이동 메뉴인 floating navbar와 달리 지금 화면에서 쓰는 도구를 담아요.',
+    ask: '캔버스 아래 가운데에 floating toolbar를 넣어 줘. 도구는 선택, 펜, 도형, 글자야. 고른 도구는 검은 배경으로 표시해 줘.',
+    rel: ['floating-navbar', 'icon-button', 'segmented'],
+    parts: [
+      ['.tb2', 'Toolbar', '툴바', 1, 0],
+      ['.tl:nth-child(2)', 'Tool button', '도구 버튼', .5, 0],
+      ['.tl.on', 'Active tool', '고른 도구', 0, 0],
+      ['.sp2', 'Separator', '구분선', .5, 0],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide cv" style="height:170px;padding:0"><svg class="ink" viewBox="0 0 300 170"><path class="pth" d="M60 90 C 90 40, 130 40, 150 80 S 210 120, 240 60" fill="none" stroke="#191f28" stroke-width="3" stroke-linecap="round"/></svg><div class="sh"></div>' +
+        '<div class="tb2"><span class="tl on">' + I.arrowUp + '</span><span class="tl">' + I.edit + '</span><span class="tl">' + I.grid + '</span><span class="tl">T</span><i class="sp2"></i><span class="tl">' + I.trash + '</span></div></div>',
+      css: '$ .cv{background:#fafbfc;background-image:radial-gradient(#dfe3e8 1px,transparent 1px);background-size:14px 14px}$ .ink{position:absolute;inset:0;width:100%;height:100%}' +
+        '$ .pth{stroke-dasharray:320;stroke-dashoffset:320}$ .sh{position:absolute;left:30px;top:24px;width:54px;height:38px;border-radius:8px;background:#e8f1fe;border:1.5px solid var(--b)}' +
+        '$ .tb2{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:4px;border-radius:12px;background:#fff;box-shadow:0 2px 12px rgba(20,30,60,.16)}' +
+        '$ .tl{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#4e5968;font-weight:700;font-size:13px;transition:all .2s}$ .tl:first-child .ic{transform:rotate(-30deg)}$ .tl .ic{width:14px;height:14px}$ .tl.on{background:var(--ink);color:#fff}' +
+        '$ .sp2{width:1px;height:18px;background:var(--ln);margin:0 3px}',
+      init: S => S.css('.pth', { strokeDashoffset: 320 }),
+      play: async S => {
+        await S.tap('.tl:nth-child(2)'); S.off('.tl'); S.on('.tl:nth-child(2)');
+        await S.toXY(60, 90, 500);
+        S.down();
+        await S.anim(1000, t => {
+          const p = S.q('.pth'), L = p.getTotalLength(), pt = p.getPointAtLength(L * t);
+          p.style.strokeDashoffset = 320 - L * t;
+          const R = S.q('.cv').getBoundingClientRect(), RR = S.root.getBoundingClientRect();
+          S._setPtr(pt.x * R.width / 300 + R.left - RR.left, pt.y * R.height / 170 + R.top - RR.top);
+        });
+        S.down(false);
+        await S.w(500);
+        await S.tap('.tl:nth-child(1)'); S.off('.tl'); S.on('.tl:nth-child(1)');
+        await S.w(600); S.hide();
+      },
+      live: S => {
+        S.qa('.tl').forEach(n => { n.style.cursor = 'pointer'; n.addEventListener('click', () => { S.off('.tl'); n.classList.add('on'); }); });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'hide-header', ko: '스크롤 시 숨는 헤더', en: 'Hide-on-Scroll Header',
+    ai: 'Hide-on-scroll header',
+    desc: '아래로 스크롤하면 숨고, 위로 올리면 다시 나타나는 헤더',
+    aka: ['자동 숨김 헤더', '스마트 헤더', 'Headroom', 'Auto-hide Header', 'Quick Return'],
+    find: '내리면 헤더 사라짐 올리면 다시 나타남 스크롤 방향 따라 숨는 상단 바',
+    more: '읽는 동안에는 헤더를 숨겨 화면을 넓게 써요. 위로 조금만 스크롤해도 헤더가 다시 내려와요. 항상 붙어 있는 sticky header와 달라요.',
+    ask: '모바일 헤더를 hide-on-scroll header로 만들어 줘. 아래로 스크롤하면 위로 밀어 숨기고, 위로 스크롤하면 바로 다시 보여 줘.',
+    rel: ['sticky-header', 'large-title', 'app-bar'],
+    demo: {
+      html: '<div class="phone"><div class="hd"><b>뉴스</b>' + I.search + '</div><div class="ct">' + H.rows([['오늘의 주요 소식', '방금', 'c3'], ['날씨: 오후부터 눈', '10분 전', 'c6'], ['주간 경제 정리', '1시간 전', 'c4'], ['새 전시 소식', '어제', 'c5'], ['교통 안내', '어제', 'c1'], ['스포츠 결과', '2일 전', 'c2'], ['인터뷰 모음', '3일 전', 'c3']]) + '</div></div>',
+      css: '$ .hd{position:absolute;top:14px;left:0;right:0;height:30px;padding:0 12px;display:flex;justify-content:space-between;align-items:center;background:#fff;z-index:2;border-bottom:1px solid var(--ln);transition:transform .3s}' +
+        '$ .hd.hid{transform:translateY(-44px)}$ .hd .ic{width:14px;height:14px}$ .ct{padding:48px 8px 8px}$ .row{padding:5px 6px}$ .th{width:22px;height:22px}',
+      play: async S => {
+        const ct = S.q('.ct');
+        await S.to('.phone', { y: .8 });
+        S.on('.hd', 'hid');
+        await S.drag(0, -60, 900, t => ct.style.transform = 'translateY(' + (-130 * t) + 'px)', 'out');
+        await S.w(700);
+        await S.to('.phone', { y: .55 });
+        S.off('.hd', 'hid');
+        await S.drag(0, 20, 500, t => ct.style.transform = 'translateY(' + (-130 + 30 * t) + 'px)', 'out');
+        await S.w(900);
+        await S.drag(0, 50, 600, t => ct.style.transform = 'translateY(' + (-100 + 100 * t) + 'px)', 'out');
+        S.hide();
+      },
+      live: S => {
+        const ct = S.q('.ct'), hd = S.q('.hd'), ph = S.q('.phone');
+        let y = 0, last = 0;
+        ph.style.touchAction = 'none';
+        const move = dy => { y = Math.max(-160, Math.min(0, y + dy)); ct.style.transform = 'translateY(' + y + 'px)'; if (dy < 0 && y < -10) hd.classList.add('hid'); if (dy > 0) hd.classList.remove('hid'); };
+        ph.addEventListener('wheel', e => { e.preventDefault(); move(-e.deltaY * .4); }, { passive: false });
+        S.grab(ph, (x, yy, phs) => { if (phs !== 'down') move(yy - last); last = yy; });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'account-menu', ko: '계정 메뉴', en: 'Account Menu / User Menu',
+    ai: 'Account menu',
+    desc: '오른쪽 위 프로필 사진을 누르면 열리는 내 계정 메뉴',
+    aka: ['유저 메뉴', '프로필 메뉴', '내 정보 메뉴', 'User Menu', 'Profile Dropdown'],
+    find: '오른쪽 위 프로필 사진 누르면 메뉴 로그아웃 내 정보 설정 동그란 사진',
+    more: '화면 오른쪽 위의 avatar를 누르면 열려요. 맨 위에 이름과 이메일을 보여 줘요. 그 아래에 프로필, 설정, 로그아웃을 둬요. 로그아웃은 맨 아래에 따로 떼어 둬요.',
+    ask: '헤더 오른쪽 avatar를 누르면 account menu를 열어 줘. 맨 위에 이름과 이메일, 그 아래에 ‘프로필’, ‘설정’을 넣어 줘. 구분선 아래에 ‘로그아웃’을 넣어 줘.',
+    rel: ['avatar', 'dropdown-menu', 'gnb'],
+    parts: [
+      ['.hdr .av', 'Avatar trigger', '여는 버튼', 0, 0],
+      ['.am .who', 'User info', '사용자 정보', 1, 0],
+      ['.am .mi:nth-child(2)', 'Menu item', '메뉴 항목', 1, .5],
+      ['.am .mi.out', 'Sign out', '로그아웃', 1, .5],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="padding:0;height:180px"><div class="hdr"><b>Workspace</b><span class="av a3">홍</span></div><div class="bd2">' + H.lines([80, 60, 90, 70]) + '</div>' +
+        '<div class="am"><div class="who"><b>홍길동</b><span>hong@example.com</span></div><div class="mi">' + I.user + '프로필</div><div class="mi">' + I.sliders + '설정</div><div class="mi out">로그아웃</div></div></div>',
+      css: '$ .hdr{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ln)}$ .hdr b{font-size:12px}$ .hdr .av{width:26px;height:26px;font-size:10px;transition:box-shadow .2s}$ .hdr .av.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--b2)}$ .bd2{padding:12px}' +
+        '$ .am{position:absolute;right:10px;top:44px;width:168px;background:#fff;border-radius:10px;box-shadow:0 8px 24px rgba(20,30,60,.18);padding:4px;opacity:0;transform:translateY(-4px) scale(.98);transform-origin:top right;transition:all .18s;pointer-events:none}$ .am.on{opacity:1;transform:none;pointer-events:auto}' +
+        '$ .who{display:flex;flex-direction:column;padding:8px 8px 9px;border-bottom:1px solid var(--ln);margin-bottom:4px}$ .who b{font-size:11.5px}$ .who span{font-size:10px;color:var(--mut)}' +
+        '$ .mi{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:6px;font-size:11px;font-weight:600;transition:background .15s}$ .mi .ic{width:13px;height:13px;color:var(--mut)}$ .mi.hov{background:var(--bg2)}$ .mi.out{border-top:1px solid var(--ln);border-radius:0 0 6px 6px;margin-top:4px;color:var(--red)}',
+      play: async S => {
+        await S.tap('.hdr .av'); S.on('.hdr .av'); S.on('.am');
+        await S.w(400);
+        await S.to('.mi:nth-child(2)'); S.on('.mi:nth-child(2)', 'hov'); await S.w(500); S.off('.mi', 'hov');
+        await S.to('.mi:nth-child(3)'); S.on('.mi:nth-child(3)', 'hov'); await S.w(800); S.off('.mi', 'hov');
+        await S.tap('.bd2'); S.off('.am'); S.off('.hdr .av');
+        await S.w(400); S.hide();
+      },
+      live: S => {
+        const av = S.q('.hdr .av'), am = S.q('.am');
+        av.style.cursor = 'pointer';
+        av.addEventListener('click', e => { e.stopPropagation(); am.classList.toggle('on'); av.classList.toggle('on'); });
+        S.root.addEventListener('click', e => { if (!am.contains(e.target)) { am.classList.remove('on'); av.classList.remove('on'); } });
+        S.qa('.mi').forEach(m => { m.style.cursor = 'pointer'; m.addEventListener('pointerenter', () => m.classList.add('hov')); m.addEventListener('pointerleave', () => m.classList.remove('hov')); });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'waffle-menu', ko: '와플 메뉴', en: 'Waffle Menu / App Launcher',
+    ai: 'App launcher (waffle menu)',
+    desc: '점 9개 아이콘을 누르면 다른 서비스 목록이 격자로 열림',
+    aka: ['앱 런처', '앱 서랍', '서비스 전환 메뉴', 'App Switcher', 'Grid Menu'],
+    find: '점 아홉개 네모 격자 아이콘 다른 서비스로 이동 구글 앱 목록',
+    more: '점 9개가 3×3으로 놓인 아이콘이에요. 누르면 같은 회사의 다른 서비스가 격자로 열려요. Google과 Microsoft 365가 대표적이에요. 메뉴를 여는 hamburger menu와 모양과 쓰임이 달라요.',
+    ask: '헤더 오른쪽에 waffle menu를 넣어 줘. 누르면 메일, 캘린더, 드라이브 등 6개 서비스를 3열 격자로 보여 줘.',
+    rel: ['hamburger', 'kebab', 'account-menu'],
+    parts: [
+      ['.wf', 'Waffle icon', '점 9개 아이콘', 0, 0],
+      ['.lp3', 'Launcher panel', '앱 목록 창', 1, 0],
+      ['.ap:nth-child(1)', 'App tile', '앱 타일', 0, 0],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="padding:0;height:180px"><div class="hdr"><b>메일</b><span class="wf">' + '<i></i>'.repeat(9) + '</span></div><div class="bd2">' + H.lines([80, 60, 90, 70, 75]) + '</div>' +
+        '<div class="lp3">' + [['메일', '#3182f6'], ['캘린더', '#12b886'], ['드라이브', '#f5b83d'], ['문서', '#4e5968'], ['사진', '#f04452'], ['지도', '#8d6cf0']].map(a => '<span class="ap"><i style="background:' + a[1] + '"></i>' + a[0] + '</span>').join('') + '</div></div>',
+      css: '$ .hdr{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ln)}$ .hdr b{font-size:12px}$ .bd2{padding:12px}' +
+        '$ .wf{display:grid;grid-template-columns:repeat(3,4px);gap:3px;padding:6px;border-radius:50%;transition:background .2s}$ .wf i{width:4px;height:4px;border-radius:1px;background:#4e5968}$ .wf.on{background:var(--bg2)}' +
+        '$ .lp3{position:absolute;right:10px;top:42px;display:grid;grid-template-columns:repeat(3,52px);gap:4px;padding:8px;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(20,30,60,.18);opacity:0;transform:scale(.96);transform-origin:top right;transition:all .18s;pointer-events:none}$ .lp3.on{opacity:1;transform:none;pointer-events:auto}' +
+        '$ .ap{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border-radius:8px;font-size:9.5px;font-weight:600;transition:background .15s}$ .ap i{width:22px;height:22px;border-radius:7px}$ .ap.hov{background:var(--bg2)}',
+      play: async S => {
+        await S.tap('.wf'); S.on('.wf'); S.on('.lp3');
+        await S.w(400);
+        await S.to('.ap:nth-child(2)'); S.on('.ap:nth-child(2)', 'hov'); await S.w(900);
+        await S.tap('.ap:nth-child(2)'); S.off('.ap', 'hov'); S.off('.lp3'); S.off('.wf'); S.txt('.hdr b', '캘린더');
+        await S.w(900); S.txt('.hdr b', '메일'); S.hide();
+      },
+      live: S => {
+        const wf = S.q('.wf'), lp = S.q('.lp3');
+        wf.style.cursor = 'pointer';
+        wf.addEventListener('click', e => { e.stopPropagation(); lp.classList.toggle('on'); wf.classList.toggle('on'); });
+        S.qa('.ap').forEach(a => {
+          a.style.cursor = 'pointer';
+          a.addEventListener('pointerenter', () => a.classList.add('hov'));
+          a.addEventListener('pointerleave', () => a.classList.remove('hov'));
+          a.addEventListener('click', () => { S.txt('.hdr b', a.textContent); lp.classList.remove('on'); wf.classList.remove('on'); a.classList.remove('hov'); });
+        });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'submenu', ko: '하위 메뉴', en: 'Submenu / Nested Menu',
+    ai: 'Nested submenu',
+    desc: '메뉴 항목에 마우스를 올리면 옆으로 펼쳐지는 다음 단계 메뉴',
+    aka: ['서브메뉴', '중첩 메뉴', '플라이아웃 메뉴', 'Flyout Menu', 'Cascading Menu'],
+    find: '메뉴에서 옆으로 또 메뉴 펼쳐짐 화살표 있는 메뉴 항목 마우스 올리면 옆에 열림',
+    more: '메뉴 항목 오른쪽에 ›가 있으면 하위 메뉴가 있다는 뜻이에요. 마우스를 올리면 옆으로 다음 단계 메뉴가 열려요. 데스크톱 앱의 메뉴 막대와 context menu에서 흔해요.',
+    ask: '파일 메뉴의 ‘공유’ 항목에 nested submenu를 넣어 줘. 마우스를 올리면 오른쪽에 ‘링크 복사’, ‘이메일’, ‘메시지’를 열어 줘.',
+    rel: ['dropdown-menu', 'context-menu', 'cascader', 'drill-down'],
+    parts: [
+      ['.m1', 'Parent menu', '상위 메뉴', 0, 0],
+      ['.m1 .mi.par', 'Submenu trigger', '하위 메뉴가 있는 항목', 1, .5],
+      ['.m2', 'Submenu', '하위 메뉴', 1, 0],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="height:170px;padding:12px"><div class="mb"><span class="on">파일</span><span>편집</span><span>보기</span></div>' +
+        '<div class="m1"><div class="mi">새로 만들기</div><div class="mi">열기…</div><div class="mi par">공유<span>›</span></div><div class="mi">내보내기<span>›</span></div></div>' +
+        '<div class="m2"><div class="mi">링크 복사</div><div class="mi">이메일</div><div class="mi">메시지</div></div></div>',
+      css: '$ .mb{display:flex;gap:2px;font-size:10.5px;font-weight:600}$ .mb span{padding:3px 8px;border-radius:5px}$ .mb .on{background:var(--bg2)}' +
+        '$ .m1,$ .m2{position:absolute;width:118px;background:#fff;border-radius:8px;box-shadow:0 6px 20px rgba(20,30,60,.18);padding:4px}$ .m1{left:12px;top:36px}$ .m2{left:126px;top:84px;opacity:0;transform:translateX(-4px);transition:all .15s;pointer-events:none}$ .m2.on{opacity:1;transform:none;pointer-events:auto}' +
+        '$ .mi{display:flex;justify-content:space-between;padding:5px 8px;border-radius:5px;font-size:10.5px;font-weight:500}$ .mi span{color:var(--mut)}$ .mi.hov{background:var(--b);color:#fff}$ .mi.hov span{color:#fff}',
+      play: async S => {
+        await S.to('.m1 .mi:nth-child(1)'); S.on('.m1 .mi:nth-child(1)', 'hov'); await S.w(300); S.off('.mi', 'hov');
+        await S.to('.m1 .mi.par'); S.on('.m1 .mi.par', 'hov'); await S.w(250); S.on('.m2');
+        await S.w(500);
+        await S.to('.m2 .mi:nth-child(1)', { d: 500 }); S.on('.m2 .mi:nth-child(1)', 'hov'); await S.w(400); S.off('.m2 .mi', 'hov');
+        await S.to('.m2 .mi:nth-child(2)'); S.on('.m2 .mi:nth-child(2)', 'hov'); await S.w(800);
+        S.off('.mi', 'hov'); S.off('.m2'); await S.w(300); S.hide();
+      },
+      live: S => {
+        const m2 = S.q('.m2'), par = S.q('.m1 .mi.par');
+        let t;
+        const open = () => { clearTimeout(t); m2.classList.add('on'); par.classList.add('hov'); };
+        const close = () => { t = setTimeout(() => { m2.classList.remove('on'); par.classList.remove('hov'); }, 250); };
+        S.qa('.mi').forEach(m => {
+          m.style.cursor = 'default';
+          m.addEventListener('pointerenter', () => { if (m !== par) m.classList.add('hov'); if (m.parentNode.classList.contains('m1') && m !== par) { clearTimeout(t); m2.classList.remove('on'); par.classList.remove('hov'); } });
+          m.addEventListener('pointerleave', () => { if (m !== par) m.classList.remove('hov'); });
+        });
+        par.addEventListener('pointerenter', open); par.addEventListener('pointerleave', close);
+        m2.addEventListener('pointerenter', open); m2.addEventListener('pointerleave', close);
+      },
+    },
+  });
+
+  T(N, {
+    id: 'cascader', ko: '캐스케이더', en: 'Cascader / Cascading Select',
+    ai: 'Cascader (cascading select)',
+    desc: '여러 단계를 열마다 차례로 골라 하나의 값을 정하는 선택 상자',
+    aka: ['단계별 선택', '연쇄 선택', '다단계 셀렉트', 'Cascading Dropdown', 'Multi-level Select'],
+    find: '시 구 동 차례로 고르기 지역 선택 열이 옆으로 늘어나는 선택 카테고리 단계 선택',
+    more: '선택 상자를 열면 첫 열에 큰 분류가 나와요. 하나를 고르면 오른쪽에 다음 열이 열려요. 마지막 열에서 고르면 값이 ‘서울 / 강남구 / 역삼동’처럼 정해져요. 주소와 상품 분류에 써요.',
+    ask: '주소 입력에 cascader를 써 줘. 시·도, 시·군·구, 동 순서로 열을 열어 줘. 고른 값은 ‘서울 / 강남구 / 역삼동’ 형식으로 보여 줘.',
+    rel: ['select', 'submenu', 'drill-down'],
+    parts: [
+      ['.fld', 'Input', '입력칸', 1, 0],
+      ['.cc .col:nth-child(1)', 'Column', '단계 열', .5, 0],
+      ['.cc .col:nth-child(1) .on', 'Selected option', '고른 항목', 1, .5],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="height:180px"><div class="t2">지역</div><div class="fld mt4"><span class="v ph">시·구·동 선택</span>' + I.chevD + '</div>' +
+        '<div class="cc"><div class="col"><span>서울</span><span>부산</span><span>제주</span></div><div class="col c2x"><span>강남구</span><span>마포구</span><span>종로구</span></div><div class="col c3x"><span>역삼동</span><span>삼성동</span><span>대치동</span></div></div></div>',
+      css: '$ .fld .v{flex:1;font-size:11.5px}$ .fld .ic{width:13px;height:13px;color:var(--mut)}' +
+        '$ .cc{position:absolute;left:14px;top:72px;display:flex;background:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(20,30,60,.18);opacity:0;transition:opacity .15s;pointer-events:none}$ .cc.on{opacity:1;pointer-events:auto}' +
+        '$ .col{display:flex;flex-direction:column;padding:4px;width:76px}$ .col+.col{border-left:1px solid var(--ln)}$ .c2x,$ .c3x{display:none}$ .col span{padding:5px 8px;border-radius:5px;font-size:10.5px;font-weight:500;display:flex;justify-content:space-between}' +
+        '$ .col:not(.c3x) span::after{content:"›";color:var(--mut)}$ .col span.on{background:var(--b2);color:var(--b);font-weight:700}',
+      play: async S => {
+        await S.tap('.fld'); S.on('.fld'); S.on('.cc');
+        await S.w(300);
+        await S.tap('.col:nth-child(1) span:nth-child(1)'); S.on('.col:nth-child(1) span:nth-child(1)'); S.css('.c2x', { display: 'flex' });
+        await S.w(300);
+        await S.tap('.c2x span:nth-child(1)'); S.on('.c2x span:nth-child(1)'); S.css('.c3x', { display: 'flex' });
+        await S.w(300);
+        await S.tap('.c3x span:nth-child(1)'); S.on('.c3x span:nth-child(1)');
+        await S.w(250);
+        S.off('.cc'); S.off('.fld'); S.txt('.fld .v', '서울 / 강남구 / 역삼동'); S.off('.fld .v', 'ph');
+        await S.w(1200); S.hide();
+      },
+      live: S => {
+        const cc = S.q('.cc'), fld = S.q('.fld'), v = S.q('.fld .v');
+        const path = [];
+        fld.style.cursor = 'pointer';
+        fld.addEventListener('click', e => { e.stopPropagation(); cc.classList.toggle('on'); fld.classList.toggle('on'); });
+        S.qa('.col').forEach((col, ci) => col.querySelectorAll('span').forEach(sp => {
+          sp.style.cursor = 'pointer';
+          sp.addEventListener('click', e => {
+            e.stopPropagation();
+            col.querySelectorAll('span').forEach(x => x.classList.remove('on')); sp.classList.add('on');
+            path[ci] = sp.textContent; path.length = ci + 1;
+            S.qa('.col').forEach((c, j) => { if (j > ci + 1) { c.style.display = 'none'; c.querySelectorAll('span').forEach(x => x.classList.remove('on')); } });
+            const next = S.qa('.col')[ci + 1];
+            if (next) next.style.display = 'flex';
+            else { v.textContent = path.join(' / '); v.classList.remove('ph'); cc.classList.remove('on'); fld.classList.remove('on'); }
+          });
+        }));
+        S.root.addEventListener('click', () => { cc.classList.remove('on'); fld.classList.remove('on'); });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'drill-down', ko: '드릴다운 메뉴', en: 'Drill-down Menu',
+    ai: 'Drill-down menu',
+    desc: '항목을 누르면 메뉴 전체가 다음 단계 목록으로 밀려 바뀌는 메뉴',
+    aka: ['단계 이동 메뉴', '슬라이드 메뉴', '계층 메뉴', 'Sliding Menu', 'Push Menu'],
+    find: '메뉴 누르면 옆으로 넘어가서 하위 목록 뒤로 버튼 모바일 카테고리 메뉴 단계별',
+    more: '모바일처럼 좁은 화면에서 써요. 항목을 누르면 지금 목록이 왼쪽으로 밀려나고 하위 목록이 들어와요. 맨 위의 ‘‹ 뒤로’로 앞 단계에 돌아가요. 옆으로 펼치는 submenu와 달리 한 번에 한 단계만 보여요.',
+    ask: '모바일 카테고리 메뉴를 drill-down menu로 만들어 줘. 항목을 누르면 하위 목록을 오른쪽에서 밀어 넣어 줘. 맨 위에 ‘‹ 상위 이름’ 뒤로 버튼을 넣어 줘.',
+    rel: ['submenu', 'drawer', 'page-transition'],
+    parts: [
+      ['.lv2 .bk', 'Back button', '뒤로 버튼', 1, .5],
+      ['.lv1 .it:nth-child(2)', 'Menu item', '메뉴 항목', 1, 0],
+      ['.lv1 .it:nth-child(2) em', 'Chevron', '다음 단계 표시', .5, 0],
+    ],
+    demo: {
+      html: '<div class="phone"><div class="vp2"><div class="lv lv1"><div class="hh">카테고리</div><div class="it">의류<em>›</em></div><div class="it">신발<em>›</em></div><div class="it">가방<em>›</em></div><div class="it">액세서리<em>›</em></div></div>' +
+        '<div class="lv lv2"><div class="hh bk">‹ 신발</div><div class="it">운동화</div><div class="it">구두</div><div class="it">샌들</div><div class="it">부츠</div></div></div></div>',
+      css: '$ .vp2{position:absolute;inset:14px 0 0;overflow:hidden}$ .lv{position:absolute;inset:0;background:#fff;transition:transform .32s cubic-bezier(.3,.7,.2,1)}$ .lv2{transform:translateX(100%)}' +
+        '$ .vp2.dn .lv1{transform:translateX(-30%)}$ .vp2.dn .lv2{transform:none}' +
+        '$ .hh{padding:8px 10px;font-weight:800;font-size:12px}$ .bk{color:var(--b)}$ .it{display:flex;justify-content:space-between;padding:7px 10px;font-size:11px;font-weight:600;border-top:1px solid var(--ln)}$ .it em{font-style:normal;color:var(--mut)}',
+      play: async S => {
+        await S.tap('.lv1 .it:nth-child(3)'); S.on('.vp2', 'dn');
+        await S.w(1300);
+        await S.tap('.bk'); S.off('.vp2', 'dn');
+        await S.w(800); S.hide();
+      },
+      live: S => {
+        S.qa('.lv1 .it').forEach(it => { it.style.cursor = 'pointer'; it.addEventListener('click', () => { S.txt('.bk', '‹ ' + it.firstChild.textContent); S.on('.vp2', 'dn'); }); });
+        const bk = S.q('.bk'); bk.style.cursor = 'pointer'; bk.addEventListener('click', () => S.off('.vp2', 'dn'));
+      },
+    },
+  });
 })();

@@ -419,4 +419,151 @@
       rest: 200,
     },
   });
+
+  T(N, {
+    id: 'spring', ko: '스프링 애니메이션', en: 'Spring Animation',
+    ai: 'Spring animation',
+    desc: '용수철처럼 목표를 살짝 지나쳤다가 흔들리며 멈추는 움직임',
+    aka: ['스프링 물리', '탄성 애니메이션', '바운스', 'Spring Physics', 'Bouncy Animation'],
+    find: '튕기듯 움직임 용수철 출렁 살짝 넘쳤다 돌아옴 끌었다 놓으면 튕겨 돌아감',
+    more: '시간과 곡선 대신 stiffness(단단함)와 damping(멈추는 힘)으로 움직임을 정해요. 목표를 살짝 지나쳤다가 흔들리며 자리를 잡아요. 끌던 요소를 놓을 때 자연스러워요. easing curve의 한 종류로 보기도 해요.',
+    ask: '카드를 끌다가 놓으면 spring animation으로 제자리에 돌아가게 해 줘. stiffness 300, damping 20 정도로 살짝만 튕기게 해 줘.',
+    rel: ['easing', 'drag-drop', 'swipe'],
+    parts: [
+      ['.bx2', 'Dragged element', '움직이는 요소', 1, 0],
+      ['.home', 'Rest position', '돌아갈 자리', 0, 1],
+    ],
+    demo: {
+      html: '<div class="scr wide" style="height:170px"><div class="t2">끌었다가 놓아 보세요</div><i class="home"></i><div class="bx2">' + I.heart + '</div></div>',
+      css: '$ .home{position:absolute;left:50%;top:60%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:16px;border:1.5px dashed #c4cad1}' +
+        '$ .bx2{position:absolute;left:50%;top:60%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:16px;background:var(--b);color:#fff;display:grid;place-items:center;box-shadow:0 6px 14px rgba(49,130,246,.35);touch-action:none}$ .bx2 .ic{width:22px;height:22px}$.live .bx2{cursor:grab}',
+      init: S => {
+        S._spring = (x0, y0, done) => {
+          let x = x0, y = y0, vx = 0, vy = 0, last = performance.now();
+          const k = 260, c = 14, el = S.q('.bx2');
+          const step = now => {
+            const dt = Math.min(.032, (now - last) / 1000); last = now;
+            vx += (-k * x - c * vx) * dt; vy += (-k * y - c * vy) * dt; x += vx * dt; y += vy * dt;
+            el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+            if (Math.abs(x) + Math.abs(y) + Math.abs(vx) + Math.abs(vy) > .3 && S.q('.bx2') === el) requestAnimationFrame(step);
+            else { el.style.transform = ''; if (done) done(); }
+          };
+          requestAnimationFrame(step);
+        };
+      },
+      play: async S => {
+        const el = S.q('.bx2');
+        for (const [dx, dy] of [[-90, -40], [80, 30]]) {
+          await S.to('.bx2'); S.down();
+          const p = S.pt('.bx2');
+          await S.anim(600, t => { el.style.transform = 'translate(' + dx * t + 'px,' + dy * t + 'px)'; S._setPtr(p.x + dx * t, p.y + dy * t); });
+          S.down(false); S.hide();
+          await new Promise(r => S._spring(dx, dy, r));
+          await S.w(500);
+        }
+      },
+      live: S => {
+        const el = S.q('.bx2');
+        let ox, oy, dx = 0, dy = 0;
+        S.grab(el, (x, y, ph) => {
+          if (ph === 'down') { ox = x; oy = y; return; }
+          dx = x - ox; dy = y - oy;
+          el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+          if (ph === 'up') S._spring(dx, dy);
+        });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'stacking-cards', ko: '쌓이는 카드 스크롤', en: 'Stacking Cards on Scroll',
+    ai: 'Stacking cards scroll effect',
+    desc: '스크롤하면 다음 카드가 올라와 앞 카드 위에 겹겹이 쌓임',
+    aka: ['스택 카드', '스티키 카드 스택', '카드 쌓기', 'Sticky Stacking Cards', 'Card Stack Scroll'],
+    find: '스크롤하면 카드가 위에 쌓임 카드 겹침 앞 카드 작아지고 뒤로 밀림 고정되며 쌓이는',
+    more: '카드마다 position: sticky를 줘서 위쪽에 차례로 붙게 해요. 다음 카드가 올라와 앞 카드를 덮어요. 덮인 카드는 살짝 작아지거나 어두워져요. 기능 소개나 작업 사례를 순서대로 보여 줄 때 써요.',
+    ask: '기능 소개 섹션을 stacking cards scroll effect로 만들어 줘. 카드가 화면 위에서 24px 지점에 붙게 해 줘. 다음 카드가 덮으면 앞 카드를 95%로 줄여 줘.',
+    rel: ['reveal', 'sticky-header', 'parallax'],
+    parts: [
+      ['.sk:nth-child(1)', 'Stacked card', '쌓인 카드', 1, 0],
+      ['.sk:nth-child(2)', 'Incoming card', '올라오는 카드', 1, 0],
+    ],
+    demo: {
+      html: '<div class="phone"><div class="vp3">' + [['01', '일정 공유', 'c3'], ['02', '할 일 정리', 'c2'], ['03', '자동 알림', 'c4']].map((c, i) => '<div class="sk ' + c[2] + '" data-i="' + i + '"><em>' + c[0] + '</em><b>' + c[1] + '</b></div>').join('') + '</div></div>',
+      css: '$ .vp3{position:absolute;inset:14px 0 0;overflow:hidden;touch-action:none}$ .sk{position:absolute;left:10px;right:10px;height:110px;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 -4px 12px rgba(0,0,0,.08);transform-origin:top center}' +
+        '$ .sk em{font-style:normal;font-size:10px;font-weight:800;opacity:.6}$ .sk b{font-size:14px}',
+      init: S => {
+        const ks = S.qa('.sk');
+        S._stack = y => {
+          ks.forEach((k, i) => {
+            const natural = 14 + i * 130 - y, top = 10 + i * 6;
+            const pos = Math.max(top, natural);
+            const covered = Math.max(0, Math.min(1, (top + 130 - (14 + (i + 1) * 130 - y)) / 130));
+            const next = ks[i + 1] ? covered : 0;
+            k.style.transform = 'translateY(' + pos + 'px) scale(' + (1 - .06 * next) + ')';
+            k.style.filter = 'brightness(' + (1 - .12 * next) + ')';
+            k.style.zIndex = i;
+          });
+        };
+        S._stack(0);
+      },
+      play: async S => {
+        await S.to('.phone', { y: .8 });
+        await S.drag(0, -60, 1800, t => S._stack(270 * t), 'io');
+        await S.w(700);
+        await S.to('.phone', { y: .3 });
+        await S.drag(0, 60, 1200, t => S._stack(270 * (1 - t)), 'io');
+        S.hide();
+      },
+      live: S => {
+        const vp = S.q('.vp3');
+        let y = 0, last = 0;
+        const set = v => { y = Math.max(0, Math.min(270, v)); S._stack(y); };
+        vp.addEventListener('wheel', e => { e.preventDefault(); set(y + e.deltaY * .5); }, { passive: false });
+        S.grab(vp, (x, yy, ph) => { if (ph !== 'down') set(y - (yy - last)); last = yy; });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'cursor-spotlight', ko: '커서 스포트라이트', en: 'Cursor Spotlight / Glow Hover',
+    ai: 'Cursor spotlight hover effect',
+    desc: '마우스가 있는 자리만 은은하게 밝아지며 카드 테두리가 빛남',
+    aka: ['마우스 글로우', '스포트라이트 카드', '커서 따라 빛', 'Glow Card', 'Mouse Follow Glow'],
+    find: '마우스 따라 빛나는 카드 커서 위치 밝아짐 테두리 빛 어두운 카드 글로우',
+    more: '카드 위에서 마우스를 움직이면 그 자리에 둥근 빛이 따라다녀요. 가까운 테두리도 함께 밝아져요. 어두운 배경의 랜딩 페이지에서 자주 써요. CSS 변수에 마우스 좌표를 넣고 radial-gradient로 만들어요.',
+    ask: '어두운 기능 카드 3개에 cursor spotlight hover effect를 넣어 줘. 마우스 위치에 지름 200px의 옅은 흰 빛을 따라다니게 해 줘. 가까운 카드 테두리도 밝게 해 줘.',
+    rel: ['hover', 'card', 'blur'],
+    parts: [
+      ['.gw:nth-child(1)', 'Card', '카드', 0, 0],
+      ['.gw:nth-child(2)', 'Spotlight', '빛', .5, .5],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide gs" style="background:#0f1216">' + [['빠른 검색', '입력하는 즉시 찾아요'], ['자동 백업', '매일 밤 저장해요'], ['팀 공유', '링크 하나로 함께 봐요']].map(c => '<div class="gw"><b>' + c[0] + '</b><span>' + c[1] + '</span></div>').join('') + '</div>',
+      css: '$ .gs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:10px;--mx:-200px;--my:-200px}' +
+        '$ .gw{position:relative;height:110px;border-radius:12px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;color:#e9edf2;background:#1a1f26;overflow:hidden}' +
+        '$ .gw::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(120px circle at var(--x,-200px) var(--y,-200px),rgba(255,255,255,.55),rgba(255,255,255,.07) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}' +
+        '$ .gw::after{content:"";position:absolute;inset:0;background:radial-gradient(90px circle at var(--x,-200px) var(--y,-200px),rgba(255,255,255,.12),transparent 70%)}' +
+        '$ .gw b{font-size:11px;position:relative;z-index:1}$ .gw span{font-size:9px;color:#8b95a1;position:relative;z-index:1}',
+      init: S => {
+        S._glow = (x, y) => S.qa('.gw').forEach(g => {
+          const r = g.getBoundingClientRect(), R = S.root.getBoundingClientRect();
+          g.style.setProperty('--x', (x - (r.left - R.left)) + 'px'); g.style.setProperty('--y', (y - (r.top - R.top)) + 'px');
+        });
+      },
+      play: async S => {
+        const a = S.pt('.gw:nth-child(1)', .3, .3), b = S.pt('.gw:nth-child(3)', .7, .7);
+        await S.toXY(a.x, a.y, 500);
+        await S.anim(2200, t => { const x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * (.5 - .5 * Math.cos(t * Math.PI * 2)); S._setPtr(x, y); S._glow(x, y); }, 'lin');
+        await S.anim(900, t => { const x = b.x + (a.x - b.x) * t * .5, y = b.y; S._setPtr(x, y); S._glow(x, y); });
+        S.hide(); S._glow(-500, -500); await S.w(300);
+      },
+      live: S => {
+        const gs = S.q('.gs');
+        gs.addEventListener('pointermove', e => { const R = S.root.getBoundingClientRect(); S._glow(e.clientX - R.left, e.clientY - R.top); });
+        gs.addEventListener('pointerleave', () => S._glow(-500, -500));
+      },
+    },
+  });
 })();

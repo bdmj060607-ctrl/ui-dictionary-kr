@@ -60,7 +60,7 @@
     id: 'banner', ko: '배너 알림', en: 'Banner / Alert Banner',
     ai: 'Alert banner',
     desc: '화면 위쪽이나 콘텐츠 사이에 띠처럼 고정되는 안내 문구',
-    aka: ['공지 배너', '인라인 알림', '알림 바', '띠 배너', '콜아웃', 'Callout'],
+    aka: ['공지 배너', '알림 바', '띠 배너', '상단 배너'],
     find: '위쪽 띠 공지 노란 안내 박스 점검 안내 닫기 버튼 있는 안내',
     more: '화면 위쪽이나 내용 사이에 띠처럼 고정되는 안내예요. 사용자가 닫을 때까지 남아요. 색으로 종류를 나눠요: 정보는 파랑, 경고는 노랑, 오류는 빨강, 성공은 초록이에요.',
     ask: '대시보드 맨 위에 노란 경고 alert banner를 넣어 줘. 문구는 ‘12월 10일 새벽 2시~4시 점검 예정’이야. 오른쪽 X를 누르면 닫히게 해 줘.',
@@ -393,6 +393,34 @@
           if (a === 0) await S.to('.phone', { y: .6, d: 300 });
         }
         S.hide();
+      },
+    },
+  });
+
+  T(N, {
+    id: 'inline-alert', ko: '인라인 알림 박스', en: 'Inline Alert / Callout',
+    ai: 'Inline alert (callout)',
+    desc: '내용 사이에 아이콘과 색 배경으로 놓이는 안내 상자',
+    aka: ['콜아웃', '안내 박스', '알림 상자', 'Callout', 'Admonition', 'Notice Box'],
+    find: '내용 중간에 색깔 박스 안내 느낌표 아이콘 주의 팁 노란 박스 파란 박스',
+    more: '본문이나 폼 사이에 놓이는 안내 상자예요. 왼쪽 아이콘과 배경색으로 종류를 나눠요: 정보, 성공, 경고, 오류. 화면 맨 위에 띠처럼 붙는 alert banner와 달리 관련 내용 바로 옆에 있어요. 문서에서는 callout이라고 많이 불러요.',
+    ask: '결제 수단 입력 위에 노란 inline alert를 넣어 줘. 왼쪽에 경고 아이콘, 문구는 ‘등록된 카드가 3일 뒤 만료돼요’야. 오른쪽에 ‘카드 변경’ text link를 넣어 줘.',
+    rel: ['banner', 'validation', 'helper-text', 'toast'],
+    parts: [
+      ['.ia.wn', 'Container', '상자', 1, 0],
+      ['.ia.wn .ic', 'Status icon', '종류 아이콘', 0, 0],
+      ['.ia.wn .msg', 'Message', '안내 문구', .5, 0],
+      ['.ia.wn a', 'Action link', '행동 링크', 1, 1],
+    ],
+    demo: {
+      html: '<div class="scr"><div class="t1">결제 수단</div><div class="ia wn mt8">' + I.alert + '<span class="msg">등록된 카드가 3일 뒤 만료돼요.</span><a>카드 변경</a></div>' +
+        '<div class="ia inf mt8">' + I.info + '<span class="msg">해외 결제는 수수료가 붙어요.</span></div><div class="row mt8"><div class="th c6"></div><div class="grow"><div class="t3">신한카드 ····1234</div><div class="sm mut">12/26 만료</div></div></div></div>',
+      css: '$ .ia{display:flex;align-items:flex-start;gap:7px;padding:9px 10px;border-radius:9px;font-size:10.5px;line-height:1.45;transition:transform .2s,box-shadow .3s}$ .ia .ic{width:14px;height:14px;margin-top:1px}$ .msg{flex:1}' +
+        '$ .wn{background:#fff8e6;color:#6b4d00}$ .wn .ic{color:#e8a200}$ .wn a{font-weight:700;color:#6b4d00;text-decoration:underline;white-space:nowrap}$ .inf{background:#eef4ff;color:#1d3f7a}$ .inf .ic{color:var(--b)}$ .ia.on{box-shadow:0 0 0 2px #f5c443}',
+      play: async S => {
+        await S.w(500); S.on('.ia.wn'); await S.w(700); S.off('.ia.wn');
+        await S.tap('.ia.wn a'); S.txt('.row .sm', '변경 화면으로 이동…');
+        await S.w(1000); S.txt('.row .sm', '12/26 만료'); S.hide();
       },
     },
   });

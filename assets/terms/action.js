@@ -324,4 +324,119 @@
       },
     },
   });
+
+  T(N, {
+    id: 'bulk-action-bar', ko: '일괄 작업 바', en: 'Bulk Action Bar',
+    ai: 'Bulk action bar',
+    desc: '목록에서 여러 항목을 체크하면 나타나는 ‘N개 선택됨’ 작업 막대',
+    aka: ['선택 작업 바', '일괄 처리 바', '컨텍스추얼 액션 바', 'Contextual Action Bar', 'Batch Actions'],
+    find: '여러개 체크하면 아래 위에 나타나는 바 3개 선택됨 삭제 이동 한꺼번에 처리',
+    more: '목록에서 항목을 하나라도 고르면 나타나요. ‘3개 선택됨’과 삭제, 이동 같은 버튼이 있어요. 고른 것을 모두 풀면 사라져요. 메일함과 파일 목록에서 흔해요.',
+    ask: '파일 목록에 bulk action bar를 넣어 줘. 항목을 하나 이상 체크하면 화면 아래에 ‘N개 선택됨’, ‘이동’, ‘삭제’ 버튼이 있는 바를 띄워 줘. 선택을 모두 풀면 숨겨 줘.',
+    rel: ['checkbox', 'table', 'snackbar', 'sticky-cta'],
+    parts: [
+      ['.ba', 'Action bar', '작업 바', 1, 0],
+      ['.ba .cnt2', 'Selection count', '고른 개수', .5, 0],
+      ['.ba .btn:last-child', 'Bulk action', '일괄 작업 버튼', 1, 0],
+      ['.fr:nth-child(1) .cb', 'Row checkbox', '행 체크박스', 0, 0],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="padding:8px;height:180px">' + ['기획서.pdf', '회의록.docx', '로고 시안.png', '예산표.xlsx'].map(f => '<div class="fr"><i class="cb">' + I.check + '</i>' + I.file + '<span>' + f + '</span></div>').join('') +
+        '<div class="ba"><span class="cnt2">0개 선택됨</span><span class="btn sm2 gr">이동</span><span class="btn sm2" style="background:var(--red)">삭제</span></div></div>',
+      css: '$ .fr{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;font-size:11px;font-weight:600;transition:background .15s}$ .fr>.ic{width:13px;height:13px;color:var(--mut)}$ .fr.on{background:var(--b2)}' +
+        '$ .cb{width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1.5px #c4cad1;display:grid;place-items:center;color:#fff;transition:all .15s;flex:none}$ .cb .ic{width:10px;height:10px;opacity:0}$ .fr.on .cb{background:var(--b);box-shadow:none}$ .fr.on .cb .ic{opacity:1}' +
+        '$ .ba{position:absolute;left:10px;right:10px;bottom:8px;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border-radius:10px;background:var(--ink);color:#fff;transform:translateY(60px);transition:transform .25s cubic-bezier(.3,.8,.3,1)}$ .ba.on{transform:none}$ .cnt2{flex:1;font-size:11px;font-weight:700}$ .ba .gr{background:rgba(255,255,255,.14);color:#fff}',
+      play: async S => {
+        const sync = () => { const n = S.qa('.fr.on').length; S.txt('.cnt2', n + '개 선택됨'); S.q('.ba').classList.toggle('on', n > 0); };
+        for (const n of [1, 3, 4]) { await S.tap('.fr:nth-child(' + n + ') .cb'); S.tg('.fr:nth-child(' + n + ')'); sync(); await S.w(350); }
+        await S.to('.ba .btn:last-child'); await S.w(500); await S.tap('.ba .btn:last-child');
+        S.qa('.fr.on').forEach(f => { f.style.transition = 'opacity .25s'; f.style.opacity = '.2'; });
+        await S.w(500);
+        S.qa('.fr').forEach(f => { f.classList.remove('on'); f.style.opacity = ''; }); sync();
+        await S.w(700); S.hide();
+      },
+      live: S => {
+        const sync = () => { const n = S.qa('.fr.on').length; S.txt('.cnt2', n + '개 선택됨'); S.q('.ba').classList.toggle('on', n > 0); };
+        S.qa('.fr').forEach(f => { f.style.cursor = 'pointer'; f.addEventListener('click', () => { f.classList.toggle('on'); sync(); }); });
+        S.qa('.ba .btn').forEach(b => { b.style.cursor = 'pointer'; b.addEventListener('click', () => { S.qa('.fr').forEach(f => f.classList.remove('on')); sync(); }); });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'chat-launcher', ko: '채팅 상담 버튼', en: 'Chat Launcher / Chat Widget',
+    ai: 'Chat launcher (support chat widget)',
+    desc: '오른쪽 아래 말풍선 버튼을 누르면 상담 채팅 창이 열림',
+    aka: ['채팅 위젯', '상담 버튼', '1:1 문의 버튼', 'Live Chat Widget', 'Messenger Launcher'],
+    find: '오른쪽 아래 말풍선 동그란 버튼 상담 채팅 창 열림 고객센터 채널톡',
+    more: '웹사이트 오른쪽 아래에 떠 있는 동그란 말풍선 버튼이에요. 누르면 작은 상담 창이 위로 열려요. 새 답장이 오면 badge를 달아요. 그 화면의 주요 행동을 담는 floating action button과 쓰임이 달라요.',
+    ask: '사이트 오른쪽 아래에 chat launcher를 넣어 줘. 누르면 아이콘을 X로 바꾸고 위로 상담 창을 열어 줘. 창 맨 위에는 ‘보통 5분 안에 답해요’를 보여 줘.',
+    rel: ['fab', 'chat-bubble', 'badge', 'back-to-top'],
+    parts: [
+      ['.lc', 'Launcher button', '여는 버튼', 0, 0],
+      ['.lc .bdg', 'Unread badge', '새 메시지 표시', 1, 0],
+      ['.cw', 'Chat window', '채팅 창', 0, 0],
+      ['.cw .in2', 'Message input', '입력칸', 0, .5],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="height:190px;padding:12px">' + H.lines([70, 90, 60, 85, 75, 50, 80]) +
+        '<div class="cw"><div class="ch"><b>고객센터</b><span>보통 5분 안에 답해요</span></div><div class="bb">안녕하세요! 무엇을 도와드릴까요?</div><div class="in2">메시지 입력…</div></div>' +
+        '<div class="lc"><span class="i1">' + I.msg + '</span><span class="i2">' + I.x + '</span><span class="bdg">1</span></div></div>',
+      css: '$ .lc{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}$ .lc>span{grid-area:1/1;transition:transform .25s,opacity .2s}$ .lc .ic{width:16px;height:16px}' +
+        '$ .i2{opacity:0;transform:rotate(-90deg)}$ .lc.on .i1{opacity:0;transform:rotate(90deg)}$ .lc.on .i2{opacity:1;transform:none}$ .lc .bdg{position:absolute;top:-3px;right:-3px;transition:opacity .2s}$ .lc.on .bdg,$ .lc.rd .bdg{opacity:0}' +
+        '$ .cw{position:absolute;right:10px;bottom:54px;width:170px;border-radius:12px;background:#fff;box-shadow:0 8px 28px rgba(20,30,60,.2);overflow:hidden;opacity:0;transform:translateY(8px) scale(.97);transform-origin:bottom right;transition:all .2s;pointer-events:none}$ .cw.on{opacity:1;transform:none;pointer-events:auto}' +
+        '$ .ch{background:var(--ink);color:#fff;padding:8px 10px;display:flex;flex-direction:column}$ .ch b{font-size:11px}$ .ch span{font-size:9px;opacity:.7}$ .bb{margin:8px;padding:6px 8px;border-radius:9px 9px 9px 3px;background:var(--bg2);font-size:10px}$ .in2{margin:0 8px 8px;padding:6px 8px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--ln);font-size:10px;color:#b0b8c1}',
+      play: async S => {
+        await S.w(400);
+        await S.tap('.lc'); S.on('.lc'); S.on('.cw');
+        await S.w(1400);
+        await S.tap('.lc'); S.off('.lc'); S.off('.cw'); S.on('.lc', 'rd');
+        await S.w(700); S.off('.lc', 'rd'); S.hide();
+      },
+      live: S => {
+        const lc = S.q('.lc'); lc.style.cursor = 'pointer';
+        lc.addEventListener('click', () => { lc.classList.toggle('on'); S.q('.cw').classList.toggle('on'); lc.classList.add('rd'); });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'resize-handle', ko: '크기 조절 손잡이', en: 'Resize Handle / Size Grip',
+    ai: 'Resize handle',
+    desc: '상자 모서리의 빗금을 끌어 크기를 바꾸는 손잡이',
+    aka: ['리사이즈 핸들', '사이즈 그립', '크기 조절 모서리', 'Size Grip', 'Resizer'],
+    find: '오른쪽 아래 모서리 빗금 끌어서 크기 늘리기 입력창 크기 조절 대각선 줄',
+    more: '상자의 오른쪽 아래 모서리에 있는 작은 빗금이에요. 끌면 상자의 너비나 높이가 바뀌어요. 여러 줄 입력칸(textarea)과 패널에 흔해요. 두 칸 사이의 경계선을 끄는 것은 split view의 divider라고 해요.',
+    ask: '의견 입력칸 오른쪽 아래에 resize handle을 넣어 줘. 세로로만 늘릴 수 있게 하고, 최소 높이는 80px로 해 줘.',
+    rel: ['textarea', 'split-view', 'drag-drop'],
+    parts: [
+      ['.rz', 'Resizable box', '크기가 바뀌는 상자', 1, 0],
+      ['.gr2', 'Grip', '손잡이', 1, 1],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="height:180px"><div class="t2">의견</div><div class="rz mt4"><span>내보내기 버튼을 찾기 어려워요. 위쪽으로 옮기면 좋겠어요.</span><i class="gr2"></i></div><div class="btn sm2 mt8">보내기</div></div>',
+      css: '$ .rz{position:relative;height:64px;padding:8px 10px;border-radius:9px;box-shadow:inset 0 0 0 1.5px var(--ln);font-size:11px;line-height:1.5;overflow:hidden;transition:box-shadow .2s}$ .rz.on{box-shadow:inset 0 0 0 1.5px var(--b)}' +
+        '$ .gr2{position:absolute;right:3px;bottom:3px;width:12px;height:12px;cursor:ns-resize;touch-action:none;background:linear-gradient(135deg,transparent 45%,#8b95a1 45%,#8b95a1 52%,transparent 52%,transparent 66%,#8b95a1 66%,#8b95a1 73%,transparent 73%)}',
+      play: async S => {
+        const rz = S.q('.rz');
+        await S.to('.gr2'); S.on('.rz');
+        await S.drag(0, 36, 800, t => rz.style.height = (64 + 36 * t) + 'px');
+        await S.w(500);
+        await S.drag(0, -36, 700, t => rz.style.height = (100 - 36 * t) + 'px');
+        S.off('.rz'); await S.w(300); S.hide();
+      },
+      live: S => {
+        const rz = S.q('.rz');
+        let y0, h0;
+        S.grab('.gr2', (x, y, ph) => {
+          if (ph === 'down') { y0 = y; h0 = rz.offsetHeight; rz.classList.add('on'); return; }
+          rz.style.height = Math.max(40, Math.min(120, h0 + y - y0)) + 'px';
+          if (ph === 'up') rz.classList.remove('on');
+        });
+      },
+    },
+  });
 })();
