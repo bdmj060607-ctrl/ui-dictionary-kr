@@ -49,7 +49,70 @@
     for (const t of TAILS) if (w.length > t.length + 1 && w.endsWith(t)) return w.slice(0, -t.length);
     return w;
   };
+  /* ---------- 한/영 자판 ----------
+   * 두벌식 자판에서 같은 키를 누른 글자끼리 바꾼다.
+   * 예: 영문 상태로 친 'rjator' = 한글 상태의 '검색', 한글 상태로 친 'ㅅㅐㅐㅣ샤ㅔ' = 'tooltip'
+   */
+  const K2J = { r: 'ㄱ', R: 'ㄲ', s: 'ㄴ', e: 'ㄷ', E: 'ㄸ', f: 'ㄹ', a: 'ㅁ', q: 'ㅂ', Q: 'ㅃ', t: 'ㅅ', T: 'ㅆ', d: 'ㅇ', w: 'ㅈ', W: 'ㅉ', c: 'ㅊ', z: 'ㅋ', x: 'ㅌ', v: 'ㅍ', g: 'ㅎ',
+    k: 'ㅏ', o: 'ㅐ', i: 'ㅑ', O: 'ㅒ', j: 'ㅓ', p: 'ㅔ', u: 'ㅕ', P: 'ㅖ', h: 'ㅗ', y: 'ㅛ', n: 'ㅜ', b: 'ㅠ', m: 'ㅡ', l: 'ㅣ' };
+  const J2K = {};
+  Object.keys(K2J).forEach(k => { J2K[K2J[k]] = k; });
+  const MIX = { ㅘ: 'ㅗㅏ', ㅙ: 'ㅗㅐ', ㅚ: 'ㅗㅣ', ㅝ: 'ㅜㅓ', ㅞ: 'ㅜㅔ', ㅟ: 'ㅜㅣ', ㅢ: 'ㅡㅣ',
+    ㄳ: 'ㄱㅅ', ㄵ: 'ㄴㅈ', ㄶ: 'ㄴㅎ', ㄺ: 'ㄹㄱ', ㄻ: 'ㄹㅁ', ㄼ: 'ㄹㅂ', ㄽ: 'ㄹㅅ', ㄾ: 'ㄹㅌ', ㄿ: 'ㄹㅍ', ㅀ: 'ㄹㅎ', ㅄ: 'ㅂㅅ' };
+  const UNMIX = {};
+  Object.keys(MIX).forEach(k => { UNMIX[MIX[k]] = k; });
+  const CHO_L = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  const JUNG_L = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+  const JONG_L = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  const isVowel = j => JUNG_L.includes(j);
+  const isCons = j => CHO_L.includes(j) || JONG_L.includes(j) && j !== '';
+  /* 한글을 키 입력 순서(영문 키)로 */
+  function toKeys(str) {
+    let out = '';
+    for (const ch of str) {
+      const c = ch.charCodeAt(0) - 0xac00;
+      let jamo;
+      if (c >= 0 && c < 11172) jamo = CHO_L[Math.floor(c / 588)] + JUNG_L[Math.floor(c / 28) % 21] + JONG_L[c % 28];
+      else jamo = ch;
+      for (const j of jamo) for (const p of (MIX[j] || j)) out += J2K[p] || p;
+    }
+    return out.toLowerCase();
+  }
+  /* 영문 키를 두벌식 한글로 조합 */
+  function toHangul(str) {
+    let out = '', cho = '', jung = '', jong = '';
+    const flush = () => {
+      if (cho && jung) out += String.fromCharCode(0xac00 + (CHO_L.indexOf(cho) * 21 + JUNG_L.indexOf(jung)) * 28 + JONG_L.indexOf(jong));
+      else out += cho + jung;
+      cho = jung = jong = '';
+    };
+    for (const ch of str) {
+      const j = K2J[ch] || K2J[ch.toLowerCase()];
+      if (!j) { flush(); out += ch; continue; }
+      if (isVowel(j)) {
+        if (cho && jung && jong) {
+          const parts = MIX[jong];
+          const move = parts ? parts[1] : jong;
+          jong = parts ? parts[0] : '';
+          flush();
+          cho = move; jung = j;
+        } else if (jung && UNMIX[jung + j]) jung = UNMIX[jung + j];
+        else if (cho && !jung) jung = j;
+        else { flush(); jung = j; }
+      } else {
+        if (cho && jung && !jong && JONG_L.includes(j)) jong = j;
+        else if (cho && jung && jong && UNMIX[jong + j] && JONG_L.includes(UNMIX[jong + j])) jong = UNMIX[jong + j];
+        else { flush(); cho = j; }
+      }
+    }
+    flush();
+    return out;
+  }
+  const isLatin = s => /^[a-zA-Z\s]+$/.test(s);
+  const hasHangul = s => /[ㄱ-ㅣ가-힣]/.test(s);
+
   ordered.forEach(t => {
+    t._keys = toKeys(t.ko + '|' + t.aka.filter(hasHangul).join('|')).replace(/\s+/g, '');
     t._ko = norm(t.ko);
     t._en = norm(t.ai + '|' + t.en);
     t._aka = norm(t.aka.join('|'));
@@ -87,6 +150,33 @@
     });
     res.sort((a, b) => b.hit - a.hit || b.score - a.score || a.t.no - b.t.no);
     return res.map(r => r.t);
+  }
+
+  /* 결과가 없으면 한/영 전환을 잊고 친 것으로 보고 다시 찾는다 */
+  let lastSwap = '';
+  function searchSmart(q) {
+    lastSwap = '';
+    const r = search(q);
+    if (!r || r.length) return r;
+    const raw = q.trim();
+    const keys = toKeys(raw).replace(/\s+/g, '');
+    if (keys.length < 2) return r;
+    let alt = '', swapped = [];
+    if (isLatin(raw)) {
+      alt = toHangul(raw);
+      swapped = search(alt) || [];
+      /* 아직 다 치지 않은 글자(예: 'rjat' = '검ㅅ')는 키 순서로 비교 */
+      if (!swapped.length) {
+        const pos = t => { const i = toKeys(t.ko).replace(/\s+/g, '').indexOf(keys); return i < 0 ? 99 : i; };
+        swapped = ordered.filter(t => t._keys.includes(keys)).sort((a, b) => pos(a) - pos(b));
+      }
+    } else if (hasHangul(raw)) {
+      alt = toKeys(raw);
+      swapped = search(alt) || [];
+      if (!swapped.length) swapped = ordered.filter(t => t._en.includes(keys));
+    }
+    if (swapped.length) lastSwap = alt;
+    return swapped;
   }
 
   /* ---------- 카드 ---------- */
@@ -159,8 +249,8 @@
     unobserveAll(list);
     const cats = curCat === 'all' ? CATS : CATS.filter(c => c.id === curCat);
     list.innerHTML = cats.map(c =>
-      '<section class="sec" id="cat-' + c.id + '"><div class="sec-hd"><h2>' + esc(c.name) + '</h2><p>' + esc(c.desc) +
-      ' · ' + c.items.length + '개</p></div><div class="grid">' + c.items.map(cardHTML).join('') + '</div></section>'
+      '<section class="sec" id="cat-' + c.id + '"><div class="sec-hd"><h2>' + esc(c.name) + '<span class="cnt">' + c.items.length + '</span></h2><p>' + esc(c.desc) +
+      '</p></div><div class="grid">' + c.items.map(cardHTML).join('') + '</div></section>'
     ).join('');
     $('#info').hidden = true;
     $('#empty').hidden = true;
@@ -171,7 +261,9 @@
   function renderResults(q, items) {
     unobserveAll(list);
     $('#info').hidden = false;
-    $('#info').textContent = '“' + q + '” 검색 결과 ' + items.length + '개';
+    $('#info').textContent = lastSwap
+      ? '“' + q + '”를 “' + lastSwap + '”(으)로 바꿔 찾은 결과 ' + items.length + '개'
+      : '“' + q + '” 검색 결과 ' + items.length + '개';
     $('#empty').hidden = items.length > 0;
     list.innerHTML = items.length ? '<section class="sec" style="margin-top:14px"><div class="grid">' + items.map(cardHTML).join('') + '</div></section>' : '';
     observeAll(list);
@@ -180,7 +272,7 @@
 
   function refresh() {
     const q = $('#q').value;
-    const r = search(q);
+    const r = searchSmart(q);
     document.querySelectorAll('.cat-btn').forEach(b => b.setAttribute('aria-pressed', String(!r && b.dataset.cat === curCat)));
     if (r) renderResults(q.trim(), r); else renderSections();
   }
@@ -200,7 +292,7 @@
 
   /* 검색 예시 */
   const HINTS = ['아래에서 올라오는 창', '잠깐 떴다 사라지는 알림', '점 세 개 버튼', '로딩 중 회색 박스', '밀어서 삭제', '숫자 빨간 동그라미'];
-  $('#hints').innerHTML = '<span>이렇게도 찾을 수 있어요</span>' + HINTS.map(h => '<button class="hint">' + esc(h) + '</button>').join('');
+  $('#hints').innerHTML = '<span>생김새로도 찾아져요</span>' + HINTS.map(h => '<button class="hint">' + esc(h) + '</button>').join('');
   $('#hints').addEventListener('click', e => {
     const b = e.target.closest('.hint');
     if (!b) return;
@@ -222,13 +314,15 @@
   }
   function renderAc() {
     const q = $('#q').value;
-    const r = q.trim() ? (search(q) || []) : [];
+    const r = q.trim() ? (searchSmart(q) || []) : [];
+    const hq = lastSwap || q;
     acItems = r.slice(0, AC_MAX);
     acIdx = -1;
     if (!acItems.length || document.activeElement !== $('#q')) { closeAc(); return; }
-    ac.innerHTML = acItems.map((t, i) =>
-      '<li role="option" id="ac-' + i + '" data-id="' + t.id + '"><span class="ac-ko">' + markHit(t.ko, q) + '</span>' +
-      '<span class="ac-en">' + markHit(t.ai, q) + '</span><span class="ac-cat">' + esc(catOf(t.cat).name) + '</span></li>').join('');
+    ac.innerHTML = (lastSwap ? '<li class="ac-note" role="presentation">한/영 전환 없이 친 것 같아 “' + esc(lastSwap) + '”(으)로 찾았어요</li>' : '') +
+      acItems.map((t, i) =>
+      '<li role="option" id="ac-' + i + '" data-id="' + t.id + '"><span class="ac-ko">' + markHit(t.ko, hq) + '</span>' +
+      '<span class="ac-en">' + markHit(t.ai, hq) + '</span><span class="ac-cat">' + esc(catOf(t.cat).name) + '</span></li>').join('');
     ac.hidden = false;
     $('#q').setAttribute('aria-expanded', 'true');
   }
@@ -244,7 +338,7 @@
     acIdx += d;
     if (acIdx >= acItems.length) acIdx = -1;
     else if (acIdx < -1) acIdx = acItems.length - 1;
-    ac.querySelectorAll('li').forEach((li, i) => li.classList.toggle('on', i === acIdx));
+    ac.querySelectorAll('li[data-id]').forEach((li, i) => li.classList.toggle('on', i === acIdx));
     if (acIdx >= 0) $('#q').setAttribute('aria-activedescendant', 'ac-' + acIdx);
     else $('#q').removeAttribute('aria-activedescendant');
   }
@@ -301,7 +395,7 @@
     }
   });
 
-  $('#stats').textContent = '용어 ' + ordered.length + '개 · 범주 ' + CATS.length + '개 · 모든 예시가 실제로 움직여요';
+  $('#stats').textContent = '용어 ' + ordered.length + '개 · 범주 ' + CATS.length + '개';
 
   /* ---------- 최근 본 카드 ---------- */
   const RECENT_MAX = 8;

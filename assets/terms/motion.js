@@ -376,7 +376,7 @@
     ask: '첫 주문을 완료하면 화면 위에서 confetti animation을 터뜨려 줘. ‘첫 주문 축하해요!’ 문구도 보여 줘.',
     rel: ['success-check', 'count-up'],
     demo: {
-      html: '<div class="scr" style="text-align:center;overflow:visible"><div style="font-size:28px">🎉</div><div class="t1 mt4">첫 주문 축하해요!</div><div class="t2">1,000 포인트를 드렸어요</div></div><div class="cf"></div>',
+      html: '<div class="scr" style="text-align:center;overflow:visible"><div class="t1">첫 주문 축하해요!</div><div class="t2">1,000 포인트를 드렸어요</div></div><div class="cf"></div>',
       css: '$ .cf{position:absolute;inset:0;pointer-events:none}$ .cf i{position:absolute;left:50%;top:45%;width:7px;height:10px;border-radius:2px}',
       play: async S => {
         const cf = S.q('.cf');
