@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로젝트
 
-한국어 UI 용어 사전. 웹·앱 UI 용어(현재 147개, 9개 범주)마다 JS로 반복 재생되는 예시가 붙어 있다. 게임 UI는 범위 밖이다.
+한국어 UI 용어 사전. 웹·앱 UI 용어(현재 180개, 9개 범주)마다 JS로 반복 재생되는 예시가 붙어 있다. 게임 UI는 범위 밖이다.
 사이트는 GitHub Pages(`main` 브랜치 루트)로 배포된다: https://bdmj060607-ctrl.github.io/ui-dictionary-kr/
 
 ## 명령
@@ -32,7 +32,7 @@ console.log(TERMS.length,"terms; dup:",dup,"; broken rel:",bad);'
 
 모든 파일은 `index.html`의 `<script>` 순서대로 전역 변수를 공유한다. 모듈 시스템이 없으므로 순서가 중요하다.
 
-1. `assets/engine.js` → `window.Scene`: 예시 한 개의 재생기. `demo.play(S)`를 무한 반복한다. `S.tap/to/drag/type`(손가락·마우스 포인터), `S.on/off/tg`(클래스 토글, 기본 `on`), `S.w(ms)`, `S.anim`, `S.place`(밑줄·하이라이트 이동). 멈추면 `tok`가 바뀌어 진행 중인 `await`가 `STOP`으로 끊긴다.
+1. `assets/engine.js` → `window.Scene`: 예시 한 개의 재생기. `demo.play(S)`를 무한 반복한다. `S.live()`는 반복을 멈추고 같은 화면에 `demo.live(S)`로 직접 조작 이벤트를 단다(끌기는 `S.grab(el, fn)`). `S.tap/to/drag/type`(손가락·마우스 포인터), `S.on/off/tg`(클래스 토글, 기본 `on`), `S.w(ms)`, `S.anim`, `S.place`(밑줄·하이라이트 이동). 멈추면 `tok`가 바뀌어 진행 중인 `await`가 `STOP`으로 끊긴다.
 2. `assets/icons.js` → `window.I`: 예시 HTML에 넣는 선 아이콘 문자열 (`I.search` 등).
 3. `assets/terms/_base.js` → `window.CATS`(범주 목록·순서), `window.TERMS`, 등록 함수 `T(범주, {...})`, HTML 도우미 `H.rows/H.lines`.
 4. `assets/terms/<범주>.js`: 범주별 용어 정의. 필드 설명은 README의 '용어 추가하기'를 따른다.
@@ -41,6 +41,7 @@ console.log(TERMS.length,"terms; dup:",dup,"; broken rel:",bad);'
    - `ai`가 없으면 `en`을 쓰고, `en`의 `/`로 나뉜 다른 이름은 '다른 이름'에 자동으로 더한다.
    - 카드 예시는 `IntersectionObserver`로 화면에 보일 때만 `Scene`을 만들고 재생한다.
    - 검색: 이름·다른 이름·`find`(생김새 설명)·초성·영어 이름. 한/영 전환을 잊고 친 검색어는 `toKeys`/`toHangul`로 바꿔 다시 찾는다.
+   - 상세: `demo.live`가 있으면 '자동 재생 / 직접 해 보기' 전환(localStorage `stageMode`). `parts: [[선택자, 'English name', '한국어', ax, ay]]`가 있으면 '구성 요소' 목록과 예시 위 번호를 보여 준다. ax, ay는 요소 크기에 대한 번호 위치 비율이다.
    - 라우팅은 `#/<id>` 해시. 1100px 이상은 상세가 오른쪽 분할 보기, 그보다 좁으면 시트.
    - localStorage: `motion`(예시 멈춤 여부), `recent`(최근 본 용어 8개). 모두 try/catch로 감싼다.
 6. `assets/style.css`(사이트), `assets/demos.css`(예시 공통 부품: `.scr`, `.btn`, `.row`, `.t1` 등. 사이트 다크 모드와 상관없이 늘 밝게 유지).
