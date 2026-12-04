@@ -232,6 +232,409 @@
   });
 
   T(N, {
+    id: 'password-toggle', ko: '비밀번호 보기 토글', en: 'Password Visibility Toggle',
+    ai: 'Password visibility toggle',
+    desc: '눈 아이콘을 눌러 가려진 비밀번호를 보였다 숨김',
+    aka: ['비밀번호 표시', '눈 아이콘', '마스킹 해제', 'Show Password'],
+    find: '눈 모양 아이콘 비밀번호 보이기 점으로 가려진 글자 마스킹',
+    more: '비밀번호는 기본으로 ●●●로 가려져요. 오른쪽 눈 아이콘을 누르면 글자가 보여요. 다시 누르면 다시 가려져요.',
+    ask: '비밀번호 입력칸 오른쪽에 password visibility toggle(눈 아이콘)을 넣어 줘.',
+    rel: ['text-field', 'helper-text'],
+    parts: [
+      ['.fld', 'Password field', '비밀번호 칸', 0, 0],
+      ['.ey', 'Visibility toggle', '보기 버튼', 1, 0],
+    ],
+    demo: {
+      html: '<div class="scr">' + lab('비밀번호') + '<div class="fld on"><span class="tx"></span><span class="ey">' + I.eye + '</span></div></div>',
+      css: BASE + '$ .tx{flex:1;letter-spacing:.08em;font-weight:600}$ .ey{color:var(--mut);display:grid;place-items:center;width:26px;height:26px;border-radius:7px;transition:transform .12s}',
+      init: S => { S.txt('.tx', '●●●●●●●●'); },
+      play: async S => {
+        await S.w(500);
+        await S.tap('.ey');
+        S.txt('.tx', 'sky2026!'); S.q('.ey').innerHTML = I.eyeOff;
+        await S.w(1300);
+        await S.tap('.ey');
+        S.txt('.tx', '●●●●●●●●'); S.q('.ey').innerHTML = I.eye;
+        await S.w(500); S.hide();
+      },
+      live: S => {
+        const inp = S.input('.fld', '.tx', { type: 'password', keep: true });
+        inp.value = 'sky2026!';
+        S.onTap('.ey', e => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; e.innerHTML = show ? I.eyeOff : I.eye; });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'otp', ko: '인증번호 입력', en: 'OTP Input / PIN Input',
+    ai: 'OTP input',
+    desc: '숫자 한 자리씩 칸이 나뉜 인증 코드 입력',
+    aka: ['OTP 입력', 'PIN 입력', '코드 입력', '인증 코드 칸', '분할 입력칸'],
+    find: '숫자 칸 6개 인증번호 문자 인증 코드 한칸씩 비밀번호 4자리',
+    more: '인증번호를 한 칸에 한 자리씩 받아요. 한 칸을 채우면 다음 칸으로 자동 이동해요. 다 채우면 자동으로 확인하는 경우가 많아요.',
+    ask: '문자 인증 화면에 6칸 OTP input을 만들어 줘. 한 자리를 입력하면 다음 칸으로 이동해 줘. 6칸을 다 채우면 자동으로 확인해 줘.',
+    rel: ['input-mask', 'text-field', 'validation'],
+    parts: [
+      ['.ot i:nth-child(1)', 'Digit box', '숫자 칸', 0, 0],
+      ['.ot i.cur', 'Active box', '지금 입력할 칸', 1, 0],
+      ['.ok2', 'Success message', '완료 문구', 1, .5],
+    ],
+    demo: {
+      html: '<div class="scr" style="text-align:center"><div class="t3">인증번호를 입력해 주세요</div><div class="t2">010-****-5678로 보냈어요</div><div class="ot"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ok2">' + I.check + '인증되었어요</div></div>',
+      css: '$ .ot{display:flex;justify-content:center;gap:6px;margin:12px 0 8px}$ .ot i{width:30px;height:38px;border-radius:8px;background:var(--bg2);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px;transition:all .15s}' +
+        '$ .ot i.cur{background:#fff;box-shadow:inset 0 0 0 1.8px var(--b)}$ .ot i.ok{background:#e6f8f1;color:var(--grn)}' +
+        '$ .ok2{display:inline-flex;align-items:center;gap:4px;color:var(--grn);font-weight:700;font-size:11px;opacity:0;transition:opacity .2s}$ .ok2 .ic{width:13px;height:13px;stroke-width:3}$ .ok2.on{opacity:1}',
+      play: async S => {
+        const bx = S.qa('.ot i');
+        bx[0].classList.add('cur');
+        await S.w(400);
+        const code = '482915';
+        for (let i = 0; i < 6; i++) {
+          bx[i].textContent = code[i]; bx[i].classList.remove('cur');
+          if (bx[i + 1]) bx[i + 1].classList.add('cur');
+          await S.w(260);
+        }
+        await S.w(200);
+        bx.forEach(b => b.classList.add('ok')); S.on('.ok2');
+        await S.w(900);
+      },
+      live: S => {
+        const bx = S.qa('.ot i'), ot = S.q('.ot');
+        let code = '';
+        const draw = () => { bx.forEach((b, i) => { b.textContent = code[i] || ''; b.classList.toggle('cur', i === code.length); b.classList.toggle('ok', code.length === 6); }); S.q('.ok2').classList.toggle('on', code.length === 6); };
+        ot.tabIndex = 0; ot.style.outline = 'none'; ot.style.cursor = 'text';
+        ot.addEventListener('click', () => ot.focus());
+        ot.addEventListener('keydown', e => {
+          if (/^\d$/.test(e.key) && code.length < 6) code += e.key;
+          else if (e.key === 'Backspace') code = code.slice(0, -1);
+          else return;
+          e.preventDefault(); draw();
+        });
+        draw(); ot.focus({ preventScroll: true });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'validation', ko: '유효성 검사 메시지', en: 'Inline Validation / Error Message',
+    ai: 'Inline validation error',
+    desc: '입력값이 규칙에 맞지 않을 때 칸 아래에 뜨는 빨간 안내',
+    aka: ['에러 메시지', '인라인 에러', '밸리데이션', '경고 문구', '오류 표시'],
+    find: '빨간 글씨 빨간 테두리 잘못 입력 형식 오류 입력 에러 표시',
+    more: '입력값이 규칙에 맞지 않으면 칸 테두리가 빨갛게 바뀌어요. 칸 아래에 무엇이 틀렸는지 보여 줘요. 맞으면 초록 체크로 바꾸기도 해요.',
+    ask: '이메일 칸에 inline validation error를 넣어 줘. 칸에서 focus가 빠질 때 형식을 검사해 줘. 틀리면 테두리를 빨갛게 하고 아래에 ‘올바른 이메일 형식이 아니에요’를 보여 줘.',
+    rel: ['helper-text', 'text-field', 'shake'],
+    parts: [
+      ['.fld', 'Input field', '입력칸', 1, 0],
+      ['.msg', 'Validation message', '검사 결과 문구', 1, .5],
+    ],
+    demo: {
+      html: '<div class="scr">' + lab('이메일') + '<div class="fld"><span class="tx"></span></div><div class="msg"></div></div>',
+      css: BASE + '$ .msg.e{color:var(--red)}$ .msg.g{color:var(--grn)}',
+      play: async S => {
+        await S.tap('.fld');
+        S.on('.fld'); S.on('.tx', 'caret');
+        await S.type('.tx', 'mina@mail', 110);
+        await S.w(200);
+        S.off('.fld'); S.on('.fld', 'err'); S.txt('.msg', '올바른 이메일 형식이 아니에요'); S.on('.msg', 'e');
+        await S.w(1300);
+        await S.type('.tx', '.com', 120);
+        S.off('.fld', 'err'); S.on('.fld'); S.off('.msg', 'e'); S.on('.msg', 'g'); S.txt('.msg', '✓ 사용할 수 있는 이메일이에요');
+        await S.w(1000);
+        S.off('.tx', 'caret'); S.hide();
+      },
+      live: S => {
+        const check = v => {
+          const ok = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v);
+          S.q('.fld').classList.toggle('err', !!v && !ok);
+          S.q('.msg').className = 'msg ' + (!v ? '' : ok ? 'g' : 'e');
+          S.txt('.msg', !v ? '' : ok ? '✓ 사용할 수 있는 이메일이에요' : '올바른 이메일 형식이 아니에요');
+        };
+        S.input('.fld', '.tx', { type: 'email', ph: '이메일 입력', on: check });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'helper-text', ko: '헬퍼 텍스트', en: 'Helper Text',
+    ai: 'Helper text',
+    desc: '입력칸 아래에 작게 붙는 도움말 문구',
+    aka: ['도움말 문구', '보조 텍스트', '가이드 문구', '안내 문구', '힌트 텍스트'],
+    find: '칸 아래 작은 회색 글씨 입력 규칙 설명 비밀번호 조건',
+    more: '입력칸 아래의 작은 도움말이에요. 형식과 규칙을 미리 알려 줘요. 입력 중에도 사라지지 않아요.',
+    ask: '비밀번호 칸 아래에 helper text로 조건을 보여 줘. 조건은 ‘영문, 숫자, 8자 이상’이야. 조건을 만족한 항목은 초록 체크로 바꿔 줘.',
+    rel: ['validation', 'placeholder', 'char-counter'],
+    parts: [
+      ['.fld', 'Input field', '입력칸', 1, 0],
+      ['.hp', 'Helper text', '도움말', 1, .5],
+      ['.hp [data-k=l]', 'Rule check', '조건 표시', 1, 0],
+    ],
+    demo: {
+      html: '<div class="scr">' + lab('새 비밀번호') + '<div class="fld on"><span class="tx caret"></span></div><div class="hp"><span data-k="a">' + I.check + '영문</span><span data-k="n">' + I.check + '숫자</span><span data-k="l">' + I.check + '8자 이상</span></div></div>',
+      css: BASE + '$ .tx{letter-spacing:.1em}$ .hp{display:flex;gap:10px;margin-top:6px;font-size:10.5px;color:var(--mut);font-weight:600}$ .hp span{display:flex;align-items:center;gap:2px;transition:color .2s}$ .hp .ic{width:11px;height:11px;stroke-width:3}$ .hp span.on{color:var(--grn)}',
+      play: async S => {
+        const pw = 'sunny2026';
+        let v = '';
+        for (const ch of pw) {
+          v += ch; S.txt('.tx', '●'.repeat(v.length));
+          S.q('[data-k=a]').classList.toggle('on', /[a-z]/.test(v));
+          S.q('[data-k=n]').classList.toggle('on', /\d/.test(v));
+          S.q('[data-k=l]').classList.toggle('on', v.length >= 8);
+          await S.w(200);
+        }
+        await S.w(900);
+      },
+      live: S => {
+        S.input('.fld', '.tx', { type: 'password', keep: true, ph: '비밀번호 입력', on: v => {
+          S.q('[data-k=a]').classList.toggle('on', /[a-z]/i.test(v));
+          S.q('[data-k=n]').classList.toggle('on', /\d/.test(v));
+          S.q('[data-k=l]').classList.toggle('on', v.length >= 8);
+        } });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'char-counter', ko: '글자 수 카운터', en: 'Character Counter',
+    ai: 'Character counter',
+    desc: '입력한 글자 수와 최대 글자 수를 함께 보여 줌',
+    aka: ['글자 수 제한 표시', '카운터', '문자 수 표시', '0/100'],
+    find: '글자수 0/50 숫자 세기 남은 글자 최대 글자 제한',
+    more: '‘12/50’처럼 현재 글자 수와 최대 글자 수를 보여 줘요. 보통 칸 오른쪽 아래에 있어요. 최대를 넘으면 빨간색으로 바뀌어요.',
+    ask: '자기소개 입력칸 오른쪽 아래에 character counter(‘현재/50’)를 넣어 줘. 50자를 넘으면 숫자를 빨간색으로 해 줘.',
+    rel: ['textarea', 'helper-text'],
+    parts: [
+      ['.ta', 'Textarea', '입력칸', 1, 0],
+      ['.cc', 'Character counter', '글자 수', 1, 1],
+    ],
+    demo: {
+      html: '<div class="scr">' + lab('한 줄 소개') + '<div class="ta"><span class="tx caret"></span></div><div class="cc"><b class="n">0</b>/40</div></div>',
+      css: BASE + '$ .ta{min-height:40px;border-radius:10px;padding:9px 10px;box-shadow:inset 0 0 0 1.5px var(--b);line-height:1.5}$ .ta.err{box-shadow:inset 0 0 0 1.5px var(--red)}' +
+        '$ .cc{text-align:right;font-size:10.5px;color:var(--mut);margin-top:4px}$ .cc b{color:var(--ink)}$ .cc.err b{color:var(--red)}',
+      play: async S => {
+        const s = '좋은 사람들과 맛있는 음식을 나누는 걸 좋아해요. 주말엔 등산!';
+        for (const ch of s) {
+          S.q('.tx').textContent += ch;
+          const n = S.q('.tx').textContent.length;
+          S.txt('.n', n);
+          S.q('.cc').classList.toggle('err', n > 40); S.q('.ta').classList.toggle('err', n > 40);
+          await S.w(70);
+        }
+        await S.w(1200);
+      },
+      live: S => {
+        S.input('.ta', '.tx', { area: true, ph: '한 줄 소개', on: v => {
+          S.txt('.n', v.length);
+          S.q('.cc').classList.toggle('err', v.length > 40); S.q('.ta').classList.toggle('err', v.length > 40);
+        } });
+        S.txt('.n', 0); S.off('.cc', 'err'); S.off('.ta', 'err');
+      },
+    },
+  });
+
+  T(N, {
+    id: 'input-mask', ko: '입력 마스크', en: 'Input Mask',
+    ai: 'Input mask',
+    desc: '숫자만 쳐도 하이픈·쉼표 같은 형식이 자동으로 붙음',
+    aka: ['자동 하이픈', '자동 포맷', '포맷팅 입력', '마스킹 입력'],
+    find: '전화번호 하이픈 자동 숫자 쉼표 자동 카드번호 띄어쓰기 형식 자동',
+    more: '입력하는 동안 형식을 자동으로 맞춰요. 예: 전화번호 010-1234-5678, 금액 1,000,000. 비밀번호를 ●로 가리는 것과는 다른 뜻이에요.',
+    ask: '휴대폰 번호 칸에 input mask를 넣어 줘. 숫자만 입력해도 010-1234-5678 형식으로 하이픈을 넣어 줘.',
+    rel: ['text-field', 'otp'],
+    parts: [
+      ['.fld', 'Masked input', '형식이 정해진 입력칸', 1, 0],
+      ['.m2', 'Number input with separator', '천 단위 쉼표 입력칸', 1, 0],
+    ],
+    demo: {
+      html: '<div class="scr">' + lab('휴대폰 번호') + '<div class="fld on"><span class="tx caret"></span></div>' + lab('<span style="display:block;margin-top:10px">송금액</span>') + '<div class="fld m2"><span class="tx2"></span><span class="mut" style="margin-left:auto">원</span></div></div>',
+      css: BASE + '$ .tx,$ .tx2{font-weight:600;font-variant-numeric:tabular-nums}',
+      play: async S => {
+        const d = '01012345678';
+        let v = '';
+        const fmt = s => s.length < 4 ? s : s.length < 8 ? s.slice(0, 3) + '-' + s.slice(3) : s.slice(0, 3) + '-' + s.slice(3, 7) + '-' + s.slice(7);
+        for (const c of d) { v += c; S.txt('.tx', fmt(v)); await S.w(140); }
+        await S.w(300);
+        S.off('.fld'); S.off('.tx', 'caret'); S.on('.m2'); S.on('.tx2', 'caret');
+        v = '';
+        for (const c of '1500000') { v += c; S.txt('.tx2', Number(v).toLocaleString()); await S.w(150); }
+        await S.w(1000);
+      },
+      live: S => {
+        const fmt = s => s.length < 4 ? s : s.length < 8 ? s.slice(0, 3) + '-' + s.slice(3) : s.slice(0, 3) + '-' + s.slice(3, 7) + '-' + s.slice(7);
+        S.off('.fld');
+        S.input(S.qa('.fld')[0], '.tx', { ph: '010-0000-0000', on: (v, inp) => { inp.value = fmt(v.replace(/\D/g, '').slice(0, 11)); } }).inputMode = 'numeric';
+        S.input('.m2', '.tx2', { ph: '0', on: (v, inp) => { const d = v.replace(/\D/g, '').slice(0, 10); inp.value = d ? Number(d).toLocaleString() : ''; } }).inputMode = 'numeric';
+        S.q('.m2 .lv-in').style.textAlign = 'right';
+      },
+    },
+  });
+
+  T(N, {
+    id: 'tag-input', ko: '태그 입력', en: 'Tag Input / Chip Input',
+    ai: 'Tag input',
+    desc: '입력한 단어가 엔터를 치면 칩으로 바뀌는 입력칸',
+    aka: ['칩 입력', '해시태그 입력', '토큰 필드', '멀티 셀렉트 입력'],
+    find: '엔터 치면 태그로 변함 해시태그 여러 키워드 입력 x 눌러 삭제',
+    more: '단어를 입력하고 Enter를 누르면 칩으로 바뀌어요. 한 칸에 여러 값을 받아요. 칩의 X를 누르면 지워져요.',
+    ask: '게시글 태그 입력칸을 tag input으로 바꿔 줘. 단어를 입력하고 Enter를 누르면 칩으로 바꿔 줘. 칩의 X를 누르면 지워 줘.',
+    rel: ['chip', 'text-field', 'autocomplete'],
+    parts: [
+      ['.ti', 'Tag input', '태그 입력칸', 1, 0],
+      ['.c', 'Tag chip', '태그', 0, 0],
+      ['.c i', 'Remove button', '지우기 버튼', 1, 0],
+    ],
+    demo: {
+      html: '<div class="scr">' + lab('태그') + '<div class="ti"><span class="chip c">여행<i>' + I.x + '</i></span><span class="tx caret"></span></div><div class="kb2"><kbd>Enter ↵</kbd></div></div>',
+      css: BASE + '$ .ti{min-height:38px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--b);padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}' +
+        '$ .c{background:var(--b2);color:var(--b);padding:0 6px 0 9px;animation:tiIn .25s}$ .c i{display:grid;place-items:center}$ .c .ic{width:11px;height:11px;stroke-width:3}@keyframes tiIn{from{transform:scale(.6);opacity:0}}' +
+        '$ .c.rm{transform:scale(.5);opacity:0;transition:all .2s}' +
+        '$ .kb2{margin-top:10px;text-align:right}$ kbd{font:700 10px/1 inherit;background:#fff;border-radius:6px;padding:5px 8px;box-shadow:0 2px 0 #c9ced6,0 0 0 1px #d1d6db;opacity:0;transition:all .1s;display:inline-block}$ kbd.on{opacity:1}$ kbd.p{transform:translateY(2px);box-shadow:0 0 0 #c9ced6,0 0 0 1px #d1d6db}',
+      play: async S => {
+        const ti = S.q('.ti');
+        for (const w of ['카페', '제주도']) {
+          await S.type('.tx', w, 170);
+          S.on('kbd'); await S.w(250); S.on('kbd', 'p'); await S.w(150); S.off('kbd', 'p');
+          const c = document.createElement('span');
+          c.className = 'chip c'; c.innerHTML = w + '<i>' + I.x + '</i>';
+          ti.insertBefore(c, S.q('.tx')); S.txt('.tx', '');
+          await S.w(300); S.off('kbd'); await S.w(300);
+        }
+        await S.tap('.c:nth-child(2) i');
+        S.on('.c:nth-child(2)', 'rm');
+        await S.w(250); S.q('.c:nth-child(2)').remove();
+        await S.w(600); S.hide();
+      },
+      live: S => {
+        const ti = S.q('.ti');
+        const bind = c => c.querySelector('i').addEventListener('click', e => { e.stopPropagation(); c.remove(); });
+        S.qa('.c').forEach(bind);
+        S.input('.ti', '.tx', { ph: '입력 후 Enter', enter: (v, inp) => {
+          v = v.trim(); if (!v) return;
+          const c = document.createElement('span');
+          c.className = 'chip c'; c.innerHTML = v + '<i>' + I.x + '</i>';
+          ti.insertBefore(c, inp); bind(c); inp.value = '';
+          S.on('kbd', 'p'); setTimeout(() => S.off('kbd', 'p'), 150);
+        } });
+        S.q('.lv-in').style.minWidth = '60px';
+      },
+    },
+  });
+
+  T(N, {
+    id: 'time-field', ko: '시간 입력 필드', en: 'Time Field / Segmented Time Input',
+    ai: 'Segmented time input',
+    desc: '시·분·오전오후 칸을 하나씩 골라 숫자를 입력하거나 화살표로 바꾸는 입력칸',
+    aka: ['시간 입력', '타임 필드', '시간 선택', 'Time Input', 'Time Field'],
+    find: '시 분 칸 나뉜 시간 입력 숫자 위아래 화살표 오전 오후 입력칸',
+    more: '한 칸 안에 시, 분, 오전/오후 칸이 나뉘어 있어요. 칸을 누르고 숫자를 치거나 위·아래 화살표 키로 바꿔요. 키보드 입력이 빠른 데스크톱에 맞아요. 모바일에서는 wheel picker를 많이 써요.',
+    ask: '예약 시간 입력을 segmented time input으로 만들어 줘. 시, 분, 오전/오후 칸을 나눠 줘. 칸을 고르면 위·아래 화살표 키로 값을 바꾸게 해 줘. 분은 5분 단위야.',
+    rel: ['wheel-picker', 'clock-dial', 'date-picker', 'input-mask'],
+    parts: [
+      ['.tf .sg:nth-child(1)', 'Hour segment', '시 칸', .5, -.9],
+      ['.tf .sg:nth-child(3)', 'Minute segment', '분 칸', .5, -.9],
+      ['.tf .sg:nth-child(4)', 'AM/PM segment', '오전·오후 칸', .5, -.9],
+      ['.tf .ic', 'Clock icon', '시계 아이콘', .5, -.9],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr"><div class="t2">예약 시간</div><div class="tf mt4"><span class="sg">09</span><span class="cl2">:</span><span class="sg">30</span><span class="sg ap">오전</span>' + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + '</div><div class="t2 mt8">↑ ↓ 키로 바꿀 수 있어요</div></div>',
+      css: '$ .tf{display:flex;align-items:center;gap:1px;height:38px;padding:0 10px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--ln);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;width:170px}' +
+        '$ .tf .ic{margin-left:auto;width:15px;height:15px;color:var(--mut)}$ .sg{padding:2px 3px;border-radius:4px;transition:background .15s}$ .sg.ap{font-size:12px;margin-left:6px}$ .sg.on{background:var(--b);color:#fff}$ .cl2{color:var(--mut)}$ .tf.on{box-shadow:inset 0 0 0 1.5px var(--b)}',
+      play: async S => {
+        const set = (n, v) => S.txt('.sg:nth-child(' + n + ')', v);
+        await S.tap('.sg:nth-child(1)'); S.on('.tf'); S.on('.sg:nth-child(1)');
+        for (const v of ['10', '11']) { await S.w(380); set(1, v); }
+        await S.w(300); await S.tap('.sg:nth-child(3)'); S.off('.sg'); S.on('.sg:nth-child(3)');
+        for (const v of ['35', '40', '45']) { await S.w(320); set(3, v); }
+        await S.w(300); await S.tap('.sg:nth-child(4)'); S.off('.sg'); S.on('.sg:nth-child(4)');
+        await S.w(400); set(4, '오후');
+        await S.w(900); S.off('.sg'); S.off('.tf');
+        await S.w(400); set(1, '09'); set(3, '30'); set(4, '오전'); S.hide();
+      },
+      live: S => {
+        const segs = S.qa('.sg'), tf = S.q('.tf');
+        let cur = -1, typed = '';
+        const lim = [[1, 12], null, [0, 55]];
+        const pick = i => { cur = i; typed = ''; segs.forEach((s, j) => s.classList.toggle('on', j === i)); tf.classList.toggle('on', i >= 0); if (i >= 0) segs[i].focus(); };
+        const step = d => {
+          const s = segs[cur];
+          if (cur === 2) { s.textContent = s.textContent === '오전' ? '오후' : '오전'; return; }
+          const [lo, hi] = cur === 0 ? [1, 12] : [0, 55], inc = cur === 0 ? 1 : 5;
+          let v = +s.textContent + d * inc; if (v > hi) v = lo; if (v < lo) v = hi;
+          s.textContent = String(v).padStart(2, '0');
+        };
+        segs.forEach((s, i) => {
+          s.tabIndex = 0; s.style.cursor = 'pointer'; s.style.outline = 'none';
+          s.addEventListener('click', e => { e.stopPropagation(); pick(i); });
+          s.addEventListener('keydown', e => {
+            if (e.key === 'ArrowUp') { step(1); e.preventDefault(); }
+            else if (e.key === 'ArrowDown') { step(-1); e.preventDefault(); }
+            else if (e.key === 'ArrowRight' || e.key === 'Tab') { if (i < 2) { pick(i + 1); e.preventDefault(); } }
+            else if (e.key === 'ArrowLeft') { if (i > 0) pick(i - 1); e.preventDefault(); }
+            else if (/^\d$/.test(e.key) && i < 2) { typed = (typed + e.key).slice(-2); s.textContent = typed.padStart(2, '0'); }
+          });
+        });
+        S.root.addEventListener('click', () => pick(-1));
+      },
+    },
+  });
+
+  T(N, {
+    id: 'sign-in-form', ko: '로그인 폼', en: 'Sign-in Form',
+    ai: 'Sign-in form',
+    desc: '이메일과 비밀번호, 소셜 로그인 버튼으로 이루어진 로그인 화면',
+    aka: ['로그인 화면', '로그인 창', '로그인 페이지', 'Login Form', 'Sign In Page'],
+    find: '이메일 비밀번호 로그인 버튼 구글로 계속하기 또는 회원가입 링크 로그인 화면',
+    more: '보통 위에서 아래로 놓여요. 소셜 로그인 버튼, ‘또는’ 구분선, 이메일과 비밀번호 칸, 로그인 버튼, 비밀번호 찾기와 회원가입 링크예요. 비밀번호 칸에는 보기 버튼을 둬요.',
+    ask: '로그인 화면을 sign-in form으로 만들어 줘. 맨 위에 ‘Google로 계속하기’ 버튼을 넣어 줘. 그 아래에 ‘또는’ 구분선, 이메일과 비밀번호 칸, 로그인 버튼을 차례로 넣어 줘. 맨 아래에 회원가입 링크를 넣어 줘.',
+    rel: ['text-field', 'password-toggle', 'validation', 'otp'],
+    parts: [
+      ['.so', 'Social sign-in button', '소셜 로그인', 1, .5],
+      ['.or', 'Divider', '구분선', .5, .5],
+      ['.f1', 'Email field', '이메일 칸', 1, 0],
+      ['.f2', 'Password field', '비밀번호 칸', 1, 0],
+      ['.go', 'Submit button', '로그인 버튼', 1, .5],
+      ['.ft2 a', 'Sign-up link', '회원가입 링크', 1, .5],
+    ],
+    demo: {
+      html: '<div class="scr" style="width:220px;padding:12px"><div class="t1" style="text-align:center">로그인</div>' +
+        '<div class="so mt8"><i class="g">G</i>Google로 계속하기</div><div class="or"><span>또는</span></div>' +
+        '<div class="fld f1"><span class="v1 ph">이메일</span></div><div class="fld f2 mt4"><span class="v2 ph">비밀번호</span>' + I.eye + '</div>' +
+        '<div class="btn full go mt8">로그인</div><div class="ft2">계정이 없나요? <a>회원가입</a></div></div>',
+      css: '$ .so{display:flex;align-items:center;justify-content:center;gap:6px;height:30px;border-radius:9px;box-shadow:inset 0 0 0 1.5px var(--ln);font-size:11px;font-weight:700}$ .g{font-style:normal;font-weight:800;color:#4285f4}' +
+        '$ .or{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:9.5px;color:var(--mut)}$ .or::before,$ .or::after{content:"";flex:1;height:1px;background:var(--ln)}' +
+        '$ .fld{height:30px;font-size:11px}$ .fld .ic{width:13px;height:13px;margin-left:auto;color:var(--mut)}$ .go{height:30px}$ .ft2{text-align:center;font-size:9.5px;color:var(--mut);margin-top:7px}$ .ft2 a{color:var(--b);font-weight:700}',
+      play: async S => {
+        await S.tap('.f1'); S.on('.f1'); S.off('.v1', 'ph'); S.txt('.v1', '');
+        await S.type('.v1', 'hong@example.com', 45);
+        await S.tap('.f2'); S.off('.f1'); S.on('.f2'); S.off('.v2', 'ph'); S.txt('.v2', '');
+        await S.type('.v2', '••••••••', 70);
+        await S.tap('.go'); S.off('.f2');
+        S.q('.go').innerHTML = '<i class="spin"></i>';
+        await S.w(1000);
+        S.q('.go').textContent = '로그인'; S.txt('.v1', '이메일'); S.on('.v1', 'ph'); S.txt('.v2', '비밀번호'); S.on('.v2', 'ph');
+        S.hide();
+      },
+      live: S => {
+        const mk = (sel, ph, type) => {
+          const f = S.q(sel), v = f.querySelector('span');
+          const inp = document.createElement('input');
+          inp.type = type; inp.placeholder = ph;
+          inp.style.cssText = 'border:0;background:none;outline:none;font:inherit;flex:1;min-width:0;color:var(--ink)';
+          v.replaceWith(inp);
+          inp.addEventListener('focus', () => f.classList.add('on'));
+          inp.addEventListener('blur', () => f.classList.remove('on'));
+          return inp;
+        };
+        mk('.f1', '이메일', 'email');
+        const pw = mk('.f2', '비밀번호', 'password');
+        const eye = S.q('.f2 .ic'); eye.style.cursor = 'pointer';
+        eye.addEventListener('click', () => { pw.type = pw.type === 'password' ? 'text' : 'password'; });
+      },
+    },
+  });
+
+  T(N, {
     id: 'select', ko: '셀렉트 박스', en: 'Select / Dropdown',
     ai: 'Select dropdown',
     desc: '눌러서 펼친 목록 중 값 하나를 고르는 입력칸',
@@ -270,6 +673,61 @@
           S.off('.op'); S.off('.se');
         });
         S.root.addEventListener('click', () => { S.off('.op'); S.off('.se'); });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'multi-select', ko: '다중 선택 드롭다운', en: 'Multi-select',
+    ai: 'Multi-select dropdown',
+    desc: '목록을 열어 여러 항목에 체크하면 입력칸에 칩으로 쌓이는 선택 상자',
+    aka: ['멀티 셀렉트', '다중 선택', '체크박스 드롭다운', 'Multiselect', 'Multi-select Combobox'],
+    find: '여러개 고르는 드롭다운 체크해서 여러개 선택 선택한 것 칩으로 표시 2개 선택됨',
+    more: 'select와 비슷하지만 여러 개를 고를 수 있어요. 목록 항목마다 checkbox가 있어요. 고른 값은 입력칸에 chip으로 쌓이거나 ‘2개 선택됨’처럼 개수로 보여요. 자유롭게 새 값을 입력하는 tag input과 달리 정해진 목록에서만 골라요.',
+    ask: '담당 부서 선택을 multi-select dropdown으로 바꿔 줘. 목록 항목마다 checkbox를 넣어 줘. 고른 부서는 입력칸 안에 x가 있는 chip으로 보여 줘.',
+    rel: ['select', 'tag-input', 'checkbox', 'filter-chip'],
+    parts: [
+      ['.fld', 'Field', '입력칸', 1, 0],
+      ['.fld .chip', 'Selected chip', '고른 값', .5, 0, S => { const vs = S.q('.vs'), h = vs.innerHTML; vs.innerHTML = '<span class="chip">디자인<i>×</i></span><span class="chip">개발<i>×</i></span>'; return () => { vs.innerHTML = h; }; }],
+      ['.ms .op:nth-child(2) .cb', 'Checkbox', '체크박스', 0, 0],
+      ['.ms', 'Option list', '선택 목록', 1, 0],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="height:186px"><div class="t2">담당 부서</div><div class="fld mt4"><span class="vs"><span class="ph">부서 선택</span></span>' + I.chevD + '</div>' +
+        '<div class="ms">' + ['디자인', '개발', '마케팅', '영업'].map(o => '<div class="op"><i class="cb">' + I.check + '</i>' + o + '</div>').join('') + '</div></div>',
+      css: '$ .fld{height:auto;min-height:34px;padding:4px 8px;flex-wrap:nowrap}$ .vs{flex:1;display:flex;gap:4px;flex-wrap:wrap;align-items:center;min-width:0}$ .vs .ph{font-size:11.5px}$ .fld>.ic{width:13px;height:13px;color:var(--mut)}' +
+        '$ .chip{height:22px;padding:0 6px 0 8px;font-size:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--ln);color:var(--ink)}$ .chip i{font-style:normal;color:var(--mut);margin-left:2px}' +
+        '$ .ms{position:absolute;left:14px;right:14px;top:78px;background:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(20,30,60,.18);padding:4px;opacity:0;transition:opacity .15s;pointer-events:none}$ .ms.on{opacity:1;pointer-events:auto}' +
+        '$ .op{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:600}$ .cb{width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1.5px #c4cad1;display:grid;place-items:center;color:#fff;transition:all .15s}$ .cb .ic{width:10px;height:10px;opacity:0}$ .op.on .cb{background:var(--b);box-shadow:none}$ .op.on .cb .ic{opacity:1}',
+      play: async S => {
+        const sync = () => {
+          const v = S.qa('.op.on').map(o => o.textContent);
+          S.q('.vs').innerHTML = v.length ? v.map(x => '<span class="chip">' + x + '<i>×</i></span>').join('') : '<span class="ph">부서 선택</span>';
+        };
+        await S.tap('.fld'); S.on('.fld'); S.on('.ms');
+        for (const n of [1, 2, 4]) { await S.tap('.op:nth-child(' + n + ')'); S.tg('.op:nth-child(' + n + ')'); sync(); await S.w(250); }
+        await S.w(400);
+        await S.tap('.op:nth-child(2)'); S.tg('.op:nth-child(2)'); sync();
+        await S.w(500);
+        await S.tap('.t2'); S.off('.ms'); S.off('.fld');
+        await S.w(900); S.hide();
+      },
+      live: S => {
+        const ms = S.q('.ms'), fld = S.q('.fld');
+        const sync = () => {
+          const v = S.qa('.op.on').map(o => o.textContent);
+          S.q('.vs').innerHTML = v.length ? v.map(x => '<span class="chip">' + x + '<i data-x="' + x + '">×</i></span>').join('') : '<span class="ph">부서 선택</span>';
+        };
+        fld.style.cursor = 'pointer';
+        fld.addEventListener('click', e => {
+          e.stopPropagation();
+          const x = e.target.dataset && e.target.dataset.x;
+          if (x) { S.qa('.op').forEach(o => { if (o.textContent === x) o.classList.remove('on'); }); sync(); return; }
+          ms.classList.toggle('on'); fld.classList.toggle('on');
+        });
+        S.qa('.op').forEach(o => { o.style.cursor = 'pointer'; o.addEventListener('click', e => { e.stopPropagation(); o.classList.toggle('on'); sync(); }); });
+        S.root.addEventListener('click', () => { ms.classList.remove('on'); fld.classList.remove('on'); });
       },
     },
   });
@@ -640,109 +1098,109 @@
   });
 
   T(N, {
-    id: 'file-upload', ko: '파일 업로드 영역', en: 'File Upload / Dropzone',
-    ai: 'File dropzone',
-    desc: '파일을 끌어다 놓거나 눌러서 올리는 점선 영역',
-    aka: ['드롭존', '드래그 앤 드롭 업로드', '첨부 영역', '업로더'],
-    find: '파일 끌어다 놓기 점선 박스 첨부 파일 올리기 사진 업로드',
-    more: '점선 상자에 파일을 끌어다 놓아 올려요. 파일을 끌어오면 상자가 강조돼요. 상자를 누르면 파일 선택 창도 열려요.',
-    ask: '첨부 파일 영역을 file dropzone으로 만들어 줘. 파일을 끌어오면 테두리를 파란색으로 바꿔 줘. 파일을 놓으면 progress bar와 함께 업로드해 줘.',
-    rel: ['drag-drop', 'progress-bar'],
+    id: 'clock-dial', ko: '시계 다이얼', en: 'Clock Dial Time Picker',
+    ai: 'Clock dial time picker',
+    desc: '시계 모양 원판에서 바늘을 숫자로 끌어 시간을 고르는 선택기',
+    aka: ['아날로그 시간 선택', '다이얼 피커', '시계형 피커', 'Analog Time Picker', 'Dial Picker'],
+    find: '시계 모양 원 숫자 바늘 돌려서 시간 고르기 안드로이드 시간 선택 동그란 시계',
+    more: '원판 둘레에 1~12가 있어요. 숫자를 누르거나 바늘을 끌어 시를 고르면 분 고르기로 넘어가요. Android의 Material 시간 선택기가 대표적이에요.',
+    ask: '알람 시간 설정에 clock dial time picker를 써 줘. 시를 고르면 바로 분 다이얼로 바꿔 줘. 위에는 고른 시간을 크게 보여 줘.',
+    rel: ['time-field', 'wheel-picker', 'date-picker'],
     parts: [
-      ['.dz', 'Dropzone', '파일 놓는 영역', 1, 0],
-      ['.fi', 'File item', '올린 파일', 1, 0],
-      ['.pb', 'Progress bar', '진행 막대', .5, 1],
+      ['.cd2 .hdx', 'Time display', '고른 시간', 1, 0],
+      ['.dial', 'Dial face', '원판', .85, .1],
+      ['.hand', 'Clock hand', '바늘', 1, 0],
+      ['.dial .n.on', 'Selected value', '고른 숫자', 1, 0],
     ],
     demo: {
-      mouse: true,
-      html: '<div class="scr"><div class="dz">' + I.upload + '<span>파일을 끌어다 놓으세요</span></div><div class="fi"><span class="fic">' + I.file + '</span><div class="grow"><div class="t3">기획안.pdf</div><div class="pb"><i></i></div></div></div><div class="fl">' + I.file + '<span>기획안.pdf</span></div></div>',
-      css: '$ .dz{height:84px;border-radius:12px;border:2px dashed #c4cad1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mut);font-weight:600;transition:all .2s}$ .dz .ic{width:20px;height:20px}' +
-        '$ .dz.on{border-color:var(--b);background:var(--b2);color:var(--b)}' +
-        '$ .fi{display:flex;gap:8px;align-items:center;margin-top:8px;padding:6px 8px;border-radius:10px;background:var(--bg2);opacity:0;transition:opacity .2s}$ .fi.on{opacity:1}$ .fic{color:var(--b)}' +
-        '$ .pb{height:4px;border-radius:2px;background:var(--ln);margin-top:4px;overflow:hidden}$ .pb i{display:block;height:100%;width:0;background:var(--b)}' +
-        '$ .fl{position:absolute;display:flex;align-items:center;gap:4px;background:#fff;border-radius:8px;padding:5px 8px;font-size:10px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.18);opacity:0;z-index:4;pointer-events:none}$ .fl .ic{width:12px;height:12px;color:var(--b)}',
+      html: '<div class="scr cd2" style="width:200px"><div class="hdx"><span class="hh2 on">7</span>:<span class="mm2">00</span></div><div class="dial"><i class="hand"></i><i class="ctr"></i></div></div>',
+      css: '$ .hdx{text-align:center;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}$ .hdx span{padding:0 4px;border-radius:6px;color:var(--mut)}$ .hdx span.on{color:var(--b);background:var(--b2)}' +
+        '$ .dial{position:relative;width:132px;height:132px;margin:8px auto 0;border-radius:50%;background:var(--bg2);touch-action:none}$ .n{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:600;z-index:2;transition:background .15s,color .15s}$ .n.on{background:var(--b);color:#fff}' +
+        '$ .hand{position:absolute;left:50%;top:50%;width:2px;height:50px;margin-left:-1px;background:var(--b);transform-origin:50% 0;z-index:1}$ .ctr{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--b)}',
+      init: S => {
+        const d = S.q('.dial');
+        let h = '';
+        for (let i = 1; i <= 12; i++) { const a = i / 12 * Math.PI * 2; h += '<span class="n" data-v="' + i + '" style="left:' + (66 + 50 * Math.sin(a)) + 'px;top:' + (66 - 50 * Math.cos(a)) + 'px">' + i + '</span>'; }
+        d.insertAdjacentHTML('beforeend', h);
+        S._dialSet = (v, mode) => {
+          S.qa('.n').forEach(n => n.classList.toggle('on', +n.dataset.v === v));
+          S.q('.hand').style.transform = 'rotate(' + (180 + v / 12 * 360) + 'deg)';
+          if (mode === 'm') S.txt('.mm2', String(v === 12 ? 0 : v * 5).padStart(2, '0')); else S.txt('.hh2', v);
+        };
+        S._dialMode = m => {
+          S.qa('.n').forEach(n => { n.textContent = m === 'm' ? String((+n.dataset.v % 12) * 5).padStart(2, '0') : n.dataset.v; });
+          S.off('.hdx span'); S.on(m === 'm' ? '.mm2' : '.hh2');
+        };
+        S._dialSet(7, 'h');
+      },
       play: async S => {
-        const R = S.root.getBoundingClientRect();
-        const fl = S.q('.fl');
-        const sx = R.width - 30, sy = 20;
-        S._setPtr(sx, sy); S.show();
-        fl.style.opacity = 1;
-        const dz = S.pt('.dz');
-        const place = () => { fl.style.transform = 'translate(' + (S._px + 6) + 'px,' + (S._py + 8) + 'px)'; };
-        place();
-        S.down();
-        await S.anim(1000, t => { S._setPtr(sx + (dz.x - sx) * t, sy + (dz.y - sy) * t); place(); if (t > .6) S.on('.dz'); });
-        await S.w(300);
-        S.down(false); fl.style.opacity = 0; S.off('.dz');
-        S.on('.fi');
-        await S.anim(1100, t => S.css('.pb i', { width: t * 100 + '%' }), 'lin');
-        S.q('.fic').innerHTML = I.check; S.css('.fic', { color: 'var(--grn)' });
-        await S.w(700); S.hide();
+        await S.to('.n[data-v="7"]'); S.down();
+        const a0 = 7, a1 = 10;
+        await S.anim(700, t => {
+          const v = a0 + (a1 - a0) * t, a = v / 12 * Math.PI * 2, R = S.pt('.dial');
+          S._setPtr(R.x + 50 * Math.sin(a), R.y - 50 * Math.cos(a));
+          S.q('.hand').style.transform = 'rotate(' + (180 + v / 12 * 360) + 'deg)';
+        });
+        S._dialSet(10, 'h'); S.down(false);
+        await S.w(500); S._dialMode('m'); S._dialSet(12, 'm'); S.q('.n.on') && S.off('.n');
+        await S.w(400);
+        await S.tap('.n[data-v="6"]'); S._dialSet(6, 'm');
+        await S.w(1100);
+        S._dialMode('h'); S._dialSet(7, 'h'); S.txt('.mm2', '00'); S.hide();
       },
       live: S => {
-        const dz = S.q('.dz');
-        const up = () => {
-          S.on('.fi'); S.css('.pb i', { width: '0%', transition: 'none' });
-          S.q('.fic').innerHTML = I.file; S.css('.fic', { color: '' });
-          requestAnimationFrame(() => { S.css('.pb i', { transition: 'width 1.1s linear', width: '100%' }); });
-          setTimeout(() => { S.q('.fic').innerHTML = I.check; S.css('.fic', { color: 'var(--grn)' }); }, 1150);
+        const d = S.q('.dial');
+        let mode = 'h';
+        const at = (x, y) => {
+          const R = d.getBoundingClientRect(), RR = S.root.getBoundingClientRect();
+          const cx = R.left - RR.left + R.width / 2, cy = R.top - RR.top + R.height / 2;
+          let v = Math.round(Math.atan2(x - cx, cy - y) / (Math.PI * 2) * 12); if (v <= 0) v += 12;
+          return v;
         };
-        dz.style.cursor = 'pointer';
-        dz.addEventListener('click', up);
-        dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('on'); });
-        dz.addEventListener('dragleave', () => dz.classList.remove('on'));
-        dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('on'); const f = e.dataTransfer.files[0]; if (f) S.q('.fi .t3').textContent = f.name; up(); });
+        S.grab(d, (x, y, ph) => { S._dialSet(at(x, y), mode); if (ph === 'up' && mode === 'h') { mode = 'm'; S._dialMode('m'); S._dialSet(12, 'm'); S.off('.n'); } });
+        S.q('.hh2').style.cursor = S.q('.mm2').style.cursor = 'pointer';
+        S.q('.hh2').addEventListener('click', () => { mode = 'h'; S._dialMode('h'); S._dialSet(+S.q('.hh2').textContent, 'h'); });
+        S.q('.mm2').addEventListener('click', () => { mode = 'm'; S._dialMode('m'); });
       },
     },
   });
 
   T(N, {
-    id: 'tag-input', ko: '태그 입력', en: 'Tag Input / Chip Input',
-    ai: 'Tag input',
-    desc: '입력한 단어가 엔터를 치면 칩으로 바뀌는 입력칸',
-    aka: ['칩 입력', '해시태그 입력', '토큰 필드', '멀티 셀렉트 입력'],
-    find: '엔터 치면 태그로 변함 해시태그 여러 키워드 입력 x 눌러 삭제',
-    more: '단어를 입력하고 Enter를 누르면 칩으로 바뀌어요. 한 칸에 여러 값을 받아요. 칩의 X를 누르면 지워져요.',
-    ask: '게시글 태그 입력칸을 tag input으로 바꿔 줘. 단어를 입력하고 Enter를 누르면 칩으로 바꿔 줘. 칩의 X를 누르면 지워 줘.',
-    rel: ['chip', 'text-field', 'autocomplete'],
+    id: 'color-picker', ko: '컬러 피커', en: 'Color Picker / Swatch',
+    ai: 'Color swatch picker',
+    desc: '색상 견본을 눌러 색을 고르는 입력',
+    aka: ['색상 선택기', '스와치', '색상 칩', '컬러 칩'],
+    find: '색 고르기 동그라미 색깔 선택 상품 색상 옵션',
+    more: '정해 둔 색 견본(swatch) 중 하나를 골라요. 고른 색은 바깥 링으로 표시해요. 색을 자유롭게 고르는 판도 color picker라고 해요.',
+    ask: '상품 색상 선택을 동그란 color swatch picker로 바꿔 줘. 선택된 색은 바깥 링으로 표시해 줘.',
+    rel: ['radio', 'chip'],
     parts: [
-      ['.ti', 'Tag input', '태그 입력칸', 1, 0],
-      ['.c', 'Tag chip', '태그', 0, 0],
-      ['.c i', 'Remove button', '지우기 버튼', 1, 0],
+      ['.sw2 i:nth-child(2)', 'Color swatch', '색 견본', .5, 0],
+      ['.sw2 i.on', 'Selected swatch', '고른 색', 0, 0],
+      ['.pv', 'Preview', '미리보기', 1, 0],
+      ['.nm2', 'Color name', '색 이름', 1, 0],
     ],
     demo: {
-      html: '<div class="scr">' + lab('태그') + '<div class="ti"><span class="chip c">여행<i>' + I.x + '</i></span><span class="tx caret"></span></div><div class="kb2"><kbd>Enter ↵</kbd></div></div>',
-      css: BASE + '$ .ti{min-height:38px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--b);padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}' +
-        '$ .c{background:var(--b2);color:var(--b);padding:0 6px 0 9px;animation:tiIn .25s}$ .c i{display:grid;place-items:center}$ .c .ic{width:11px;height:11px;stroke-width:3}@keyframes tiIn{from{transform:scale(.6);opacity:0}}' +
-        '$ .c.rm{transform:scale(.5);opacity:0;transition:all .2s}' +
-        '$ .kb2{margin-top:10px;text-align:right}$ kbd{font:700 10px/1 inherit;background:#fff;border-radius:6px;padding:5px 8px;box-shadow:0 2px 0 #c9ced6,0 0 0 1px #d1d6db;opacity:0;transition:all .1s;display:inline-block}$ kbd.on{opacity:1}$ kbd.p{transform:translateY(2px);box-shadow:0 0 0 #c9ced6,0 0 0 1px #d1d6db}',
+      html: '<div class="scr"><div class="pv"><div class="cup"></div></div><div class="between mt8"><span class="t3">색상: <span class="nm2">크림</span></span></div><div class="sw2"><i style="--c:#efe3c8" data-n="크림" class="on"></i><i style="--c:#2f3a56" data-n="네이비"></i><i style="--c:#c8553d" data-n="테라코타"></i><i style="--c:#7c9c76" data-n="세이지"></i><i style="--c:#1d1d1f" data-n="블랙"></i></div></div>',
+      css: '$ .pv{height:70px;border-radius:12px;background:var(--bg2);display:grid;place-items:center}$ .cup{width:44px;height:46px;border-radius:6px 6px 14px 14px;background:var(--c,#efe3c8);transition:background .3s;box-shadow:inset -6px 0 0 rgba(0,0,0,.08)}' +
+        '$ .sw2{display:flex;gap:10px;margin-top:8px}$ .sw2 i{width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff,0 0 0 3px transparent;transition:box-shadow .2s,transform .12s}$ .sw2 i.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}',
       play: async S => {
-        const ti = S.q('.ti');
-        for (const w of ['카페', '제주도']) {
-          await S.type('.tx', w, 170);
-          S.on('kbd'); await S.w(250); S.on('kbd', 'p'); await S.w(150); S.off('kbd', 'p');
-          const c = document.createElement('span');
-          c.className = 'chip c'; c.innerHTML = w + '<i>' + I.x + '</i>';
-          ti.insertBefore(c, S.q('.tx')); S.txt('.tx', '');
-          await S.w(300); S.off('kbd'); await S.w(300);
+        for (const n of [3, 2, 4]) {
+          const s = '.sw2 i:nth-child(' + n + ')';
+          await S.tap(s);
+          S.off('.sw2 i'); S.on(s);
+          S.q('.cup').style.setProperty('--c', S.q(s).style.getPropertyValue('--c'));
+          S.txt('.nm2', S.q(s).dataset.n);
+          await S.w(550);
         }
-        await S.tap('.c:nth-child(2) i');
-        S.on('.c:nth-child(2)', 'rm');
-        await S.w(250); S.q('.c:nth-child(2)').remove();
-        await S.w(600); S.hide();
+        S.hide();
       },
       live: S => {
-        const ti = S.q('.ti');
-        const bind = c => c.querySelector('i').addEventListener('click', e => { e.stopPropagation(); c.remove(); });
-        S.qa('.c').forEach(bind);
-        S.input('.ti', '.tx', { ph: '입력 후 Enter', enter: (v, inp) => {
-          v = v.trim(); if (!v) return;
-          const c = document.createElement('span');
-          c.className = 'chip c'; c.innerHTML = v + '<i>' + I.x + '</i>';
-          ti.insertBefore(c, inp); bind(c); inp.value = '';
-          S.on('kbd', 'p'); setTimeout(() => S.off('kbd', 'p'), 150);
-        } });
-        S.q('.lv-in').style.minWidth = '60px';
+        S.onTap('.sw2 i', s => {
+          S.off('.sw2 i'); s.classList.add('on');
+          S.q('.cup').style.setProperty('--c', s.style.getPropertyValue('--c'));
+          S.txt('.nm2', s.dataset.n);
+        });
       },
     },
   });
@@ -792,364 +1250,6 @@
           s.addEventListener('click', () => { val = i + 1; fill(val); stars.slice(0, val).forEach(x => x.classList.add('pop')); setTimeout(() => stars.forEach(x => x.classList.remove('pop')), 180); });
         });
         S.q('.st').addEventListener('pointerleave', () => fill(val));
-      },
-    },
-  });
-
-  T(N, {
-    id: 'color-picker', ko: '컬러 피커', en: 'Color Picker / Swatch',
-    ai: 'Color swatch picker',
-    desc: '색상 견본을 눌러 색을 고르는 입력',
-    aka: ['색상 선택기', '스와치', '색상 칩', '컬러 칩'],
-    find: '색 고르기 동그라미 색깔 선택 상품 색상 옵션',
-    more: '정해 둔 색 견본(swatch) 중 하나를 골라요. 고른 색은 바깥 링으로 표시해요. 색을 자유롭게 고르는 판도 color picker라고 해요.',
-    ask: '상품 색상 선택을 동그란 color swatch picker로 바꿔 줘. 선택된 색은 바깥 링으로 표시해 줘.',
-    rel: ['radio', 'chip'],
-    parts: [
-      ['.sw2 i:nth-child(2)', 'Color swatch', '색 견본', .5, 0],
-      ['.sw2 i.on', 'Selected swatch', '고른 색', 0, 0],
-      ['.pv', 'Preview', '미리보기', 1, 0],
-      ['.nm2', 'Color name', '색 이름', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr"><div class="pv"><div class="cup"></div></div><div class="between mt8"><span class="t3">색상: <span class="nm2">크림</span></span></div><div class="sw2"><i style="--c:#efe3c8" data-n="크림" class="on"></i><i style="--c:#2f3a56" data-n="네이비"></i><i style="--c:#c8553d" data-n="테라코타"></i><i style="--c:#7c9c76" data-n="세이지"></i><i style="--c:#1d1d1f" data-n="블랙"></i></div></div>',
-      css: '$ .pv{height:70px;border-radius:12px;background:var(--bg2);display:grid;place-items:center}$ .cup{width:44px;height:46px;border-radius:6px 6px 14px 14px;background:var(--c,#efe3c8);transition:background .3s;box-shadow:inset -6px 0 0 rgba(0,0,0,.08)}' +
-        '$ .sw2{display:flex;gap:10px;margin-top:8px}$ .sw2 i{width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff,0 0 0 3px transparent;transition:box-shadow .2s,transform .12s}$ .sw2 i.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}',
-      play: async S => {
-        for (const n of [3, 2, 4]) {
-          const s = '.sw2 i:nth-child(' + n + ')';
-          await S.tap(s);
-          S.off('.sw2 i'); S.on(s);
-          S.q('.cup').style.setProperty('--c', S.q(s).style.getPropertyValue('--c'));
-          S.txt('.nm2', S.q(s).dataset.n);
-          await S.w(550);
-        }
-        S.hide();
-      },
-      live: S => {
-        S.onTap('.sw2 i', s => {
-          S.off('.sw2 i'); s.classList.add('on');
-          S.q('.cup').style.setProperty('--c', s.style.getPropertyValue('--c'));
-          S.txt('.nm2', s.dataset.n);
-        });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'password-toggle', ko: '비밀번호 보기 토글', en: 'Password Visibility Toggle',
-    ai: 'Password visibility toggle',
-    desc: '눈 아이콘을 눌러 가려진 비밀번호를 보였다 숨김',
-    aka: ['비밀번호 표시', '눈 아이콘', '마스킹 해제', 'Show Password'],
-    find: '눈 모양 아이콘 비밀번호 보이기 점으로 가려진 글자 마스킹',
-    more: '비밀번호는 기본으로 ●●●로 가려져요. 오른쪽 눈 아이콘을 누르면 글자가 보여요. 다시 누르면 다시 가려져요.',
-    ask: '비밀번호 입력칸 오른쪽에 password visibility toggle(눈 아이콘)을 넣어 줘.',
-    rel: ['text-field', 'helper-text'],
-    parts: [
-      ['.fld', 'Password field', '비밀번호 칸', 0, 0],
-      ['.ey', 'Visibility toggle', '보기 버튼', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr">' + lab('비밀번호') + '<div class="fld on"><span class="tx"></span><span class="ey">' + I.eye + '</span></div></div>',
-      css: BASE + '$ .tx{flex:1;letter-spacing:.08em;font-weight:600}$ .ey{color:var(--mut);display:grid;place-items:center;width:26px;height:26px;border-radius:7px;transition:transform .12s}',
-      init: S => { S.txt('.tx', '●●●●●●●●'); },
-      play: async S => {
-        await S.w(500);
-        await S.tap('.ey');
-        S.txt('.tx', 'sky2026!'); S.q('.ey').innerHTML = I.eyeOff;
-        await S.w(1300);
-        await S.tap('.ey');
-        S.txt('.tx', '●●●●●●●●'); S.q('.ey').innerHTML = I.eye;
-        await S.w(500); S.hide();
-      },
-      live: S => {
-        const inp = S.input('.fld', '.tx', { type: 'password', keep: true });
-        inp.value = 'sky2026!';
-        S.onTap('.ey', e => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; e.innerHTML = show ? I.eyeOff : I.eye; });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'otp', ko: '인증번호 입력', en: 'OTP Input / PIN Input',
-    ai: 'OTP input',
-    desc: '숫자 한 자리씩 칸이 나뉜 인증 코드 입력',
-    aka: ['OTP 입력', 'PIN 입력', '코드 입력', '인증 코드 칸', '분할 입력칸'],
-    find: '숫자 칸 6개 인증번호 문자 인증 코드 한칸씩 비밀번호 4자리',
-    more: '인증번호를 한 칸에 한 자리씩 받아요. 한 칸을 채우면 다음 칸으로 자동 이동해요. 다 채우면 자동으로 확인하는 경우가 많아요.',
-    ask: '문자 인증 화면에 6칸 OTP input을 만들어 줘. 한 자리를 입력하면 다음 칸으로 이동해 줘. 6칸을 다 채우면 자동으로 확인해 줘.',
-    rel: ['input-mask', 'text-field', 'validation'],
-    parts: [
-      ['.ot i:nth-child(1)', 'Digit box', '숫자 칸', 0, 0],
-      ['.ot i.cur', 'Active box', '지금 입력할 칸', 1, 0],
-      ['.ok2', 'Success message', '완료 문구', 1, .5],
-    ],
-    demo: {
-      html: '<div class="scr" style="text-align:center"><div class="t3">인증번호를 입력해 주세요</div><div class="t2">010-****-5678로 보냈어요</div><div class="ot"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ok2">' + I.check + '인증되었어요</div></div>',
-      css: '$ .ot{display:flex;justify-content:center;gap:6px;margin:12px 0 8px}$ .ot i{width:30px;height:38px;border-radius:8px;background:var(--bg2);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px;transition:all .15s}' +
-        '$ .ot i.cur{background:#fff;box-shadow:inset 0 0 0 1.8px var(--b)}$ .ot i.ok{background:#e6f8f1;color:var(--grn)}' +
-        '$ .ok2{display:inline-flex;align-items:center;gap:4px;color:var(--grn);font-weight:700;font-size:11px;opacity:0;transition:opacity .2s}$ .ok2 .ic{width:13px;height:13px;stroke-width:3}$ .ok2.on{opacity:1}',
-      play: async S => {
-        const bx = S.qa('.ot i');
-        bx[0].classList.add('cur');
-        await S.w(400);
-        const code = '482915';
-        for (let i = 0; i < 6; i++) {
-          bx[i].textContent = code[i]; bx[i].classList.remove('cur');
-          if (bx[i + 1]) bx[i + 1].classList.add('cur');
-          await S.w(260);
-        }
-        await S.w(200);
-        bx.forEach(b => b.classList.add('ok')); S.on('.ok2');
-        await S.w(900);
-      },
-      live: S => {
-        const bx = S.qa('.ot i'), ot = S.q('.ot');
-        let code = '';
-        const draw = () => { bx.forEach((b, i) => { b.textContent = code[i] || ''; b.classList.toggle('cur', i === code.length); b.classList.toggle('ok', code.length === 6); }); S.q('.ok2').classList.toggle('on', code.length === 6); };
-        ot.tabIndex = 0; ot.style.outline = 'none'; ot.style.cursor = 'text';
-        ot.addEventListener('click', () => ot.focus());
-        ot.addEventListener('keydown', e => {
-          if (/^\d$/.test(e.key) && code.length < 6) code += e.key;
-          else if (e.key === 'Backspace') code = code.slice(0, -1);
-          else return;
-          e.preventDefault(); draw();
-        });
-        draw(); ot.focus({ preventScroll: true });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'validation', ko: '유효성 검사 메시지', en: 'Inline Validation / Error Message',
-    ai: 'Inline validation error',
-    desc: '입력값이 규칙에 맞지 않을 때 칸 아래에 뜨는 빨간 안내',
-    aka: ['에러 메시지', '인라인 에러', '밸리데이션', '경고 문구', '오류 표시'],
-    find: '빨간 글씨 빨간 테두리 잘못 입력 형식 오류 입력 에러 표시',
-    more: '입력값이 규칙에 맞지 않으면 칸 테두리가 빨갛게 바뀌어요. 칸 아래에 무엇이 틀렸는지 보여 줘요. 맞으면 초록 체크로 바꾸기도 해요.',
-    ask: '이메일 칸에 inline validation error를 넣어 줘. 칸에서 focus가 빠질 때 형식을 검사해 줘. 틀리면 테두리를 빨갛게 하고 아래에 ‘올바른 이메일 형식이 아니에요’를 보여 줘.',
-    rel: ['helper-text', 'text-field', 'shake'],
-    parts: [
-      ['.fld', 'Input field', '입력칸', 1, 0],
-      ['.msg', 'Validation message', '검사 결과 문구', 1, .5],
-    ],
-    demo: {
-      html: '<div class="scr">' + lab('이메일') + '<div class="fld"><span class="tx"></span></div><div class="msg"></div></div>',
-      css: BASE + '$ .msg.e{color:var(--red)}$ .msg.g{color:var(--grn)}',
-      play: async S => {
-        await S.tap('.fld');
-        S.on('.fld'); S.on('.tx', 'caret');
-        await S.type('.tx', 'mina@mail', 110);
-        await S.w(200);
-        S.off('.fld'); S.on('.fld', 'err'); S.txt('.msg', '올바른 이메일 형식이 아니에요'); S.on('.msg', 'e');
-        await S.w(1300);
-        await S.type('.tx', '.com', 120);
-        S.off('.fld', 'err'); S.on('.fld'); S.off('.msg', 'e'); S.on('.msg', 'g'); S.txt('.msg', '✓ 사용할 수 있는 이메일이에요');
-        await S.w(1000);
-        S.off('.tx', 'caret'); S.hide();
-      },
-      live: S => {
-        const check = v => {
-          const ok = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v);
-          S.q('.fld').classList.toggle('err', !!v && !ok);
-          S.q('.msg').className = 'msg ' + (!v ? '' : ok ? 'g' : 'e');
-          S.txt('.msg', !v ? '' : ok ? '✓ 사용할 수 있는 이메일이에요' : '올바른 이메일 형식이 아니에요');
-        };
-        S.input('.fld', '.tx', { type: 'email', ph: '이메일 입력', on: check });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'helper-text', ko: '헬퍼 텍스트', en: 'Helper Text',
-    ai: 'Helper text',
-    desc: '입력칸 아래에 작게 붙는 도움말 문구',
-    aka: ['도움말 문구', '보조 텍스트', '가이드 문구', '안내 문구', '힌트 텍스트'],
-    find: '칸 아래 작은 회색 글씨 입력 규칙 설명 비밀번호 조건',
-    more: '입력칸 아래의 작은 도움말이에요. 형식과 규칙을 미리 알려 줘요. 입력 중에도 사라지지 않아요.',
-    ask: '비밀번호 칸 아래에 helper text로 조건을 보여 줘. 조건은 ‘영문, 숫자, 8자 이상’이야. 조건을 만족한 항목은 초록 체크로 바꿔 줘.',
-    rel: ['validation', 'placeholder', 'char-counter'],
-    parts: [
-      ['.fld', 'Input field', '입력칸', 1, 0],
-      ['.hp', 'Helper text', '도움말', 1, .5],
-      ['.hp [data-k=l]', 'Rule check', '조건 표시', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr">' + lab('새 비밀번호') + '<div class="fld on"><span class="tx caret"></span></div><div class="hp"><span data-k="a">' + I.check + '영문</span><span data-k="n">' + I.check + '숫자</span><span data-k="l">' + I.check + '8자 이상</span></div></div>',
-      css: BASE + '$ .tx{letter-spacing:.1em}$ .hp{display:flex;gap:10px;margin-top:6px;font-size:10.5px;color:var(--mut);font-weight:600}$ .hp span{display:flex;align-items:center;gap:2px;transition:color .2s}$ .hp .ic{width:11px;height:11px;stroke-width:3}$ .hp span.on{color:var(--grn)}',
-      play: async S => {
-        const pw = 'sunny2026';
-        let v = '';
-        for (const ch of pw) {
-          v += ch; S.txt('.tx', '●'.repeat(v.length));
-          S.q('[data-k=a]').classList.toggle('on', /[a-z]/.test(v));
-          S.q('[data-k=n]').classList.toggle('on', /\d/.test(v));
-          S.q('[data-k=l]').classList.toggle('on', v.length >= 8);
-          await S.w(200);
-        }
-        await S.w(900);
-      },
-      live: S => {
-        S.input('.fld', '.tx', { type: 'password', keep: true, ph: '비밀번호 입력', on: v => {
-          S.q('[data-k=a]').classList.toggle('on', /[a-z]/i.test(v));
-          S.q('[data-k=n]').classList.toggle('on', /\d/.test(v));
-          S.q('[data-k=l]').classList.toggle('on', v.length >= 8);
-        } });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'char-counter', ko: '글자 수 카운터', en: 'Character Counter',
-    ai: 'Character counter',
-    desc: '입력한 글자 수와 최대 글자 수를 함께 보여 줌',
-    aka: ['글자 수 제한 표시', '카운터', '문자 수 표시', '0/100'],
-    find: '글자수 0/50 숫자 세기 남은 글자 최대 글자 제한',
-    more: '‘12/50’처럼 현재 글자 수와 최대 글자 수를 보여 줘요. 보통 칸 오른쪽 아래에 있어요. 최대를 넘으면 빨간색으로 바뀌어요.',
-    ask: '자기소개 입력칸 오른쪽 아래에 character counter(‘현재/50’)를 넣어 줘. 50자를 넘으면 숫자를 빨간색으로 해 줘.',
-    rel: ['textarea', 'helper-text'],
-    parts: [
-      ['.ta', 'Textarea', '입력칸', 1, 0],
-      ['.cc', 'Character counter', '글자 수', 1, 1],
-    ],
-    demo: {
-      html: '<div class="scr">' + lab('한 줄 소개') + '<div class="ta"><span class="tx caret"></span></div><div class="cc"><b class="n">0</b>/40</div></div>',
-      css: BASE + '$ .ta{min-height:40px;border-radius:10px;padding:9px 10px;box-shadow:inset 0 0 0 1.5px var(--b);line-height:1.5}$ .ta.err{box-shadow:inset 0 0 0 1.5px var(--red)}' +
-        '$ .cc{text-align:right;font-size:10.5px;color:var(--mut);margin-top:4px}$ .cc b{color:var(--ink)}$ .cc.err b{color:var(--red)}',
-      play: async S => {
-        const s = '좋은 사람들과 맛있는 음식을 나누는 걸 좋아해요. 주말엔 등산!';
-        for (const ch of s) {
-          S.q('.tx').textContent += ch;
-          const n = S.q('.tx').textContent.length;
-          S.txt('.n', n);
-          S.q('.cc').classList.toggle('err', n > 40); S.q('.ta').classList.toggle('err', n > 40);
-          await S.w(70);
-        }
-        await S.w(1200);
-      },
-      live: S => {
-        S.input('.ta', '.tx', { area: true, ph: '한 줄 소개', on: v => {
-          S.txt('.n', v.length);
-          S.q('.cc').classList.toggle('err', v.length > 40); S.q('.ta').classList.toggle('err', v.length > 40);
-        } });
-        S.txt('.n', 0); S.off('.cc', 'err'); S.off('.ta', 'err');
-      },
-    },
-  });
-
-  T(N, {
-    id: 'input-mask', ko: '입력 마스크', en: 'Input Mask',
-    ai: 'Input mask',
-    desc: '숫자만 쳐도 하이픈·쉼표 같은 형식이 자동으로 붙음',
-    aka: ['자동 하이픈', '자동 포맷', '포맷팅 입력', '마스킹 입력'],
-    find: '전화번호 하이픈 자동 숫자 쉼표 자동 카드번호 띄어쓰기 형식 자동',
-    more: '입력하는 동안 형식을 자동으로 맞춰요. 예: 전화번호 010-1234-5678, 금액 1,000,000. 비밀번호를 ●로 가리는 것과는 다른 뜻이에요.',
-    ask: '휴대폰 번호 칸에 input mask를 넣어 줘. 숫자만 입력해도 010-1234-5678 형식으로 하이픈을 넣어 줘.',
-    rel: ['text-field', 'otp'],
-    parts: [
-      ['.fld', 'Masked input', '형식이 정해진 입력칸', 1, 0],
-      ['.m2', 'Number input with separator', '천 단위 쉼표 입력칸', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr">' + lab('휴대폰 번호') + '<div class="fld on"><span class="tx caret"></span></div>' + lab('<span style="display:block;margin-top:10px">송금액</span>') + '<div class="fld m2"><span class="tx2"></span><span class="mut" style="margin-left:auto">원</span></div></div>',
-      css: BASE + '$ .tx,$ .tx2{font-weight:600;font-variant-numeric:tabular-nums}',
-      play: async S => {
-        const d = '01012345678';
-        let v = '';
-        const fmt = s => s.length < 4 ? s : s.length < 8 ? s.slice(0, 3) + '-' + s.slice(3) : s.slice(0, 3) + '-' + s.slice(3, 7) + '-' + s.slice(7);
-        for (const c of d) { v += c; S.txt('.tx', fmt(v)); await S.w(140); }
-        await S.w(300);
-        S.off('.fld'); S.off('.tx', 'caret'); S.on('.m2'); S.on('.tx2', 'caret');
-        v = '';
-        for (const c of '1500000') { v += c; S.txt('.tx2', Number(v).toLocaleString()); await S.w(150); }
-        await S.w(1000);
-      },
-      live: S => {
-        const fmt = s => s.length < 4 ? s : s.length < 8 ? s.slice(0, 3) + '-' + s.slice(3) : s.slice(0, 3) + '-' + s.slice(3, 7) + '-' + s.slice(7);
-        S.off('.fld');
-        S.input(S.qa('.fld')[0], '.tx', { ph: '010-0000-0000', on: (v, inp) => { inp.value = fmt(v.replace(/\D/g, '').slice(0, 11)); } }).inputMode = 'numeric';
-        S.input('.m2', '.tx2', { ph: '0', on: (v, inp) => { const d = v.replace(/\D/g, '').slice(0, 10); inp.value = d ? Number(d).toLocaleString() : ''; } }).inputMode = 'numeric';
-        S.q('.m2 .lv-in').style.textAlign = 'right';
-      },
-    },
-  });
-
-  T(N, {
-    id: 'focus-ring', ko: '포커스 링', en: 'Focus Ring',
-    ai: 'Focus ring',
-    desc: '키보드로 이동할 때 지금 선택된 요소를 감싸는 테두리',
-    aka: ['포커스 표시', '포커스 아웃라인', '포커스 상태', 'Focus Indicator'],
-    find: '탭 키 누르면 테두리 이동 키보드 이동 강조 테두리 접근성 파란 테두리',
-    more: 'Tab 키로 이동할 때 선택된 요소를 감싸는 테두리예요. 접근성에 꼭 필요해요. 지우지 말고 색과 두께만 바꿔요.',
-    ask: '버튼과 입력칸에 focus ring을 넣어 줘. 키보드로 이동할 때만 보이게 해 줘(:focus-visible). 파란색 2px 테두리를 2px 띄워서 그려 줘.',
-    rel: ['text-field', 'button', 'disabled'],
-    parts: [
-      ['.fr', 'Focus ring', '포커스 테두리', 1, 0, S => S.qa('.f1')[0].classList.add('fr')],
-      ['.kk kbd', 'Tab key', 'Tab 키', 0, 0],
-    ],
-    demo: {
-      html: '<div class="scr"><div class="fld f1">이름</div><div class="hstack mt8"><span class="ck"></span><span class="sm">로그인 유지</span></div><div class="hstack mt8"><button class="btn f3">로그인</button><button class="btn out f4">취소</button></div><div class="kk"><kbd>Tab ⇥</kbd></div></div>',
-      css: '$ .fld{color:var(--mut)}$ .ck{width:16px;height:16px;border-radius:4px;box-shadow:inset 0 0 0 1.8px #c4cad1}' +
-        '$ .fr{outline:2.5px solid var(--b);outline-offset:2px;transition:outline-offset .15s}' +
-        '$ .kk{position:absolute;right:12px;bottom:12px}$ kbd{font:700 10px/1 inherit;background:#fff;border-radius:6px;padding:5px 8px;box-shadow:0 2px 0 #c9ced6,0 0 0 1px #d1d6db;display:inline-block;transition:transform .08s}$ kbd.p{transform:translateY(2px);box-shadow:0 0 0 #c9ced6,0 0 0 1px #d1d6db}',
-      play: async S => {
-        const els = ['.f1', '.ck', '.f3', '.f4'];
-        for (const e of els) {
-          S.on('kbd', 'p'); await S.w(120); S.off('kbd', 'p');
-          S.off('.fr', 'fr'); S.qa('.f1,.ck,.f3,.f4').forEach(x => x.classList.remove('fr'));
-          S.on(e, 'fr');
-          await S.w(700);
-        }
-        S.qa('.f1,.ck,.f3,.f4').forEach(x => x.classList.remove('fr'));
-      },
-      live: S => {
-        const els = S.qa('.f1, .ck, .f3, .f4');
-        els.forEach(e => {
-          e.tabIndex = 0; e.style.outline = 'none';
-          e.addEventListener('focus', () => { els.forEach(x => x.classList.remove('fr')); e.classList.add('fr'); });
-          e.addEventListener('blur', () => e.classList.remove('fr'));
-        });
-        S.root.addEventListener('keydown', e => { if (e.key === 'Tab') { S.on('kbd', 'p'); setTimeout(() => S.off('kbd', 'p'), 120); } });
-        els[0].focus({ preventScroll: true });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'disabled', ko: '비활성 상태', en: 'Disabled State',
-    ai: 'Disabled state',
-    desc: '조건이 안 맞아 지금은 누를 수 없게 흐려진 상태',
-    aka: ['디세이블드', '비활성화', '딤드 버튼', '회색 버튼', '잠긴 버튼'],
-    find: '회색 버튼 못 누르는 버튼 흐린 버튼 입력하면 활성화 버튼 파래짐',
-    more: '지금은 누를 수 없어서 흐리게 보이는 상태예요. 필수 입력을 다 채우기 전까지 ‘다음’ 버튼을 회색으로 두는 경우가 흔해요. 왜 누를 수 없는지 안내를 함께 두면 좋아요.',
-    ask: '‘다음’ 버튼을 이름과 전화번호를 모두 입력하기 전까지 disabled state(회색)로 둬. 다 입력하면 파란색으로 활성화해 줘.',
-    rel: ['button', 'validation', 'sticky-cta'],
-    parts: [
-      ['.nx', 'Disabled button', '누를 수 없는 버튼', 1, 0],
-      ['.a1', 'Required field', '꼭 채울 칸', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr"><div class="fld a1"><span class="tx t1x"></span><span class="ph">이름</span></div><div class="fld a2 mt8"><span class="tx t2x"></span><span class="ph">전화번호</span></div><button class="btn full mt12 nx dis">다음</button></div>',
-      css: '$ .tx:not(:empty)+.ph{display:none}$ .nx{transition:background .3s,color .3s}$ .nx.dis{background:#e5e8eb;color:#b0b8c1}',
-      play: async S => {
-        await S.tap('.nx', { nopress: true });
-        await S.w(300);
-        await S.tap('.a1'); S.on('.a1');
-        await S.type('.t1x', '이도윤', 140);
-        S.off('.a1');
-        await S.tap('.a2'); S.on('.a2');
-        await S.type('.t2x', '010-5555-1234', 70);
-        S.off('.a2');
-        await S.w(200);
-        S.off('.nx', 'dis');
-        await S.w(500);
-        await S.tap('.nx');
-        await S.w(500); S.hide();
-      },
-      live: S => {
-        const sync = () => S.q('.nx').classList.toggle('dis', !(a.value.trim() && b.value.trim()));
-        const a = S.input('.a1', '.t1x', { on: sync }), b = S.input('.a2', '.t2x', { on: sync });
-        S.pressable('.nx');
       },
     },
   });
@@ -1224,238 +1324,58 @@
   });
 
   T(N, {
-    id: 'multi-select', ko: '다중 선택 드롭다운', en: 'Multi-select',
-    ai: 'Multi-select dropdown',
-    desc: '목록을 열어 여러 항목에 체크하면 입력칸에 칩으로 쌓이는 선택 상자',
-    aka: ['멀티 셀렉트', '다중 선택', '체크박스 드롭다운', 'Multiselect', 'Multi-select Combobox'],
-    find: '여러개 고르는 드롭다운 체크해서 여러개 선택 선택한 것 칩으로 표시 2개 선택됨',
-    more: 'select와 비슷하지만 여러 개를 고를 수 있어요. 목록 항목마다 checkbox가 있어요. 고른 값은 입력칸에 chip으로 쌓이거나 ‘2개 선택됨’처럼 개수로 보여요. 자유롭게 새 값을 입력하는 tag input과 달리 정해진 목록에서만 골라요.',
-    ask: '담당 부서 선택을 multi-select dropdown으로 바꿔 줘. 목록 항목마다 checkbox를 넣어 줘. 고른 부서는 입력칸 안에 x가 있는 chip으로 보여 줘.',
-    rel: ['select', 'tag-input', 'checkbox', 'filter-chip'],
+    id: 'file-upload', ko: '파일 업로드 영역', en: 'File Upload / Dropzone',
+    ai: 'File dropzone',
+    desc: '파일을 끌어다 놓거나 눌러서 올리는 점선 영역',
+    aka: ['드롭존', '드래그 앤 드롭 업로드', '첨부 영역', '업로더'],
+    find: '파일 끌어다 놓기 점선 박스 첨부 파일 올리기 사진 업로드',
+    more: '점선 상자에 파일을 끌어다 놓아 올려요. 파일을 끌어오면 상자가 강조돼요. 상자를 누르면 파일 선택 창도 열려요.',
+    ask: '첨부 파일 영역을 file dropzone으로 만들어 줘. 파일을 끌어오면 테두리를 파란색으로 바꿔 줘. 파일을 놓으면 progress bar와 함께 업로드해 줘.',
+    rel: ['drag-drop', 'progress-bar'],
     parts: [
-      ['.fld', 'Field', '입력칸', 1, 0],
-      ['.fld .chip', 'Selected chip', '고른 값', .5, 0, S => { const vs = S.q('.vs'), h = vs.innerHTML; vs.innerHTML = '<span class="chip">디자인<i>×</i></span><span class="chip">개발<i>×</i></span>'; return () => { vs.innerHTML = h; }; }],
-      ['.ms .op:nth-child(2) .cb', 'Checkbox', '체크박스', 0, 0],
-      ['.ms', 'Option list', '선택 목록', 1, 0],
+      ['.dz', 'Dropzone', '파일 놓는 영역', 1, 0],
+      ['.fi', 'File item', '올린 파일', 1, 0],
+      ['.pb', 'Progress bar', '진행 막대', .5, 1],
     ],
     demo: {
       mouse: true,
-      html: '<div class="scr wide" style="height:186px"><div class="t2">담당 부서</div><div class="fld mt4"><span class="vs"><span class="ph">부서 선택</span></span>' + I.chevD + '</div>' +
-        '<div class="ms">' + ['디자인', '개발', '마케팅', '영업'].map(o => '<div class="op"><i class="cb">' + I.check + '</i>' + o + '</div>').join('') + '</div></div>',
-      css: '$ .fld{height:auto;min-height:34px;padding:4px 8px;flex-wrap:nowrap}$ .vs{flex:1;display:flex;gap:4px;flex-wrap:wrap;align-items:center;min-width:0}$ .vs .ph{font-size:11.5px}$ .fld>.ic{width:13px;height:13px;color:var(--mut)}' +
-        '$ .chip{height:22px;padding:0 6px 0 8px;font-size:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--ln);color:var(--ink)}$ .chip i{font-style:normal;color:var(--mut);margin-left:2px}' +
-        '$ .ms{position:absolute;left:14px;right:14px;top:78px;background:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(20,30,60,.18);padding:4px;opacity:0;transition:opacity .15s;pointer-events:none}$ .ms.on{opacity:1;pointer-events:auto}' +
-        '$ .op{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:600}$ .cb{width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1.5px #c4cad1;display:grid;place-items:center;color:#fff;transition:all .15s}$ .cb .ic{width:10px;height:10px;opacity:0}$ .op.on .cb{background:var(--b);box-shadow:none}$ .op.on .cb .ic{opacity:1}',
+      html: '<div class="scr"><div class="dz">' + I.upload + '<span>파일을 끌어다 놓으세요</span></div><div class="fi"><span class="fic">' + I.file + '</span><div class="grow"><div class="t3">기획안.pdf</div><div class="pb"><i></i></div></div></div><div class="fl">' + I.file + '<span>기획안.pdf</span></div></div>',
+      css: '$ .dz{height:84px;border-radius:12px;border:2px dashed #c4cad1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mut);font-weight:600;transition:all .2s}$ .dz .ic{width:20px;height:20px}' +
+        '$ .dz.on{border-color:var(--b);background:var(--b2);color:var(--b)}' +
+        '$ .fi{display:flex;gap:8px;align-items:center;margin-top:8px;padding:6px 8px;border-radius:10px;background:var(--bg2);opacity:0;transition:opacity .2s}$ .fi.on{opacity:1}$ .fic{color:var(--b)}' +
+        '$ .pb{height:4px;border-radius:2px;background:var(--ln);margin-top:4px;overflow:hidden}$ .pb i{display:block;height:100%;width:0;background:var(--b)}' +
+        '$ .fl{position:absolute;display:flex;align-items:center;gap:4px;background:#fff;border-radius:8px;padding:5px 8px;font-size:10px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.18);opacity:0;z-index:4;pointer-events:none}$ .fl .ic{width:12px;height:12px;color:var(--b)}',
       play: async S => {
-        const sync = () => {
-          const v = S.qa('.op.on').map(o => o.textContent);
-          S.q('.vs').innerHTML = v.length ? v.map(x => '<span class="chip">' + x + '<i>×</i></span>').join('') : '<span class="ph">부서 선택</span>';
-        };
-        await S.tap('.fld'); S.on('.fld'); S.on('.ms');
-        for (const n of [1, 2, 4]) { await S.tap('.op:nth-child(' + n + ')'); S.tg('.op:nth-child(' + n + ')'); sync(); await S.w(250); }
-        await S.w(400);
-        await S.tap('.op:nth-child(2)'); S.tg('.op:nth-child(2)'); sync();
-        await S.w(500);
-        await S.tap('.t2'); S.off('.ms'); S.off('.fld');
-        await S.w(900); S.hide();
+        const R = S.root.getBoundingClientRect();
+        const fl = S.q('.fl');
+        const sx = R.width - 30, sy = 20;
+        S._setPtr(sx, sy); S.show();
+        fl.style.opacity = 1;
+        const dz = S.pt('.dz');
+        const place = () => { fl.style.transform = 'translate(' + (S._px + 6) + 'px,' + (S._py + 8) + 'px)'; };
+        place();
+        S.down();
+        await S.anim(1000, t => { S._setPtr(sx + (dz.x - sx) * t, sy + (dz.y - sy) * t); place(); if (t > .6) S.on('.dz'); });
+        await S.w(300);
+        S.down(false); fl.style.opacity = 0; S.off('.dz');
+        S.on('.fi');
+        await S.anim(1100, t => S.css('.pb i', { width: t * 100 + '%' }), 'lin');
+        S.q('.fic').innerHTML = I.check; S.css('.fic', { color: 'var(--grn)' });
+        await S.w(700); S.hide();
       },
       live: S => {
-        const ms = S.q('.ms'), fld = S.q('.fld');
-        const sync = () => {
-          const v = S.qa('.op.on').map(o => o.textContent);
-          S.q('.vs').innerHTML = v.length ? v.map(x => '<span class="chip">' + x + '<i data-x="' + x + '">×</i></span>').join('') : '<span class="ph">부서 선택</span>';
+        const dz = S.q('.dz');
+        const up = () => {
+          S.on('.fi'); S.css('.pb i', { width: '0%', transition: 'none' });
+          S.q('.fic').innerHTML = I.file; S.css('.fic', { color: '' });
+          requestAnimationFrame(() => { S.css('.pb i', { transition: 'width 1.1s linear', width: '100%' }); });
+          setTimeout(() => { S.q('.fic').innerHTML = I.check; S.css('.fic', { color: 'var(--grn)' }); }, 1150);
         };
-        fld.style.cursor = 'pointer';
-        fld.addEventListener('click', e => {
-          e.stopPropagation();
-          const x = e.target.dataset && e.target.dataset.x;
-          if (x) { S.qa('.op').forEach(o => { if (o.textContent === x) o.classList.remove('on'); }); sync(); return; }
-          ms.classList.toggle('on'); fld.classList.toggle('on');
-        });
-        S.qa('.op').forEach(o => { o.style.cursor = 'pointer'; o.addEventListener('click', e => { e.stopPropagation(); o.classList.toggle('on'); sync(); }); });
-        S.root.addEventListener('click', () => { ms.classList.remove('on'); fld.classList.remove('on'); });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'time-field', ko: '시간 입력 필드', en: 'Time Field / Segmented Time Input',
-    ai: 'Segmented time input',
-    desc: '시·분·오전오후 칸을 하나씩 골라 숫자를 입력하거나 화살표로 바꾸는 입력칸',
-    aka: ['시간 입력', '타임 필드', '시간 선택', 'Time Input', 'Time Field'],
-    find: '시 분 칸 나뉜 시간 입력 숫자 위아래 화살표 오전 오후 입력칸',
-    more: '한 칸 안에 시, 분, 오전/오후 칸이 나뉘어 있어요. 칸을 누르고 숫자를 치거나 위·아래 화살표 키로 바꿔요. 키보드 입력이 빠른 데스크톱에 맞아요. 모바일에서는 wheel picker를 많이 써요.',
-    ask: '예약 시간 입력을 segmented time input으로 만들어 줘. 시, 분, 오전/오후 칸을 나눠 줘. 칸을 고르면 위·아래 화살표 키로 값을 바꾸게 해 줘. 분은 5분 단위야.',
-    rel: ['wheel-picker', 'clock-dial', 'date-picker', 'input-mask'],
-    parts: [
-      ['.tf .sg:nth-child(1)', 'Hour segment', '시 칸', .5, -.9],
-      ['.tf .sg:nth-child(3)', 'Minute segment', '분 칸', .5, -.9],
-      ['.tf .sg:nth-child(4)', 'AM/PM segment', '오전·오후 칸', .5, -.9],
-      ['.tf .ic', 'Clock icon', '시계 아이콘', .5, -.9],
-    ],
-    demo: {
-      mouse: true,
-      html: '<div class="scr"><div class="t2">예약 시간</div><div class="tf mt4"><span class="sg">09</span><span class="cl2">:</span><span class="sg">30</span><span class="sg ap">오전</span>' + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + '</div><div class="t2 mt8">↑ ↓ 키로 바꿀 수 있어요</div></div>',
-      css: '$ .tf{display:flex;align-items:center;gap:1px;height:38px;padding:0 10px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--ln);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;width:170px}' +
-        '$ .tf .ic{margin-left:auto;width:15px;height:15px;color:var(--mut)}$ .sg{padding:2px 3px;border-radius:4px;transition:background .15s}$ .sg.ap{font-size:12px;margin-left:6px}$ .sg.on{background:var(--b);color:#fff}$ .cl2{color:var(--mut)}$ .tf.on{box-shadow:inset 0 0 0 1.5px var(--b)}',
-      play: async S => {
-        const set = (n, v) => S.txt('.sg:nth-child(' + n + ')', v);
-        await S.tap('.sg:nth-child(1)'); S.on('.tf'); S.on('.sg:nth-child(1)');
-        for (const v of ['10', '11']) { await S.w(380); set(1, v); }
-        await S.w(300); await S.tap('.sg:nth-child(3)'); S.off('.sg'); S.on('.sg:nth-child(3)');
-        for (const v of ['35', '40', '45']) { await S.w(320); set(3, v); }
-        await S.w(300); await S.tap('.sg:nth-child(4)'); S.off('.sg'); S.on('.sg:nth-child(4)');
-        await S.w(400); set(4, '오후');
-        await S.w(900); S.off('.sg'); S.off('.tf');
-        await S.w(400); set(1, '09'); set(3, '30'); set(4, '오전'); S.hide();
-      },
-      live: S => {
-        const segs = S.qa('.sg'), tf = S.q('.tf');
-        let cur = -1, typed = '';
-        const lim = [[1, 12], null, [0, 55]];
-        const pick = i => { cur = i; typed = ''; segs.forEach((s, j) => s.classList.toggle('on', j === i)); tf.classList.toggle('on', i >= 0); if (i >= 0) segs[i].focus(); };
-        const step = d => {
-          const s = segs[cur];
-          if (cur === 2) { s.textContent = s.textContent === '오전' ? '오후' : '오전'; return; }
-          const [lo, hi] = cur === 0 ? [1, 12] : [0, 55], inc = cur === 0 ? 1 : 5;
-          let v = +s.textContent + d * inc; if (v > hi) v = lo; if (v < lo) v = hi;
-          s.textContent = String(v).padStart(2, '0');
-        };
-        segs.forEach((s, i) => {
-          s.tabIndex = 0; s.style.cursor = 'pointer'; s.style.outline = 'none';
-          s.addEventListener('click', e => { e.stopPropagation(); pick(i); });
-          s.addEventListener('keydown', e => {
-            if (e.key === 'ArrowUp') { step(1); e.preventDefault(); }
-            else if (e.key === 'ArrowDown') { step(-1); e.preventDefault(); }
-            else if (e.key === 'ArrowRight' || e.key === 'Tab') { if (i < 2) { pick(i + 1); e.preventDefault(); } }
-            else if (e.key === 'ArrowLeft') { if (i > 0) pick(i - 1); e.preventDefault(); }
-            else if (/^\d$/.test(e.key) && i < 2) { typed = (typed + e.key).slice(-2); s.textContent = typed.padStart(2, '0'); }
-          });
-        });
-        S.root.addEventListener('click', () => pick(-1));
-      },
-    },
-  });
-
-  T(N, {
-    id: 'clock-dial', ko: '시계 다이얼', en: 'Clock Dial Time Picker',
-    ai: 'Clock dial time picker',
-    desc: '시계 모양 원판에서 바늘을 숫자로 끌어 시간을 고르는 선택기',
-    aka: ['아날로그 시간 선택', '다이얼 피커', '시계형 피커', 'Analog Time Picker', 'Dial Picker'],
-    find: '시계 모양 원 숫자 바늘 돌려서 시간 고르기 안드로이드 시간 선택 동그란 시계',
-    more: '원판 둘레에 1~12가 있어요. 숫자를 누르거나 바늘을 끌어 시를 고르면 분 고르기로 넘어가요. Android의 Material 시간 선택기가 대표적이에요.',
-    ask: '알람 시간 설정에 clock dial time picker를 써 줘. 시를 고르면 바로 분 다이얼로 바꿔 줘. 위에는 고른 시간을 크게 보여 줘.',
-    rel: ['time-field', 'wheel-picker', 'date-picker'],
-    parts: [
-      ['.cd2 .hdx', 'Time display', '고른 시간', 1, 0],
-      ['.dial', 'Dial face', '원판', .85, .1],
-      ['.hand', 'Clock hand', '바늘', 1, 0],
-      ['.dial .n.on', 'Selected value', '고른 숫자', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr cd2" style="width:200px"><div class="hdx"><span class="hh2 on">7</span>:<span class="mm2">00</span></div><div class="dial"><i class="hand"></i><i class="ctr"></i></div></div>',
-      css: '$ .hdx{text-align:center;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}$ .hdx span{padding:0 4px;border-radius:6px;color:var(--mut)}$ .hdx span.on{color:var(--b);background:var(--b2)}' +
-        '$ .dial{position:relative;width:132px;height:132px;margin:8px auto 0;border-radius:50%;background:var(--bg2);touch-action:none}$ .n{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:600;z-index:2;transition:background .15s,color .15s}$ .n.on{background:var(--b);color:#fff}' +
-        '$ .hand{position:absolute;left:50%;top:50%;width:2px;height:50px;margin-left:-1px;background:var(--b);transform-origin:50% 0;z-index:1}$ .ctr{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--b)}',
-      init: S => {
-        const d = S.q('.dial');
-        let h = '';
-        for (let i = 1; i <= 12; i++) { const a = i / 12 * Math.PI * 2; h += '<span class="n" data-v="' + i + '" style="left:' + (66 + 50 * Math.sin(a)) + 'px;top:' + (66 - 50 * Math.cos(a)) + 'px">' + i + '</span>'; }
-        d.insertAdjacentHTML('beforeend', h);
-        S._dialSet = (v, mode) => {
-          S.qa('.n').forEach(n => n.classList.toggle('on', +n.dataset.v === v));
-          S.q('.hand').style.transform = 'rotate(' + (180 + v / 12 * 360) + 'deg)';
-          if (mode === 'm') S.txt('.mm2', String(v === 12 ? 0 : v * 5).padStart(2, '0')); else S.txt('.hh2', v);
-        };
-        S._dialMode = m => {
-          S.qa('.n').forEach(n => { n.textContent = m === 'm' ? String((+n.dataset.v % 12) * 5).padStart(2, '0') : n.dataset.v; });
-          S.off('.hdx span'); S.on(m === 'm' ? '.mm2' : '.hh2');
-        };
-        S._dialSet(7, 'h');
-      },
-      play: async S => {
-        await S.to('.n[data-v="7"]'); S.down();
-        const a0 = 7, a1 = 10;
-        await S.anim(700, t => {
-          const v = a0 + (a1 - a0) * t, a = v / 12 * Math.PI * 2, R = S.pt('.dial');
-          S._setPtr(R.x + 50 * Math.sin(a), R.y - 50 * Math.cos(a));
-          S.q('.hand').style.transform = 'rotate(' + (180 + v / 12 * 360) + 'deg)';
-        });
-        S._dialSet(10, 'h'); S.down(false);
-        await S.w(500); S._dialMode('m'); S._dialSet(12, 'm'); S.q('.n.on') && S.off('.n');
-        await S.w(400);
-        await S.tap('.n[data-v="6"]'); S._dialSet(6, 'm');
-        await S.w(1100);
-        S._dialMode('h'); S._dialSet(7, 'h'); S.txt('.mm2', '00'); S.hide();
-      },
-      live: S => {
-        const d = S.q('.dial');
-        let mode = 'h';
-        const at = (x, y) => {
-          const R = d.getBoundingClientRect(), RR = S.root.getBoundingClientRect();
-          const cx = R.left - RR.left + R.width / 2, cy = R.top - RR.top + R.height / 2;
-          let v = Math.round(Math.atan2(x - cx, cy - y) / (Math.PI * 2) * 12); if (v <= 0) v += 12;
-          return v;
-        };
-        S.grab(d, (x, y, ph) => { S._dialSet(at(x, y), mode); if (ph === 'up' && mode === 'h') { mode = 'm'; S._dialMode('m'); S._dialSet(12, 'm'); S.off('.n'); } });
-        S.q('.hh2').style.cursor = S.q('.mm2').style.cursor = 'pointer';
-        S.q('.hh2').addEventListener('click', () => { mode = 'h'; S._dialMode('h'); S._dialSet(+S.q('.hh2').textContent, 'h'); });
-        S.q('.mm2').addEventListener('click', () => { mode = 'm'; S._dialMode('m'); });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'sign-in-form', ko: '로그인 폼', en: 'Sign-in Form',
-    ai: 'Sign-in form',
-    desc: '이메일과 비밀번호, 소셜 로그인 버튼으로 이루어진 로그인 화면',
-    aka: ['로그인 화면', '로그인 창', '로그인 페이지', 'Login Form', 'Sign In Page'],
-    find: '이메일 비밀번호 로그인 버튼 구글로 계속하기 또는 회원가입 링크 로그인 화면',
-    more: '보통 위에서 아래로 놓여요. 소셜 로그인 버튼, ‘또는’ 구분선, 이메일과 비밀번호 칸, 로그인 버튼, 비밀번호 찾기와 회원가입 링크예요. 비밀번호 칸에는 보기 버튼을 둬요.',
-    ask: '로그인 화면을 sign-in form으로 만들어 줘. 맨 위에 ‘Google로 계속하기’ 버튼을 넣어 줘. 그 아래에 ‘또는’ 구분선, 이메일과 비밀번호 칸, 로그인 버튼을 차례로 넣어 줘. 맨 아래에 회원가입 링크를 넣어 줘.',
-    rel: ['text-field', 'password-toggle', 'validation', 'otp'],
-    parts: [
-      ['.so', 'Social sign-in button', '소셜 로그인', 1, .5],
-      ['.or', 'Divider', '구분선', .5, .5],
-      ['.f1', 'Email field', '이메일 칸', 1, 0],
-      ['.f2', 'Password field', '비밀번호 칸', 1, 0],
-      ['.go', 'Submit button', '로그인 버튼', 1, .5],
-      ['.ft2 a', 'Sign-up link', '회원가입 링크', 1, .5],
-    ],
-    demo: {
-      html: '<div class="scr" style="width:220px;padding:12px"><div class="t1" style="text-align:center">로그인</div>' +
-        '<div class="so mt8"><i class="g">G</i>Google로 계속하기</div><div class="or"><span>또는</span></div>' +
-        '<div class="fld f1"><span class="v1 ph">이메일</span></div><div class="fld f2 mt4"><span class="v2 ph">비밀번호</span>' + I.eye + '</div>' +
-        '<div class="btn full go mt8">로그인</div><div class="ft2">계정이 없나요? <a>회원가입</a></div></div>',
-      css: '$ .so{display:flex;align-items:center;justify-content:center;gap:6px;height:30px;border-radius:9px;box-shadow:inset 0 0 0 1.5px var(--ln);font-size:11px;font-weight:700}$ .g{font-style:normal;font-weight:800;color:#4285f4}' +
-        '$ .or{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:9.5px;color:var(--mut)}$ .or::before,$ .or::after{content:"";flex:1;height:1px;background:var(--ln)}' +
-        '$ .fld{height:30px;font-size:11px}$ .fld .ic{width:13px;height:13px;margin-left:auto;color:var(--mut)}$ .go{height:30px}$ .ft2{text-align:center;font-size:9.5px;color:var(--mut);margin-top:7px}$ .ft2 a{color:var(--b);font-weight:700}',
-      play: async S => {
-        await S.tap('.f1'); S.on('.f1'); S.off('.v1', 'ph'); S.txt('.v1', '');
-        await S.type('.v1', 'hong@example.com', 45);
-        await S.tap('.f2'); S.off('.f1'); S.on('.f2'); S.off('.v2', 'ph'); S.txt('.v2', '');
-        await S.type('.v2', '••••••••', 70);
-        await S.tap('.go'); S.off('.f2');
-        S.q('.go').innerHTML = '<i class="spin"></i>';
-        await S.w(1000);
-        S.q('.go').textContent = '로그인'; S.txt('.v1', '이메일'); S.on('.v1', 'ph'); S.txt('.v2', '비밀번호'); S.on('.v2', 'ph');
-        S.hide();
-      },
-      live: S => {
-        const mk = (sel, ph, type) => {
-          const f = S.q(sel), v = f.querySelector('span');
-          const inp = document.createElement('input');
-          inp.type = type; inp.placeholder = ph;
-          inp.style.cssText = 'border:0;background:none;outline:none;font:inherit;flex:1;min-width:0;color:var(--ink)';
-          v.replaceWith(inp);
-          inp.addEventListener('focus', () => f.classList.add('on'));
-          inp.addEventListener('blur', () => f.classList.remove('on'));
-          return inp;
-        };
-        mk('.f1', '이메일', 'email');
-        const pw = mk('.f2', '비밀번호', 'password');
-        const eye = S.q('.f2 .ic'); eye.style.cursor = 'pointer';
-        eye.addEventListener('click', () => { pw.type = pw.type === 'password' ? 'text' : 'password'; });
+        dz.style.cursor = 'pointer';
+        dz.addEventListener('click', up);
+        dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('on'); });
+        dz.addEventListener('dragleave', () => dz.classList.remove('on'));
+        dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('on'); const f = e.dataTransfer.files[0]; if (f) S.q('.fi .t3').textContent = f.name; up(); });
       },
     },
   });

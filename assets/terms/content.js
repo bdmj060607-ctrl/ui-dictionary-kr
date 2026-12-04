@@ -1,0 +1,371 @@
+/* 목록·카드 */
+(function () {
+  const N = 'content';
+
+  T(N, {
+    id: 'card', ko: '카드', en: 'Card',
+    ai: 'Card',
+    desc: '사진·제목·설명을 하나의 둥근 상자로 묶은 단위',
+    aka: ['카드 UI', '카드형 레이아웃', '타일', '카드 컴포넌트'],
+    find: '둥근 네모 박스 사진이랑 제목 묶음 그림자 있는 상자 상품 카드',
+    more: '관련 정보를 한 덩어리로 묶은 상자예요. 보통 둥근 모서리와 옅은 그림자가 있어요. 카드 전체를 누르면 상세 화면으로 가요.',
+    ask: '여행지 목록을 card 형태로 바꿔 줘. 위에는 사진, 아래에는 제목과 가격을 넣어 줘. 모서리는 16px로 둥글게 하고 옅은 그림자를 줘.',
+    rel: ['list', 'grid-view', 'hover', 'skeleton'],
+    parts: [
+      ['.cd:nth-child(1)', 'Card', '카드', 0, 0],
+      ['.cd:nth-child(1) .im', 'Media', '사진', 1, 0],
+      ['.cd:nth-child(1) .tx b', 'Title', '제목', 1, 0],
+      ['.cd:nth-child(1) .tx span', 'Supporting text', '보조 설명', 1, 1],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="cs"><div class="cd c1x"><div class="im c3"></div><div class="tx"><b>제주 한 달 살기</b><span>4박부터 · 320,000원</span></div></div><div class="cd"><div class="im c2"></div><div class="tx"><b>강릉 바다 숙소</b><span>2박부터 · 180,000원</span></div></div></div>',
+      css: '$ .cs{display:flex;gap:10px}$ .cd{width:120px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(30,40,70,.08);transition:transform .25s,box-shadow .25s}' +
+        '$ .cd.on{transform:translateY(-5px);box-shadow:0 12px 24px rgba(30,40,70,.16)}$ .im{height:74px}$ .tx{padding:8px 9px;display:flex;flex-direction:column;gap:2px}$ .tx b{font-size:11px}$ .tx span{font-size:9.5px;color:var(--mut)}',
+      play: async S => {
+        await S.to('.cd:nth-child(1)'); S.on('.cd:nth-child(1)'); await S.w(800);
+        S.off('.cd'); await S.to('.cd:nth-child(2)'); S.on('.cd:nth-child(2)'); await S.w(800);
+        await S.tap('.cd:nth-child(2)', { nopress: true });
+        S.off('.cd'); await S.toXY(S._px, S._py + 60, 300); S.hide();
+      },
+      live: S => {
+        S.hoverable('.cd');
+        S.pressable('.cd');
+      },
+    },
+  });
+
+  T(N, {
+    id: 'list', ko: '리스트', en: 'List / List Item',
+    ai: 'List view',
+    desc: '같은 형식의 항목을 세로로 줄지어 놓은 것',
+    aka: ['목록', '리스트 아이템', '셀', '테이블 뷰(iOS)', '리스트 뷰', '로우'],
+    find: '세로 목록 한 줄씩 항목 줄줄이 메뉴 목록 설정 목록 행',
+    more: '같은 형식의 항목을 세로로 줄지어 놓아요. 한 줄은 list item, row, cell이라고 해요. 왼쪽에 아이콘, 가운데에 제목, 오른쪽에 화살표나 스위치를 두는 구조가 흔해요.',
+    ask: '설정 화면을 list view로 만들어 줘. 항목마다 왼쪽에 아이콘, 가운데에 제목, 오른쪽에 › 화살표를 넣어 줘. 항목 사이에 divider를 넣어 줘.',
+    rel: ['card', 'divider', 'swipe-action', 'grid-view'],
+    parts: [
+      ['.li:nth-child(1) .ld', 'Leading icon', '앞 요소', 0, 0],
+      ['.li:nth-child(1) .grow b', 'Primary text', '제목', 1, 0],
+      ['.li:nth-child(1) .grow span', 'Secondary text', '보조 설명', 1, 1],
+      ['.li:nth-child(3) em', 'Trailing meta', '뒤쪽 값', .5, 0],
+      ['.li:nth-child(1) > .ic', 'Chevron', '이동 표시', 1, 0],
+    ],
+    demo: {
+      html: '<div class="scr" style="padding:4px 12px"><div class="li"><span class="ld c3">' + I.bell + '</span><div class="grow"><b>알림</b><span>푸시, 이메일</span></div>' + I.chevR + '</div><div class="li"><span class="ld c2">' + I.lock + '</span><div class="grow"><b>보안</b><span>비밀번호, 2단계 인증</span></div>' + I.chevR + '</div><div class="li"><span class="ld c4">' + I.globe + '</span><div class="grow"><b>언어</b></div><em>한국어</em>' + I.chevR + '</div></div><div class="ann"><span class="a1">리딩</span><span class="a2">본문</span><span class="a3">트레일링</span></div>',
+      css: '$ .li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);transition:background .15s}$ .li:last-child{border:0}$ .li>.ic{width:14px;height:14px;color:#c4cad1}' +
+        '$ .ld{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#333}$ .ld .ic{width:14px;height:14px}$ .li b{display:block;font-size:12px}$ .li span{font-size:10px;color:var(--mut)}$ .li em{font-style:normal;color:var(--mut);font-size:11px}' +
+        '$ .li.hl{background:rgba(49,130,246,.07)}$ .ann{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;gap:8px;font-size:9px;font-weight:800}$ .ann span{padding:2px 6px;border-radius:5px;opacity:0;transition:opacity .3s}$ .ann span.on{opacity:1}' +
+        '$ .a1{background:#ffe9b8;color:#7a5200}$ .a2{background:#d9f5e8;color:#0c6b4b}$ .a3{background:#e3dcff;color:#4b2fb3}' +
+        '$ .ld.ring{box-shadow:0 0 0 2px #f5b83d}$ .grow.ring{box-shadow:0 0 0 2px #43c59e;border-radius:4px}$ .li>.ic.ring{box-shadow:0 0 0 2px #8f74ff;border-radius:4px}',
+      play: async S => {
+        const li = S.qa('.li')[1];
+        S.on('.a1'); li.querySelector('.ld').classList.add('ring'); await S.w(800);
+        S.on('.a2'); li.querySelector('.grow').classList.add('ring'); await S.w(800);
+        S.on('.a3'); li.querySelector(':scope>.ic').classList.add('ring'); await S.w(1200);
+        S.qa('.ring').forEach(e => e.classList.remove('ring')); S.off('.ann span');
+        await S.tap(li, { nopress: true }); li.classList.add('hl'); await S.w(300); li.classList.remove('hl');
+        S.hide();
+      },
+      live: S => {
+        S.q('.ann').style.display = 'none';
+        S.onTap('.li', li => { li.classList.add('hl'); setTimeout(() => li.classList.remove('hl'), 250); });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'accordion', ko: '아코디언', en: 'Accordion',
+    ai: 'Accordion',
+    desc: '제목을 누르면 아래 내용이 펼쳐지고 접히는 목록',
+    aka: ['접이식 메뉴', '펼침 메뉴', '익스팬더', 'Collapse', '토글 목록', 'FAQ 목록'],
+    find: '누르면 펼쳐짐 접었다 폈다 자주 묻는 질문 FAQ 화살표 눌러서 내용 보기',
+    more: '제목을 누르면 아래 내용이 펼쳐지고, 다시 누르면 접혀요. FAQ처럼 내용이 많을 때 써요. 하나만 펼치는 방식과 여러 개를 함께 펼치는 방식이 있어요.',
+    ask: 'FAQ를 accordion으로 만들어 줘. 질문을 누르면 답을 부드럽게 펼치고 화살표를 위로 돌려 줘. 다른 질문을 펼치면 이전 질문은 접어 줘.',
+    rel: ['tree', 'read-more', 'list'],
+    parts: [
+      ['.ac:nth-child(2) .q', 'Header', '질문 줄', 0, 0],
+      ['.ac:nth-child(2) .q .ic', 'Chevron', '펼침 화살표', 1, 0],
+      ['.ac:nth-child(2) .a', 'Panel', '펼쳐지는 내용', 1, 0],
+    ],
+    demo: {
+      html: '<div class="scr"><div class="t1">자주 묻는 질문</div><div class="ac"><div class="q">배송은 얼마나 걸리나요?' + I.chevD + '</div><div class="a"><p>보통 2~3일 안에 도착해요.</p></div></div><div class="ac"><div class="q">주문을 취소할 수 있나요?' + I.chevD + '</div><div class="a"><p>배송 시작 전까지 마이페이지에서 취소할 수 있어요.</p></div></div></div>',
+      css: '$ .ac{border-bottom:1px solid var(--ln)}$ .ac:last-child{border:0}$ .q{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-weight:700;transition:transform .12s}$ .q .ic{width:14px;height:14px;color:var(--mut);transition:transform .3s}' +
+        '$ .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}$ .a p{overflow:hidden;margin:0;font-size:11px;color:#4e5968}$ .ac.on .a{grid-template-rows:1fr}$ .ac.on .a p{padding-bottom:10px}$ .ac.on .q .ic{transform:rotate(180deg)}',
+      play: async S => {
+        await S.tap('.ac:nth-child(2) .q'); S.on('.ac:nth-child(2)'); await S.w(1100);
+        await S.tap('.ac:nth-child(3) .q'); S.off('.ac'); S.on('.ac:nth-child(3)'); await S.w(1200);
+        await S.tap('.ac:nth-child(3) .q'); S.off('.ac'); await S.w(500);
+        S.hide();
+      },
+      live: S => {
+        S.onTap('.ac .q', q => { const ac = q.parentNode, on = !ac.classList.contains('on'); S.off('.ac'); ac.classList.toggle('on', on); });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'carousel', ko: '캐러셀', en: 'Carousel / Slider',
+    ai: 'Carousel',
+    desc: '여러 장의 콘텐츠를 옆으로 넘겨 보는 회전 영역',
+    aka: ['슬라이더', '롤링 배너', '슬라이드 배너', '배너 슬라이드', '이미지 슬라이더', '스와이퍼'],
+    find: '옆으로 넘기는 배너 자동으로 넘어가는 이미지 메인 배너 좌우 화살표 넘기기',
+    more: '여러 장의 내용을 한 자리에서 옆으로 넘겨 보여 줘요. 자동으로 넘어가거나 스와이프로 넘겨요. 아래 점으로 현재 위치를 알려요. 한국에서는 ‘롤링 배너’라고도 불러요.',
+    ask: '메인 상단에 이벤트 배너 carousel을 넣어 줘. 3초마다 자동으로 넘겨 줘. 좌우 스와이프도 되게 해 줘. 아래에 page indicator dots를 넣어 줘.',
+    rel: ['page-indicator', 'horizontal-scroll', 'hero', 'onboarding'],
+    parts: [
+      ['.vw', 'Viewport', '보이는 영역', 0, 0],
+      ['.sl2.a', 'Slide', '슬라이드', 1, 0],
+      ['.ar2.r', 'Next arrow', '다음 화살표', 1, 0],
+      ['.dts', 'Page dots', '쪽 점', 1, .5],
+    ],
+    demo: {
+      html: '<div class="scr wide" style="padding:10px"><div class="vw"><div class="tr"><div class="sl2 a"><b>겨울 세일</b><span>최대 50%</span></div><div class="sl2 b"><b>신규 회원 쿠폰</b><span>첫 구매 10%</span></div><div class="sl2 c"><b>무료 배송 주간</b><span>12/1 ~ 12/7</span></div></div><span class="ar2 l">' + I.chevL + '</span><span class="ar2 r">' + I.chevR + '</span></div><div class="dts"><i class="on"></i><i></i><i></i></div></div>',
+      css: '$ .vw{position:relative;overflow:hidden;border-radius:12px}$ .tr{display:flex;transition:transform .5s cubic-bezier(.3,.8,.3,1)}' +
+        '$ .sl2{flex:none;width:100%;height:100px;padding:14px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}$ .sl2 b{font-size:15px}$ .sl2 span{font-size:10px;opacity:.85}' +
+        '$ .a{background:linear-gradient(135deg,#3b5bdb,#748ffc)}$ .b{background:linear-gradient(135deg,#e8590c,#ffa94d)}$ .c{background:linear-gradient(135deg,#0ca678,#63e6be)}' +
+        '$ .ar2{position:absolute;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;transition:transform .12s}$ .ar2 .ic{width:13px;height:13px}$ .l{left:6px}$ .r{right:6px}' +
+        '$ .dts{display:flex;justify-content:center;gap:5px;margin-top:8px}$ .dts i{width:6px;height:6px;border-radius:3px;background:#d1d6db;transition:all .3s}$ .dts i.on{width:16px;background:var(--ink)}',
+      play: async S => {
+        const go = i => { S.css('.tr', { transform: 'translateX(' + (-100 * i) + '%)' }); S.qa('.dts i').forEach((d, k) => d.classList.toggle('on', k === i)); };
+        await S.w(1300); go(1);
+        await S.w(1300);
+        await S.tap('.r'); go(2);
+        await S.w(1000);
+        await S.tap('.l'); go(1);
+        await S.w(700); S.hide();
+        await S.w(500); go(0);
+        await S.w(500);
+      },
+      rest: 300,
+      live: S => {
+        let i = 0;
+        const go = n => { i = (n + 3) % 3; S.css('.tr', { transform: 'translateX(' + (-100 * i) + '%)' }); S.qa('.dts i').forEach((d, k) => d.classList.toggle('on', k === i)); };
+        S.pressable('.ar2');
+        S.onTap('.ar2.r', () => go(i + 1)); S.onTap('.ar2.l', () => go(i - 1));
+        S.onTap('.dts i', (d, k) => go(k));
+        const vw = S.q('.vw'); vw.style.touchAction = 'pan-y';
+        let x0 = 0;
+        S.grab(vw, (x, y, ph) => { if (ph === 'down') x0 = x; if (ph === 'up' && Math.abs(x - x0) > 30) go(i + (x < x0 ? 1 : -1)); });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'horizontal-scroll', ko: '가로 스크롤 목록', en: 'Horizontal Scroll List',
+    ai: 'Horizontal scroll list',
+    desc: '옆으로 밀어서 보는 한 줄짜리 목록',
+    aka: ['가로 스크롤', '수평 스크롤', '스크롤 스냅', '가로 리스트', '횡스크롤'],
+    find: '옆으로 밀어서 보는 목록 가로로 넘기는 카드 오른쪽이 잘려 보임 스냅',
+    more: '옆으로 밀어서 보는 한 줄 목록이에요. 다음 카드가 화면 오른쪽에서 일부 보여서 더 있다는 걸 알려 줘요. 손을 떼면 카드가 정해진 위치에 맞춰 멈추는 효과를 scroll snap이라고 해요.',
+    ask: '홈의 ‘최근 본 상품’을 horizontal scroll list로 만들어 줘. 다음 카드가 살짝 보이게 해 줘. 손을 떼면 카드 단위로 scroll snap되게 해 줘.',
+    rel: ['carousel', 'chip', 'card'],
+    parts: [
+      ['.vw', 'Scroll container', '옆으로 넘기는 영역', 1, 0],
+      ['.hc:nth-child(1)', 'Item', '항목', 0, 0],
+      ['.hc:nth-child(4)', 'Peeking item', '살짝 보이는 다음 항목', 1, 0],
+    ],
+    demo: {
+      html: '<div class="scr" style="padding:12px 0 12px 12px"><div class="t3">최근 본 상품</div><div class="vw"><div class="tr"><div class="hc"><i class="c1"></i>머그컵</div><div class="hc"><i class="c3"></i>러그</div><div class="hc"><i class="c4"></i>조명</div><div class="hc"><i class="c2"></i>화분</div><div class="hc"><i class="c5"></i>쿠션</div></div></div></div>',
+      css: '$ .vw{overflow:hidden;margin-top:8px}$ .tr{display:flex;gap:8px}$ .hc{flex:none;width:82px;font-size:10px;font-weight:600}$ .hc i{display:block;height:82px;border-radius:10px;margin-bottom:4px}',
+      play: async S => {
+        const tr = S.q('.tr');
+        let x = 0;
+        for (const to of [-90 * 1 - 20, -180, -270]) {
+          await S.to('.vw', { x: .7, y: .4 });
+          const x0 = x, over = to - 25;
+          await S.drag(-60, 0, 450, t => { x = x0 + (over - x0) * t; tr.style.transform = 'translateX(' + x + 'px)'; });
+          const s0 = x, snap = Math.round(to / 90) * 90;
+          await S.anim(350, t => { x = s0 + (snap - s0) * t; tr.style.transform = 'translateX(' + x + 'px)'; }, 'out');
+          await S.w(350);
+        }
+        await S.anim(600, t => tr.style.transform = 'translateX(' + (x * (1 - t)) + 'px)');
+        S.hide();
+      },
+      live: S => {
+        const tr = S.q('.tr'), vw = S.q('.vw');
+        const max = tr.scrollWidth - vw.offsetWidth + 12;
+        let x = 0, x0 = 0, s0 = 0;
+        vw.style.touchAction = 'pan-y'; vw.style.cursor = 'grab';
+        const set = v => { x = Math.max(-max, Math.min(0, v)); tr.style.transform = 'translateX(' + x + 'px)'; };
+        S.wheel(vw, e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) { set(x - (e.deltaX || e.deltaY)); } });
+        S.grab(vw, (px, py, ph) => {
+          if (ph === 'down') { x0 = px; s0 = x; tr.style.transition = 'none'; return; }
+          set(s0 + px - x0);
+          if (ph === 'up') { tr.style.transition = 'transform .3s cubic-bezier(.3,.8,.3,1)'; set(Math.round(x / 90) * 90); }
+        });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'kanban', ko: '칸반 보드', en: 'Kanban Board',
+    ai: 'Kanban board',
+    desc: '할 일 카드를 단계별 열 사이로 끌어 옮기는 보드',
+    aka: ['칸반', '보드 뷰', '태스크 보드', '스크럼 보드'],
+    find: '할일 진행중 완료 열 카드 옮기기 트렐로 보드 업무 관리',
+    more: '‘할 일 / 진행 중 / 완료’처럼 단계별 열을 둬요. 업무 카드를 끌어 다음 열로 옮겨요. Trello와 Jira가 대표적이에요.',
+    ask: '업무 목록을 3열 kanban board로 보여 줘. 열은 ‘할 일 / 진행 중 / 완료’야. 카드를 끌어서 다른 열로 옮기게 해 줘.',
+    rel: ['drag-drop', 'card'],
+    parts: [
+      ['.co:nth-child(1)', 'Column', '단계 열', .5, 1],
+      ['.co:nth-child(1) b', 'Column header', '열 이름', 1, .5],
+      ['.mv', 'Card', '업무 카드', 1, .5],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="padding:8px"><div class="kb3"><div class="co"><b>할 일</b><div class="kc mv">로고 수정</div><div class="kc">문구 검토</div></div><div class="co"><b>진행 중</b><div class="kc">홈 화면</div></div><div class="co"><b>완료</b><div class="kc dn">회원가입</div></div></div></div>',
+      css: '$ .kb3{display:flex;gap:6px}$ .co{flex:1;background:var(--bg2);border-radius:9px;padding:6px;min-height:120px;display:flex;flex-direction:column;gap:5px}$ .co b{font-size:10px;color:var(--mut);padding:0 2px}' +
+        '$ .kc{background:#fff;border-radius:7px;padding:7px;font-size:10.5px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:box-shadow .2s}$ .kc.up{box-shadow:0 10px 18px rgba(0,0,0,.18);position:relative;z-index:3}$ .dn{color:var(--mut);text-decoration:line-through}' +
+        '$ .ph2{height:30px;border-radius:7px;border:1.5px dashed #b0b8c1}',
+      play: async S => {
+        const c = S.q('.mv'), co2 = S.qa('.co')[1];
+        await S.to(c);
+        const ph = document.createElement('div'); ph.className = 'ph2';
+        const a = S.pt(c), b0 = S.pt(co2.querySelector('.kc'), .5, 1);
+        const dx = b0.x - a.x, dy = b0.y - a.y + 22;
+        c.classList.add('up');
+        await S.drag(dx, dy, 900, t => { c.style.transform = 'translate(' + dx * t + 'px,' + dy * t + 'px) rotate(' + 3 * Math.sin(t * Math.PI) + 'deg)'; if (t > .6 && !ph.parentNode) co2.appendChild(ph); });
+        ph.remove(); c.style.transform = ''; c.classList.remove('up');
+        co2.appendChild(c);
+        await S.w(1200); S.hide();
+      },
+      live: S => {
+        const cols = S.qa('.co');
+        S.qa('.kc').forEach(c => {
+          c.style.cursor = 'grab'; c.style.touchAction = 'none';
+          let x0, y0;
+          S.grab(c, (x, y, ph) => {
+            if (ph === 'down') { x0 = x; y0 = y; c.classList.add('up'); return; }
+            c.style.transform = 'translate(' + (x - x0) + 'px,' + (y - y0) + 'px) rotate(2deg)';
+            if (ph === 'up') {
+              c.classList.remove('up'); c.style.transform = '';
+              const R = S.root.getBoundingClientRect();
+              const tgt = cols.find(co => { const r = co.getBoundingClientRect(); return x + R.left >= r.left && x + R.left <= r.right; });
+              if (tgt && tgt !== c.parentNode) tgt.appendChild(c);
+            }
+          });
+        });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'avatar', ko: '아바타', en: 'Avatar',
+    ai: 'Avatar',
+    desc: '사람을 나타내는 동그란 프로필 이미지',
+    aka: ['프로필 사진', '프로필 이미지', '유저 아이콘', '프사'],
+    find: '동그란 프로필 사진 사람 얼굴 동그라미 이니셜 동그라미',
+    more: '사람을 나타내는 동그란 프로필 이미지예요. 사진이 없으면 이름 첫 글자나 기본 사람 아이콘을 보여 줘요.',
+    ask: '댓글 작성자 이름 왼쪽에 32px 원형 avatar를 넣어 줘. 프로필 사진이 없으면 이름 첫 글자와 무작위 배경색으로 보여 줘.',
+    rel: ['avatar-group', 'status-dot', 'badge'],
+    demo: {
+      html: '<div class="scr"><div class="avs"><div class="av im3 s1"></div><div class="av a2 s2">하</div><div class="av a3 s3">준</div><div class="av df s4">' + I.user + '</div></div><div class="lbl3"><span>사진</span><span>이니셜</span><span>이니셜</span><span>기본</span></div></div>',
+      css: '$ .avs{display:flex;justify-content:space-around;align-items:center;height:70px}$ .av{transition:transform .3s cubic-bezier(.3,.9,.3,1.4)}$ .s1{width:52px;height:52px}$ .s2{width:42px;height:42px;font-size:15px}$ .s3{width:34px;height:34px}$ .s4{width:28px;height:28px}' +
+        '$ .im3{background:radial-gradient(circle at 50% 38%,#ffd9c2 0 22%,transparent 23%),radial-gradient(circle at 50% 100%,#5c7cfa 0 45%,transparent 46%),#dbe4ff}$ .df{background:#e5e8eb;color:#8b95a1}$ .df .ic{width:16px;height:16px}' +
+        '$ .lbl3{display:flex;justify-content:space-around;font-size:10px;color:var(--mut);font-weight:600}$ .av.pop{transform:scale(1.15)}',
+      play: async S => { for (const n of [1, 2, 3, 4]) { S.on('.s' + n, 'pop'); await S.w(350); S.off('.s' + n, 'pop'); await S.w(150); } await S.w(800); },
+      rest: 300,
+    },
+  });
+
+  T(N, {
+    id: 'avatar-group', ko: '아바타 그룹', en: 'Avatar Group / Avatar Stack',
+    ai: 'Avatar stack',
+    desc: '여러 사람의 아바타를 겹쳐 놓고 나머지는 +숫자로 줄임',
+    aka: ['아바타 스택', '겹친 프로필', '참여자 목록', '+3 표시'],
+    find: '프로필 사진 겹쳐서 여러명 +3 참여자 겹친 동그라미 함께하는 사람',
+    more: '여러 사람의 avatar를 살짝 겹쳐 나열해요. 넘치는 인원은 ‘+5’ 같은 숫자 원으로 보여 줘요. 참가자와 공동 작업자를 보여 줄 때 써요.',
+    ask: '모임 카드 아래에 참가자 avatar stack을 넣어 줘. 최대 4명까지 겹쳐 보여 줘. 나머지 인원은 ‘+N’ 원으로 표시해 줘.',
+    rel: ['avatar', 'badge'],
+    parts: [
+      ['.ag .av:nth-child(1)', 'Avatar', '프로필 사진', 0, 0],
+      ['.ag .mr', 'Overflow count', '나머지 인원', 1, 0],
+      ['.ag .av:nth-child(2)', 'Overlap', '겹친 부분', 0, 1],
+    ],
+    demo: {
+      html: '<div class="scr"><div class="t3">주말 등산 모임</div><div class="t2">12월 13일 토요일 오전 8시</div><div class="ag mt12"><div class="av">민</div><div class="av a2">하</div><div class="av a3">준</div><div class="av a4">홍</div><div class="av mr">+5</div><span class="t2" style="margin-left:10px">9명 참여</span></div></div>',
+      css: '$ .ag{display:flex;align-items:center}$ .ag .av{box-shadow:0 0 0 2.5px #fff;transition:margin .4s cubic-bezier(.3,.8,.3,1)}$ .ag .av+.av{margin-left:-9px}$ .mr{background:#e5e8eb;color:#4e5968;font-size:10px}' +
+        '$ .ag.sp .av+.av{margin-left:4px}',
+      play: async S => { await S.w(1200); S.on('.ag', 'sp'); await S.w(1200); S.off('.ag', 'sp'); await S.w(800); },
+      rest: 200,
+      live: S => {
+        S.hoverable('.ag', 'sp');
+      },
+    },
+  });
+
+  T(N, {
+    id: 'chat-bubble', ko: '말풍선', en: 'Chat Bubble / Message Bubble',
+    ai: 'Chat bubbles',
+    desc: '채팅에서 내 메시지와 상대 메시지를 담는 둥근 상자',
+    aka: ['채팅 버블', '메시지 버블', '대화 말풍선', '채팅 UI'],
+    find: '채팅 말풍선 카톡 대화 오른쪽 내 메시지 왼쪽 상대 메시지 읽음 표시',
+    more: '채팅에서 메시지를 담는 둥근 상자예요. 내 메시지는 오른쪽에 강조색으로, 상대 메시지는 왼쪽에 회색으로 둬요. 옆에 보낸 시간과 읽음 표시를 붙여요.',
+    ask: '1:1 문의 화면을 chat bubbles 형태로 바꿔 줘. 내 메시지는 오른쪽 파란 말풍선, 상담원 메시지는 왼쪽 회색 말풍선이야. 옆에 보낸 시간을 작게 넣어 줘.',
+    rel: ['typing-indicator', 'avatar'],
+    demo: {
+      html: '<div class="scr" style="height:176px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px"></div>',
+      css: '$ .m{display:flex;align-items:flex-end;gap:4px;animation:cbIn .3s cubic-bezier(.3,.9,.3,1.2)}$ .m.me{flex-direction:row-reverse}$ .bb{max-width:70%;padding:7px 11px;border-radius:14px;font-size:11.5px}' +
+        '$ .yo .bb{background:var(--bg2);border-bottom-left-radius:4px}$ .me .bb{background:var(--b);color:#fff;border-bottom-right-radius:4px}$ .tm2{font-size:8.5px;color:var(--mut);text-align:right}$ .tm2 b{color:#f5a623;display:block}' +
+        '@keyframes cbIn{from{opacity:0;transform:translateY(8px) scale(.95)}}',
+      play: async S => {
+        const box = S.q('.scr');
+        const add = (who, t, rd) => { const m = document.createElement('div'); m.className = 'm ' + who; m.innerHTML = '<div class="bb">' + t + '</div><div class="tm2">' + (rd ? '<b>1</b>' : '') + '오후 2:1' + box.children.length + '</div>'; box.appendChild(m); return m; };
+        add('yo', '안녕하세요! 무엇을 도와드릴까요?'); await S.w(900);
+        const m = add('me', '배송지를 바꾸고 싶어요', true); await S.w(900);
+        m.querySelector('.tm2 b').remove(); await S.w(300);
+        add('yo', '네, 주문 번호를 알려 주세요 😊'); await S.w(1300);
+      },
+    },
+  });
+
+  T(N, {
+    id: 'truncate', ko: '말줄임표', en: 'Truncation / Ellipsis',
+    ai: 'Text truncation with ellipsis',
+    desc: '칸을 넘치는 글자를 잘라 끝에 ‘…’을 붙이는 처리',
+    aka: ['말줄임', '엘립시스', '텍스트 자르기', '줄임표 처리', '...처리', 'Line Clamp'],
+    find: '글자 잘림 점점점 ... 처리 한줄로 자르기 제목 길면 잘림 두줄 말줄임',
+    more: '칸보다 긴 글자를 잘라 끝에 ‘…’을 붙여요. 한 줄만 남기거나 몇 줄까지 보여 주고 자를 수 있어요(line clamp). 전체 내용은 tooltip이나 상세 화면에서 보여 줘요.',
+    ask: '상품명이 길면 두 줄까지만 보여 줘. 나머지는 ellipsis(…)로 잘라 줘(line clamp).',
+    rel: ['read-more', 'tooltip'],
+    demo: {
+      html: '<div class="scr"><div class="pc2"><div class="th c5" style="width:50px;height:50px"></div><div class="tx3"><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터 5컬러</b><span>89,000원</span></div></div><div class="ln4"><span>1줄</span><span>2줄</span><span>전체</span></div></div>',
+      css: '$ .pc2{display:flex;gap:10px;align-items:flex-start}$ .tx3{flex:1;min-width:0}$ .nm3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;font-size:12px;line-height:1.4;transition:all .3s}$ .nm3.l2{-webkit-line-clamp:2}$ .nm3.la{-webkit-line-clamp:5}' +
+        '$ .tx3 span{display:block;font-size:11px;color:var(--mut);margin-top:3px}$ .ln4{display:flex;gap:4px;margin-top:12px}$ .ln4 span{font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--bg2);color:var(--mut);transition:all .2s}$ .ln4 span.on{background:var(--ink);color:#fff}',
+      play: async S => {
+        const set = (k, cls) => { S.off('.ln4 span'); S.on('.ln4 span:nth-child(' + k + ')'); S.q('.nm3').className = 'nm3 ' + cls; };
+        set(1, ''); await S.w(1200); set(2, 'l2'); await S.w(1200); set(3, 'la'); await S.w(1200); set(1, ''); await S.w(300);
+      },
+      rest: 400,
+    },
+  });
+
+  T(N, {
+    id: 'read-more', ko: '더보기 (글 펼치기)', en: 'Read More / Expandable Text',
+    ai: 'Read more toggle',
+    desc: '긴 글을 접어 두고 ‘더보기’를 누르면 전체를 펼침',
+    aka: ['더보기', '펼치기', '접기', '전체 보기', 'See More', 'Show More'],
+    find: '글 더보기 눌러서 펼치기 긴 글 접힘 ...더보기 접기',
+    more: '긴 글을 몇 줄만 보여 주고 끝에 ‘더보기’를 붙여요. 누르면 전체가 펼쳐지고 ‘접기’로 바뀌어요. 목록에 항목을 더 불러오는 load more button과 달라요.',
+    ask: '리뷰 본문에 read more toggle을 넣어 줘. 처음에는 3줄만 보여 줘. ‘더보기’를 누르면 전체를 펼치고 ‘접기’로 바꿔 줘.',
+    rel: ['truncate', 'accordion', 'load-more'],
+    parts: [
+      ['.rv', 'Truncated text', '잘린 글', 1, 0],
+      ['.mr2', 'Read more toggle', '더보기 버튼', 1, 0],
+    ],
+    demo: {
+      html: '<div class="scr"><div class="hstack"><div class="av a4" style="width:24px;height:24px">윤</div><b class="sm">윤아</b><span class="sm" style="color:#f5a623">★★★★★</span></div><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨서 만족합니다. 다른 색도 하나 더 사려고요!</p><span class="mr2">더보기</span></div>',
+      css: '$ .rv{margin:8px 0 2px;font-size:11.5px;line-height:1.55;color:#333;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}$ .rv.on{-webkit-line-clamp:8}$ .mr2{font-size:11px;font-weight:700;color:var(--mut);border-radius:5px;padding:2px 3px;transition:background .15s}',
+      play: async S => {
+        await S.w(700);
+        await S.tap('.mr2'); S.on('.rv'); S.txt('.mr2', '접기'); await S.w(1600);
+        await S.tap('.mr2'); S.off('.rv'); S.txt('.mr2', '더보기'); await S.w(400);
+        S.hide();
+      },
+      live: S => {
+        S.onTap('.mr2', () => { const on = !S.q('.rv').classList.contains('on'); S.q('.rv').classList.toggle('on', on); S.txt('.mr2', on ? '접기' : '더보기'); });
+      },
+    },
+  });
+})();

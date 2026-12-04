@@ -1,78 +1,6 @@
-/* 묶음·레이아웃 */
+/* 레이아웃 */
 (function () {
   const N = 'layout';
-
-  T(N, {
-    id: 'card', ko: '카드', en: 'Card',
-    ai: 'Card',
-    desc: '사진·제목·설명을 하나의 둥근 상자로 묶은 단위',
-    aka: ['카드 UI', '카드형 레이아웃', '타일', '카드 컴포넌트'],
-    find: '둥근 네모 박스 사진이랑 제목 묶음 그림자 있는 상자 상품 카드',
-    more: '관련 정보를 한 덩어리로 묶은 상자예요. 보통 둥근 모서리와 옅은 그림자가 있어요. 카드 전체를 누르면 상세 화면으로 가요.',
-    ask: '여행지 목록을 card 형태로 바꿔 줘. 위에는 사진, 아래에는 제목과 가격을 넣어 줘. 모서리는 16px로 둥글게 하고 옅은 그림자를 줘.',
-    rel: ['list', 'grid-view', 'hover', 'skeleton'],
-    parts: [
-      ['.cd:nth-child(1)', 'Card', '카드', 0, 0],
-      ['.cd:nth-child(1) .im', 'Media', '사진', 1, 0],
-      ['.cd:nth-child(1) .tx b', 'Title', '제목', 1, 0],
-      ['.cd:nth-child(1) .tx span', 'Supporting text', '보조 설명', 1, 1],
-    ],
-    demo: {
-      mouse: true,
-      html: '<div class="cs"><div class="cd c1x"><div class="im c3"></div><div class="tx"><b>제주 한 달 살기</b><span>4박부터 · 320,000원</span></div></div><div class="cd"><div class="im c2"></div><div class="tx"><b>강릉 바다 숙소</b><span>2박부터 · 180,000원</span></div></div></div>',
-      css: '$ .cs{display:flex;gap:10px}$ .cd{width:120px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(30,40,70,.08);transition:transform .25s,box-shadow .25s}' +
-        '$ .cd.on{transform:translateY(-5px);box-shadow:0 12px 24px rgba(30,40,70,.16)}$ .im{height:74px}$ .tx{padding:8px 9px;display:flex;flex-direction:column;gap:2px}$ .tx b{font-size:11px}$ .tx span{font-size:9.5px;color:var(--mut)}',
-      play: async S => {
-        await S.to('.cd:nth-child(1)'); S.on('.cd:nth-child(1)'); await S.w(800);
-        S.off('.cd'); await S.to('.cd:nth-child(2)'); S.on('.cd:nth-child(2)'); await S.w(800);
-        await S.tap('.cd:nth-child(2)', { nopress: true });
-        S.off('.cd'); await S.toXY(S._px, S._py + 60, 300); S.hide();
-      },
-      live: S => {
-        S.hoverable('.cd');
-        S.pressable('.cd');
-      },
-    },
-  });
-
-  T(N, {
-    id: 'list', ko: '리스트', en: 'List / List Item',
-    ai: 'List view',
-    desc: '같은 형식의 항목을 세로로 줄지어 놓은 것',
-    aka: ['목록', '리스트 아이템', '셀', '테이블 뷰(iOS)', '리스트 뷰', '로우'],
-    find: '세로 목록 한 줄씩 항목 줄줄이 메뉴 목록 설정 목록 행',
-    more: '같은 형식의 항목을 세로로 줄지어 놓아요. 한 줄은 list item, row, cell이라고 해요. 왼쪽에 아이콘, 가운데에 제목, 오른쪽에 화살표나 스위치를 두는 구조가 흔해요.',
-    ask: '설정 화면을 list view로 만들어 줘. 항목마다 왼쪽에 아이콘, 가운데에 제목, 오른쪽에 › 화살표를 넣어 줘. 항목 사이에 divider를 넣어 줘.',
-    rel: ['card', 'divider', 'swipe-action', 'grid-view'],
-    parts: [
-      ['.li:nth-child(1) .ld', 'Leading icon', '앞 요소', 0, 0],
-      ['.li:nth-child(1) .grow b', 'Primary text', '제목', 1, 0],
-      ['.li:nth-child(1) .grow span', 'Secondary text', '보조 설명', 1, 1],
-      ['.li:nth-child(3) em', 'Trailing meta', '뒤쪽 값', .5, 0],
-      ['.li:nth-child(1) > .ic', 'Chevron', '이동 표시', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr" style="padding:4px 12px"><div class="li"><span class="ld c3">' + I.bell + '</span><div class="grow"><b>알림</b><span>푸시, 이메일</span></div>' + I.chevR + '</div><div class="li"><span class="ld c2">' + I.lock + '</span><div class="grow"><b>보안</b><span>비밀번호, 2단계 인증</span></div>' + I.chevR + '</div><div class="li"><span class="ld c4">' + I.globe + '</span><div class="grow"><b>언어</b></div><em>한국어</em>' + I.chevR + '</div></div><div class="ann"><span class="a1">리딩</span><span class="a2">본문</span><span class="a3">트레일링</span></div>',
-      css: '$ .li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);transition:background .15s}$ .li:last-child{border:0}$ .li>.ic{width:14px;height:14px;color:#c4cad1}' +
-        '$ .ld{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#333}$ .ld .ic{width:14px;height:14px}$ .li b{display:block;font-size:12px}$ .li span{font-size:10px;color:var(--mut)}$ .li em{font-style:normal;color:var(--mut);font-size:11px}' +
-        '$ .li.hl{background:rgba(49,130,246,.07)}$ .ann{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;gap:8px;font-size:9px;font-weight:800}$ .ann span{padding:2px 6px;border-radius:5px;opacity:0;transition:opacity .3s}$ .ann span.on{opacity:1}' +
-        '$ .a1{background:#ffe9b8;color:#7a5200}$ .a2{background:#d9f5e8;color:#0c6b4b}$ .a3{background:#e3dcff;color:#4b2fb3}' +
-        '$ .ld.ring{box-shadow:0 0 0 2px #f5b83d}$ .grow.ring{box-shadow:0 0 0 2px #43c59e;border-radius:4px}$ .li>.ic.ring{box-shadow:0 0 0 2px #8f74ff;border-radius:4px}',
-      play: async S => {
-        const li = S.qa('.li')[1];
-        S.on('.a1'); li.querySelector('.ld').classList.add('ring'); await S.w(800);
-        S.on('.a2'); li.querySelector('.grow').classList.add('ring'); await S.w(800);
-        S.on('.a3'); li.querySelector(':scope>.ic').classList.add('ring'); await S.w(1200);
-        S.qa('.ring').forEach(e => e.classList.remove('ring')); S.off('.ann span');
-        await S.tap(li, { nopress: true }); li.classList.add('hl'); await S.w(300); li.classList.remove('hl');
-        S.hide();
-      },
-      live: S => {
-        S.q('.ann').style.display = 'none';
-        S.onTap('.li', li => { li.classList.add('hl'); setTimeout(() => li.classList.remove('hl'), 250); });
-      },
-    },
-  });
 
   T(N, {
     id: 'grid-view', ko: '그리드 뷰', en: 'Grid View',
@@ -106,359 +34,6 @@
       },
       live: S => {
         S.onTap('.vt', () => { S.tg('.gv'); S.q('.vt').innerHTML = S.q('.gv').classList.contains('on') ? I.list : I.grid; });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'accordion', ko: '아코디언', en: 'Accordion',
-    ai: 'Accordion',
-    desc: '제목을 누르면 아래 내용이 펼쳐지고 접히는 목록',
-    aka: ['접이식 메뉴', '펼침 메뉴', '익스팬더', 'Collapse', '토글 목록', 'FAQ 목록'],
-    find: '누르면 펼쳐짐 접었다 폈다 자주 묻는 질문 FAQ 화살표 눌러서 내용 보기',
-    more: '제목을 누르면 아래 내용이 펼쳐지고, 다시 누르면 접혀요. FAQ처럼 내용이 많을 때 써요. 하나만 펼치는 방식과 여러 개를 함께 펼치는 방식이 있어요.',
-    ask: 'FAQ를 accordion으로 만들어 줘. 질문을 누르면 답을 부드럽게 펼치고 화살표를 위로 돌려 줘. 다른 질문을 펼치면 이전 질문은 접어 줘.',
-    rel: ['tree', 'read-more', 'list'],
-    parts: [
-      ['.ac:nth-child(2) .q', 'Header', '질문 줄', 0, 0],
-      ['.ac:nth-child(2) .q .ic', 'Chevron', '펼침 화살표', 1, 0],
-      ['.ac:nth-child(2) .a', 'Panel', '펼쳐지는 내용', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr"><div class="t1">자주 묻는 질문</div><div class="ac"><div class="q">배송은 얼마나 걸리나요?' + I.chevD + '</div><div class="a"><p>보통 2~3일 안에 도착해요.</p></div></div><div class="ac"><div class="q">주문을 취소할 수 있나요?' + I.chevD + '</div><div class="a"><p>배송 시작 전까지 마이페이지에서 취소할 수 있어요.</p></div></div></div>',
-      css: '$ .ac{border-bottom:1px solid var(--ln)}$ .ac:last-child{border:0}$ .q{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-weight:700;transition:transform .12s}$ .q .ic{width:14px;height:14px;color:var(--mut);transition:transform .3s}' +
-        '$ .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}$ .a p{overflow:hidden;margin:0;font-size:11px;color:#4e5968}$ .ac.on .a{grid-template-rows:1fr}$ .ac.on .a p{padding-bottom:10px}$ .ac.on .q .ic{transform:rotate(180deg)}',
-      play: async S => {
-        await S.tap('.ac:nth-child(2) .q'); S.on('.ac:nth-child(2)'); await S.w(1100);
-        await S.tap('.ac:nth-child(3) .q'); S.off('.ac'); S.on('.ac:nth-child(3)'); await S.w(1200);
-        await S.tap('.ac:nth-child(3) .q'); S.off('.ac'); await S.w(500);
-        S.hide();
-      },
-      live: S => {
-        S.onTap('.ac .q', q => { const ac = q.parentNode, on = !ac.classList.contains('on'); S.off('.ac'); ac.classList.toggle('on', on); });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'divider', ko: '디바이더', en: 'Divider / Separator',
-    ai: 'Divider',
-    desc: '콘텐츠 영역 사이를 나누는 선이나 굵은 띠',
-    aka: ['구분선', '세퍼레이터', '구분 띠', '섹션 구분', 'HR'],
-    find: '가로줄 구분 선 회색 줄 영역 나누는 선 굵은 회색 띠',
-    more: '내용 사이를 나누는 선이에요. 1px 얇은 선은 같은 그룹 안의 항목을 나눠요. 8~12px 두께의 회색 띠는 큰 섹션을 나눠요.',
-    ask: '홈 화면의 ‘나의 자산’과 ‘이번 주 추천’ 섹션 사이에 8px 두께의 연회색 divider를 넣어 줘.',
-    rel: ['list', 'card'],
-    demo: {
-      html: '<div class="scr" style="padding:0"><div class="sc"><div class="t1">홈</div><div class="t2">오늘의 내 활동을 살펴보세요</div><div class="as3"><span class="sm">나의 자산</span><b>2,480,000원</b></div></div><div class="dv"></div><div class="sc"><div class="t3">이번 주 추천</div><div class="t2">지금 확인할 만한 소식을 모았어요</div></div></div>',
-      css: '$ .sc{padding:12px 14px}$ .as3{margin-top:8px;padding:9px 10px;border-radius:10px;background:var(--b2)}$ .as3 span{display:block;color:#4e5968}$ .as3 b{font-size:15px}' +
-        '$ .dv{height:0;background:var(--bg2);transition:height .5s cubic-bezier(.3,.8,.3,1);box-shadow:inset 0 0 0 0 #f5b83d}$ .dv.on{height:9px}$ .dv.hl{box-shadow:inset 0 0 0 1.5px #f5b83d}',
-      play: async S => {
-        await S.w(600); S.on('.dv'); await S.w(500); S.on('.dv', 'hl'); await S.w(1100); S.off('.dv', 'hl');
-        await S.w(500); S.off('.dv'); await S.w(500);
-      },
-      rest: 400,
-    },
-  });
-
-  T(N, {
-    id: 'carousel', ko: '캐러셀', en: 'Carousel / Slider',
-    ai: 'Carousel',
-    desc: '여러 장의 콘텐츠를 옆으로 넘겨 보는 회전 영역',
-    aka: ['슬라이더', '롤링 배너', '슬라이드 배너', '배너 슬라이드', '이미지 슬라이더', '스와이퍼'],
-    find: '옆으로 넘기는 배너 자동으로 넘어가는 이미지 메인 배너 좌우 화살표 넘기기',
-    more: '여러 장의 내용을 한 자리에서 옆으로 넘겨 보여 줘요. 자동으로 넘어가거나 스와이프로 넘겨요. 아래 점으로 현재 위치를 알려요. 한국에서는 ‘롤링 배너’라고도 불러요.',
-    ask: '메인 상단에 이벤트 배너 carousel을 넣어 줘. 3초마다 자동으로 넘겨 줘. 좌우 스와이프도 되게 해 줘. 아래에 page indicator dots를 넣어 줘.',
-    rel: ['page-indicator', 'horizontal-scroll', 'hero', 'onboarding'],
-    parts: [
-      ['.vw', 'Viewport', '보이는 영역', 0, 0],
-      ['.sl2.a', 'Slide', '슬라이드', 1, 0],
-      ['.ar2.r', 'Next arrow', '다음 화살표', 1, 0],
-      ['.dts', 'Page dots', '쪽 점', 1, .5],
-    ],
-    demo: {
-      html: '<div class="scr wide" style="padding:10px"><div class="vw"><div class="tr"><div class="sl2 a"><b>겨울 세일</b><span>최대 50%</span></div><div class="sl2 b"><b>신규 회원 쿠폰</b><span>첫 구매 10%</span></div><div class="sl2 c"><b>무료 배송 주간</b><span>12/1 ~ 12/7</span></div></div><span class="ar2 l">' + I.chevL + '</span><span class="ar2 r">' + I.chevR + '</span></div><div class="dts"><i class="on"></i><i></i><i></i></div></div>',
-      css: '$ .vw{position:relative;overflow:hidden;border-radius:12px}$ .tr{display:flex;transition:transform .5s cubic-bezier(.3,.8,.3,1)}' +
-        '$ .sl2{flex:none;width:100%;height:100px;padding:14px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}$ .sl2 b{font-size:15px}$ .sl2 span{font-size:10px;opacity:.85}' +
-        '$ .a{background:linear-gradient(135deg,#3b5bdb,#748ffc)}$ .b{background:linear-gradient(135deg,#e8590c,#ffa94d)}$ .c{background:linear-gradient(135deg,#0ca678,#63e6be)}' +
-        '$ .ar2{position:absolute;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;transition:transform .12s}$ .ar2 .ic{width:13px;height:13px}$ .l{left:6px}$ .r{right:6px}' +
-        '$ .dts{display:flex;justify-content:center;gap:5px;margin-top:8px}$ .dts i{width:6px;height:6px;border-radius:3px;background:#d1d6db;transition:all .3s}$ .dts i.on{width:16px;background:var(--ink)}',
-      play: async S => {
-        const go = i => { S.css('.tr', { transform: 'translateX(' + (-100 * i) + '%)' }); S.qa('.dts i').forEach((d, k) => d.classList.toggle('on', k === i)); };
-        await S.w(1300); go(1);
-        await S.w(1300);
-        await S.tap('.r'); go(2);
-        await S.w(1000);
-        await S.tap('.l'); go(1);
-        await S.w(700); S.hide();
-        await S.w(500); go(0);
-        await S.w(500);
-      },
-      rest: 300,
-      live: S => {
-        let i = 0;
-        const go = n => { i = (n + 3) % 3; S.css('.tr', { transform: 'translateX(' + (-100 * i) + '%)' }); S.qa('.dts i').forEach((d, k) => d.classList.toggle('on', k === i)); };
-        S.pressable('.ar2');
-        S.onTap('.ar2.r', () => go(i + 1)); S.onTap('.ar2.l', () => go(i - 1));
-        S.onTap('.dts i', (d, k) => go(k));
-        const vw = S.q('.vw'); vw.style.touchAction = 'pan-y';
-        let x0 = 0;
-        S.grab(vw, (x, y, ph) => { if (ph === 'down') x0 = x; if (ph === 'up' && Math.abs(x - x0) > 30) go(i + (x < x0 ? 1 : -1)); });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'horizontal-scroll', ko: '가로 스크롤 목록', en: 'Horizontal Scroll List',
-    ai: 'Horizontal scroll list',
-    desc: '옆으로 밀어서 보는 한 줄짜리 목록',
-    aka: ['가로 스크롤', '수평 스크롤', '스크롤 스냅', '가로 리스트', '횡스크롤'],
-    find: '옆으로 밀어서 보는 목록 가로로 넘기는 카드 오른쪽이 잘려 보임 스냅',
-    more: '옆으로 밀어서 보는 한 줄 목록이에요. 다음 카드가 화면 오른쪽에서 일부 보여서 더 있다는 걸 알려 줘요. 손을 떼면 카드가 정해진 위치에 맞춰 멈추는 효과를 scroll snap이라고 해요.',
-    ask: '홈의 ‘최근 본 상품’을 horizontal scroll list로 만들어 줘. 다음 카드가 살짝 보이게 해 줘. 손을 떼면 카드 단위로 scroll snap되게 해 줘.',
-    rel: ['carousel', 'chip', 'card'],
-    parts: [
-      ['.vw', 'Scroll container', '옆으로 넘기는 영역', 1, 0],
-      ['.hc:nth-child(1)', 'Item', '항목', 0, 0],
-      ['.hc:nth-child(4)', 'Peeking item', '살짝 보이는 다음 항목', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr" style="padding:12px 0 12px 12px"><div class="t3">최근 본 상품</div><div class="vw"><div class="tr"><div class="hc"><i class="c1"></i>머그컵</div><div class="hc"><i class="c3"></i>러그</div><div class="hc"><i class="c4"></i>조명</div><div class="hc"><i class="c2"></i>화분</div><div class="hc"><i class="c5"></i>쿠션</div></div></div></div>',
-      css: '$ .vw{overflow:hidden;margin-top:8px}$ .tr{display:flex;gap:8px}$ .hc{flex:none;width:82px;font-size:10px;font-weight:600}$ .hc i{display:block;height:82px;border-radius:10px;margin-bottom:4px}',
-      play: async S => {
-        const tr = S.q('.tr');
-        let x = 0;
-        for (const to of [-90 * 1 - 20, -180, -270]) {
-          await S.to('.vw', { x: .7, y: .4 });
-          const x0 = x, over = to - 25;
-          await S.drag(-60, 0, 450, t => { x = x0 + (over - x0) * t; tr.style.transform = 'translateX(' + x + 'px)'; });
-          const s0 = x, snap = Math.round(to / 90) * 90;
-          await S.anim(350, t => { x = s0 + (snap - s0) * t; tr.style.transform = 'translateX(' + x + 'px)'; }, 'out');
-          await S.w(350);
-        }
-        await S.anim(600, t => tr.style.transform = 'translateX(' + (x * (1 - t)) + 'px)');
-        S.hide();
-      },
-      live: S => {
-        const tr = S.q('.tr'), vw = S.q('.vw');
-        const max = tr.scrollWidth - vw.offsetWidth + 12;
-        let x = 0, x0 = 0, s0 = 0;
-        vw.style.touchAction = 'pan-y'; vw.style.cursor = 'grab';
-        const set = v => { x = Math.max(-max, Math.min(0, v)); tr.style.transform = 'translateX(' + x + 'px)'; };
-        S.wheel(vw, e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) { set(x - (e.deltaX || e.deltaY)); } });
-        S.grab(vw, (px, py, ph) => {
-          if (ph === 'down') { x0 = px; s0 = x; tr.style.transition = 'none'; return; }
-          set(s0 + px - x0);
-          if (ph === 'up') { tr.style.transition = 'transform .3s cubic-bezier(.3,.8,.3,1)'; set(Math.round(x / 90) * 90); }
-        });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'swipe-action', ko: '스와이프 액션', en: 'Swipe Actions',
-    ai: 'Swipe actions',
-    desc: '목록 항목을 옆으로 밀면 삭제 같은 버튼이 드러남',
-    aka: ['밀어서 삭제', 'Swipe to Delete', '스와이프 메뉴', '숨은 버튼'],
-    find: '밀어서 삭제 옆으로 밀면 빨간 삭제 버튼 왼쪽으로 밀기 리스트 밀기',
-    more: '목록 항목을 옆으로 밀면 뒤에 숨은 ‘삭제’, ‘보관’ 버튼이 나와요. 끝까지 밀면 바로 실행되기도 해요. iOS 메일 앱이 대표적이에요.',
-    ask: '알림 목록 항목에 swipe actions를 넣어 줘. 왼쪽으로 밀면 빨간 삭제 버튼을 보여 줘. 끝까지 밀면 바로 삭제해 줘.',
-    rel: ['snackbar', 'swipe', 'list'],
-    parts: [
-      ['.sw3:first-child .fr2', 'List row', '목록 행', 0, 0],
-      ['.ar3', 'Secondary action', '보조 동작', 0, 0],
-      ['.dl', 'Destructive action', '삭제 동작', 1, 0],
-    ],
-    demo: {
-      html: '<div class="scr" style="padding:8px"><div class="sw3"><div class="bk2"><span class="ar3">' + I.box + '보관</span><span class="dl">' + I.trash + '삭제</span></div><div class="fr2">' + H.rows([['주문하신 상품이 출발했어요', '오전 10:24', 'c3']]) + '</div></div><div class="sw3 mt4"><div class="fr2">' + H.rows([['리뷰를 남기면 포인트 적립', '어제', 'c4']]) + '</div></div></div>',
-      css: '$ .sw3{position:relative;border-radius:10px;overflow:hidden}$ .bk2{position:absolute;inset:0;display:flex;justify-content:flex-end}$ .bk2 span{width:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;font-size:9px;font-weight:700}' +
-        '$ .bk2 .ic{width:14px;height:14px}$ .ar3{background:#8b95a1}$ .dl{background:var(--red)}$ .fr2{position:relative;background:#fff}$ .row{background:var(--bg2);margin:0 !important}',
-      play: async S => {
-        const fr = S.q('.fr2');
-        await S.to(fr, { x: .8 });
-        await S.drag(-100, 0, 600, t => fr.style.transform = 'translateX(' + (-112 * t) + 'px)', 'out');
-        await S.w(1000);
-        await S.tap('.dl');
-        S.css('.sw3:first-child', { transition: 'max-height .3s, opacity .3s', maxHeight: '0px', opacity: 0 });
-        await S.w(900); S.hide();
-      },
-      live: S => {
-        S.qa('.sw3').forEach(sw => {
-          const fr = sw.querySelector('.fr2');
-          if (!sw.querySelector('.bk2')) sw.insertAdjacentHTML('afterbegin', '<div class="bk2"><span class="ar3">' + I.box + '보관</span><span class="dl">' + I.trash + '삭제</span></div>');
-          let x0 = 0, open = 0;
-          fr.style.touchAction = 'pan-y'; fr.style.cursor = 'grab';
-          S.grab(fr, (x, y, ph) => {
-            if (ph === 'down') { x0 = x; fr.style.transition = 'none'; return; }
-            const v = Math.max(-140, Math.min(0, open + x - x0));
-            fr.style.transform = 'translateX(' + v + 'px)';
-            if (ph === 'up') { open = v < -56 ? -112 : 0; fr.style.transition = 'transform .25s'; fr.style.transform = 'translateX(' + open + 'px)'; }
-          });
-          sw.querySelectorAll('.bk2 span').forEach(b => { b.style.cursor = 'pointer'; b.addEventListener('click', () => { sw.style.transition = 'max-height .3s, opacity .3s'; sw.style.maxHeight = sw.offsetHeight + 'px'; requestAnimationFrame(() => { sw.style.maxHeight = '0px'; sw.style.opacity = 0; }); }); });
-        });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'drag-drop', ko: '드래그 앤 드롭 정렬', en: 'Drag and Drop Reorder',
-    ai: 'Drag-and-drop reordering',
-    desc: '손잡이를 잡고 끌어 항목 순서를 바꾸는 방식',
-    aka: ['순서 변경', '드래그 정렬', '재정렬', 'Reorder', 'Sortable'],
-    find: '끌어서 순서 바꾸기 손잡이 점 여섯개 위아래로 옮기기 드래그',
-    more: '항목 옆의 손잡이(drag handle)를 잡고 끌어 순서를 바꿔요. 끄는 항목은 살짝 떠올라요. 다른 항목은 비켜서 자리를 내줘요.',
-    ask: '즐겨찾기 목록에 drag-and-drop reordering을 넣어 줘. 항목 오른쪽에 drag handle을 둬. 끄는 항목은 살짝 떠오르게 해 줘.',
-    rel: ['kanban', 'file-upload', 'list'],
-    parts: [
-      ['.di[data-i="1"] span', 'Drag handle', '끌기 손잡이', 1, 0],
-      ['.di[data-i="1"]', 'Draggable item', '옮길 항목', 0, 0],
-    ],
-    demo: {
-      html: '<div class="scr" style="padding:10px"><div class="dl2"><div class="di" data-i="0"><i class="c1"></i>출근 루틴<span>' + I.grip + '</span></div><div class="di" data-i="1"><i class="c3"></i>운동 기록<span>' + I.grip + '</span></div><div class="di" data-i="2"><i class="c2"></i>장보기<span>' + I.grip + '</span></div><div class="di" data-i="3"><i class="c4"></i>독서 메모<span>' + I.grip + '</span></div></div></div>',
-      css: '$ .dl2{position:relative;height:148px}$ .di{position:absolute;left:0;right:0;height:34px;display:flex;align-items:center;gap:8px;padding:0 8px;border-radius:9px;background:var(--bg2);font-weight:600;transition:transform .25s,box-shadow .2s}' +
-        '$ .di i{width:20px;height:20px;border-radius:6px}$ .di span{margin-left:auto;color:#b0b8c1}$ .di.up{box-shadow:0 10px 20px rgba(0,0,0,.18);background:#fff;z-index:2;transition:box-shadow .2s}',
-      init: S => S.qa('.di').forEach((d, k) => d.style.transform = 'translateY(' + k * 38 + 'px)'),
-      play: async S => {
-        const ds = S.qa('.di');
-        const d = ds[0];
-        await S.to(d.querySelector('span'));
-        d.classList.add('up');
-        S.down();
-        await S.w(200);
-        await S.drag(0, 76, 900, t => {
-          const y = 76 * t;
-          d.style.transform = 'translateY(' + y + 'px) scale(1.03)';
-          ds[1].style.transform = 'translateY(' + (y > 19 ? 0 : 38) + 'px)';
-          ds[2].style.transform = 'translateY(' + (y > 57 ? 38 : 76) + 'px)';
-        });
-        d.style.transform = 'translateY(76px)'; d.classList.remove('up');
-        await S.w(1000); S.hide();
-      },
-      live: S => {
-        const ds = S.qa('.di');
-        let order = ds.slice();
-        const lay = skip => order.forEach((d, k) => { if (d !== skip) d.style.transform = 'translateY(' + k * 38 + 'px)'; });
-        ds.forEach(d => {
-          const h = d.querySelector('span'); h.style.cursor = 'grab'; h.style.touchAction = 'none';
-          let y0 = 0, start = 0;
-          S.grab(h, (x, y, ph) => {
-            if (ph === 'down') { y0 = y; start = order.indexOf(d) * 38; d.classList.add('up'); return; }
-            const ny = Math.max(0, Math.min(38 * (order.length - 1), start + y - y0));
-            d.style.transform = 'translateY(' + ny + 'px) scale(1.03)';
-            const k = Math.round(ny / 38);
-            order = order.filter(e => e !== d); order.splice(k, 0, d);
-            lay(d);
-            if (ph === 'up') { d.classList.remove('up'); lay(); }
-          });
-        });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'table', ko: '테이블', en: 'Data Table',
-    ai: 'Sortable data table',
-    desc: '행과 열로 데이터를 정리하고, 머리글을 눌러 정렬하는 표',
-    aka: ['데이터 테이블', '표', '그리드(데이터)', '정렬 가능한 표', 'Sortable Table'],
-    find: '표 엑셀처럼 행 열 머리글 눌러서 정렬 오름차순 내림차순 화살표',
-    more: '데이터를 행(row)과 열(column)로 보여 주는 표예요. 열 머리글을 누르면 그 기준으로 정렬돼요. 화살표 아이콘으로 정렬 방향을 보여 줘요.',
-    ask: '주문 목록을 sortable data table로 만들어 줘. ‘금액’ 열 머리글을 누르면 금액순으로 정렬해 줘. 정렬 방향은 ▲▼ 아이콘으로 보여 줘.',
-    rel: ['pagination', 'filter-chip', 'list'],
-    parts: [
-      ['thead', 'Header row', '머리글 행', 0, 0],
-      ['.sh2', 'Sortable column header', '정렬할 수 있는 열 제목', 1, 0],
-      ['.ar4', 'Sort indicator', '정렬 표시', 1, 1],
-      ['tbody tr:nth-child(2)', 'Row', '행', 1, .5],
-    ],
-    demo: {
-      mouse: true,
-      html: '<div class="scr wide" style="padding:8px"><table><thead><tr><th>상품</th><th>수량</th><th class="sh2">금액 <span class="ar4">↕</span></th></tr></thead><tbody></tbody></table></div>',
-      css: '$ table{width:100%;border-collapse:collapse;font-size:11px}$ th{text-align:left;font-size:10px;color:var(--mut);padding:7px 8px;border-bottom:1.5px solid var(--ln);font-weight:700}$ td{padding:7px 8px;border-bottom:1px solid var(--ln)}' +
-        '$ th:last-child,$ td:last-child{text-align:right}$ .sh2{border-radius:6px;transition:background .15s}$ .sh2.on{color:var(--b)}$ .sh2.hv{background:var(--bg2)}$ tbody{transition:opacity .15s}',
-      init: S => {
-        S.rows = [['머그컵', 2, 18000], ['담요', 1, 39000], ['캔들', 3, 27000], ['슬리퍼', 1, 12000]];
-        S.draw = () => S.q('tbody').innerHTML = S.rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2].toLocaleString() + '원</td></tr>').join('');
-        S.draw();
-      },
-      play: async S => {
-        await S.to('.sh2'); S.on('.sh2', 'hv'); await S.w(300);
-        for (const dir of [-1, 1]) {
-          await S.tap('.sh2');
-          S.on('.sh2'); S.txt('.ar4', dir < 0 ? '▼' : '▲');
-          S.css('tbody', { opacity: 0 }); await S.w(150);
-          S.rows.sort((a, b) => dir * (a[2] - b[2])); S.draw(); S.css('tbody', { opacity: 1 });
-          await S.w(1100);
-        }
-        S.off('.sh2', 'hv'); S.hide();
-      },
-      live: S => {
-        let dir = 0;
-        S.hoverable('.sh2', 'hv');
-        S.onTap('.sh2', () => {
-          dir = dir === -1 ? 1 : -1;
-          S.on('.sh2'); S.txt('.ar4', dir < 0 ? '▼' : '▲');
-          S.rows.sort((a, b) => dir * (a[2] - b[2])); S.draw();
-        });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'timeline', ko: '타임라인', en: 'Timeline',
-    ai: 'Vertical timeline',
-    desc: '일어난 일을 시간 순서대로 점과 선으로 이어 보여 줌',
-    aka: ['진행 내역', '히스토리', '배송 조회 단계', '활동 기록', 'Activity Feed'],
-    find: '세로 선 점 시간 순서 배송 조회 진행 상황 기록 순서대로',
-    more: '세로선 위에 점을 찍어 일을 시간 순서대로 보여 줘요. 배송 조회와 활동 기록에 써요. 현재 단계는 강조색 점으로 보여 줘요.',
-    ask: '배송 조회 화면에 vertical timeline을 넣어 줘. 단계는 ‘결제 완료 → 상품 준비 → 배송 출발 → 배송 완료’야. 현재 단계는 파란 점으로 강조해 줘.',
-    rel: ['step-indicator', 'list'],
-    demo: {
-      html: '<div class="scr"><div class="tl"><div class="ev2"><i></i><div><b>결제 완료</b><span>12.01 14:20</span></div></div><div class="ev2"><i></i><div><b>상품 준비 중</b><span>12.02 09:10</span></div></div><div class="ev2"><i></i><div><b>배송 출발</b><span>12.03 08:30</span></div></div><div class="ev2"><i></i><div><b>배송 완료</b><span>도착 예정</span></div></div></div></div>',
-      css: '$ .tl{position:relative;padding-left:4px}$ .tl::before{content:"";position:absolute;left:9px;top:8px;bottom:12px;width:2px;background:var(--ln)}' +
-        '$ .ev2{position:relative;display:flex;gap:10px;padding:4px 0}$ .ev2 i{width:12px;height:12px;border-radius:50%;background:#d1d6db;margin-top:2px;flex:none;position:relative;transition:all .3s;box-shadow:0 0 0 3px #fff}' +
-        '$ .ev2 b{display:block;font-size:11.5px;color:var(--mut);transition:color .3s}$ .ev2 span{font-size:9.5px;color:var(--mut)}$ .ev2.ok i{background:var(--ink)}$ .ev2.ok b{color:var(--ink)}' +
-        '$ .ev2.cur i{background:var(--b);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--b2)}$ .ev2.cur b{color:var(--b)}',
-      play: async S => {
-        const ev = S.qa('.ev2');
-        for (let i = 0; i < 3; i++) {
-          ev.forEach(e => e.classList.remove('cur'));
-          ev[i].classList.add('ok', 'cur');
-          await S.w(800);
-        }
-        await S.w(800);
-      },
-    },
-  });
-
-  T(N, {
-    id: 'tree', ko: '트리 뷰', en: 'Tree View',
-    ai: 'Tree view',
-    desc: '폴더처럼 상위·하위 항목을 들여쓰기로 펼쳐 보는 구조',
-    aka: ['트리', '계층 목록', '폴더 트리', '트리 메뉴', 'Nested List'],
-    find: '폴더 안에 폴더 들여쓰기 펼치기 화살표 계층 구조 파일 탐색기',
-    more: '폴더처럼 상위와 하위 항목을 들여쓰기로 보여 줘요. ▸를 누르면 하위 항목이 펼쳐져요. 파일 탐색기와 문서 목차에 써요.',
-    ask: '사이드바의 문서 목록을 tree view로 만들어 줘. 폴더 옆 ▸를 누르면 하위 문서를 들여쓰기로 펼쳐 줘.',
-    rel: ['accordion', 'breadcrumb', 'lnb'],
-    parts: [
-      ['.f1 em', 'Expand toggle', '펼침 화살표', 0, 0],
-      ['.f1', 'Parent node', '상위 항목', 1, 0],
-      ['.c1x .l2', 'Child node', '하위 항목', 1, 0],
-    ],
-    demo: {
-      mouse: true,
-      html: '<div class="scr"><div class="nd f1"><em>' + I.chevR + '</em>' + I.folder + '디자인</div><div class="ch c1x"><div class="nd l2"><em></em>' + I.file + '로고.png</div><div class="nd l2 f2"><em>' + I.chevR + '</em>' + I.folder + '화면 시안</div><div class="ch c2x"><div class="nd l3"><em></em>' + I.file + '홈.fig</div><div class="nd l3"><em></em>' + I.file + '상세.fig</div></div></div><div class="nd"><em>' + I.chevR + '</em>' + I.folder + '개발</div></div>',
-      css: '$ .nd{display:flex;align-items:center;gap:4px;padding:4px 4px;border-radius:6px;font-size:11.5px;font-weight:600}$ .nd .ic{width:14px;height:14px}$ .nd>.ic{color:var(--b)}$ em{width:14px;display:grid;place-items:center;transition:transform .2s}$ em .ic{width:11px;height:11px;color:var(--mut)}' +
-        '$ .nd.open>em{transform:rotate(90deg)}$ .l2{padding-left:20px}$ .l3{padding-left:38px}$ .ch{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}$ .ch>*{overflow:hidden}$ .ch{overflow:hidden}$ .ch.on{grid-template-rows:1fr}' +
-        '$ .ch{display:block;max-height:0;transition:max-height .35s}$ .ch.on{max-height:120px}$ .nd.hv{background:var(--bg2)}',
-      play: async S => {
-        await S.tap('.f1 em'); S.on('.f1', 'open'); S.on('.c1x'); await S.w(700);
-        await S.tap('.f2 em'); S.on('.f2', 'open'); S.on('.c2x'); await S.w(1100);
-        await S.tap('.f1 em'); S.off('.f1', 'open'); S.off('.c1x'); S.off('.f2', 'open'); S.off('.c2x');
-        await S.w(500); S.hide();
-      },
-      live: S => {
-        S.onTap('.f1', () => { const on = !S.q('.f1').classList.contains('open'); S.q('.f1').classList.toggle('open', on); S.q('.c1x').classList.toggle('on', on); });
-        S.onTap('.f2', () => { S.tg('.f2', 'open'); S.tg('.c2x'); });
       },
     },
   });
@@ -552,54 +127,123 @@
   });
 
   T(N, {
-    id: 'kanban', ko: '칸반 보드', en: 'Kanban Board',
-    ai: 'Kanban board',
-    desc: '할 일 카드를 단계별 열 사이로 끌어 옮기는 보드',
-    aka: ['칸반', '보드 뷰', '태스크 보드', '스크럼 보드'],
-    find: '할일 진행중 완료 열 카드 옮기기 트렐로 보드 업무 관리',
-    more: '‘할 일 / 진행 중 / 완료’처럼 단계별 열을 둬요. 업무 카드를 끌어 다음 열로 옮겨요. Trello와 Jira가 대표적이에요.',
-    ask: '업무 목록을 3열 kanban board로 보여 줘. 열은 ‘할 일 / 진행 중 / 완료’야. 카드를 끌어서 다른 열로 옮기게 해 줘.',
-    rel: ['drag-drop', 'card'],
+    id: 'resize-handle', ko: '크기 조절 손잡이', en: 'Resize Handle / Size Grip',
+    ai: 'Resize handle',
+    desc: '상자 모서리의 빗금을 끌어 크기를 바꾸는 손잡이',
+    aka: ['리사이즈 핸들', '사이즈 그립', '크기 조절 모서리', 'Size Grip', 'Resizer'],
+    find: '오른쪽 아래 모서리 빗금 끌어서 크기 늘리기 입력창 크기 조절 대각선 줄',
+    more: '상자의 오른쪽 아래 모서리에 있는 작은 빗금이에요. 끌면 상자의 너비나 높이가 바뀌어요. 여러 줄 입력칸(textarea)과 패널에 흔해요. 두 칸 사이의 경계선을 끄는 것은 split view의 divider라고 해요.',
+    ask: '의견 입력칸 오른쪽 아래에 resize handle을 넣어 줘. 세로로만 늘릴 수 있게 하고, 최소 높이는 80px로 해 줘.',
+    rel: ['textarea', 'split-view', 'drag-drop'],
     parts: [
-      ['.co:nth-child(1)', 'Column', '단계 열', .5, 1],
-      ['.co:nth-child(1) b', 'Column header', '열 이름', 1, .5],
-      ['.mv', 'Card', '업무 카드', 1, .5],
+      ['.rz', 'Resizable box', '크기가 바뀌는 상자', 1, 0],
+      ['.gr2', 'Grip', '손잡이', 1, 1],
     ],
     demo: {
       mouse: true,
-      html: '<div class="scr wide" style="padding:8px"><div class="kb3"><div class="co"><b>할 일</b><div class="kc mv">로고 수정</div><div class="kc">문구 검토</div></div><div class="co"><b>진행 중</b><div class="kc">홈 화면</div></div><div class="co"><b>완료</b><div class="kc dn">회원가입</div></div></div></div>',
-      css: '$ .kb3{display:flex;gap:6px}$ .co{flex:1;background:var(--bg2);border-radius:9px;padding:6px;min-height:120px;display:flex;flex-direction:column;gap:5px}$ .co b{font-size:10px;color:var(--mut);padding:0 2px}' +
-        '$ .kc{background:#fff;border-radius:7px;padding:7px;font-size:10.5px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:box-shadow .2s}$ .kc.up{box-shadow:0 10px 18px rgba(0,0,0,.18);position:relative;z-index:3}$ .dn{color:var(--mut);text-decoration:line-through}' +
-        '$ .ph2{height:30px;border-radius:7px;border:1.5px dashed #b0b8c1}',
+      html: '<div class="scr wide" style="height:180px"><div class="t2">의견</div><div class="rz mt4"><span>내보내기 버튼을 찾기 어려워요. 위쪽으로 옮기면 좋겠어요.</span><i class="gr2"></i></div><div class="btn sm2 mt8">보내기</div></div>',
+      css: '$ .rz{position:relative;height:64px;padding:8px 10px;border-radius:9px;box-shadow:inset 0 0 0 1.5px var(--ln);font-size:11px;line-height:1.5;overflow:hidden;transition:box-shadow .2s}$ .rz.on{box-shadow:inset 0 0 0 1.5px var(--b)}' +
+        '$ .gr2{position:absolute;right:3px;bottom:3px;width:12px;height:12px;cursor:ns-resize;touch-action:none;background:linear-gradient(135deg,transparent 45%,#8b95a1 45%,#8b95a1 52%,transparent 52%,transparent 66%,#8b95a1 66%,#8b95a1 73%,transparent 73%)}',
       play: async S => {
-        const c = S.q('.mv'), co2 = S.qa('.co')[1];
-        await S.to(c);
-        const ph = document.createElement('div'); ph.className = 'ph2';
-        const a = S.pt(c), b0 = S.pt(co2.querySelector('.kc'), .5, 1);
-        const dx = b0.x - a.x, dy = b0.y - a.y + 22;
-        c.classList.add('up');
-        await S.drag(dx, dy, 900, t => { c.style.transform = 'translate(' + dx * t + 'px,' + dy * t + 'px) rotate(' + 3 * Math.sin(t * Math.PI) + 'deg)'; if (t > .6 && !ph.parentNode) co2.appendChild(ph); });
-        ph.remove(); c.style.transform = ''; c.classList.remove('up');
-        co2.appendChild(c);
-        await S.w(1200); S.hide();
+        const rz = S.q('.rz');
+        await S.to('.gr2'); S.on('.rz');
+        await S.drag(0, 36, 800, t => rz.style.height = (64 + 36 * t) + 'px');
+        await S.w(500);
+        await S.drag(0, -36, 700, t => rz.style.height = (100 - 36 * t) + 'px');
+        S.off('.rz'); await S.w(300); S.hide();
       },
       live: S => {
-        const cols = S.qa('.co');
-        S.qa('.kc').forEach(c => {
-          c.style.cursor = 'grab'; c.style.touchAction = 'none';
-          let x0, y0;
-          S.grab(c, (x, y, ph) => {
-            if (ph === 'down') { x0 = x; y0 = y; c.classList.add('up'); return; }
-            c.style.transform = 'translate(' + (x - x0) + 'px,' + (y - y0) + 'px) rotate(2deg)';
-            if (ph === 'up') {
-              c.classList.remove('up'); c.style.transform = '';
-              const R = S.root.getBoundingClientRect();
-              const tgt = cols.find(co => { const r = co.getBoundingClientRect(); return x + R.left >= r.left && x + R.left <= r.right; });
-              if (tgt && tgt !== c.parentNode) tgt.appendChild(c);
-            }
-          });
+        const rz = S.q('.rz');
+        let y0, h0;
+        S.grab('.gr2', (x, y, ph) => {
+          if (ph === 'down') { y0 = y; h0 = rz.offsetHeight; rz.classList.add('on'); return; }
+          rz.style.height = Math.max(40, Math.min(120, h0 + y - y0)) + 'px';
+          if (ph === 'up') rz.classList.remove('on');
         });
       },
+    },
+  });
+
+  T(N, {
+    id: 'comparison-slider', ko: '비교 슬라이더', en: 'Comparison Slider / Before-After Slider',
+    ai: 'Before-and-after comparison slider',
+    desc: '두 이미지를 겹쳐 놓고 가운데 선을 끌어 전과 후를 비교',
+    aka: ['비포 애프터 슬라이더', '전후 비교', '이미지 비교 슬라이더', 'Before/After Slider', 'Image Compare'],
+    find: '전후 비교 사진 겹쳐서 선 끌기 비포 애프터 보정 전 후 가운데 선 좌우로',
+    more: '같은 크기의 이미지 두 장을 겹쳐요. 가운데 세로선의 왼쪽은 ‘전’, 오른쪽은 ‘후’ 이미지를 보여 줘요. 선의 손잡이(handle)를 끌면 보이는 비율이 바뀌어요. 사진 보정, 리디자인, 지도 비교에 써요. 두 칸의 너비를 바꾸는 resizable split view와 달라요. 여기서는 두 이미지가 같은 자리에 겹쳐 있어요.',
+    ask: '보정 전후 사진에 before-and-after comparison slider를 넣어 줘. 가운데 handle을 끌면 경계선을 옮겨 줘. 위쪽 모서리에 ‘Before’와 ‘After’ 라벨을 넣어 줘. 키보드 화살표로도 움직이게 해 줘.',
+    rel: ['split-view', 'slider', 'lightbox'],
+    parts: [
+      ['.bf', 'Before image', '전 이미지', .06, .9],
+      ['.af', 'After image', '후 이미지', .94, .9],
+      ['.ln', 'Divider line', '경계선', .5, .2],
+      ['.kn', 'Handle', '손잡이', 1, 0],
+      ['.l1', 'Label', '라벨', 1.15, .5],
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide cmp" style="--x:50%">' +
+        '<div class="ly af"><div class="hd2"><b>매출</b><span>+12%</span></div><div class="bs">' + [40, 52, 47, 63, 70, 86].map(h => '<i style="height:' + h + '%"></i>').join('') + '</div></div>' +
+        '<div class="ly bf"><div class="hd2"><b>매출</b><span>+12%</span></div><div class="bs">' + [40, 52, 47, 63, 70, 86].map(h => '<i style="height:' + h + '%"></i>').join('') + '</div></div>' +
+        '<i class="ln"></i><span class="kn" role="slider" tabindex="0" aria-label="비교 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">' + I.chevL + I.chevR + '</span>' +
+        '<em class="lb l1">Before</em><em class="lb l2">After</em></div>',
+      css: '$ .cmp{height:170px;padding:0;touch-action:none}$ .ly{position:absolute;inset:0;padding:14px}' +
+        '$ .af{background:#fff}$ .af .hd2 span{color:var(--grn)}$ .af .bs i{background:var(--b)}' +
+        '$ .bf{background:#f6f7f8;clip-path:inset(0 calc(100% - var(--x)) 0 0);filter:grayscale(1)}$ .bf .hd2 b,$ .bf .hd2 span{font-family:ui-monospace,Menlo,monospace;font-weight:500;color:#8b95a1}$ .bf .bs i{background:none;border:1.5px dashed #b0b8c1}' +
+        '$ .hd2{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}$ .hd2 b{font-size:13px}$ .hd2 span{font-size:11px;font-weight:700}' +
+        '$ .bs{display:flex;align-items:flex-end;gap:7px;height:96px;margin-top:10px}$ .bs i{flex:1;border-radius:3px 3px 0 0}' +
+        '$ .ln{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12)}' +
+        '$ .kn{position:absolute;top:50%;left:var(--x);width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;color:#4e5968;cursor:ew-resize;outline:none}' +
+        '$ .kn .ic{width:11px;height:11px;margin:0 -2px}$ .kn:focus-visible{box-shadow:0 0 0 3px var(--b)}' +
+        '$ .lb{position:absolute;top:8px;font:600 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;font-style:normal;padding:4px 6px;border-radius:4px;background:rgba(25,31,40,.72);color:#fff}$ .l1{left:8px}$ .l2{right:8px}' +
+        '$.live .cmp{cursor:ew-resize}',
+      play: async S => {
+        const c = S.q('.cmp'), W = c.offsetWidth;
+        let x = .5;
+        const set = v => { x = v; c.style.setProperty('--x', v * 100 + '%'); };
+        await S.to('.kn');
+        for (const to of [.82, .18, .5]) {
+          const x0 = x;
+          await S.drag((to - x0) * W, 0, 900, t => set(x0 + (to - x0) * t));
+          await S.w(350);
+        }
+        S.hide();
+      },
+      live: S => {
+        const c = S.q('.cmp'), kn = S.q('.kn');
+        const set = v => {
+          v = Math.max(0, Math.min(1, v));
+          c.style.setProperty('--x', v * 100 + '%');
+          kn.setAttribute('aria-valuenow', Math.round(v * 100));
+        };
+        S.grab(c, x => set((x - c.offsetLeft) / c.offsetWidth));
+        kn.addEventListener('keydown', e => {
+          const v = +kn.getAttribute('aria-valuenow') / 100;
+          if (e.key === 'ArrowLeft') { set(v - .05); e.preventDefault(); }
+          if (e.key === 'ArrowRight') { set(v + .05); e.preventDefault(); }
+        });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'divider', ko: '디바이더', en: 'Divider / Separator',
+    ai: 'Divider',
+    desc: '콘텐츠 영역 사이를 나누는 선이나 굵은 띠',
+    aka: ['구분선', '세퍼레이터', '구분 띠', '섹션 구분', 'HR'],
+    find: '가로줄 구분 선 회색 줄 영역 나누는 선 굵은 회색 띠',
+    more: '내용 사이를 나누는 선이에요. 1px 얇은 선은 같은 그룹 안의 항목을 나눠요. 8~12px 두께의 회색 띠는 큰 섹션을 나눠요.',
+    ask: '홈 화면의 ‘나의 자산’과 ‘이번 주 추천’ 섹션 사이에 8px 두께의 연회색 divider를 넣어 줘.',
+    rel: ['list', 'card'],
+    demo: {
+      html: '<div class="scr" style="padding:0"><div class="sc"><div class="t1">홈</div><div class="t2">오늘의 내 활동을 살펴보세요</div><div class="as3"><span class="sm">나의 자산</span><b>2,480,000원</b></div></div><div class="dv"></div><div class="sc"><div class="t3">이번 주 추천</div><div class="t2">지금 확인할 만한 소식을 모았어요</div></div></div>',
+      css: '$ .sc{padding:12px 14px}$ .as3{margin-top:8px;padding:9px 10px;border-radius:10px;background:var(--b2)}$ .as3 span{display:block;color:#4e5968}$ .as3 b{font-size:15px}' +
+        '$ .dv{height:0;background:var(--bg2);transition:height .5s cubic-bezier(.3,.8,.3,1);box-shadow:inset 0 0 0 0 #f5b83d}$ .dv.on{height:9px}$ .dv.hl{box-shadow:inset 0 0 0 1.5px #f5b83d}',
+      play: async S => {
+        await S.w(600); S.on('.dv'); await S.w(500); S.on('.dv', 'hl'); await S.w(1100); S.off('.dv', 'hl');
+        await S.w(500); S.off('.dv'); await S.w(500);
+      },
+      rest: 400,
     },
   });
 
@@ -654,6 +298,34 @@
   });
 
   T(N, {
+    id: 'responsive', ko: '반응형 레이아웃', en: 'Responsive Layout',
+    ai: 'Responsive layout',
+    desc: '화면 너비에 따라 배치가 자동으로 바뀌는 구성',
+    aka: ['반응형 웹', '반응형 디자인', '브레이크포인트', '모바일 대응', '적응형 레이아웃'],
+    find: '화면 줄이면 배치가 바뀜 모바일 PC 다르게 3열에서 1열로 창 크기 따라',
+    more: '화면 너비에 따라 배치가 자동으로 바뀌어요. 넓으면 여러 열, 좁으면 한 열이에요. 배치가 바뀌는 너비 기준을 breakpoint라고 해요(예: 768px).',
+    ask: '상품 목록을 responsive layout으로 만들어 줘. breakpoint는 1024px 이상 4열, 768px 이상 3열, 그보다 작으면 2열이야.',
+    rel: ['grid-view', 'hamburger', 'split-view'],
+    demo: {
+      html: '<div class="rs2"><div class="win"><div class="hd5"><i></i><span class="mn2"><b></b><b></b><b></b></span><span class="hb2">' + I.menu + '</span></div><div class="gr"><i class="c1"></i><i class="c3"></i><i class="c2"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i></div></div><div class="bp">1280px</div></div>',
+      css: '$ .rs2{position:relative;width:min(92%,320px);height:180px;display:flex;flex-direction:column;align-items:center}$ .win{width:100%;height:150px;background:#fff;border-radius:10px;box-shadow:0 4px 14px rgba(30,40,70,.1);overflow:hidden;border-top:12px solid #e5e8eb}' +
+        '$ .hd5{display:flex;align-items:center;gap:6px;padding:6px 8px}$ .hd5>i{width:12px;height:12px;border-radius:4px;background:var(--b);margin-right:auto}$ .mn2{display:flex;gap:5px}$ .mn2 b{width:20px;height:5px;border-radius:3px;background:var(--ln)}$ .hb2{display:none}$ .hb2 .ic{width:13px;height:13px}' +
+        '$ .gr{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:0 8px}$ .gr i{height:44px;border-radius:6px}$ .win.m .gr{grid-template-columns:repeat(3,1fr)}$ .win.s .gr{grid-template-columns:repeat(2,1fr)}$ .win.s .mn2{display:none}$ .win.s .hb2{display:block}' +
+        '$ .bp{margin-top:6px;font-size:10px;font-weight:800;color:var(--b);font-family:ui-monospace,monospace}',
+      play: async S => {
+        const w = S.q('.win');
+        const full = S.q('.rs2').offsetWidth;
+        const set = f => { w.style.width = f * 100 + '%'; const px = Math.round(1280 * f); S.txt('.bp', px + 'px'); w.classList.toggle('m', px < 1024 && px >= 700); w.classList.toggle('s', px < 700); };
+        await S.to('.win', { x: 1, y: .5 });
+        await S.drag(-full * .55, 0, 1800, t => set(1 - .55 * t), 'lin');
+        await S.w(700);
+        await S.drag(full * .55, 0, 1200, t => set(.45 + .55 * t));
+        S.hide();
+      },
+    },
+  });
+
+  T(N, {
     id: 'scroll-fade', ko: '스크롤 끝 흐림', en: 'Scroll-Edge Fade / Scroll Shadow',
     ai: 'Scroll-edge fade (scroll shadow)',
     desc: '목록 끝을 흐리게 하거나 그림자를 넣어 더 스크롤할 내용이 있다고 알림',
@@ -686,6 +358,60 @@
         const set = v => { y = Math.max(0, Math.min(max, v)); inn.style.transform = 'translateY(' + -y + 'px)'; sf.classList.toggle('top', y > 2); sf.classList.toggle('bot', y < max - 2); };
         S.wheel(sf, e => { set(y + e.deltaY * .4); });
         S.grab(sf, (x, yy, ph) => { if (ph !== 'down') set(y - (yy - last)); last = yy; });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'onboarding', ko: '온보딩', en: 'Onboarding / Walkthrough',
+    ai: 'Onboarding carousel',
+    desc: '처음 쓰는 사람에게 핵심 기능을 몇 장의 화면으로 소개',
+    aka: ['워크스루', '튜토리얼', '인트로 슬라이드', '앱 소개 화면', '가입 안내'],
+    find: '처음 설치하면 나오는 소개 화면 넘기는 설명 화면 시작하기 버튼 건너뛰기',
+    more: '앱을 처음 열었을 때 2~4장의 화면으로 핵심 가치를 소개해요. 아래에 page indicator dots, 오른쪽 위에 ‘건너뛰기’, 마지막 장에 ‘시작하기’ 버튼이 있어요.',
+    ask: '첫 실행 때 3장짜리 onboarding carousel을 보여 줘. 옆으로 넘기게 해 줘. 아래에 page indicator dots, 오른쪽 위에 ‘건너뛰기’, 마지막 장에 ‘시작하기’ 버튼을 넣어 줘.',
+    rel: ['page-indicator', 'coachmark', 'carousel', 'splash'],
+    demo: {
+      html: '<div class="phone"><span class="sk2">건너뛰기</span><div class="vw"><div class="tr"><div class="sl3"><div class="il c3">' + I.cal + '</div><b>일정을 한눈에</b><span>할 일과 약속을 한 곳에서</span></div><div class="sl3"><div class="il c2">' + I.bell + '</div><b>잊지 않게 알림</b><span>중요한 순간에 알려 드려요</span></div><div class="sl3"><div class="il c4">' + I.user + '</div><b>함께 공유해요</b><span>가족, 친구와 일정 공유</span></div></div></div><div class="dts"><i class="on"></i><i></i><i></i></div><button class="btn full go2">다음</button></div>',
+      css: '$ .sk2{position:absolute;right:10px;top:8px;font-size:8.5px;color:var(--mut);font-weight:700;z-index:2}$ .vw{overflow:hidden;margin-top:24px}$ .tr{display:flex;transition:transform .45s cubic-bezier(.3,.8,.3,1)}' +
+        '$ .sl3{flex:none;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:0 10px}$ .il{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;margin-bottom:8px}$ .il .ic{width:26px;height:26px;color:#fff}$ .sl3 b{font-size:12px}$ .sl3 span{font-size:9px;color:var(--mut)}' +
+        '$ .dts{display:flex;justify-content:center;gap:4px;margin-top:12px}$ .dts i{width:5px;height:5px;border-radius:3px;background:#d1d6db;transition:all .3s}$ .dts i.on{width:13px;background:var(--b)}$ .go2{position:absolute;left:8px;right:8px;bottom:8px;width:auto;height:28px}',
+      play: async S => {
+        for (let i = 1; i <= 2; i++) {
+          await S.w(900);
+          await S.tap('.go2');
+          S.css('.tr', { transform: 'translateX(' + (-100 * i) + '%)' });
+          S.qa('.dts i').forEach((d, k) => d.classList.toggle('on', k === i));
+          if (i === 2) S.txt('.go2', '시작하기');
+        }
+        await S.w(1200); S.hide();
+      },
+    },
+  });
+
+  T(N, {
+    id: 'pricing-table', ko: '요금제 비교표', en: 'Pricing Table',
+    ai: 'Pricing table',
+    desc: '요금제 카드 여러 장을 나란히 놓고 추천 플랜을 강조',
+    aka: ['가격표', '플랜 비교', '요금제 카드', '프라이싱', '구독 플랜'],
+    find: '요금제 비교 베이직 프로 가격 카드 추천 플랜 강조 월간 연간',
+    more: '요금제를 카드로 나란히 놓고 기능 차이를 비교해요. 추천 요금제는 테두리와 ‘인기’ badge로 강조해요. 위에 월간/연간 전환을 두는 경우가 많아요.',
+    ask: '요금제 페이지에 pricing table을 만들어 줘. 무료, 프로, 팀 세 카드를 나란히 놓아 줘. 프로는 ‘가장 인기’ badge와 파란 테두리로 강조해 줘. 위에 월간/연간 segmented control을 넣어 줘.',
+    rel: ['segmented', 'card', 'badge'],
+    demo: {
+      html: '<div class="scr wide" style="padding:10px"><div class="sg2"><span class="on">월간</span><span>연간 <em>-20%</em></span></div><div class="pl"><div class="pc3"><b>무료</b><div class="pr2" data-m="0원" data-y="0원">0원</div><span>기본 기능</span></div><div class="pc3 hi"><i class="pop2">가장 인기</i><b>프로</b><div class="pr2" data-m="9,900원" data-y="7,900원">9,900원</div><span>모든 기능</span></div><div class="pc3"><b>팀</b><div class="pr2" data-m="29,000원" data-y="23,000원">29,000원</div><span>5명까지</span></div></div></div>',
+      css: '$ .sg2{display:flex;width:150px;margin:0 auto 10px;background:var(--bg2);border-radius:9px;padding:2px}$ .sg2 span{flex:1;text-align:center;padding:4px 0;font-size:10px;font-weight:700;color:var(--mut);border-radius:7px;transition:all .2s}$ .sg2 span.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}$ .sg2 em{font-style:normal;color:var(--red)}' +
+        '$ .pl{display:flex;gap:6px;align-items:stretch}$ .pc3{flex:1;position:relative;border-radius:10px;box-shadow:inset 0 0 0 1px var(--ln);padding:12px 6px 8px;text-align:center;display:flex;flex-direction:column;gap:2px}$ .pc3 b{font-size:11px}$ .pc3 span{font-size:9px;color:var(--mut)}' +
+        '$ .pr2{font-size:12px;font-weight:800;transition:opacity .15s}$ .hi{box-shadow:inset 0 0 0 2px var(--b);transform:translateY(-3px)}$ .pop2{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--b);color:#fff;font-style:normal;font-size:8px;font-weight:800;padding:2px 6px;border-radius:6px;white-space:nowrap}',
+      play: async S => {
+        for (const k of ['y', 'm']) {
+          await S.w(900);
+          const s = '.sg2 span:nth-child(' + (k === 'y' ? 2 : 1) + ')';
+          await S.tap(s); S.off('.sg2 span'); S.on(s);
+          S.css('.pr2', { opacity: 0 }); await S.w(150);
+          S.qa('.pr2').forEach(p => p.textContent = p.dataset[k]); S.css('.pr2', { opacity: 1 });
+        }
+        await S.w(600); S.hide();
       },
     },
   });
