@@ -544,10 +544,11 @@
   const figMode = a => a.play && a.live ? 'w' : a.play ? 'a' : a.live ? 'd' : 's';
   function figHtml(t) {
     const a = t.anat, m = figMode(a);
-    const one = '<div class="fig' + (m === 'w' ? ' fig-a' : '') + '" id="fig" aria-hidden="true">' + (m === 'w' ? '<p class="fig-cap">애니메이션</p>' : '') +
-      '<div class="fx"></div><svg class="pl"></svg><i class="pr"></i>' +
-      t.parts.map((p, i) => '<span class="pm" data-i="' + i + '">' + (i + 1) + '</span>').join('') + '</div>';
-    return m === 'w' ? '<div class="figw">' + one + '<div class="fig fig-d"><p class="fig-cap">직접 해 보기</p><div class="fx"></div></div></div>' : one;
+    const marks = '<svg class="pl"></svg><i class="pr"></i>' + t.parts.map((p, i) => '<span class="pm" data-i="' + i + '">' + (i + 1) + '</span>').join('');
+    // 넓은 카드: 한 상자 안에서 점선으로 나눈다. 왼쪽 애니메이션(번호), 오른쪽 직접 해 보기
+    if (m === 'w') return '<div class="fig fig-w" id="fig"><div class="fw"><div class="fc" aria-hidden="true"><p class="fig-cap">애니메이션</p><div class="fx"></div></div>' +
+      '<div class="fc fd"><p class="fig-cap">직접 해 보기</p><div class="fx"></div></div></div>' + marks + '</div>';
+    return '<div class="fig" id="fig" aria-hidden="true"><div class="fx"></div>' + marks + '</div>';
   }
   const figCls = t => 'dm ax ax-' + t.id + (t.anat.d ? ' d-' + t.id : '');
   function mountFig(host, t, html) {
@@ -556,7 +557,28 @@
   }
   /* 직접 해 보기: live 를 달고, 손을 뗄 때마다 번호 선을 다시 잇는다 */
   function liveFig(root, t, relayout) {
-    const api = { relayout: relayout || (() => {}) };
+    const api = {
+      relayout: relayout || (() => {}),
+      /* 끌기 도우미: move(dx, dy, 이벤트, 처음인가) 를 누를 때와 움직일 때마다 부른다 */
+      drag(el, move, end) {
+        el.style.touchAction = 'none';
+        el.addEventListener('pointerdown', e => {
+          if (e.button > 0) return;
+          e.preventDefault();
+          const x0 = e.clientX, y0 = e.clientY;
+          if (move(0, 0, e, true) === false) return;
+          el.setPointerCapture(e.pointerId);
+          const mv = ev => move(ev.clientX - x0, ev.clientY - y0, ev, false);
+          const up = ev => {
+            el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+            if (end) end(ev.clientX - x0, ev.clientY - y0, ev);
+          };
+          el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+        });
+      },
+      /* 0~1 사이로 자른 값 */
+      clamp: (v, a, b) => Math.min(b == null ? 1 : b, Math.max(a || 0, v)),
+    };
     const off = t.anat.live(root, api);
     if (typeof off === 'function') figOff.push(off);
     if (relayout) {
@@ -567,7 +589,7 @@
   function startFig(t) {
     stopFig();
     const box = $('#fig'), mode = figMode(t.anat);
-    const fx = box.querySelector(':scope > .fx');
+    const fx = box.querySelector('.fx');
     const svg = box.querySelector(':scope > svg'), ring = box.querySelector(':scope > .pr'), marks = box.querySelectorAll(':scope > .pm');
     const lines = t.parts.map(() => {
       const g = document.createElementNS(SVGNS, 'g');
@@ -667,7 +689,7 @@
       figRO = new ResizeObserver(() => { if (box.clientWidth !== w) { const run = sc.running; still(); if (run) sc.start(); } });
       figRO.observe(box);
       if (mode === 'w') {
-        const try_ = box.parentElement.querySelector('.fig-d > .fx');
+        const try_ = box.querySelector('.fd .fx');
         liveFig(mountFig(try_, t, a.tryHtml), t);
       }
     } else {

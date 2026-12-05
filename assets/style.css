@@ -339,12 +339,17 @@ body.locked { overflow: hidden; }
 .fig > .pr { position: absolute; display: none; border: 1.5px dashed var(--blue); border-radius: 6px; pointer-events: none; }
 .fig > .fx { position: relative; }
 .fig .fx > .dm { position: relative; inset: auto; }
-/* 넓은 카드: 왼쪽 애니메이션(번호), 오른쪽 직접 해 보기. 넓은 화면에서는 상세 창을 넓힌다 */
-.figw { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin: 20px 0 4px; }
-.figw > .fig { margin: 0; }
-.fig-d { display: flex; flex-direction: column; }
-.fig-d > .fx { flex: 1; display: grid; place-items: center; }
-.figw .fig .dm.ax { padding-top: 64px; }
+/* 넓은 카드: 한 상자를 점선으로 나눈다. 왼쪽 애니메이션(번호, 한 줄에 표본 3개), 오른쪽 직접 해 보기. 넓은 화면에서는 상세 창을 넓힌다 */
+.fig-w { container-type: inline-size; }
+.fw { display: grid; grid-template-columns: minmax(0, 1fr) 280px; }
+.fc { position: relative; min-width: 0; }
+.fd { border-left: 1px dashed #c4cad1; display: flex; flex-direction: column; }
+.fd > .fx { flex: 1; display: grid; place-items: center; padding: 40px 0 24px; }
+.fig-w .fc:first-child .dm.ax { padding-top: 64px; gap: 56px 48px; }
+@container (max-width: 640px) {
+  .fw { grid-template-columns: minmax(0, 1fr); }
+  .fd { border-left: 0; border-top: 1px dashed #c4cad1; }
+}
 .fig-cap { position: absolute; left: 12px; top: 9px; margin: 0; font-size: 11px; color: #8b95a1; z-index: 3; }
 @media (max-width: 520px) {
   .fig .dm.ax { gap: 48px 40px; padding: 44px 38px; }
