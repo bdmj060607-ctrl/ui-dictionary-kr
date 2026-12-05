@@ -12,11 +12,18 @@
     ask: '사진 업로드 중에 파일마다 progress bar와 퍼센트를 보여 줘. 업로드가 끝나면 초록 체크로 바꿔 줘.',
     rel: ['spinner', 'step-indicator', 'scroll-progress', 'count-up'],
     parts: [
-      ['.pd', 'Progress bar', '진행 막대', 1, .5],
+      ['.s1 .pb', 'Progress bar', '진행 막대', 1, .5],
       ['.pc', 'Percentage label', '퍼센트', 1, .5],
-      ['.ind', 'Indeterminate progress bar', '불확정 진행 바', 1, .5],
-      ['.rg', 'Circular progress indicator', '원형 프로그레스', 0, .5],
+      ['.s2 .pb', 'Indeterminate progress bar', '불확정 진행 바', 1, .5],
+      ['.rg', 'Circular progress indicator', '원형 프로그레스', .5, 0],
     ],
+    anat: {
+      side: { 3: 't' },
+      html: '<div class="sp s1"><div class="between"><span>사진 업로드 중</span><b class="pc">60%</b></div><div class="pb"><i style="width:60%"></i></div><span class="cap">24장 중 14장</span></div>' +
+        '<div class="sp s2"><span class="cap">불러오는 중</span><div class="pb"><i style="width:35%;margin-left:30%"></i></div></div>' +
+        '<div class="sp"><svg class="rg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="#e5e8eb" stroke-width="8"/><circle cx="40" cy="40" r="32" fill="none" stroke="#3182f6" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="70" transform="rotate(-90 40 40)"/><text x="40" y="45" text-anchor="middle" font-size="15" font-weight="700" fill="#191f28">65%</text></svg></div>',
+      css: '$ .s1,$ .s2{width:200px;display:flex;flex-direction:column;gap:6px}$ .pb{height:6px;border-radius:3px;background:#e5e8eb;overflow:hidden}$ .pb i{display:block;height:100%;border-radius:3px;background:var(--b)}$ .rg{display:block;width:84px;height:84px}',
+    },
     merged: [
       { id: 'progress-ring', ko: '원형 프로그레스', part: 'Circular progress indicator', en: 'Progress ring',
         aka: ['프로그레스 링', '원형 게이지', '진행 링', '원형 진행 표시'],

@@ -12,15 +12,30 @@
     ask: '‘쿠폰 받기’를 누르면 화면 가운데에 modal dialog를 열어 쿠폰 내용을 보여 줘. 뒤 화면은 backdrop으로 어둡게 덮어 줘. 바깥을 누르면 닫히게 해 줘. 게시물 삭제 버튼에는 confirmation dialog를 열어 취소(회색)와 삭제(빨간색) 버튼을 보여 줘.',
     rel: ['bottom-sheet', 'side-sheet', 'blur', 'banner'],
     parts: [
-      ['.md', 'Modal dialog', '가운데 창', 1, 0],
-      ['.xx', 'Close button', '닫기 버튼', 0, 0],
-      ['.ok', 'Primary action', '주요 버튼', 1, 1],
-      ['.dim', 'Backdrop', '어두운 배경', .08, .92],
-      ['.al', 'Confirmation dialog', '얼럿 (확인 창)', 1, .3, S => { S.on('.dim'); S.on('.al'); }],
-      ['.al .d', 'Destructive button', '위험한 동작 버튼', 1, 1, S => { S.on('.dim'); S.on('.al'); }],
-      ['.lp', 'Promotional popup', '레이어 팝업', 1, .3, S => { S.on('.dim'); S.on('.lp'); }],
-      ['.td2', 'Don\'t show today', '오늘 하루 보지 않기', 0, 1, S => { S.on('.dim'); S.on('.lp'); }],
+      ['.m1 .md', 'Modal dialog', '가운데 창', 1, .62],
+      ['.m1 .xx', 'Close button', '닫기 버튼', .5, 0],
+      ['.m1 .ok', 'Primary action', '주요 버튼', .5, 1],
+      ['.m1', 'Backdrop', '어두운 배경', 0, .15],
+      ['.al', 'Confirmation dialog', '얼럿 (확인 창)', 0, .3],
+      ['.al .d', 'Destructive button', '위험한 동작 버튼', .5, 1],
+      ['.lp', 'Promotional popup', '레이어 팝업', 1, .35],
+      ['.td2', 'Don\'t show today', '오늘 하루 보지 않기', .5, 1],
     ],
+    anat: {
+      html: '<div class="sp m1"><div class="md"><span class="xx">' + I.x + '</span><div class="cpn">10%</div><b>첫 구매 쿠폰</b><span class="sm">3만 원 이상 구매 시</span><span class="ok">받기</span></div></div>' +
+        '<div class="sp al sf"><b>게시물을 삭제할까요?</b><p>삭제하면 되돌릴 수 없어요.</p><div class="bt"><span class="c">취소</span><span class="d">삭제</span></div></div>' +
+        '<div class="sp lp"><div class="ev"><b>WINTER SALE</b><span>최대 50% 할인</span></div><div class="ft"><span class="td2">오늘 하루 보지 않기</span><span>닫기</span></div></div>',
+      css: '$ .m1{width:190px;height:190px;border-radius:10px;background:rgba(25,31,40,.55);display:grid;place-items:center}' +
+        '$ .md{position:relative;width:150px;background:#fff;border-radius:12px;padding:16px 12px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}' +
+        '$ .xx{position:absolute;right:6px;top:6px;width:22px;height:22px;display:grid;place-items:center}$ .xx .ic{width:13px;height:13px}' +
+        '$ .cpn{font-size:24px;font-weight:900;color:var(--b);line-height:1.1}$ .md .sm{font-size:11px;color:var(--mut)}' +
+        '$ .ok{margin-top:8px;align-self:stretch;height:30px;border-radius:8px;background:var(--b);color:#fff;font-weight:700;display:grid;place-items:center}' +
+        '$ .al{width:180px;text-align:center;overflow:hidden}$ .al b{display:block;padding:16px 10px 2px}$ .al p{margin:0 0 14px;font-size:11.5px;color:var(--mut)}' +
+        '$ .al .bt{display:flex;border-top:1px solid var(--ln)}$ .al .bt span{flex:1;padding:10px 0;font-weight:700}$ .al .c{color:#4e5968;border-right:1px solid var(--ln)}$ .al .d{color:var(--red)}' +
+        '$ .lp{width:180px;border-radius:10px;overflow:hidden;border:1px solid #d1d6db}' +
+        '$ .ev{height:110px;background:#2b4bd1;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}$ .ev b{font-size:16px;letter-spacing:.04em}$ .ev span{font-size:11px}' +
+        '$ .ft{display:flex;font-size:10.5px;background:#1d2129;color:#fff}$ .ft span{flex:1;text-align:center;padding:9px 0}$ .td2{border-right:1px solid rgba(255,255,255,.2);white-space:nowrap}',
+    },
     merged: [
       { id: 'dim', ko: '딤', part: 'Backdrop', en: 'Scrim',
         aka: ['딤 처리', '딤드', '스크림', '오버레이', '백드롭', '어두운 배경', 'Dim', 'Backdrop overlay'],
@@ -47,7 +62,7 @@
         '$ .bt{display:flex;border-top:1px solid var(--ln)}$ .bt span{flex:1;padding:8px 0;font-weight:700;font-size:11px;transition:background .15s}$ .bt .c{color:#4e5968;border-right:1px solid var(--ln)}$ .bt .d{color:var(--red)}$ .bt span.pressed{background:var(--bg2)}' +
         '$ .lp{top:30px;border-radius:10px;overflow:hidden;transform:translateY(10px)}' +
         '$ .ev{height:90px;background:#2b4bd1;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}$ .ev b{font-size:14px;letter-spacing:.04em}$ .ev span{font-size:10px}' +
-        '$ .ft{display:flex;font-size:9px;background:#1d2129;color:#fff}$ .ft span{flex:1;text-align:center;padding:7px 0;transition:background .15s}$ .td2{border-right:1px solid rgba(255,255,255,.2)}$ .ft span.pressed{background:#3a404a}',
+        '$ .ft{display:flex;font-size:9px;background:#1d2129;color:#fff}$ .ft span{flex:1;text-align:center;padding:7px 0;transition:background .15s}$ .td2{border-right:1px solid rgba(255,255,255,.2);white-space:nowrap}$ .ft span.pressed{background:#3a404a}',
       play: async S => {
         await S.w(500);
         S.on('.dim'); S.on('.lp');
@@ -68,14 +83,6 @@
         S.off('.al'); S.off('.dim');
         await S.w(500); S.hide();
       },
-      live: S => {
-        S.q('.dim').style.pointerEvents = 'auto';
-        const close = () => { S.off('.md'); S.off('.al'); S.off('.lp'); S.off('.dim'); };
-        S.onTap('.cp2', () => { S.on('.dim'); S.on('.md'); });
-        S.onTap('.del', () => { S.on('.dim'); S.on('.al'); });
-        S.onTap('.xx, .ok, .dim, .bt span, .ft span', close);
-        S.on('.dim'); S.on('.lp');
-      },
     },
   });
 
@@ -89,12 +96,21 @@
     ask: '‘옵션 선택’을 누르면 화면 아래에서 bottom sheet를 올려 줘. 위쪽에 grab handle을 넣어 줘. 아래로 끌어내리면 닫히게 해 줘.',
     rel: ['modal', 'side-sheet', 'kebab'],
     parts: [
-      ['.hd2', 'Drag handle', '끌기 손잡이', 1, 0],
-      ['.bs', 'Bottom sheet', '아래 시트', 1, 0],
-      ['.dim', 'Backdrop', '어두운 배경', .1, .1],
-      ['.as2', 'Action sheet', '액션 시트', 1, .3, S => { S.on('.dim'); S.on('.as2'); }],
-      ['.cn', 'Cancel button', '취소 버튼', 1, .5, S => { S.on('.dim'); S.on('.as2'); }],
+      ['.s1 .hd2', 'Drag handle', '끌기 손잡이', .5, 0],
+      ['.s1 .bs', 'Bottom sheet', '아래 시트', 1, .5],
+      ['.s1 .dm2', 'Backdrop', '어두운 배경', 0, .15],
+      ['.as2 .gp', 'Action sheet', '액션 시트', 1, .5],
+      ['.cn', 'Cancel button', '취소 버튼', 1, .5],
     ],
+    anat: {
+      side: { 0: 't' },
+      html: '<div class="sp s1 vp"><div class="pg">' + [90,70,85,60].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><i class="dm2"></i><div class="bs"><i class="hd2"></i><b>사이즈</b><div class="hstack mt4"><span class="chip">S</span><span class="chip on">M</span><span class="chip">L</span></div><span class="btn full mt8">담기</span></div></div>' +
+        '<div class="sp s2 vp"><div class="pg">' + [90,70,85,60].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><i class="dm2"></i><div class="as2"><div class="gp"><span>공유하기</span><span>찜하기</span><span class="rd">신고하기</span></div><div class="gp cn"><span>취소</span></div></div></div>',
+      css: '$ .vp{width:170px;height:220px}$ .pg{padding-top:12px}$ .bs{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 12px;background:#fff;border-radius:14px 14px 0 0}' +
+        '$ .hd2{position:absolute;left:calc(50% - 16px);top:6px;width:32px;height:4px;border-radius:2px;background:#c4cad1}$ .btn{height:32px;border-radius:8px}' +
+        '$ .as2{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}$ .gp{background:#fff;border-radius:10px;overflow:hidden}' +
+        '$ .gp span{display:block;text-align:center;padding:8px 0;font-size:12px;color:var(--b)}$ .gp span+span{border-top:1px solid var(--ln)}$ .gp .rd{color:var(--red)}$ .cn span{font-weight:700}',
+    },
     merged: [
       { id: 'action-sheet', ko: '액션 시트', part: 'Action sheet',
         aka: ['옵션 시트', '선택 시트', '공유 시트', 'iOS 액션 시트'],
@@ -128,24 +144,6 @@
         S.off('.as2'); S.off('.dim');
         await S.w(500); S.hide();
       },
-      live: S => {
-        const bs = S.q('.bs'), dim = S.q('.dim');
-        dim.style.pointerEvents = 'auto';
-        const close = () => { bs.style.transform = ''; S.off('.bs'); S.off('.dim'); S.off('.as2'); };
-        S.onTap('.op2', () => { S.on('.dim'); S.on('.bs'); });
-        S.onTap('.mo2', () => { S.on('.dim'); S.on('.as2'); });
-        S.onTap('.as2 span', close);
-        S.onTap('.dim', close);
-        S.onTap('.bs .chip', c => { c.parentNode.querySelectorAll('.chip').forEach(x => x.classList.remove('on')); c.classList.add('on'); });
-        S.onTap('.bs .btn', close);
-        let y0 = 0, dy = 0;
-        S.q('.hd2').style.cursor = 'grab'; bs.style.touchAction = 'none';
-        S.grab('.hd2', (x, y, ph) => {
-          if (ph === 'down') { y0 = y; bs.classList.add('drag'); return; }
-          dy = Math.max(0, y - y0); bs.style.transform = 'translateY(' + dy + 'px)';
-          if (ph === 'up') { bs.classList.remove('drag'); if (dy > 40) close(); else bs.style.transform = ''; }
-        });
-      },
     },
   });
 
@@ -159,10 +157,16 @@
     ask: '주문 목록에서 행을 클릭하면 오른쪽에서 side panel을 열어 주문 상세를 보여 줘. 목록은 그대로 보이게 해 줘.',
     rel: ['drawer', 'bottom-sheet', 'split-view'],
     parts: [
-      ['.ss', 'Side sheet', '옆 패널', 0, 0],
-      ['.ss .xx', 'Close button', '닫기 버튼', 1, 0],
-      ['.tr2.sel', 'Selected row', '고른 행', 0, 0],
+      ['.ss', 'Side sheet', '옆 패널', 1, .5],
+      ['.ss .xx', 'Close button', '닫기 버튼', .5, 0],
+      ['.tr2.sel', 'Selected row', '고른 행', 0, .5],
     ],
+    anat: {
+      html: '<div class="sp fr sf"><div class="ls"><b class="th2">주문 관리</b><div class="tr2"><span>#1024</span><span>배송중</span></div><div class="tr2 sel"><span>#1023</span><span>결제완료</span></div><div class="tr2"><span>#1022</span><span>배송완료</span></div></div>' +
+        '<div class="ss"><div class="between"><b>주문 #1023</b><span class="xx">' + I.x + '</span></div><span class="cap">결제완료</span>' + [90,70,80].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '<span class="btn sm2 full">배송 시작</span></div></div>',
+      css: '$ .fr{display:flex;width:270px;height:170px;overflow:hidden}$ .ls{flex:1;padding:10px 0}$ .th2{display:block;padding:0 10px 8px}$ .tr2{display:flex;justify-content:space-between;padding:8px 10px;font-size:11.5px;border-top:1px solid var(--ln)}$ .tr2.sel{background:var(--b2)}' +
+        '$ .ss{width:140px;padding:10px;border-left:1px solid #d1d6db;display:flex;flex-direction:column;gap:6px}$ .ss .ln2{margin:0;height:6px}$ .xx{width:20px;height:20px;display:grid;place-items:center}$ .xx .ic{width:14px;height:14px}',
+    },
     demo: {
       mouse: true,
       html: '<div class="scr wide" style="padding:0;height:172px"><div class="tb2"><b>주문 관리</b></div><div class="ls"><div class="tr2"><span>#1024</span><span>김*수</span><span class="st2">배송중</span></div><div class="tr2 sel"><span>#1023</span><span>이*진</span><span class="st2">결제완료</span></div><div class="tr2"><span>#1022</span><span>박*호</span><span class="st2">배송완료</span></div></div><div class="ss"><div class="between"><b>주문 #1023</b><span class="xx">' + I.x + '</span></div><div class="sm mut mt4">이*진 · 결제완료</div>' + H.lines([90, 70, 80, 60]) + '<button class="btn sm2 full mt8">배송 시작</button></div></div>',
@@ -177,10 +181,6 @@
         S.off('.ss'); S.off('.sel');
         await S.w(500); S.hide();
       },
-      live: S => {
-        S.onTap('.tr2', r => { S.off('.tr2'); r.classList.add('on'); S.q('.ss b').textContent = '주문 ' + r.children[0].textContent; S.q('.ss .sm').textContent = r.children[1].textContent + ' · ' + r.children[2].textContent; S.on('.ss'); });
-        S.onTap('.xx', () => { S.off('.ss'); S.off('.tr2'); });
-      },
     },
   });
 
@@ -194,10 +194,18 @@
     ask: 'hamburger menu를 누르면 왼쪽에서 navigation drawer가 나오게 해 줘. 너비는 화면의 80%로 해 줘. 바깥 backdrop을 누르면 닫히게 해 줘.',
     rel: ['side-sheet', 'kebab', 'gnb'],
     parts: [
-      ['.mb', 'Hamburger button', '햄버거 버튼', 1, 0],
-      ['.dr', 'Drawer', '옆 서랍', 1, 0],
-      ['.dim', 'Backdrop', '어두운 배경', .9, .5],
+      ['.mb', 'Hamburger button', '햄버거 버튼', .5, 0],
+      ['.dr', 'Drawer', '옆 서랍', 0, .5],
+      ['.s2 .dm2', 'Backdrop', '어두운 배경', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp"><span class="mb">' + I.menu + '</span></div>' +
+        '<div class="sp s2 vp"><div class="pg">' + [90,70,85,60,75].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><i class="dm2"></i><div class="dr"><div class="pf"><span class="av">홍</span><b>홍길동</b></div><span>' + I.home + '홈</span><span>' + I.bookmark + '저장함</span><span>' + I.bell + '알림</span><span>' + I.sliders + '설정</span></div></div>',
+      css: '$ .mb{width:40px;height:40px;display:grid;place-items:center;border-radius:8px;background:var(--bg2)}$ .mb .ic{width:22px;height:22px}' +
+        '$ .vp{width:180px;height:210px}$ .pg{padding-top:12px}$ .dr{position:absolute;left:0;top:0;bottom:0;width:122px;background:#fff;padding:12px 8px;display:flex;flex-direction:column;gap:2px}' +
+        '$ .pf{display:flex;align-items:center;gap:6px;padding-bottom:10px;margin-bottom:4px;border-bottom:1px solid var(--ln)}$ .pf .av{width:26px;height:26px;font-size:10px}' +
+        '$ .dr > span{display:flex;align-items:center;gap:8px;padding:6px 4px;font-size:12px}$ .dr .ic{width:15px;height:15px;color:var(--mut)}',
+    },
     merged: [
       { id: 'hamburger', ko: '햄버거 메뉴', part: 'Hamburger button', en: 'Hamburger menu',
         aka: ['햄버거 버튼', '삼선 메뉴', '≡ 아이콘', '메뉴 버튼'],
@@ -220,12 +228,6 @@
         await S.w(400);
         S.hide();
       },
-      live: S => {
-        S.onTap('.mb', () => { S.on('.dr'); S.on('.dim'); });
-        S.q('.dim').style.pointerEvents = 'auto';
-        S.onTap('.dim', () => { S.off('.dr'); S.off('.dim'); });
-        S.onTap('.dr span', () => { S.off('.dr'); S.off('.dim'); });
-      },
     },
   });
 
@@ -239,11 +241,17 @@
     ask: '리뷰 사진 썸네일을 누르면 lightbox로 크게 열어 줘. 좌우로 넘기면 다른 사진을 보여 줘. X를 누르면 닫아 줘.',
     rel: ['modal', 'pinch-zoom', 'shared-element', 'carousel'],
     parts: [
-      ['.lbx', 'Lightbox', '크게 보기 화면', 1, 0],
-      ['.im2', 'Enlarged image', '큰 이미지', 1, 0],
-      ['.lbx .xx', 'Close button', '닫기 버튼', 0, 0],
-      ['.cn2', 'Counter', '순서 표시', 1, .5],
+      ['.lbx', 'Lightbox', '크게 보기 화면', 0, .5],
+      ['.im2', 'Enlarged image', '큰 이미지', 1, .5],
+      ['.lbx .xx', 'Close button', '닫기 버튼', .5, 0],
+      ['.cn2', 'Counter', '순서 표시', .5, 1],
     ],
+    anat: {
+      html: '<div class="sp lbx"><span class="xx">' + I.x + '</span><span class="ar l">' + I.chevL + '</span><div class="im2"></div><span class="ar r">' + I.chevR + '</span><div class="cn2">1 / 3</div></div>',
+      css: '$ .lbx{width:240px;height:210px;border-radius:10px;background:#15181d;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px}' +
+        '$ .xx{position:absolute;right:8px;top:8px;width:24px;height:24px;display:grid;place-items:center}$ .xx .ic{width:16px;height:16px}$ .ar .ic{width:18px;height:18px;opacity:.8}' +
+        '$ .im2{width:140px;height:120px;border-radius:4px;background:#ffcdb8}$ .cn2{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:12px}',
+    },
     demo: {
       html: '<div class="scr"><div class="t3">리뷰 사진</div><div class="hstack mt8"><div class="th c1 t1x" style="width:56px;height:56px"></div><div class="th c3" style="width:56px;height:56px"></div><div class="th c2" style="width:56px;height:56px"></div></div><div class="lbx"><span class="xx">' + I.x + '</span><div class="im2 c1"></div><div class="cn2">1 / 3</div></div></div>',
       css: '$ .lbx{position:absolute;inset:0;background:rgba(10,12,16,.92);z-index:6;display:grid;place-items:center;opacity:0;transition:opacity .25s;pointer-events:none}$ .lbx.on{opacity:1}' +
@@ -261,20 +269,6 @@
         await S.tap('.xx');
         S.off('.lbx');
         await S.w(500); S.hide();
-      },
-      live: S => {
-        const C = ['c1', 'c3', 'c2'];
-        let i = 0;
-        const show = n => { i = (n + 3) % 3; S.q('.im2').className = 'im2 ' + C[i]; S.txt('.cn2', (i + 1) + ' / 3'); };
-        S.onTap('.hstack .th', (t, n) => { show(n); S.on('.lbx'); });
-        S.onTap('.lbx .xx', () => S.off('.lbx'));
-        let x0 = 0;
-        const im = S.q('.im2'); im.style.touchAction = 'none';
-        S.grab(im, (x, y, ph) => {
-          if (ph === 'down') { x0 = x; return; }
-          im.style.transform = 'translateX(' + (x - x0) + 'px)';
-          if (ph === 'up') { im.style.transform = ''; if (Math.abs(x - x0) > 30) show(i + (x < x0 ? 1 : -1)); }
-        });
       },
     },
   });
@@ -315,11 +309,18 @@
     ask: '앱을 처음 열면 하단 ‘기록하기’ 버튼에 coach mark를 보여 줘. ‘다음’을 누르면 검색 버튼 안내로 넘어가게 해 줘.',
     rel: ['tooltip', 'onboarding', 'modal'],
     parts: [
-      ['.spot', 'Spotlight', '강조 구멍', 1, 0],
-      ['.cm2', 'Coach mark', '안내 말풍선', 1, 0],
-      ['.cmn', 'Step count', '단계 표시', 0, 1],
-      ['.nx2', 'Next button', '다음 버튼', 1, 1],
+      ['.spot', 'Spotlight', '강조 구멍', 1, .5],
+      ['.cm2', 'Coach mark', '안내 말풍선', 0, .3],
+      ['.cmn', 'Step count', '단계 표시', 0, .5],
+      ['.nx2', 'Next button', '다음 버튼', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp fr"><div class="cm2"><b>여기서 기록을 추가해요</b><div class="between mt8"><span class="cap cmn">1/2</span><span class="nx2">다음</span></div></div><span class="spot">' + I.plus + '</span></div>',
+      css: '$ .fr{width:230px;height:200px;border-radius:10px;overflow:hidden;background:#fff}' +
+        '$ .spot{position:absolute;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px #fff,0 0 0 400px rgba(25,31,40,.55)}$ .spot .ic{width:22px;height:22px}' +
+        '$ .cm2{position:absolute;left:16px;top:30px;width:170px;padding:12px;border-radius:10px;background:#fff;z-index:1}$ .cm2::after{content:"";position:absolute;right:26px;bottom:-6px;width:12px;height:12px;background:#fff;transform:rotate(45deg)}' +
+        '$ .nx2{padding:4px 10px;border-radius:6px;background:var(--b);color:#fff;font-weight:700;font-size:12px}',
+    },
     demo: {
       html: '<div class="phone"><div class="hd3"><b>가계부</b><span class="sr">' + I.search + '</span></div><div class="pg">' + H.rows([['점심 식사', '-9,000원', 'c1'], ['월급', '+3,200,000원', 'c2']]) + '</div><span class="ad">' + I.plus + '</span><i class="spot"></i><div class="cm2"><b class="cmt">여기서 기록을 추가해요</b><div class="between mt4"><span class="sm mut cmn">1/2</span><span class="nx2">다음</span></div></div></div>',
       css: '$ .hd3{display:flex;justify-content:space-between;align-items:center;padding:16px 10px 6px}$ .sr{width:26px;height:26px;display:grid;place-items:center}$ .sr .ic{width:15px;height:15px}' +
@@ -344,17 +345,6 @@
         S.off('.spot'); S.off('.cm2');
         await S.w(500); S.hide();
       },
-      live: S => {
-        const spotTo = (sel, d) => { const p = S.pt(sel), o = S.pt('.phone', 0, 0), ph = S.q('.phone'); p.x -= o.x + ph.clientLeft; p.y -= o.y + ph.clientTop; S.css('.spot', { left: p.x - (d / 2) + 'px', top: p.y - (d / 2) + 'px', width: d + 'px', height: d + 'px' }); };
-        let step = 0;
-        const draw = () => {
-          if (step === 0) { spotTo('.ad', 46); S.css('.cm2', { top: '86px' }); S.txt('.cmt', '여기서 기록을 추가해요'); S.txt('.cmn', '1/2'); S.txt('.nx2', '다음'); S.on('.spot'); S.on('.cm2'); }
-          else if (step === 1) { spotTo('.sr', 36); S.css('.cm2', { top: '52px' }); S.txt('.cmt', '지출 내역을 검색할 수 있어요'); S.txt('.cmn', '2/2'); S.txt('.nx2', '완료'); }
-          else { S.off('.spot'); S.off('.cm2'); setTimeout(() => { step = 0; draw(); }, 1500); }
-        };
-        draw();
-        S.onTap('.nx2', () => { step++; draw(); });
-      },
     },
   });
 
@@ -368,10 +358,18 @@
     ask: '수수료 옆에 ⓘ 아이콘을 넣어 줘. 마우스를 올리면 위쪽에 tooltip을 보여 줘. 문구는 ‘결제 금액의 3%가 부과돼요’야.',
     rel: ['popover', 'coachmark', 'icon-button'],
     parts: [
-      ['.if', 'Trigger icon', '안내 아이콘', 1, 0],
-      ['.tt2', 'Tooltip', '툴팁', 1, 0],
-      ['.sh', 'Icon button with tooltip', '툴팁이 붙은 아이콘 버튼', 1, 0],
+      ['.if', 'Trigger icon', '안내 아이콘', .5, 1],
+      ['.tt2', 'Tooltip', '툴팁', 1, .5],
+      ['.sh', 'Icon button with tooltip', '툴팁이 붙은 아이콘 버튼', .5, 0],
     ],
+    anat: {
+      side: { 2: 't' },
+      html: '<div class="sp s1"><div class="tt2">결제 금액의 3%가 부과돼요</div><span class="hstack">수수료 <span class="if">' + I.info + '</span></span></div>' +
+        '<div class="sp s2"><span class="sh">' + I.share + '</span><div class="tt3">공유하기</div></div>',
+      css: '$ .s1{display:flex;flex-direction:column;align-items:flex-start}$ .tt2,$ .tt3{position:relative;padding:6px 10px;border-radius:6px;background:#1d2129;color:#fff;font-size:12px;white-space:nowrap}' +
+        '$ .tt2{margin:0 0 8px 0}$ .tt2::after{content:"";position:absolute;left:44px;bottom:-4px;width:8px;height:8px;background:#1d2129;transform:rotate(45deg)}$ .if .ic{width:16px;height:16px;color:var(--mut)}' +
+        '$ .s2{display:flex;flex-direction:column;align-items:center}$ .sh{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;background:var(--bg2)}$ .sh .ic{width:18px;height:18px}$ .tt3{margin-top:8px}$ .tt3::after{content:"";position:absolute;left:calc(50% - 4px);top:-4px;width:8px;height:8px;background:#1d2129;transform:rotate(45deg)}',
+    },
     demo: {
       mouse: true,
       html: '<div class="scr" style="padding-top:44px"><div class="between"><span class="hstack">수수료 <span class="if">' + I.info + '</span></span><b>1,500원</b></div><div class="between mt8"><span>총 결제 금액</span><b>51,500원</b></div><div class="tt2">결제 금액의 3%가 부과돼요</div><div class="ed hstack mt12"><span class="ib2">' + I.edit + '</span><span class="ib2 sh">' + I.share + '</span></div><div class="tt3">공유하기</div></div>',
@@ -386,16 +384,6 @@
         S.off('.tt2'); await S.to('.sh'); S.on('.tt3'); await S.w(1200);
         S.off('.tt3'); await S.toXY(S._px + 30, S._py + 30, 300); S.hide();
       },
-      live: S => {
-        const place = (tip, el) => { const p0 = S.pt(el, .5, 0), o = S.pt('.scr', 0, 0); const p = { x: p0.x - o.x, y: p0.y - o.y }; const t = S.q(tip); t.style.left = Math.max(6, p.x - t.offsetWidth / 2) + 'px'; t.style.top = (p.y - t.offsetHeight - 8) + 'px'; };
-        place('.tt2', '.if'); place('.tt3', '.sh');
-        let t;
-        [['.if', '.tt2'], ['.sh', '.tt3']].forEach(([a, b]) => {
-          const e = S.q(a);
-          e.addEventListener('pointerenter', () => { clearTimeout(t); t = setTimeout(() => S.on(b), 300); });
-          e.addEventListener('pointerleave', () => { clearTimeout(t); S.off(b); });
-        });
-      },
     },
   });
 
@@ -409,10 +397,15 @@
     ask: '프로필 사진을 누르면 아래에 popover를 열어 줘. 안에 이름, 이메일, ‘로그아웃’ 버튼을 넣어 줘.',
     rel: ['tooltip', 'dropdown-menu', 'modal'],
     parts: [
-      ['.me2', 'Trigger', '여는 버튼', 0, 0],
-      ['.po', 'Popover', '팝오버', 1, 0],
-      ['.po .ln2', 'Divider', '구분선', 1, .5],
+      ['.me2', 'Trigger', '여는 버튼', .5, 0],
+      ['.po', 'Popover', '팝오버', 0, .5],
+      ['.po .dv', 'Divider', '구분선', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp"><span class="av a5 me2">홍</span><div class="po sf"><div class="hstack"><span class="av a5">홍</span><div><b>홍길동</b><div class="cap">내 계정</div></div></div><i class="dv"></i><span class="it2">' + I.sliders + '설정</span><span class="it2 lo">로그아웃</span></div></div>',
+      css: '$ .sp{display:flex;flex-direction:column;align-items:flex-end}$ .me2{width:34px;height:34px}$ .po{position:relative;margin-top:10px;width:190px;padding:12px}$ .po::before{content:"";position:absolute;right:12px;top:-6px;width:10px;height:10px;background:#fff;border-left:1px solid #d1d6db;border-top:1px solid #d1d6db;transform:rotate(45deg)}' +
+        '$ .po .av{width:30px;height:30px}$ .dv{display:block;height:1px;background:var(--ln);margin:10px 0 6px}$ .it2{display:flex;align-items:center;gap:8px;padding:6px 0}$ .it2 .ic{width:15px;height:15px;color:var(--mut)}$ .lo{color:var(--red)}',
+    },
     demo: {
       mouse: true,
       html: '<div class="scr" style="height:172px"><div class="between"><b>대시보드</b><span class="av a5 me2">홍</span></div><div class="po"><div class="hstack"><span class="av a5" style="width:26px;height:26px">홍</span><div><b>홍길동</b><div class="sm mut">내 계정</div></div></div><div class="ln2"></div><span class="it2">' + I.sliders + '설정</span><span class="it2 lo">로그아웃</span></div>' + H.lines([90, 70, 80]) + '</div>',
@@ -428,11 +421,6 @@
         S.off('.po'); S.off('.me2');
         await S.w(500); S.hide();
       },
-      live: S => {
-        S.onTap('.me2', () => { S.tg('.me2'); S.tg('.po'); });
-        S.q('.po').addEventListener('click', e => e.stopPropagation());
-        S.root.addEventListener('click', () => { S.off('.po'); S.off('.me2'); });
-      },
     },
   });
 
@@ -446,10 +434,14 @@
     ask: '댓글의 @이름에 hover card를 넣어 줘. 마우스를 0.5초 올리면 프로필 사진, 이름, 소개, ‘팔로우’ 버튼을 담은 카드를 보여 줘.',
     rel: ['tooltip', 'popover', 'avatar'],
     parts: [
-      ['.mn', 'Trigger', '여는 글자', .5, 0],
-      ['.hc', 'Card', '카드', 1, 0],
+      ['.mt2', 'Trigger', '여는 글자', .5, 0],
+      ['.hc', 'Card', '카드', 0, .5],
       ['.hc .btn', 'Action', '행동 버튼', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp"><p class="tx2"><span class="mt2">@이도윤</span> 님 시안 잘 봤어요.</p><div class="hc sf"><div class="between"><span class="av a3">이</span><span class="btn sm2">팔로우</span></div><b>이도윤</b><span class="cap">프로덕트 디자이너 · 서울</span></div></div>',
+      css: '$ .sp{width:220px}$ .tx2{margin:0 0 6px}$ .mt2{color:var(--b);font-weight:600;text-decoration:underline;text-underline-offset:2px}$ .hc{display:flex;flex-direction:column;gap:2px;padding:12px;width:200px}$ .hc .between{margin-bottom:6px}',
+    },
     demo: {
       mouse: true,
       html: '<div class="scr wide" style="height:178px"><div class="hstack"><span class="av a2" style="width:24px;height:24px;font-size:9px">김</span><b style="font-size:11px">김하늘</b></div><p class="tx2"><span class="mn">@이도윤</span> 님 시안 잘 봤어요. 색만 조금 바꾸면 좋겠어요.</p>' +
@@ -465,16 +457,6 @@
         await S.w(900);
         await S.toXY(260, 40, 500); S.off('.hc'); S.off('.mn');
         await S.w(400); S.hide();
-      },
-      live: S => {
-        const mn = S.q('.mn'), hc = S.q('.hc');
-        let t;
-        const open = () => { clearTimeout(t); mn.classList.add('on'); t = setTimeout(() => hc.classList.add('on'), 450); };
-        const close = () => { clearTimeout(t); t = setTimeout(() => { hc.classList.remove('on'); mn.classList.remove('on'); }, 200); };
-        mn.addEventListener('pointerenter', open); mn.addEventListener('pointerleave', close);
-        hc.addEventListener('pointerenter', () => clearTimeout(t)); hc.addEventListener('pointerleave', close);
-        const b = S.q('.hc .btn'); b.style.cursor = 'pointer';
-        b.addEventListener('click', () => { b.textContent = b.textContent === '팔로우' ? '팔로잉' : '팔로우'; b.classList.toggle('gr'); });
       },
     },
   });

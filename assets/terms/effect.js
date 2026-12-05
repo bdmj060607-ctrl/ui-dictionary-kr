@@ -75,9 +75,14 @@
     ask: '소개 페이지의 각 섹션에 scroll reveal animation을 넣어 줘. 화면에 들어오면 20px 아래에서 올라오며 서서히 나타나게 해 줘. 섹션 안의 카드는 staggered animation으로 0.08초씩 시차를 두고 나타나게 해 줘.',
     rel: ['parallax', 'count-up', 'easing', 'skeleton'],
     parts: [
-      ['.bk3:nth-child(2)', 'Revealed section', '나타나는 섹션', 1, .3],
-      ['.tls', 'Staggered items', '차례로 나타나는 항목', 1, .5, S => { S.go(S.max()); }],
+      ['.r2', 'Revealed section', '나타나는 섹션', 1, .5],
+      ['.tls', 'Staggered items', '차례로 나타나는 항목', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp vp"><div class="bk3"><b>쉬운 기록</b>' + [90,70].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><div class="bk3 r2"><b>똑똑한 분석</b>' + [85,60].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><div class="bk3"><b>함께 쓰기</b><div class="tls"><i></i><i></i><i></i></div></div></div>',
+      css: '$ .vp{width:180px;height:220px;padding-top:10px}$ .bk3{padding:4px 0 8px}$ .bk3 b{display:block;padding:0 12px 6px}$ .r2{opacity:.45;transform:translateY(12px)}' +
+        '$ .tls{display:flex;gap:6px;padding:0 12px}$ .tls i{width:40px;height:40px;border-radius:8px;background:#cfe0ff}$ .tls i:nth-child(2){opacity:.55;transform:translateY(8px)}$ .tls i:nth-child(3){opacity:.2;transform:translateY(16px)}',
+    },
     merged: [
       { id: 'stagger', ko: '스태거', part: 'Staggered items', en: 'Stagger Animation',
         aka: ['순차 애니메이션', '시차 등장', '스태거링', '캐스케이드'],
@@ -103,10 +108,6 @@
         await S.drag(0, -50, 1400, t => S.go(t * S.max()), 'lin');
         await S.w(1300); S.hide();
       },
-      live: S => {
-        S.q('.phone').style.cursor = 'grab';
-        S.scrollable('.phone', dy => S.go(S.y + dy));
-      },
     },
   });
 
@@ -120,10 +121,15 @@
     ask: '랜딩 페이지 hero section의 배경 이미지에 parallax scrolling을 넣어 줘. 배경은 스크롤 속도의 절반으로 움직이게 해 줘.',
     rel: ['hero', 'reveal', 'app-bar'],
     parts: [
-      ['.sky', 'Background layer (slowest)', '배경 층 (가장 느림)', .8, .2],
-      ['.mt2', 'Middle layer', '가운데 층', .9, .3],
-      ['.fg', 'Foreground layer (fastest)', '앞 층 (가장 빠름)', 1, .1],
+      ['.sky', 'Background layer (slowest)', '배경 층 (가장 느림)', 1, .3],
+      ['.mt2', 'Middle layer', '가운데 층', 1, .6],
+      ['.fg', 'Foreground layer (fastest)', '앞 층 (가장 빠름)', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp vp"><div class="sky"></div><div class="mt2"></div><div class="fg"><b>겨울 산행</b><span class="cap">지금 떠나 볼까요</span>' + [90,80,70].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div></div>',
+      css: '$ .vp{width:180px;height:220px}$ .sky{position:absolute;left:0;right:0;top:0;height:120px;background:#dbe8fb}$ .mt2{position:absolute;left:0;right:0;top:60px;height:70px;background:#9fb3cf;clip-path:polygon(0 100%,0 60%,25% 15%,45% 50%,65% 5%,100% 55%,100% 100%)}' +
+        '$ .fg{position:absolute;left:0;right:0;top:128px;bottom:0;background:#fff;border-top:1px solid #d1d6db;padding:10px 0 0;display:flex;flex-direction:column}$ .fg b,$ .fg .cap{padding:0 12px}$ .fg .ln2{margin-top:7px;margin-bottom:0}',
+    },
     demo: {
       html: '<div class="phone"><div class="sky"></div><div class="mt2"></div><div class="fg"><b>겨울 산행</b><span>지금 떠나 볼까요</span><div class="body">' + H.lines([90, 80, 85, 70, 92, 60]) + '</div></div></div>',
       css: '$ .sky{position:absolute;left:0;right:0;top:0;height:200px;background:linear-gradient(#89a7ff,#ffd5c2)}' +
@@ -136,10 +142,6 @@
         await S.to('.phone', { y: .35, d: 300 });
         await go(80, 0);
         S.hide();
-      },
-      live: S => {
-        let y = 0;
-        S.scrollable('.phone', dy => { y = Math.max(0, Math.min(90, y + dy)); S.css('.fg', { transform: 'translateY(' + -y + 'px)' }); S.css('.mt2', { transform: 'translateY(' + -y * .4 + 'px)' }); S.css('.sky', { transform: 'translateY(' + -y * .15 + 'px)' }); });
       },
     },
   });
@@ -154,9 +156,14 @@
     ask: '기능 소개 섹션을 stacking cards scroll effect로 만들어 줘. 카드가 화면 위에서 24px 지점에 붙게 해 줘. 다음 카드가 덮으면 앞 카드를 95%로 줄여 줘.',
     rel: ['reveal', 'sticky-header', 'parallax'],
     parts: [
-      ['.sk:nth-child(1)', 'Stacked card', '쌓인 카드', 1, 0],
-      ['.sk:nth-child(2)', 'Incoming card', '올라오는 카드', 1, 0],
+      ['.sk:nth-child(1)', 'Stacked card', '쌓인 카드', 1, .3],
+      ['.sk:nth-child(2)', 'Incoming card', '올라오는 카드', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp vp">' + [['01', '일정 공유', '#cfe0ff'], ['02', '할 일 정리', '#c3f0dc']].map(c => '<div class="sk" style="background:' + c[2] + '"><em>' + c[0] + '</em><b>' + c[1] + '</b></div>').join('') + '</div>',
+      css: '$ .vp{width:180px;height:220px;background:#f8f9fb}$ .sk{position:absolute;left:12px;right:12px;height:130px;border-radius:12px;padding:12px;display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.08)}$ .sk em{font-style:normal;font-weight:800;color:rgba(0,0,0,.35)}' +
+        '$ .sk:nth-child(1){top:10px;transform:scale(.92);transform-origin:top}$ .sk:nth-child(2){top:96px}',
+    },
     demo: {
       html: '<div class="phone"><div class="vp3">' + [['01', '일정 공유', 'c3'], ['02', '할 일 정리', 'c2'], ['03', '자동 알림', 'c4']].map((c, i) => '<div class="sk ' + c[2] + '" data-i="' + i + '"><em>' + c[0] + '</em><b>' + c[1] + '</b></div>').join('') + '</div></div>',
       css: '$ .vp3{position:absolute;inset:14px 0 0;overflow:hidden;touch-action:none}$ .sk{position:absolute;left:10px;right:10px;height:110px;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 -4px 12px rgba(0,0,0,.08);transform-origin:top center}' +
@@ -183,13 +190,6 @@
         await S.to('.phone', { y: .3 });
         await S.drag(0, 60, 1200, t => S._stack(270 * (1 - t)), 'io');
         S.hide();
-      },
-      live: S => {
-        const vp = S.q('.vp3');
-        let y = 0, last = 0;
-        const set = v => { y = Math.max(0, Math.min(270, v)); S._stack(y); };
-        S.wheel(vp, e => { set(y + e.deltaY * .5); });
-        S.grab(vp, (x, yy, ph) => { if (ph !== 'down') set(y - (yy - last)); last = yy; });
       },
     },
   });
@@ -230,9 +230,14 @@
     ask: '카드를 끌다가 놓으면 spring animation으로 제자리에 돌아가게 해 줘. stiffness 300, damping 20 정도로 살짝만 튕기게 해 줘.',
     rel: ['easing', 'drag-drop', 'swipe'],
     parts: [
-      ['.bx2', 'Dragged element', '움직이는 요소', 1, 0],
-      ['.home', 'Rest position', '돌아갈 자리', 0, 1],
+      ['.bx2', 'Dragged element', '움직이는 요소', 1, .5],
+      ['.home', 'Rest position', '돌아갈 자리', 0, .5],
     ],
+    anat: {
+      html: '<div class="sp"><i class="home"></i><svg class="spr" viewBox="0 0 110 20"><path d="M0 10 l8 -8 l10 16 l10 -16 l10 16 l10 -16 l10 16 l10 -16 l10 16 l10 -16 l10 16 l12 -8" fill="none" stroke="#9aa4b0" stroke-width="1.5"/></svg><div class="bx2">' + I.heart + '</div></div>',
+      css: '$ .sp{width:250px;height:70px}$ .home{position:absolute;left:0;top:5px;width:60px;height:60px;border-radius:14px;border:1.5px dashed #9aa4b0}$ .spr{position:absolute;left:62px;top:25px;width:120px;height:20px}' +
+        '$ .bx2{position:absolute;left:186px;top:5px;width:60px;height:60px;border-radius:14px;background:var(--b);color:#fff;display:grid;place-items:center}$ .bx2 .ic{width:26px;height:26px}',
+    },
     demo: {
       html: '<div class="scr wide" style="height:170px"><div class="t2">끌었다가 놓아 보세요</div><i class="home"></i><div class="bx2">' + I.heart + '</div></div>',
       css: '$ .home{position:absolute;left:50%;top:60%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:16px;border:1.5px dashed #c4cad1}' +
@@ -261,16 +266,6 @@
           await new Promise(r => S._spring(dx, dy, r));
           await S.w(500);
         }
-      },
-      live: S => {
-        const el = S.q('.bx2');
-        let ox, oy, dx = 0, dy = 0;
-        S.grab(el, (x, y, ph) => {
-          if (ph === 'down') { ox = x; oy = y; return; }
-          dx = x - ox; dy = y - oy;
-          el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
-          if (ph === 'up') S._spring(dx, dy);
-        });
       },
     },
   });
@@ -309,9 +304,14 @@
     ask: '목록 항목과 버튼에 ripple effect를 넣어 줘. 누른 위치에서 연한 회색 원이 퍼지게 해 줘.',
     rel: ['button', 'press-state'],
     parts: [
-      ['.it:nth-child(1)', 'List item', '목록 항목', 1, 0],
-      ['.it:nth-child(1) .ic', 'Leading icon', '앞 아이콘', 0, 0],
+      ['.it:nth-child(1)', 'List item', '목록 항목', 1, .5],
+      ['.it:nth-child(1) .ic', 'Leading icon', '앞 아이콘', 0, .5],
     ],
+    anat: {
+      html: '<div class="sp sf">' + [[I.bell, '알림 설정'], [I.lock, '개인정보 보호'], [I.globe, '언어']].map((r, k) => '<div class="it">' + r[0] + '<span>' + r[1] + '</span>' + (k ? '' : '<i class="rp"></i>') + '</div>').join('') + '</div>',
+      css: '$ .sp{width:220px;overflow:hidden}$ .it{position:relative;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;overflow:hidden}$ .it+.it{border-top:1px solid var(--ln)}$ .it .ic{width:17px;height:17px;color:#4e5968}' +
+        '$ .rp{position:absolute;left:120px;top:-38px;width:120px;height:120px;border-radius:50%;background:rgba(49,130,246,.14)}',
+    },
     demo: {
       html: '<div class="scr" style="padding:6px"><div class="it">' + I.bell + '<span>알림 설정</span></div><div class="it">' + I.lock + '<span>개인정보 보호</span></div><div class="it">' + I.globe + '<span>언어</span></div></div>',
       css: '$ .it{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;font-weight:600}$ .it .ic{color:var(--mut)}' +
@@ -328,16 +328,6 @@
           await S.w(450);
         }
         S.hide();
-      },
-      live: S => {
-        S.qa('.it').forEach(it => {
-          it.style.cursor = 'pointer';
-          it.addEventListener('pointerdown', e => {
-            const r = it.getBoundingClientRect(), d = document.createElement('i');
-            d.className = 'rp'; d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px';
-            it.appendChild(d); setTimeout(() => d.remove(), 700);
-          });
-        });
       },
     },
   });
@@ -406,9 +396,14 @@
     ask: '어두운 기능 카드 3개에 cursor spotlight hover effect를 넣어 줘. 마우스 위치에 지름 200px의 옅은 흰 빛을 따라다니게 해 줘. 가까운 카드 테두리도 밝게 해 줘.',
     rel: ['press-state', 'card', 'blur'],
     parts: [
-      ['.gw:nth-child(1)', 'Card', '카드', 0, 0],
-      ['.gw:nth-child(2)', 'Spotlight', '빛', .5, .5],
+      ['.gw:nth-child(1)', 'Card', '카드', 0, .5],
+      ['.gw:nth-child(2) .glow', 'Spotlight', '빛', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp gs">' + [['빠른 검색', '입력하는 즉시 찾아요'], ['자동 백업', '매일 밤 저장해요'], ['팀 공유', '링크 하나로 함께 봐요']].map((c, k) => '<div class="gw">' + (k === 1 ? '<i class="glow"></i>' : '') + '<b>' + c[0] + '</b><span>' + c[1] + '</span></div>').join('') + '</div>',
+      css: '$ .gs{width:230px;padding:10px;border-radius:12px;background:#0f1216;display:flex;flex-direction:column;gap:8px}$ .gw{position:relative;overflow:hidden;padding:10px 12px;border-radius:8px;border:1px solid #2a3039;color:#fff;display:flex;flex-direction:column;gap:2px}$ .gw span{font-size:11.5px;color:#8b95a1}' +
+        '$ .gw b,$ .gw span{position:relative}$ .glow{position:absolute;left:96px;top:-34px;width:110px;height:110px;border-radius:50%;background:radial-gradient(rgba(120,170,255,.45),rgba(120,170,255,0) 70%)}$ .gw:nth-child(2){border-color:#4b6fae}',
+    },
     demo: {
       mouse: true,
       html: '<div class="scr wide gs" style="background:#0f1216">' + [['빠른 검색', '입력하는 즉시 찾아요'], ['자동 백업', '매일 밤 저장해요'], ['팀 공유', '링크 하나로 함께 봐요']].map(c => '<div class="gw"><b>' + c[0] + '</b><span>' + c[1] + '</span></div>').join('') + '</div>',
@@ -430,11 +425,6 @@
         await S.anim(900, t => { const x = b.x + (a.x - b.x) * t * .5, y = b.y; S._setPtr(x, y); S._glow(x, y); });
         S.hide(); S._glow(-500, -500); await S.w(300);
       },
-      live: S => {
-        const gs = S.q('.gs');
-        gs.addEventListener('pointermove', e => { const R = S.root.getBoundingClientRect(); S._glow(e.clientX - R.left, e.clientY - R.top); });
-        gs.addEventListener('pointerleave', () => S._glow(-500, -500));
-      },
     },
   });
 
@@ -450,9 +440,18 @@
     parts: [
       ['.n1', 'Count-up number', '올라가는 숫자', 1, .5],
       ['.od', 'Odometer digit reel', '자릿수마다 도는 숫자 띠', 0, .5],
-      ['.fc .cd3:nth-child(1)', 'Flip card', '숫자 카드', 1, .5],
-      ['.fc .cd3:nth-child(4) .fl2', 'Top flap', '넘어가는 위 절반', 1, .3],
+      ['.fc .cd3:nth-child(1)', 'Flip card', '숫자 카드', .5, 1],
+      ['.fc .cd3:nth-child(5) .fl2', 'Top flap', '넘어가는 위 절반', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp"><span class="cap">누적 가입자</span><div class="n1">12,480명</div></div>' +
+        '<div class="sp"><div class="od">' + [['1', '2'], ['2', '3'], ['4', '5'], ['7', '8']].map((d, k) => '<span class="rl' + (k === 3 ? ' mv' : '') + '"><i>' + d[0] + '</i><i>' + d[1] + '</i></span>').join('') + '</div></div>' +
+        '<div class="sp"><div class="fc"><span class="cd3">1</span><span class="cd3">2</span><span class="sep">:</span><span class="cd3">4</span><span class="cd3">5<i class="fl2">6</i></span></div></div>',
+      css: '$ .n1{font-size:26px;font-weight:800;letter-spacing:-.02em}' +
+        '$ .od{display:flex;gap:3px}$ .rl{width:26px;height:36px;overflow:hidden;border-radius:6px;background:#fff;border:1px solid #d1d6db;display:flex;flex-direction:column;align-items:center}$ .rl i{font-style:normal;font-weight:800;font-size:18px;line-height:36px;flex:none}$ .rl.mv i{transform:translateY(-14px)}' +
+        '$ .fc{display:flex;align-items:center;gap:3px}$ .cd3{position:relative;width:30px;height:42px;border-radius:6px;background:#1d2129;color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}$ .cd3::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000}$ .sep{font-weight:800;font-size:18px}' +
+        '$ .fl2{position:absolute;left:0;right:0;top:0;height:50%;overflow:hidden;font-style:normal;line-height:42px;text-align:center;background:#2a3039;border-radius:6px 6px 0 0;transform:perspective(80px) rotateX(-50deg);transform-origin:bottom}',
+    },
     merged: [
       { id: 'odometer', ko: '오도미터 숫자', part: 'Odometer digit reel', en: 'Odometer / Rolling Digits',
         aka: ['롤링 숫자', '숫자 굴리기', 'Rolling Number', 'Slot Counter'],
@@ -503,13 +502,6 @@
         S.txt('.n1', '0명'); S._odo(1248); S.sec = 303; const c = S.qa('.cd3'); ['0', '5', '0', '3'].forEach((d, i) => S._flipSet(c[i], d));
       },
       rest: 300,
-      live: S => {
-        S.txt('.n1', '1,250,000명');
-        S.onTap('.n1', () => S.anim(1400, t => S.txt('.n1', Math.round(1250000 * t).toLocaleString() + '명'), 'out').catch(() => {}));
-        let v = 1248;
-        S.onTap('.od', () => { v += 1 + Math.floor(Math.random() * 60); S._odo(v); });
-        S.onTap('.fc', () => { if (S.sec > 0) S._tick(); });
-      },
     },
   });
 
@@ -524,12 +516,23 @@
     rel: ['hero', 'skeleton', 'chat-bubble', 'marquee'],
     parts: [
       ['.sc2', 'Text scramble', '글자 뒤섞기', 0, .5],
-      ['.rw', 'Rotating words', '단어 바꾸기', 1, .5],
+      ['.rw', 'Rotating words', '단어 바꾸기', .5, 0],
       ['.st', 'Static text', '고정된 문장', 1, .5],
       ['.tw .tt', 'Typewriter text', '타자기 효과', 0, .5],
       ['.cr2', 'Blinking cursor', '깜박이는 커서', 1, .5],
-      ['.sh2', 'Text shimmer', '글자 반짝임', 0, .5],
+      ['.sh2', 'Text shimmer', '글자 반짝임', .5, 1],
     ],
+    anat: {
+      side: { 5: 'b' },
+      html: '<div class="sp"><div class="sc2">TEAM F<i>#</i>O<i>%</i></div></div>' +
+        '<div class="sp"><div class="hl"><span class="rw"><em class="up">회의</em><b>보고서</b><em class="dn">배포</em></span><span class="st">를 더 빠르게</span></div></div>' +
+        '<div class="sp"><div class="tw"><span class="tt">새 기능을 소개합</span><i class="cr2"></i></div></div>' +
+        '<div class="sp"><span class="sh2">생각하는 중…</span></div>',
+      css: '$ .sc2{font-family:ui-monospace,Menlo,monospace;font-weight:800;font-size:18px;letter-spacing:.06em}$ .sc2 i{font-style:normal;color:var(--b)}' +
+        '$ .hl{display:flex;align-items:center;font-size:17px;font-weight:800}$ .rw{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 4px;border-radius:6px;background:var(--b2);color:var(--b)}$ .rw em{font-style:normal;font-size:11px;opacity:.4;line-height:1.2}$ .rw b{line-height:1.3}' +
+        '$ .tw{display:flex;align-items:center;font-size:16px;font-weight:600}$ .cr2{width:2px;height:20px;background:var(--b);margin-left:2px}' +
+        '$ .sh2{font-size:15px;font-weight:600;background:linear-gradient(90deg,#8b95a1 30%,#e5e8eb 50%,#8b95a1 70%);-webkit-background-clip:text;background-clip:text;color:transparent}',
+    },
     merged: [
       { id: 'rotating-words', ko: '단어 바꾸기 효과', part: 'Rotating words', en: 'Rotating Words / Word Rotator',
         aka: ['단어 회전', '텍스트 로테이터', '바뀌는 문구', 'Word Rotator', 'Text Loop'],
@@ -592,13 +595,6 @@
         await S.w(600);
       },
       rest: 0,
-      live: S => {
-        const sc = S.q('.sc2'); let busy = false;
-        sc.addEventListener('pointerenter', async () => { if (busy) return; busy = true; try { await S._scr(sc, 'TEAM FLOW'); } catch (e) {} busy = false; });
-        S.onTap('.hl', () => S._rot());
-        const W = ['디자이너를 위한', '개발자를 위한', '팀을 위한']; let k = 0, typing = false;
-        S.onTap('.tw', async () => { if (typing) return; typing = true; try { await S._type(W[++k % 3]); } catch (e) {} typing = false; });
-      },
     },
   });
 
@@ -612,11 +608,20 @@
     ask: '‘함께하는 회사’ 섹션의 로고들을 infinite marquee로 만들어 줘. 왼쪽으로 30초에 한 바퀴 흐르게 해 줘. 마우스를 올리면 멈추고, 양 끝은 흐리게 해 줘. 헤더 아래 한 줄 공지 영역은 vertical news ticker로 만들어 공지 3개를 3초마다 위로 바꿔 줘.',
     rel: ['carousel', 'scroll-fade', 'banner'],
     parts: [
-      ['.mq2', 'Track', '흐르는 띠', .15, 1],
+      ['.mq2', 'Track', '흐르는 띠', .5, 1],
       ['.mq2 .lg:nth-child(2)', 'Item', '항목', .5, 0],
-      ['.mqw', 'Edge fade', '가장자리 흐림', .04, .5],
+      ['.mqw .fe', 'Edge fade', '가장자리 흐림', 0, .5],
       ['.rl2', 'Vertical news ticker', '롤링 공지', 1, .5],
     ],
+    anat: {
+      side: { 0: 'b', 1: 't' },
+      html: '<div class="sp"><div class="rl2"><b>공지</b><div class="vw"><span class="o">겨울 시즌 무료 배송 이벤트</span><span class="n">12/10 새벽 서버 점검 안내</span></div></div></div>' +
+        '<div class="sp mqw"><div class="mq2">' + ['▲ Vertex', '● Orbit', '■ Quadra', '✦ Nova', '◆ Prism'].map(x => '<span class="lg">' + x + '</span>').join('') + '</div><i class="fe l"></i><i class="fe r"></i></div>',
+      css: '$ .rl2{display:flex;align-items:center;gap:10px;width:240px;height:38px;padding:0 12px;border:1px solid #d1d6db;border-radius:8px;background:#fff;font-size:12px}$ .rl2 b{color:var(--b)}$ .vw{position:relative;flex:1;height:100%;overflow:hidden}' +
+        '$ .vw span{position:absolute;left:0;white-space:nowrap}$ .o{top:-2px;opacity:.35}$ .n{top:15px}' +
+        '$ .mqw{width:240px;overflow:hidden;padding:6px 0}$ .mq2{display:flex;gap:18px;width:max-content;transform:translateX(-20px)}$ .lg{font-weight:800;color:#4e5968;white-space:nowrap}' +
+        '$ .fe{position:absolute;top:0;bottom:0;width:40px}$ .fe.l{left:0;background:linear-gradient(90deg,#f4f6f9,rgba(244,246,249,0))}$ .fe.r{right:0;background:linear-gradient(270deg,#f4f6f9,rgba(244,246,249,0))}',
+    },
     merged: [
       { id: 'rolling-text', ko: '롤링 텍스트', part: 'Vertical news ticker', en: 'Rolling Text / News Ticker',
         aka: ['롤링', '롤링 공지', '실시간 검색어 롤링', '티커', '전광판'],
@@ -639,13 +644,6 @@
         await S.w(600); await S.to('.mqw'); S.on('.mqw', 'ps'); await S.w(1300); S.off('.mqw', 'ps');
         await S.toXY(30, 10, 500); S.hide(); await S.tick();
         await S.w(1000); await S.tick(); await S.w(300);
-      },
-      live: S => {
-        const w = S.q('.mqw');
-        w.addEventListener('pointerenter', () => w.classList.add('ps'));
-        w.addEventListener('pointerleave', () => w.classList.remove('ps'));
-        const id = setInterval(() => S.tick().catch(() => {}), 2500);
-        return () => clearInterval(id);
       },
     },
   });

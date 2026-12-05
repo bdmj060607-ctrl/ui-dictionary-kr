@@ -12,13 +12,22 @@
     ask: '주문 목록을 sortable data table로 만들어 줘. ‘금액’ 열 머리글을 누르면 금액순으로 정렬해 줘. 정렬 방향은 ▲▼ 아이콘으로 보여 줘. 행마다 체크박스를 넣고, 하나 이상 고르면 ‘N개 선택됨’과 ‘삭제’ 버튼이 있는 bulk action bar를 띄워 줘.',
     rel: ['pagination', 'filter-chip', 'list', 'checkbox'],
     parts: [
-      ['thead', 'Header row', '머리글 행', 0, 0],
-      ['.sh2', 'Sortable column header', '정렬할 수 있는 열 제목', 1, 0],
-      ['.ar4', 'Sort indicator', '정렬 표시', 1, 1],
+      ['thead', 'Header row', '머리글 행', 0, .5],
+      ['.sh2', 'Sortable column header', '정렬할 수 있는 열 제목', .3, 0],
+      ['.ar4', 'Sort indicator', '정렬 표시', 1, .5],
       ['tbody tr:nth-child(2)', 'Row', '행', 1, .5],
       ['tbody tr:nth-child(1) .cb', 'Row checkbox', '행 체크박스', 0, .5],
-      ['.ba', 'Bulk action bar', '일괄 작업 바', 1, .5, S => { S.rows[0][3] = S.rows[1][3] = 1; S.draw(); return () => { S.rows.forEach(r => r[3] = 0); S.draw(); }; }],
+      ['.ba', 'Bulk action bar', '일괄 작업 바', 1, .5],
     ],
+    anat: {
+      side: { 1: 't', 2: 'r' },
+      html: '<div class="sp"><table><thead><tr><th><i class="cb"></i></th><th>상품</th><th>수량</th><th class="sh2">금액 <span class="ar4">↓</span></th></tr></thead><tbody>' +
+        [['머그컵', 2, '24,000', 1], ['러그', 1, '59,000', 1], ['조명', 1, '38,000', 0]].map(r => '<tr' + (r[3] ? ' class="on"' : '') + '><td><i class="cb' + (r[3] ? ' on' : '') + '"></i></td><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>').join('') + '</tbody></table>' +
+        '<div class="ba"><span>2개 선택됨</span><span class="b2">이동</span><span class="b2 d">삭제</span></div></div>',
+      css: '$ table{width:260px;border-collapse:collapse;background:#fff;font-size:12px;border:1px solid #d1d6db}$ th{text-align:left;font-weight:700;color:#4e5968;background:#f8f9fb;padding:8px}$ td{padding:8px;border-top:1px solid var(--ln)}$ th:first-child,$ td:first-child{width:30px}' +
+        '$ tr.on td{background:#eef4ff}$ .cb{display:block;width:15px;height:15px;border-radius:4px;border:1.5px solid #c4cad1}$ .cb.on{background:var(--b);border-color:var(--b)}$ .ar4{color:var(--b)}' +
+        '$ .ba{display:flex;align-items:center;gap:6px;margin-top:6px;padding:6px 6px 6px 12px;border-radius:8px;background:#1d2129;color:#fff;font-size:12px}$ .ba span:first-child{margin-right:auto}$ .b2{padding:4px 10px;border-radius:6px;background:#3a404a;font-weight:700}$ .b2.d{background:var(--red)}',
+    },
     merged: [
       { id: 'bulk-action-bar', ko: '일괄 작업 바', part: 'Bulk action bar',
         aka: ['선택 작업 바', '일괄 처리 바', '컨텍스추얼 액션 바', 'Contextual Action Bar', 'Batch Actions'],
@@ -55,18 +64,6 @@
         S.rows.forEach(r => r[3] = 0); S.draw();
         await S.w(700); S.hide();
       },
-      live: S => {
-        let dir = 0;
-        S.hoverable('.sh2', 'hv');
-        S.onTap('.sh2', () => {
-          dir = dir === -1 ? 1 : -1;
-          S.on('.sh2'); S.txt('.ar4', dir < 0 ? '▼' : '▲');
-          S.rows.sort((a, b) => dir * (a[2] - b[2])); S.draw();
-        });
-        S.q('tbody').addEventListener('click', e => { const tr = e.target.closest('tr'); if (!tr) return; const r = S.rows[[...tr.parentNode.children].indexOf(tr)]; r[3] = r[3] ? 0 : 1; S.draw(); });
-        S.q('tbody').style.cursor = 'pointer';
-        S.qa('.ba .btn').forEach(b => { b.style.cursor = 'pointer'; b.addEventListener('click', () => { S.rows.forEach(r => r[3] = 0); S.draw(); }); });
-      },
     },
   });
 
@@ -80,10 +77,15 @@
     ask: '사이드바의 문서 목록을 tree view로 만들어 줘. 폴더 옆 ▸를 누르면 하위 문서를 들여쓰기로 펼쳐 줘.',
     rel: ['accordion', 'breadcrumb', 'lnb'],
     parts: [
-      ['.f1 em', 'Expand toggle', '펼침 화살표', 0, 0],
-      ['.f1', 'Parent node', '상위 항목', 1, 0],
-      ['.c1x .l2', 'Child node', '하위 항목', 1, 0],
+      ['.f1 em', 'Expand toggle', '펼침 화살표', 0, .5],
+      ['.f1', 'Parent node', '상위 항목', 1, .5],
+      ['.l2', 'Child node', '하위 항목', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp"><div class="nd f1"><em class="op">' + I.chevR + '</em>' + I.folder + '디자인</div><div class="nd l2"><em></em>' + I.file + '로고.png</div><div class="nd l2"><em>' + I.chevR + '</em>' + I.folder + '화면 시안</div><div class="nd"><em>' + I.chevR + '</em>' + I.folder + '개발</div></div>',
+      css: '$ .sp{width:200px}$ .nd{display:flex;align-items:center;gap:6px;height:32px;padding-right:8px}$ .nd .ic{width:16px;height:16px;color:#4e5968}$ .nd em{width:16px;display:grid;place-items:center}$ .nd em .ic{width:13px;height:13px;color:var(--mut)}$ .op .ic{transform:rotate(90deg)}' +
+        '$ .l2{padding-left:22px}$ .f1{background:var(--b2);border-radius:6px}',
+    },
     demo: {
       mouse: true,
       html: '<div class="scr"><div class="nd f1"><em>' + I.chevR + '</em>' + I.folder + '디자인</div><div class="ch c1x"><div class="nd l2"><em></em>' + I.file + '로고.png</div><div class="nd l2 f2"><em>' + I.chevR + '</em>' + I.folder + '화면 시안</div><div class="ch c2x"><div class="nd l3"><em></em>' + I.file + '홈.fig</div><div class="nd l3"><em></em>' + I.file + '상세.fig</div></div></div><div class="nd"><em>' + I.chevR + '</em>' + I.folder + '개발</div></div>',
@@ -95,10 +97,6 @@
         await S.tap('.f2 em'); S.on('.f2', 'open'); S.on('.c2x'); await S.w(1100);
         await S.tap('.f1 em'); S.off('.f1', 'open'); S.off('.c1x'); S.off('.f2', 'open'); S.off('.c2x');
         await S.w(500); S.hide();
-      },
-      live: S => {
-        S.onTap('.f1', () => { const on = !S.q('.f1').classList.contains('open'); S.q('.f1').classList.toggle('open', on); S.q('.c1x').classList.toggle('on', on); });
-        S.onTap('.f2', () => { S.tg('.f2', 'open'); S.tg('.c2x'); });
       },
     },
   });
@@ -158,11 +156,18 @@
     ask: '지출 비율을 pie chart로 보여 줘. 항목은 식비, 교통, 쇼핑, 기타 4개야. 조각에 마우스를 올리면 그 조각을 살짝 밖으로 빼고 금액을 보여 줘. 오른쪽에 legend를 넣어 줘.',
     rel: ['kpi-card', 'progress-bar', 'table'],
     parts: [
-      ['.pc svg', 'Slice', '조각', .78, .2],
-      ['.lgd', 'Legend', '범례', 1, 0],
-      ['.lgd div:nth-child(1) i', 'Color key', '색 표시', 0, 0],
-      ['.pc svg text', 'Donut chart (center label)', '도넛 차트', 1, 0, S => { S._draw(34); return () => S._draw(0); }],
+      ['.s1 svg', 'Slice', '조각', .85, .25],
+      ['.lgd', 'Legend', '범례', 1, .5],
+      ['.lgd div:nth-child(1) i', 'Color key', '색 표시', .5, 0],
+      ['.s2 text', 'Donut chart (center label)', '도넛 차트', 1, .5],
     ],
+    anat: {
+      side: { 0: 't', 2: 't' },
+      html: '<div class="sp s1"><svg viewBox="0 0 100 100">' + [[70.7, 0, '#3f63d8'], [47.1, 70.7, '#2fa27a'], [39.3, 117.8, '#f2b84b']].map(s => '<circle cx="50" cy="50" r="25" fill="none" stroke="' + s[2] + '" stroke-width="50" stroke-dasharray="' + s[0] + ' 157.1" stroke-dashoffset="' + -s[1] + '" transform="rotate(-90 50 50)"/>').join('') + '</svg>' +
+        '<div class="lgd">' + [['#3f63d8', '식비', '45%'], ['#2fa27a', '교통', '30%'], ['#f2b84b', '쇼핑', '25%']].map(l => '<div><i style="background:' + l[0] + '"></i>' + l[1] + '<b>' + l[2] + '</b></div>').join('') + '</div></div>' +
+        '<div class="sp s2"><svg viewBox="0 0 100 100">' + [[113.1, 0, '#3f63d8'], [75.4, 113.1, '#2fa27a'], [62.8, 188.5, '#f2b84b']].map(s => '<circle cx="50" cy="50" r="40" fill="none" stroke="' + s[2] + '" stroke-width="16" stroke-dasharray="' + s[0] + ' 251.3" stroke-dashoffset="' + -s[1] + '" transform="rotate(-90 50 50)"/>').join('') + '<text x="50" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#191f28">82만 원</text></svg></div>',
+      css: '$ .s1{display:flex;align-items:center;gap:18px}$ svg{display:block;width:110px;height:110px}$ .lgd{display:flex;flex-direction:column;gap:6px;font-size:12px}$ .lgd div{display:flex;align-items:center;gap:6px}$ .lgd i{width:10px;height:10px;border-radius:2px}$ .lgd b{margin-left:8px}',
+    },
     merged: [
       { id: 'donut-chart', ko: '도넛 차트', part: 'Donut chart (center label)', en: 'Donut chart',
         aka: ['도넛 그래프', '링 차트', '고리형 차트', 'Ring Chart', 'Doughnut Chart'],
@@ -210,12 +215,6 @@
         await S.tap('.sg span:nth-child(2)'); S._draw(34); await S.w(500);
         for (const i of [1, 0]) { await S.to('.pc path[data-i="' + i + '"]'); S._pie(i); await S.w(900); }
         S._pie(-1); await S.toXY(300, 40, 500); S.hide();
-      },
-      live: S => {
-        const svg = S.q('.pc svg');
-        svg.addEventListener('pointerover', e => { const p = e.target.closest('path'); S._pie(p ? +p.dataset.i : -1); });
-        svg.addEventListener('pointerleave', () => S._pie(-1));
-        S.onTap('.sg span', (e, i) => { S._pie(-1); S._draw(i ? 34 : 0); });
       },
     },
   });

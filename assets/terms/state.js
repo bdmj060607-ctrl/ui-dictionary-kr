@@ -12,13 +12,18 @@
     ask: 'primary button의 interaction states를 바꿔 줘. hover는 한 단계 진한 파랑으로 해 줘. pressed는 크기를 98%로 줄여 줘. disabled는 회색으로 해 줘.',
     rel: ['button', 'ripple', 'card', 'text-field'],
     parts: [
-      ['.bb2', 'Button', '버튼', 1, 0],
-      ['.st4', 'State name', '상태 이름', 1, .5],
-      ['.bb2', 'Hover state', '호버 효과', .2, 0, S => { S.on('.bb2', 'hv'); S.txt('.st4', '호버 (Hover)'); return () => S.txt('.st4', '기본 (Default)'); }],
-      ['.bb2', 'Pressed state', '눌림 상태', .4, 0, S => { S.on('.bb2', 'pr'); S.txt('.st4', '눌림 (Pressed)'); return () => S.txt('.st4', '기본 (Default)'); }],
-      ['.bb2', 'Focus ring', '포커스 링', .6, 0, S => { S.on('.bb2', 'fc'); S.txt('.st4', '포커스 (Focus)'); return () => S.txt('.st4', '기본 (Default)'); }],
-      ['.bb2', 'Disabled state', '비활성 상태', .8, 0, S => { S.on('.bb2', 'ds'); S.txt('.st4', '비활성 (Disabled)'); return () => S.txt('.st4', '기본 (Default)'); }],
+      ['.s0 .btn', 'Button', '버튼', .5, 0],
+      ['.s0 .cp2', 'State name', '상태 이름', .5, 1],
+      ['.s1 .btn', 'Hover state', '호버 효과', .5, 0],
+      ['.s2 .btn', 'Pressed state', '눌림 상태', .5, 0],
+      ['.s3 .btn', 'Focus ring', '포커스 링', .5, 0],
+      ['.s4 .btn', 'Disabled state', '비활성 상태', .5, 0],
     ],
+    anat: {
+      html: [['기본', ''], ['호버', 'hv'], ['눌림', 'pr'], ['포커스', 'fc'], ['비활성', 'ds']].map((s, k) => '<div class="sp s' + k + '"><span class="btn ' + s[1] + '">구매하기</span><span class="cp2">' + s[0] + '</span></div>').join(''),
+      css: '$ .sp{display:flex;flex-direction:column;align-items:center;gap:8px}$ .btn{height:38px;padding:0 18px;border-radius:8px;font-size:13px}$ .cp2{font-size:12px;color:var(--mut)}' +
+        '$ .hv{background:#1b6ee6}$ .pr{background:#1559bd;transform:scale(.96)}$ .fc{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--b)}$ .ds{background:#e5e8eb;color:#b0b8c1}',
+    },
     merged: [
       { id: 'hover', ko: '호버 효과', part: 'Hover state', en: 'Hover effect',
         aka: ['마우스오버', '롤오버', '호버', '호버 애니메이션', 'Mouse Over'],
@@ -43,16 +48,6 @@
         S.on('.bb2', 'fc'); S.txt('.st4', '포커스 (Focus)'); await S.w(900); S.off('.bb2', 'fc');
         S.on('.bb2', 'ds'); S.txt('.st4', '비활성 (Disabled)'); await S.w(900); S.off('.bb2', 'ds');
         S.txt('.st4', '기본 (Default)');
-      },
-      live: S => {
-        const b = S.q('.bb2'), st = s => S.txt('.st4', s);
-        b.style.cursor = 'pointer';
-        b.addEventListener('pointerenter', () => { b.classList.add('hv'); st('호버 (Hover)'); });
-        b.addEventListener('pointerleave', () => { b.classList.remove('hv', 'pr'); st('기본 (Default)'); });
-        b.addEventListener('pointerdown', () => { b.classList.add('pr'); st('눌림 (Pressed)'); });
-        b.addEventListener('pointerup', () => { b.classList.remove('pr'); st('호버 (Hover)'); });
-        b.addEventListener('focus', () => { b.classList.add('fc'); st('포커스 (Focus)'); });
-        b.addEventListener('blur', () => { b.classList.remove('fc'); st('기본 (Default)'); });
       },
     },
   });
@@ -101,10 +96,15 @@
     ask: '목록 불러오기에 실패하면 error state를 보여 줘. 문구는 ‘연결이 불안정해요’, 버튼은 ‘다시 시도’야. 버튼을 누르면 목록을 다시 불러와 줘.',
     rel: ['empty-state', 'spinner', 'banner'],
     parts: [
-      ['.ic2', 'Illustration', '그림', 1, 0],
-      ['.er .t3', 'Message', '안내 문구', 1, 0],
-      ['.rt', 'Retry button', '다시 시도 버튼', 1, 0],
+      ['.ic2', 'Illustration', '그림', .5, 0],
+      ['.er .t3', 'Message', '안내 문구', 1, .5],
+      ['.rt', 'Retry button', '다시 시도 버튼', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp er"><div class="ic2">' + I.wifi + '</div><div class="t3">연결이 불안정해요</div><div class="cap">네트워크 상태를 확인해 주세요</div><span class="btn out rt">' + I.refresh + '다시 시도</span></div>',
+      css: '$ .er{display:flex;flex-direction:column;align-items:center;gap:4px;width:220px}$ .ic2{width:56px;height:56px;border-radius:50%;background:#e5e8eb;display:grid;place-items:center;margin-bottom:6px}$ .ic2 .ic{width:26px;height:26px;color:var(--mut)}' +
+        '$ .t3{font-size:14px;font-weight:700}$ .rt{margin-top:10px;height:34px;border-radius:8px;box-shadow:none;border:1px solid #d1d6db}$ .rt .ic{width:14px;height:14px}',
+    },
     demo: {
       html: '<div class="scr" style="text-align:center;height:160px"><div class="er"><div class="ic2">' + I.wifi + '</div><div class="t3 mt8">연결이 불안정해요</div><div class="t2">네트워크 상태를 확인해 주세요</div><button class="btn out mt8 rt">' + I.refresh + '다시 시도</button></div><div class="ok3">' + H.rows([['새 소식 3개', '', 'c2'], ['오늘의 추천', '', 'c3']]) + '</div></div>',
       css: '$ .ic2{width:44px;height:44px;margin:0 auto;border-radius:50%;background:#fff0f1;display:grid;place-items:center;color:var(--red)}$ .ic2 .ic{width:22px;height:22px}$ .rt .ic{width:13px;height:13px}' +
@@ -117,13 +117,6 @@
         await S.w(900);
         S.on('.er', 'off'); S.on('.ok3');
         await S.w(1200);
-      },
-      live: S => {
-        S.onTap('.rt', b => {
-          b.innerHTML = '<div class="spin"></div>';
-          setTimeout(() => { S.on('.er', 'off'); S.on('.ok3'); }, 900);
-          setTimeout(() => { S.off('.er', 'off'); S.off('.ok3'); b.innerHTML = I.refresh + '다시 시도'; }, 3000);
-        });
       },
     },
   });

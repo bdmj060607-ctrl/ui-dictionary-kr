@@ -12,10 +12,15 @@
     ask: '목록 위에 ‘추천 / 내 주변’ tabs를 넣어 줘. 선택된 탭 아래의 밑줄이 미끄러지며 이동하게 해 줘.',
     rel: ['segmented', 'tab-bar', 'chip'],
     parts: [
-      ['.tbs span:nth-child(1)', 'Tab', '탭', 1, 0],
-      ['.ind', 'Active indicator', '선택 표시줄', .5, 1],
-      ['.ls', 'Tab panel', '탭 내용', 1, 0],
+      ['.tbs span:nth-child(1)', 'Tab', '탭', .5, 0],
+      ['.ind', 'Active indicator', '선택 표시줄', 0, .5],
+      ['.ls', 'Tab panel', '탭 내용', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp"><div class="tbs"><span class="on">추천</span><span>내 주변</span><i class="ind"></i></div><div class="ls">' + H.rows([['모노 커피', '인기 장소', 'c4'], ['포레스트 스튜디오', '새로 오픈', 'c2']]) + '</div></div>',
+      css: '$ .sp{width:240px}$ .tbs{position:relative;display:flex;border-bottom:1px solid #d1d6db}$ .tbs span{flex:1;text-align:center;padding:10px 0;color:var(--mut);font-weight:600}$ .tbs .on{color:var(--ink)}' +
+        '$ .ind{position:absolute;left:0;bottom:-1px;width:50%;height:2px;background:var(--ink)}$ .ls{padding-top:10px}$ .ls .th{background:#e5e8eb}',
+    },
     demo: {
       html: '<div class="scr"><div class="t1">장소를 둘러보세요</div><div class="tbs"><span class="on">추천</span><span>내 주변</span><i class="ind"></i></div><div class="ls">' + H.rows([['모노 커피', '인기 장소', 'c4'], ['포레스트 스튜디오', '새로 오픈', 'c2']]) + '</div></div>',
       css: '$ .tbs{display:flex;position:relative;margin-top:10px;border-bottom:1px solid var(--ln)}' +
@@ -35,18 +40,6 @@
         }
         S.hide();
       },
-      live: S => {
-        const sets = { 2: [['동네 빵집', '320m', 'c1'], ['한강 산책로', '1.2km', 'c3']], 1: [['모노 커피', '인기 장소', 'c4'], ['포레스트 스튜디오', '새로 오픈', 'c2']] };
-        S.qa('.tbs span').forEach((b, i) => {
-          b.style.cursor = 'pointer';
-          b.addEventListener('click', () => {
-            if (b.classList.contains('on')) return;
-            const s = '.tbs span:nth-child(' + (i + 1) + ')';
-            S.off('.tbs span'); S.on(s); S.place('.ind', s);
-            S.q('.ls').innerHTML = H.rows(sets[i + 1]);
-          });
-        });
-      },
     },
   });
 
@@ -60,10 +53,14 @@
     ask: '소비 내역 그래프 위에 ‘일간 / 주간 / 월간’ segmented control을 넣어 줘. 선택하면 흰 배경이 그 칸으로 미끄러지게 해 줘.',
     rel: ['tabs', 'checkbox'],
     parts: [
-      ['.sg', 'Segmented control', '묶인 버튼', 0, 0],
+      ['.sg', 'Segmented control', '묶인 버튼', 0, .5],
       ['.sg span:nth-of-type(1)', 'Segment', '선택지', .5, 0],
-      ['.pill', 'Selected segment', '고른 칸', 1, 1],
+      ['.sg .on', 'Selected segment', '고른 칸', .5, 1],
     ],
+    anat: {
+      html: '<div class="sp"><div class="sg"><span>일간</span><span class="on">주간</span><span>월간</span></div></div>',
+      css: '$ .sg{display:flex;width:240px;padding:3px;border-radius:9px;background:#e5e8eb}$ .sg span{flex:1;text-align:center;padding:7px 0;border-radius:7px;color:#4e5968;font-weight:600}$ .sg .on{background:#fff;color:var(--ink);box-shadow:0 0 0 1px #d1d6db}',
+    },
     demo: {
       html: '<div class="scr"><div class="t1">소비 내역</div><div class="t2">기간별 소비를 확인해 보세요</div><div class="sg"><i class="pill"></i><span>일간</span><span class="on">주간</span><span>월간</span></div><div class="t2 mt8">선택한 기간의 소비</div><div class="big amt">780,000원</div></div>',
       css: '$ .sg{position:relative;display:flex;background:var(--bg2);border-radius:10px;padding:3px;margin-top:10px}' +
@@ -82,10 +79,6 @@
         }
         S.hide();
       },
-      live: S => {
-        const V = ['42,500원', '780,000원', '3,120,000원'];
-        S.onTap('.sg span', (s, i) => { S.off('.sg span'); s.classList.add('on'); S.place('.pill', s); S.txt('.amt', V[i]); });
-      },
     },
   });
 
@@ -99,10 +92,14 @@
     ask: '상품 상세 페이지 제목 위에 breadcrumbs를 넣어 줘. 형식은 ‘홈 › 카테고리 › 상품명’이야. 각 단계를 누르면 그 페이지로 이동하게 해 줘.',
     rel: ['lnb', 'app-bar', 'tree'],
     parts: [
-      ['.bc span:nth-child(1)', 'Ancestor link', '상위 단계 링크', 0, 0],
-      ['.bc span.cur', 'Current page', '현재 페이지', 1, 0],
-      ['.bc span:nth-child(2)', 'Separator', '구분 기호', 0, 1],
+      ['.bc span:nth-child(1)', 'Ancestor link', '상위 단계 링크', .5, 0],
+      ['.bc span.cur', 'Current page', '현재 페이지', 1, .5],
+      ['.bc i:nth-child(2)', 'Separator', '구분 기호', .5, 1],
     ],
+    anat: {
+      html: '<div class="sp"><div class="bc"><span>홈</span><i>›</i><span>패션</span><i>›</i><span>여성</span><i>›</i><span class="cur">원피스</span></div></div>',
+      css: '$ .bc{display:flex;align-items:center;gap:8px}$ .bc span{color:#4e5968;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c4cad1}$ .bc i{font-style:normal;color:#b0b8c1}$ .bc .cur{color:var(--ink);font-weight:700;text-decoration:none}',
+    },
     demo: {
       mouse: true,
       html: '<div class="scr wide"><div class="bc"><span class="on">홈</span><span>패션</span><span>여성</span><span>원피스</span></div><div class="t1 mt8 tt">홈</div>' + H.lines([85, 65, 75]) + '</div>',
@@ -131,14 +128,6 @@
         await S.w(600);
         S.hide();
       },
-      live: S => {
-        const sp = S.qa('.bc span');
-        sp.forEach(e => e.classList.add('on'));
-        const cur = i => { sp.forEach((e, j) => { e.classList.toggle('on', j <= i); e.classList.toggle('cur', j === i); }); S.txt('.tt', sp[i].textContent); };
-        cur(3);
-        S.hoverable('.bc span', 'hov');
-        S.onTap('.bc span', (e, i) => { if (i < 3) cur(i); setTimeout(() => cur(3), 1500); });
-      },
     },
   });
 
@@ -154,11 +143,19 @@
     parts: [
       ['.pn span:nth-child(1)', 'Previous button', '이전 버튼', 0, .5],
       ['.pn span.on', 'Current page', '현재 페이지', .5, 1],
-      ['.pn span:last-child', 'Next button', '다음 버튼', 1, 1],
+      ['.pn span:last-child', 'Next button', '다음 버튼', 1, .5],
       ['.lm', 'Load more button', '더 보기 버튼', .5, 1],
-      ['.p3 .vp', 'Infinite scroll', '무한 스크롤', 1, .3],
-      ['.ld', 'Loading indicator', '불러오는 중 표시', 1, .5, S => { S.end3(); }],
+      ['.p3', 'Infinite scroll', '무한 스크롤', 1, .3],
+      ['.ld', 'Loading indicator', '불러오는 중 표시', .5, 1],
     ],
+    anat: {
+      html: '<div class="sp"><div class="pn"><span>' + I.chevL + '</span><span class="on">1</span><span>2</span><span>3</span><span>' + I.chevR + '</span></div></div>' +
+        '<div class="sp p2 sf">' + '<i class="it"></i>'.repeat(3) + '<div class="lm">더 보기</div></div>' +
+        '<div class="sp p3 sf">' + '<i class="it"></i>'.repeat(3) + '<div class="ld"><i class="spin"></i></div></div>',
+      css: '$ .pn{display:flex;gap:4px}$ .pn span{min-width:34px;height:34px;display:grid;place-items:center;border-radius:8px;border:1px solid #d1d6db;background:#fff;font-weight:600}$ .pn .ic{width:16px;height:16px}$ .pn .on{background:var(--ink);border-color:var(--ink);color:#fff}' +
+        '$ .p2,$ .p3{width:150px;padding:8px}$ .it{display:block;height:30px;border-radius:6px;background:var(--bg2)}$ .it+.it{margin-top:6px}' +
+        '$ .lm{margin-top:8px;height:32px;border:1px solid #d1d6db;border-radius:6px;display:grid;place-items:center;font-weight:600;font-size:12px}$ .ld{height:40px;display:grid;place-items:center}$ .spin{animation:none}',
+    },
     merged: [
       { id: 'load-more', ko: '더 보기 버튼', part: 'Load more button', en: 'Load More Button',
         aka: ['목록 더 보기', 'See more'],
@@ -212,24 +209,6 @@
         await S.w(700);
         S.hide();
       },
-      live: S => {
-        let cur = 0;
-        S.onTap('.pn span', (e, i) => { cur = Math.max(0, Math.min(2, i === 0 ? cur - 1 : i === 4 ? cur + 1 : i - 1)); S.page(cur); });
-        let busy = false;
-        S.onTap('.lm', b => {
-          if (busy || S.n2 >= 12) return;
-          busy = true; b.innerHTML = '<div class="spin"></div>';
-          setTimeout(() => { S.add('.p2 .ls', S.n2, S.n2 + 3); S.n2 += 3; busy = false; b.textContent = S.n2 >= 12 ? '모두 봤어요' : '더 보기'; S.fit('.p2'); }, 600);
-        });
-        let busy3 = false;
-        S.q('.p3 .vp').style.cursor = 'grab';
-        S.scrollable('.p3 .vp', dy => {
-          if (S.scroll3(dy) && !busy3 && S.n3 < 30) {
-            busy3 = true;
-            setTimeout(() => { S.add('.p3 .ls', S.n3, S.n3 + 3); S.n3 += 3; busy3 = false; }, 700);
-          }
-        });
-      },
     },
   });
 
@@ -243,11 +222,17 @@
     ask: '결제 화면 위에 3단계 stepper를 넣어 줘. 단계는 ‘정보 입력 → 결제 → 완료’야. 끝난 단계는 체크 표시로 바꿔 줘.',
     rel: ['progress-bar', 'onboarding', 'quantity-stepper'],
     parts: [
-      ['.st:nth-child(1) i', 'Step marker', '단계 번호', 0, 0],
-      ['.st:nth-child(1) span', 'Step label', '단계 이름', 1, 1],
+      ['.st:nth-child(1) i', 'Step marker', '단계 번호', .5, 0],
+      ['.st:nth-child(1) span', 'Step label', '단계 이름', .5, 1],
       ['.ln', 'Connector', '연결선', .5, 0],
-      ['.st.on i', 'Current step', '지금 단계', 1, 0],
+      ['.st.on i', 'Current step', '지금 단계', .5, 0],
     ],
+    anat: {
+      html: '<div class="sp"><div class="row3"><div class="st dn"><i>' + I.check + '</i><span>정보 입력</span></div><div class="ln"></div><div class="st on"><i>2</i><span>결제</span></div><div class="ln"></div><div class="st"><i>3</i><span>완료</span></div></div></div>',
+      css: '$ .row3{display:flex;align-items:flex-start}$ .st{display:flex;flex-direction:column;align-items:center;gap:6px;width:64px}$ .st i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;border:1.5px solid #c4cad1;color:var(--mut);background:#fff}' +
+        '$ .st .ic{width:15px;height:15px}$ .st.dn i{background:var(--b);border-color:var(--b);color:#fff}$ .st.on i{border-color:var(--b);color:var(--b)}$ .st span{font-size:12px;color:var(--mut);white-space:nowrap}$ .st.on span{color:var(--ink);font-weight:700}' +
+        '$ .ln{width:40px;height:2px;margin-top:13px;background:#c4cad1}$ .ln:nth-child(2){background:var(--b)}',
+    },
     demo: {
       html: '<div class="scr"><div class="sp"><div class="st on"><i>1</i><span>정보 입력</span></div><div class="ln"><b></b></div><div class="st"><i>2</i><span>결제</span></div><div class="ln"><b></b></div><div class="st"><i>3</i><span>완료</span></div></div><div class="bd">' + H.lines([90, 65]) + '</div><button class="btn full nx">다음</button></div>',
       css: '$ .sp{display:flex;align-items:flex-start}$ .st{display:flex;flex-direction:column;align-items:center;gap:4px;width:54px;font-size:10px;font-weight:700;color:var(--mut)}' +
@@ -267,21 +252,6 @@
           await S.w(700);
         }
         S.hide();
-      },
-      live: S => {
-        const st = S.qa('.st'), ln = S.qa('.ln');
-        let i = 0;
-        S.onTap('.nx', () => {
-          if (i >= 2) {
-            i = 0;
-            st.forEach((s, j) => { s.className = 'st' + (j === 0 ? ' on' : ''); s.querySelector('i').textContent = j + 1; });
-            ln.forEach(l => l.classList.remove('on')); S.txt('.nx', '다음'); return;
-          }
-          st[i].classList.remove('on'); st[i].classList.add('ok'); st[i].querySelector('i').innerHTML = I.check;
-          ln[i].classList.add('on'); i++;
-          st[i].classList.add('on');
-          S.txt('.nx', i === 2 ? '처음으로' : '다음');
-        });
       },
     },
   });

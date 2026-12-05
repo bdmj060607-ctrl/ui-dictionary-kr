@@ -12,11 +12,16 @@
     ask: '저장 버튼을 누르면 화면 아래에 ‘저장했어요’ toast notification을 2초 동안 보여 줘. 그다음 서서히 사라지게 해 줘.',
     rel: ['banner', 'push-notification', 'swipe-action'],
     parts: [
-      ['.ts', 'Toast', '토스트', 1, 0],
-      ['.ts .ic', 'Status icon', '상태 아이콘', 0, 0],
-      ['.sb', 'Snackbar', '스낵바', 0, 0],
-      ['.ud', 'Action button', '실행 취소 버튼', 1, 0],
+      ['.ts', 'Toast', '토스트', 1, .5],
+      ['.ts .ic', 'Status icon', '상태 아이콘', 0, .5],
+      ['.sb', 'Snackbar', '스낵바', 0, .5],
+      ['.ud', 'Action button', '실행 취소 버튼', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp"><div class="ts">' + I.check + '모두 읽음으로 표시했어요</div></div><div class="sp"><div class="sb"><span>삭제했어요</span><b class="ud">실행 취소</b></div></div>',
+      css: '$ .ts,$ .sb{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;background:#1d2129;color:#fff;font-size:12.5px}$ .ts .ic{width:16px;height:16px;color:#4ad395}' +
+        '$ .sb{width:230px;justify-content:space-between}$ .ud{color:#8cb8ff}',
+    },
     merged: [
       { id: 'snackbar', ko: '스낵바', part: 'Snackbar', en: 'Snackbar with undo',
         aka: ['스낵 바', '실행 취소 알림', 'Undo 바'],
@@ -48,17 +53,6 @@
         S.off('.sb');
         await S.w(600); S.hide();
       },
-      live: S => {
-        let gone = null, t, t2;
-        S.onTap('.ra', () => { S.off('.sb'); S.off('.ts'); void S.q('.ts').offsetWidth; S.on('.ts'); clearTimeout(t2); t2 = setTimeout(() => S.off('.ts'), 1800); });
-        S.onTap('.row', r => {
-          if (gone) { gone.remove(); }
-          S.off('.ts');
-          r.style.transition = 'transform .25s'; r.style.transform = 'translateX(-120px)'; r.classList.add('gone'); gone = r;
-          S.on('.sb'); clearTimeout(t); t = setTimeout(() => { S.off('.sb'); }, 4000);
-        });
-        S.onTap('.ud', () => { if (gone) { gone.classList.remove('gone'); gone.style.transform = ''; gone = null; } S.off('.sb'); });
-      },
     },
   });
 
@@ -72,10 +66,14 @@
     ask: '대시보드 맨 위에 노란 경고 alert banner를 넣어 줘. 문구는 ‘12월 10일 새벽 2시~4시 점검 예정’이야. 오른쪽 X를 누르면 닫히게 해 줘.',
     rel: ['toast', 'empty-state'],
     parts: [
-      ['.bn', 'Alert banner', '배너', 1, 0],
-      ['.bn > .ic', 'Status icon', '상태 아이콘', 0, 0],
-      ['.bn .xx', 'Dismiss button', '닫기 버튼', 1, 1],
+      ['.bn', 'Alert banner', '배너', .5, 1],
+      ['.bn > .ic', 'Status icon', '상태 아이콘', 0, .5],
+      ['.bn .xx', 'Dismiss button', '닫기 버튼', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp"><div class="bn">' + I.alert + '<span class="grow">12월 10일 새벽 2~4시에 서버 점검이 있어요</span><span class="xx">' + I.x + '</span></div></div>',
+      css: '$ .bn{display:flex;align-items:center;gap:8px;width:270px;padding:10px 12px;background:#fff5d6;border:1px solid #f2d27a;border-radius:8px;font-size:12px}$ .bn > .ic{width:16px;height:16px;color:#c98a00}$ .xx .ic{width:14px;height:14px}',
+    },
     demo: {
       html: '<div class="scr"><div class="bn">' + I.alert + '<span class="grow">12월 10일 새벽 2~4시 서버 점검이 있어요</span><span class="xx">' + I.x + '</span></div><div class="bd"><div class="t1">대시보드</div>' + H.lines([90, 70, 80]) + '</div></div>',
       css: '$ .bn{display:flex;gap:7px;align-items:center;padding:9px 10px;border-radius:10px;background:#fff6dc;color:#8a5a00;font-size:10.5px;font-weight:600;transition:all .35s;max-height:60px;overflow:hidden}' +
@@ -90,9 +88,6 @@
         S.off('.bn', 'off'); S.on('.bn', 'in');
         S.hide();
       },
-      live: S => {
-        S.onTap('.xx', () => { S.on('.bn', 'off'); setTimeout(() => { S.off('.bn', 'off'); S.on('.bn', 'in'); }, 1500); });
-      },
     },
   });
 
@@ -106,11 +101,17 @@
     ask: '결제 수단 입력 위에 노란 inline alert를 넣어 줘. 왼쪽에 경고 아이콘, 문구는 ‘등록된 카드가 3일 뒤 만료돼요’야. 오른쪽에 ‘카드 변경’ text link를 넣어 줘.',
     rel: ['banner', 'validation', 'text-field', 'toast'],
     parts: [
-      ['.ia.wn', 'Container', '상자', 1, 0],
-      ['.ia.wn .ic', 'Status icon', '종류 아이콘', 0, 0],
-      ['.ia.wn .msg', 'Message', '안내 문구', .5, 0],
-      ['.ia.wn a', 'Action link', '행동 링크', 1, 1],
+      ['.ia.wn', 'Container', '상자', 1, .5],
+      ['.ia.wn > .ic', 'Status icon', '종류 아이콘', 0, .5],
+      ['.ia.wn .msg', 'Message', '안내 문구', .3, 0],
+      ['.ia.wn a', 'Action link', '행동 링크', .5, 1],
     ],
+    anat: {
+      side: { 2: 't' },
+      html: '<div class="sp"><div class="ia wn">' + I.alert + '<span class="msg">등록된 카드가 3일 뒤 만료돼요.</span><a>카드 변경</a></div></div><div class="sp"><div class="ia inf">' + I.info + '<span class="msg">해외 결제는 수수료가 붙어요.</span></div></div>',
+      css: '$ .ia{display:flex;align-items:center;gap:8px;width:250px;padding:10px 12px;border-radius:8px;font-size:12px}$ .ia > .ic{width:16px;height:16px}$ .msg{flex:1}' +
+        '$ .wn{background:#fff5d6;border:1px solid #f2d27a}$ .wn > .ic{color:#c98a00}$ .wn a{font-weight:700;text-decoration:underline;white-space:nowrap}$ .inf{background:#eef4ff;border:1px solid #c5d8fb}$ .inf > .ic{color:var(--b)}',
+    },
     demo: {
       html: '<div class="scr"><div class="t1">결제 수단</div><div class="ia wn mt8">' + I.alert + '<span class="msg">등록된 카드가 3일 뒤 만료돼요.</span><a>카드 변경</a></div>' +
         '<div class="ia inf mt8">' + I.info + '<span class="msg">해외 결제는 수수료가 붙어요.</span></div><div class="row mt8"><div class="th c6"></div><div class="grow"><div class="t3">신한카드 ····1234</div><div class="sm mut">12/26 만료</div></div></div></div>',
@@ -158,10 +159,17 @@
     ask: '하단 탭의 알림 아이콘에 notification badge를 달아 줘. 안 읽은 알림 개수를 보여 줘. 99개가 넘으면 ‘99+’로 보여 줘.',
     rel: ['tag', 'tab-bar', 'avatar'],
     parts: [
-      ['.n', 'Notification badge', '숫자 뱃지', 1, 0],
+      ['.n', 'Notification badge', '숫자 뱃지', .5, 0],
       ['.dot', 'Notification dot', '점 뱃지', 1, .5],
       ['.nn', 'New badge (N)', 'N 표시', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp"><span class="b1">' + I.bell + '<i class="bdg n">2</i></span></div>' +
+        '<div class="sp ls sf"><div class="it">' + I.bell + '<span class="grow">공지사항</span><i class="dot"></i></div><div class="it">' + I.box + '<span class="grow">이벤트</span><i class="nn">N</i></div></div>',
+      css: '$ .b1{position:relative;display:block}$ .b1 > .ic{width:28px;height:28px}$ .b1 .bdg{position:absolute;right:-6px;top:-4px}' +
+        '$ .ls{width:170px;padding:4px 12px}$ .it{display:flex;align-items:center;gap:8px;height:36px}$ .it+.it{border-top:1px solid var(--ln)}$ .it .ic{width:16px;height:16px;color:var(--mut)}' +
+        '$ .dot{width:7px;height:7px;border-radius:50%;background:var(--red)}$ .nn{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:var(--red);width:16px;height:16px;border-radius:4px;display:grid;place-items:center}',
+    },
     merged: [
       { id: 'dot-badge', ko: '레드닷', part: 'Notification dot', en: 'Dot badge',
         aka: ['닷 뱃지', 'N 표시', '새 소식 점', '빨간 점', '도트 인디케이터'],

@@ -38,9 +38,14 @@
     ask: '검색창 아래에 추천 검색어를 chip으로 보여 줘. chip을 누르면 그 검색어로 바로 검색해 줘.',
     rel: ['filter-chip', 'tag', 'tag-input', 'segmented'],
     parts: [
-      ['.chip:nth-child(1)', 'Chip', '칩', 0, 0],
-      ['.fld', 'Input filled by chip', '칩을 누르면 채워지는 칸', 1, 0],
+      ['.cs .chip:nth-child(1)', 'Chip', '칩', 0, .5],
+      ['.fl', 'Input filled by chip', '칩을 누르면 채워지는 칸', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp cs"><span class="chip">크리스마스 선물</span><span class="chip">패딩</span><span class="chip">가습기</span></div>' +
+        '<div class="sp"><div class="fl">' + I.search + '<span>패딩</span></div></div>',
+      css: '$ .cs{display:flex;gap:6px}$ .chip{height:30px;padding:0 12px;font-size:12px}$ .fl{width:200px}$ .fl .ic{margin:0}',
+    },
     demo: {
       html: '<div class="scr"><div class="t2">추천 검색어</div><div class="hstack mt4 wr"><span class="chip">크리스마스 선물</span><span class="chip">패딩</span><span class="chip">가습기</span><span class="chip">핫팩</span></div><div class="fld mt12"><span class="tx"></span></div></div>',
       css: '$ .wr{flex-wrap:wrap}',
@@ -52,9 +57,6 @@
           await S.w(800); S.off(s); S.off('.fld');
         }
         S.txt('.tx', ''); S.hide();
-      },
-      live: S => {
-        S.onTap('.chip', c => { S.off('.chip'); c.classList.add('on'); S.txt('.tx', c.textContent); S.on('.fld'); setTimeout(() => { c.classList.remove('on'); S.off('.fld'); }, 900); });
       },
     },
   });

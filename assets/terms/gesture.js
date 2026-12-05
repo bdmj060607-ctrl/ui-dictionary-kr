@@ -12,10 +12,17 @@
     ask: '추천 카드에 swipe gesture를 넣어 줘. 오른쪽으로 밀면 ‘관심 있음’, 왼쪽으로 밀면 ‘관심 없음’으로 처리해 줘. 처리된 카드는 화면 밖으로 날려 줘.',
     rel: ['swipe-action', 'carousel', 'context-menu'],
     parts: [
-      ['.top', 'Swipeable card', '넘길 카드', 0, 0],
-      ['.lk3', 'Like stamp', '좋아요 표시', 1, 0, S => S.css('.lk3', { opacity: 1 })],
-      ['.b2x', 'Next card', '다음 카드', 1, 1],
+      ['.top', 'Swipeable card', '넘길 카드', 0, .5],
+      ['.lk3', 'Like stamp', '좋아요 표시', .5, 0],
+      ['.b2x', 'Next card', '다음 카드', .5, 1],
     ],
+    anat: {
+      side: { 1: 't' },
+      html: '<div class="sp st"><div class="cd2 b2x"></div><div class="cd2 top"><div class="ph3"></div><b>북한산 둘레길</b><span class="cap">난이도 쉬움 · 2시간</span><i class="lk3">좋아요</i></div><span class="ar">→</span></div>',
+      css: '$ .st{width:200px;height:210px}$ .cd2{position:absolute;left:20px;top:0;width:150px;height:190px;border-radius:12px;background:#fff;border:1px solid #d1d6db}$ .b2x{top:12px;transform:scale(.94);background:#f8f9fb}' +
+        '$ .top{transform:translateX(14px) rotate(7deg);transform-origin:50% 100%;padding:8px;display:flex;flex-direction:column;gap:2px}$ .ph3{height:110px;border-radius:8px;background:#c3e4d4;margin-bottom:6px}' +
+        '$ .lk3{position:absolute;left:14px;top:18px;font-style:normal;font-weight:800;font-size:13px;color:var(--grn);border:2px solid var(--grn);border-radius:6px;padding:2px 6px;transform:rotate(-12deg);background:rgba(255,255,255,.85)}$ .ar{position:absolute;right:0;top:80px;font-size:20px;color:#9aa4b0}',
+    },
     demo: {
       html: '<div class="sp4"><div class="cd2 b3"></div><div class="cd2 b2x"></div><div class="cd2 top"><div class="ph3 c2"></div><b>북한산 둘레길</b><span>난이도 쉬움 · 2시간</span><i class="lk3">좋아요</i><i class="no2">별로</i></div></div>',
       css: '$ .sp4{position:relative;width:140px;height:170px}$ .cd2{position:absolute;inset:0;background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(30,40,70,.12);padding:8px;display:flex;flex-direction:column}' +
@@ -28,30 +35,6 @@
         await S.anim(250, t => { c.style.transform = 'translateX(' + (90 + 160 * t) + 'px) rotate(' + (12 + 10 * t) + 'deg)'; c.style.opacity = 1 - t; });
         await S.w(500); S.hide();
         await S.w(300);
-      },
-      live: S => {
-        const T = [['북한산 둘레길', '난이도 쉬움 · 2시간', 'c2'], ['서울숲 산책', '난이도 쉬움 · 1시간', 'c3'], ['관악산 정상', '난이도 보통 · 3시간', 'c4'], ['남산 야경 코스', '난이도 쉬움 · 1시간', 'c5']];
-        let k = 0;
-        const c = S.q('.top');
-        c.style.touchAction = 'none'; c.style.cursor = 'grab';
-        let x0 = 0, y0 = 0;
-        S.grab(c, (x, y, ph) => {
-          if (ph === 'down') { x0 = x; y0 = y; c.style.transition = 'none'; return; }
-          const dx = x - x0;
-          c.style.transform = 'translate(' + dx + 'px,' + (y - y0) * .3 + 'px) rotate(' + dx / 10 + 'deg)';
-          S.css('.lk3', { opacity: Math.max(0, dx / 80) }); S.css('.no2', { opacity: Math.max(0, -dx / 80) });
-          if (ph === 'up') {
-            c.style.transition = 'transform .3s, opacity .3s';
-            if (Math.abs(dx) > 80) {
-              c.style.transform = 'translateX(' + Math.sign(dx) * 260 + 'px) rotate(' + Math.sign(dx) * 25 + 'deg)'; c.style.opacity = 0;
-              setTimeout(() => {
-                k = (k + 1) % T.length;
-                c.style.transition = 'none'; c.style.transform = ''; c.style.opacity = 1; S.css('.lk3,.no2', { opacity: 0 });
-                c.querySelector('.ph3').className = 'ph3 ' + T[k][2]; c.querySelector('b').textContent = T[k][0]; c.querySelector('span').textContent = T[k][1];
-              }, 320);
-            } else { c.style.transform = ''; S.css('.lk3,.no2', { opacity: 0 }); }
-          }
-        });
       },
     },
   });
@@ -66,10 +49,16 @@
     ask: '알림 목록 항목에 swipe actions를 넣어 줘. 왼쪽으로 밀면 빨간 삭제 버튼을 보여 줘. 끝까지 밀면 바로 삭제해 줘.',
     rel: ['toast', 'swipe', 'list'],
     parts: [
-      ['.sw3:first-child .fr2', 'List row', '목록 행', 0, 0],
-      ['.ar3', 'Secondary action', '보조 동작', 0, 0],
-      ['.dl', 'Destructive action', '삭제 동작', 1, 0],
+      ['.fr2.n', 'List row', '목록 행', 0, .5],
+      ['.ar3', 'Secondary action', '보조 동작', .5, 0],
+      ['.dl', 'Destructive action', '삭제 동작', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp"><div class="sw3"><div class="fr2"><b>주문하신 상품이 출발했어요</b><span class="cap">오전 10:24</span></div><span class="ar3">' + I.box + '보관</span><span class="dl">' + I.trash + '삭제</span></div><div class="sw3"><div class="fr2 n"><b>리뷰를 남기면 포인트 적립</b><span class="cap">어제</span></div></div></div>',
+      css: '$ .sp{width:260px;border:1px solid #d1d6db;border-radius:10px;overflow:hidden;background:#fff}$ .sw3{display:flex;height:52px}$ .sw3+.sw3{border-top:1px solid var(--ln)}' +
+        '$ .fr2{flex:none;width:150px;margin-left:-40px;padding:8px 12px 8px 52px;display:flex;flex-direction:column;justify-content:center;white-space:nowrap;overflow:hidden;font-size:12px;background:#fff}$ .fr2.n{width:260px;margin:0;padding-left:12px}' +
+        '$ .ar3,$ .dl{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;font-size:11px;font-weight:700}$ .ar3{background:#8b95a1}$ .dl{background:var(--red)}$ .ar3 .ic,$ .dl .ic{width:16px;height:16px}',
+    },
     demo: {
       html: '<div class="scr" style="padding:8px"><div class="sw3"><div class="bk2"><span class="ar3">' + I.box + '보관</span><span class="dl">' + I.trash + '삭제</span></div><div class="fr2">' + H.rows([['주문하신 상품이 출발했어요', '오전 10:24', 'c3']]) + '</div></div><div class="sw3 mt4"><div class="fr2">' + H.rows([['리뷰를 남기면 포인트 적립', '어제', 'c4']]) + '</div></div></div>',
       css: '$ .sw3{position:relative;border-radius:10px;overflow:hidden}$ .bk2{position:absolute;inset:0;display:flex;justify-content:flex-end}$ .bk2 span{width:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;font-size:9px;font-weight:700}' +
@@ -82,21 +71,6 @@
         await S.tap('.dl');
         S.css('.sw3:first-child', { transition: 'max-height .3s, opacity .3s', maxHeight: '0px', opacity: 0 });
         await S.w(900); S.hide();
-      },
-      live: S => {
-        S.qa('.sw3').forEach(sw => {
-          const fr = sw.querySelector('.fr2');
-          if (!sw.querySelector('.bk2')) sw.insertAdjacentHTML('afterbegin', '<div class="bk2"><span class="ar3">' + I.box + '보관</span><span class="dl">' + I.trash + '삭제</span></div>');
-          let x0 = 0, open = 0;
-          fr.style.touchAction = 'pan-y'; fr.style.cursor = 'grab';
-          S.grab(fr, (x, y, ph) => {
-            if (ph === 'down') { x0 = x; fr.style.transition = 'none'; return; }
-            const v = Math.max(-140, Math.min(0, open + x - x0));
-            fr.style.transform = 'translateX(' + v + 'px)';
-            if (ph === 'up') { open = v < -56 ? -112 : 0; fr.style.transition = 'transform .25s'; fr.style.transform = 'translateX(' + open + 'px)'; }
-          });
-          sw.querySelectorAll('.bk2 span').forEach(b => { b.style.cursor = 'pointer'; b.addEventListener('click', () => { sw.style.transition = 'max-height .3s, opacity .3s'; sw.style.maxHeight = sw.offsetHeight + 'px'; requestAnimationFrame(() => { sw.style.maxHeight = '0px'; sw.style.opacity = 0; }); }); });
-        });
       },
     },
   });
@@ -111,9 +85,14 @@
     ask: '즐겨찾기 목록에 drag-and-drop reordering을 넣어 줘. 항목 오른쪽에 drag handle을 둬. 끄는 항목은 살짝 떠오르게 해 줘.',
     rel: ['kanban', 'file-upload', 'list'],
     parts: [
-      ['.di[data-i="1"] span', 'Drag handle', '끌기 손잡이', 1, 0],
-      ['.di[data-i="1"]', 'Draggable item', '옮길 항목', 0, 0],
+      ['.di.lift span', 'Drag handle', '끌기 손잡이', 1, .5],
+      ['.di.lift', 'Draggable item', '옮길 항목', 0, .5],
     ],
+    anat: {
+      html: '<div class="sp">' + [['#ffd0be', '출근 루틴', ''], ['#cfe0ff', '운동 기록', ' lift'], ['', '', ' slot'], ['#c3f0dc', '장보기', ''], ['#f8e3a8', '독서 메모', '']].map(d => '<div class="di' + d[2] + '">' + (d[1] ? '<i style="background:' + d[0] + '"></i>' + d[1] + '<span>' + I.grip + '</span>' : '') + '</div>').join('') + '</div>',
+      css: '$ .sp{width:210px;display:flex;flex-direction:column;gap:6px}$ .di{display:flex;align-items:center;gap:8px;height:38px;padding:0 10px;border-radius:8px;background:#fff;border:1px solid #d1d6db;font-size:12.5px}$ .di i{width:20px;height:20px;border-radius:5px}' +
+        '$ .di span{margin-left:auto;color:#9aa4b0}$ .di span .ic{width:16px;height:16px}$ .lift{border:1.5px solid var(--b);transform:translateX(12px) rotate(-2deg)}$ .slot{border:1.5px dashed #9aa4b0;background:none}',
+    },
     demo: {
       html: '<div class="scr" style="padding:10px"><div class="dl2"><div class="di" data-i="0"><i class="c1"></i>출근 루틴<span>' + I.grip + '</span></div><div class="di" data-i="1"><i class="c3"></i>운동 기록<span>' + I.grip + '</span></div><div class="di" data-i="2"><i class="c2"></i>장보기<span>' + I.grip + '</span></div><div class="di" data-i="3"><i class="c4"></i>독서 메모<span>' + I.grip + '</span></div></div></div>',
       css: '$ .dl2{position:relative;height:148px}$ .di{position:absolute;left:0;right:0;height:34px;display:flex;align-items:center;gap:8px;padding:0 8px;border-radius:9px;background:var(--bg2);font-weight:600;transition:transform .25s,box-shadow .2s}' +
@@ -135,24 +114,6 @@
         d.style.transform = 'translateY(76px)'; d.classList.remove('up');
         await S.w(1000); S.hide();
       },
-      live: S => {
-        const ds = S.qa('.di');
-        let order = ds.slice();
-        const lay = skip => order.forEach((d, k) => { if (d !== skip) d.style.transform = 'translateY(' + k * 38 + 'px)'; });
-        ds.forEach(d => {
-          const h = d.querySelector('span'); h.style.cursor = 'grab'; h.style.touchAction = 'none';
-          let y0 = 0, start = 0;
-          S.grab(h, (x, y, ph) => {
-            if (ph === 'down') { y0 = y; start = order.indexOf(d) * 38; d.classList.add('up'); return; }
-            const ny = Math.max(0, Math.min(38 * (order.length - 1), start + y - y0));
-            d.style.transform = 'translateY(' + ny + 'px) scale(1.03)';
-            const k = Math.round(ny / 38);
-            order = order.filter(e => e !== d); order.splice(k, 0, d);
-            lay(d);
-            if (ph === 'up') { d.classList.remove('up'); lay(); }
-          });
-        });
-      },
     },
   });
 
@@ -166,9 +127,15 @@
     ask: '상품 이미지 lightbox에 pinch to zoom을 넣어 줘. 최대 3배까지 확대되게 해 줘.',
     rel: ['lightbox', 'toggle-button'],
     parts: [
-      ['.map', 'Zoomable content', '확대할 내용', 1, 0],
-      ['.pn2', 'Map pin', '지도 핀', 1, 0],
+      ['.map', 'Zoomable content', '확대할 내용', 0, .5],
+      ['.pn2', 'Map pin', '지도 핀', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp map"><i class="rd1"></i><i class="rd2"></i><i class="pn2">' + I.pin + '</i><i class="f f1"></i><i class="f f2"></i><em class="a1">↖</em><em class="a2">↘</em></div>',
+      css: '$ .map{width:210px;height:170px;border-radius:10px;overflow:hidden;background:#e6efe1;border:1px solid #d1d6db}$ .rd1,$ .rd2{position:absolute;background:#fff}$ .rd1{left:0;right:0;top:70px;height:14px}$ .rd2{top:0;bottom:0;left:120px;width:12px}' +
+        '$ .pn2{position:absolute;left:96px;top:52px;color:var(--red)}$ .pn2 .ic{width:30px;height:30px}' +
+        '$ .f{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(25,31,40,.3);border:1.5px solid rgba(25,31,40,.55)}$ .f1{left:40px;top:28px}$ .f2{left:150px;top:116px}$ .a1,$ .a2{position:absolute;font-style:normal;color:#4e5968;font-size:15px}$ .a1{left:22px;top:8px}$ .a2{left:176px;top:138px}',
+    },
     demo: {
       html: '<div class="phone" style="background:#111"><div class="zm"><div class="map"><i class="pn2">' + I.pin + '</i></div></div><i class="f1x"></i><i class="f2x"></i></div>',
       css: '$ .zm{position:absolute;inset:0;overflow:hidden}$ .map{position:absolute;inset:0;background:linear-gradient(90deg,transparent 47%,#fff 47% 53%,transparent 53%),linear-gradient(0deg,transparent 30%,#ffe8a3 30% 36%,transparent 36%),linear-gradient(35deg,transparent 60%,#cfe8c4 60%),#e9eef3;transform-origin:50% 45%}' +
@@ -186,18 +153,6 @@
         S.css('.f1x,.f2x', { opacity: 0 });
         await S.w(400);
       },
-      live: S => {
-        const m = S.q('.map'), zm = S.q('.zm');
-        let s = 1;
-        const set = v => { s = Math.max(1, Math.min(3, v)); m.style.transition = 'transform .1s'; m.style.transform = 'scale(' + s + ')'; };
-        zm.style.touchAction = 'none';
-        S.wheel(zm, e => { set(s * (e.deltaY < 0 ? 1.1 : .9)); });
-        const pts = new Map(); let d0 = 0, s0 = 1;
-        zm.addEventListener('pointerdown', e => { zm.setPointerCapture(e.pointerId); pts.set(e.pointerId, e); if (pts.size === 2) { const [a, b] = [...pts.values()]; d0 = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); s0 = s; } });
-        zm.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, e); if (pts.size === 2) { const [a, b] = [...pts.values()]; set(s0 * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / d0); } });
-        ['pointerup', 'pointercancel'].forEach(t => zm.addEventListener(t, e => pts.delete(e.pointerId)));
-        zm.addEventListener('dblclick', () => set(s > 1.5 ? 1 : 2.5));
-      },
     },
   });
 
@@ -211,10 +166,15 @@
     ask: '알림 목록에 pull to refresh를 넣어 줘. 끌어내리면 위에 spinner를 보여 줘. 손을 놓으면 새 알림을 맨 위에 추가해 줘. 목록 맨 아래에서는 overscroll bounce만 보여 줘.',
     rel: ['pagination', 'spinner'],
     parts: [
-      ['.sp2', 'Refresh indicator', '새로고침 표시', 1, 0, S => { S.css('.sp2', { opacity: 1 }); S.css('.ct', { transform: 'translateY(44px)' }); }],
-      ['.ct', 'List', '목록', 1, 0],
-      ['.phone', 'Overscroll bounce', '오버스크롤 바운스', 0, .92],
+      ['.rf', 'Refresh indicator', '새로고침 표시', 1, .5],
+      ['.ls', 'List', '목록', 0, .5],
+      ['.vp', 'Overscroll bounce', '오버스크롤 바운스', .5, 1],
     ],
+    anat: {
+      html: '<div class="sp vp"><div class="rf"><i class="spin"></i></div><div class="ls">' + ['주문이 접수됐어요', '쿠폰이 도착했어요', '리뷰를 남겨 주세요', '배송이 시작됐어요'].map(x => '<div class="li3">' + x + '</div>').join('') + '</div></div>',
+      css: '$ .vp{width:170px;height:210px;background:#f8f9fb}$ .rf{height:50px;display:grid;place-items:center}$ .spin{animation:none;width:22px;height:22px}$ .ls{background:#fff;border-top:1px solid #d1d6db;border-radius:10px 10px 0 0}' +
+        '$ .li3{padding:10px 12px;font-size:12px;border-bottom:1px solid var(--ln)}',
+    },
     merged: [
       { id: 'overscroll', ko: '오버스크롤 바운스', part: 'Overscroll bounce', en: 'Overscroll / Rubber-band Effect',
         aka: ['바운스 효과', '고무줄 효과', '러버밴드', '스크롤 바운스', '엣지 효과'],
@@ -236,30 +196,6 @@
         S.q('.ls').insertBefore(r, S.q('.ls').firstChild);
         await S.anim(350, t => { ct.style.transform = 'translateY(' + 44 * (1 - t) + 'px)'; sp.style.opacity = 1 - t; });
         await S.w(900);
-      },
-      live: S => {
-        const ct = S.q('.ct'), sp = S.q('.sp2'), si = sp.querySelector('.spin'), ph = S.q('.phone');
-        let y0 = 0, busy = false;
-        ph.style.touchAction = 'none'; ph.style.cursor = 'grab';
-        const NEW = [['새 댓글이 달렸어요', '방금', 'c2'], ['친구가 사진을 올렸어요', '방금', 'c5'], ['배송이 완료됐어요', '방금', 'c3']];
-        let k = 0;
-        S.grab(ph, (x, y, phs) => {
-          if (busy) return;
-          if (phs === 'down') { y0 = y; ct.style.transition = sp.style.transition = 'none'; return; }
-          const d = Math.max(0, Math.min(60, (y - y0) * .6));
-          ct.style.transform = 'translateY(' + d + 'px)'; sp.style.opacity = d / 44; si.style.transform = 'rotate(' + d * 7 + 'deg)';
-          if (phs === 'up') {
-            ct.style.transition = 'transform .3s'; sp.style.transition = 'opacity .3s';
-            if (d >= 40) {
-              busy = true; sp.classList.add('go'); ct.style.transform = 'translateY(44px)';
-              setTimeout(() => {
-                const tmp = document.createElement('div'); tmp.innerHTML = H.rows([NEW[k++ % 3]]);
-                const r = tmp.firstChild; r.classList.add('nw'); S.q('.ls').insertBefore(r, S.q('.ls').firstChild);
-                sp.classList.remove('go'); ct.style.transform = ''; sp.style.opacity = 0; busy = false;
-              }, 900);
-            } else { ct.style.transform = ''; sp.style.opacity = 0; }
-          }
-        });
       },
     },
   });

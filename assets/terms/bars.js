@@ -12,13 +12,24 @@
     ask: 'top navigation bar의 메뉴에 마우스를 올리면 그 메뉴 아래로 밑줄이 이동하게 해 줘. ‘쇼핑’에 마우스를 올리면 mega menu를 열어 패션, 뷰티, 리빙 세 열로 보여 줘.',
     rel: ['lnb', 'sticky-header', 'account-menu', 'waffle-menu'],
     parts: [
-      ['.lg', 'Logo', '로고', 0, 0],
-      ['.mn span:nth-child(2)', 'Nav link', '메뉴', .5, 0],
-      ['.ind', 'Active indicator', '현재 위치 표시', .5, 1],
-      ['.hd > .ic:last-child', 'Utility icons', '검색·계정 아이콘', 1, 0],
-      ['.mm', 'Mega menu', '메가 메뉴', 1, .3],
-      ['.hd', 'Floating navbar', '플로팅 내비게이션 바', 1, .5, S => { S.on('.hd', 'fl'); }],
+      ['.s1 .lg', 'Logo', '로고', 0, .5],
+      ['.s1 .mn span:nth-child(2)', 'Nav link', '메뉴', .5, 0],
+      ['.s1 .ind', 'Active indicator', '현재 위치 표시', 0, .5],
+      ['.s1 .ut', 'Utility icons', '검색·계정 아이콘', .5, 0],
+      ['.mm', 'Mega menu', '메가 메뉴', 1, .5],
+      ['.s2 .hd', 'Floating navbar', '플로팅 내비게이션 바', 1, .5],
     ],
+    anat: {
+      side: { 2: 'l' },
+      html: '<div class="sp s1"><div class="hd sf"><i class="lg"></i><div class="mn"><span class="on">홈</span><span>쇼핑</span><span>고객센터</span><i class="ind"></i></div><span class="ut">' + I.search + I.user + '</span></div>' +
+        '<div class="mm sf"><div><b>패션</b><span>아우터</span><span>상의</span></div><div><b>뷰티</b><span>스킨케어</span><span>향수</span></div><div><b>리빙</b><span>가구</span><span>조명</span></div></div></div>' +
+        '<div class="sp s2 vp"><div class="hd sf"><i class="lg"></i><div class="mn"><span class="on">홈</span><span>쇼핑</span></div><span class="ut">' + I.user + '</span></div>' + [90,70,85,60,80].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div>',
+      css: '$ .s1{width:250px}$ .hd{display:flex;align-items:center;gap:10px;height:44px;padding:0 10px}$ .lg{flex:none;width:22px;height:22px;border-radius:6px;background:var(--ink)}' +
+        '$ .mn{position:relative;display:flex;gap:10px;font-size:12px;font-weight:600;color:#4e5968;align-self:stretch;align-items:center}$ .mn .on{color:var(--ink)}$ .ind{position:absolute;left:0;bottom:-1px;width:14px;height:2px;background:var(--ink)}' +
+        '$ .ut{margin-left:auto;display:flex;gap:6px}$ .ut .ic{width:16px;height:16px}' +
+        '$ .mm{margin-top:4px;display:flex;padding:12px;gap:8px}$ .mm div{flex:1;display:flex;flex-direction:column;gap:5px;font-size:12px;color:#4e5968}$ .mm b{color:var(--ink)}' +
+        '$ .s2{width:200px;height:150px;background:#fff}$ .s2 .hd{margin:10px 10px 16px;height:38px;border-radius:12px}',
+    },
     merged: [
       { id: 'megamenu', ko: '메가 메뉴', part: 'Mega menu',
         aka: ['전체 메뉴', '풀다운 메가 메뉴', '카테고리 메뉴'],
@@ -53,15 +64,6 @@
         await S.tap('.mn span:nth-child(4)');
         S.hide();
       },
-      live: S => {
-        S.onTap('.mn span', s => { S.off('.mn span'); s.classList.add('on'); S.place('.ind', s); });
-        const ct = S.q('.mn span:nth-child(2)'), mm = S.q('.mm');
-        let t;
-        const open = () => { clearTimeout(t); mm.classList.add('on'); };
-        const close = () => { t = setTimeout(() => mm.classList.remove('on'), 200); };
-        [ct, mm].forEach(e => { e.addEventListener('pointerenter', open); e.addEventListener('pointerleave', close); });
-        S.qa('.mm span').forEach(s => { s.style.cursor = 'pointer'; s.addEventListener('pointerenter', () => s.style.color = 'var(--b)'); s.addEventListener('pointerleave', () => s.style.color = ''); });
-      },
     },
   });
 
@@ -75,10 +77,14 @@
     ask: '앱 하단에 bottom tab bar를 고정해 줘. 항목은 홈, 검색, 찜, 마이 4개야. 선택된 항목은 아이콘과 글자를 진하게 해 줘.',
     rel: ['tabs', 'gnb', 'fab'],
     parts: [
-      ['.tb', 'Tab bar', '탭 바', 1, 0],
+      ['.tb', 'Tab bar', '탭 바', 1, .5],
       ['.tb span:nth-child(2)', 'Tab item', '탭', .5, 0],
-      ['.tb span.on .ic', 'Active icon', '고른 탭 아이콘', 1, 0],
+      ['.tb span.on .ic', 'Active icon', '고른 탭 아이콘', .5, 0],
     ],
+    anat: {
+      html: '<div class="sp"><div class="tb sf"><span class="on">' + I.home + '홈</span><span>' + I.search + '검색</span><span>' + I.heart + '찜</span><span>' + I.user + '마이</span></div></div>',
+      css: '$ .tb{display:flex;width:250px;padding:8px 0 6px}$ .tb span{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mut)}$ .tb .ic{width:22px;height:22px}$ .tb .on{color:var(--ink);font-weight:700}',
+    },
     demo: {
       html: '<div class="phone"><div class="stat"><span>9:41</span><span>●●●</span></div><div class="pg"><div class="t1 tt">홈</div>' + H.lines([90, 70, 80, 55]) + '</div><div class="tb"><span>' + I.home + '홈</span><span>' + I.search + '검색</span><span>' + I.heart + '찜</span><span>' + I.user + '마이</span></div></div>',
       css: '$ .pg{padding:10px 12px}$ .tt{transition:opacity .15s}' +
@@ -97,9 +103,6 @@
         }
         S.hide();
       },
-      live: S => {
-        S.onTap('.tb span', s => { S.off('.tb span'); s.classList.add('on'); S.txt('.tt', s.textContent); });
-      },
     },
   });
 
@@ -113,11 +116,17 @@
     ask: '상품 상세 화면에 top app bar를 넣어 줘. 왼쪽은 뒤로 가기, 가운데는 상품명, 오른쪽은 공유와 장바구니 아이콘이야. 목록 화면 제목은 collapsing header로 만들어 줘.',
     rel: ['sticky-header', 'icon-button', 'tab-bar', 'parallax'],
     parts: [
-      ['.v1 .nb', 'Top app bar', '상단 앱 바', 1, .5],
-      ['.lt', 'Large title', '큰 제목 (접히는 헤더)', 1, .5],
-      ['.v2 .bk', 'Back button', '뒤로 가기', 0, .5, S => { S.on('.v1'); S.on('.v2'); }],
-      ['.v2 .ab span:last-child', 'Action icon', '액션 아이콘', 1, .5, S => { S.on('.v1'); S.on('.v2'); }],
+      ['.s1 .ab', 'Top app bar', '상단 앱 바', .5, 1],
+      ['.lt', 'Large title', '큰 제목 (접히는 헤더)', 0, .5],
+      ['.s1 .bk', 'Back button', '뒤로 가기', 0, .5],
+      ['.s1 .ab span:last-child', 'Action icon', '액션 아이콘', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp s1"><div class="ab sf"><span class="bk">' + I.chevL + '</span><b>데님 재킷</b><span>' + I.share + '</span></div></div>' +
+        '<div class="sp s2 sf"><div class="ab"><span></span><span>' + I.search + '</span></div><div class="lt">장바구니</div></div>',
+      css: '$ .sp{width:220px}$ .ab{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 10px}$ .ab span{width:24px;display:grid;place-items:center}$ .ab .ic{width:20px;height:20px}' +
+        '$ .s2{padding-bottom:12px}$ .lt{font-size:24px;font-weight:800;letter-spacing:-.02em;padding:0 14px}',
+    },
     merged: [
       { id: 'large-title', ko: '접히는 헤더', part: 'Large title', en: 'Collapsing header',
         aka: ['라지 타이틀', '컬랩싱 툴바', '축소 헤더', 'Shrinking Header', 'Large Title'],
@@ -157,12 +166,6 @@
         await S.drag(0, 40, 800, t => S.col(1 - t), 'out');
         S.hide();
       },
-      live: S => {
-        let y = 0;
-        S.wheel('.v1', e => { y = Math.max(0, Math.min(60, y + e.deltaY * .4)); S.col(Math.min(1, y / 40)); });
-        S.onTap('.v1 .row', () => { S.on('.v1'); S.on('.v2'); });
-        S.onTap('.bk', () => { S.off('.v1'); S.off('.v2'); });
-      },
     },
   });
 
@@ -176,10 +179,16 @@
     ask: '헤더를 sticky header로 만들어 줘. 스크롤이 시작되면 헤더 아래에 옅은 그림자를 넣어 줘. 모바일에서는 hide-on-scroll header로 바꿔서 아래로 스크롤하면 숨겨 줘.',
     rel: ['app-bar', 'gnb', 'sticky-cta'],
     parts: [
-      ['.hd', 'Sticky header', '붙어 있는 헤더', 1, 0],
-      ['.ct', 'Scrolling content', '스크롤되는 내용', 1, .3],
-      ['.hd', 'Hide-on-scroll header', '스크롤 시 숨는 헤더', .5, 1, S => { S.on('.hd', 'hid'); }],
+      ['.s1 .hd', 'Sticky header', '붙어 있는 헤더', 1, .5],
+      ['.s1 .ct', 'Scrolling content', '스크롤되는 내용', 0, .5],
+      ['.s2 .hd', 'Hide-on-scroll header', '스크롤 시 숨는 헤더', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp s1 vp"><div class="hd"><b>피드</b>' + I.bell + '</div><div class="ct">' + [80,60,90,70,85,55,75].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div></div>' +
+        '<div class="sp s2"><div class="hd gh"><b>피드</b>' + I.bell + '</div><div class="vp"><div class="ct">' + [80,60,90,70,85,55,75,65].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div></div></div>',
+      css: '$ .hd{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;background:#fff;border-bottom:1px solid #d1d6db}$ .hd .ic{width:17px;height:17px}$ .ct{padding-top:12px}' +
+        '$ .s1 .ct{opacity:.9}$ .gh{width:150px;border:1px dashed #9aa4b0;border-radius:10px 10px 0 0;color:#9aa4b0;margin-bottom:-1px;position:relative}',
+    },
     merged: [
       { id: 'hide-header', ko: '스크롤 시 숨는 헤더', part: 'Hide-on-scroll header',
         aka: ['자동 숨김 헤더', '스마트 헤더', 'Headroom', 'Auto-hide Header', 'Quick Return'],
@@ -205,14 +214,6 @@
         S.off('.hd');
         S.hide();
       },
-      live: S => {
-        let y = 0;
-        S.scrollable('.phone', dy => {
-          y = Math.max(-170, Math.min(0, y - dy)); S.q('.ct').style.transform = 'translateY(' + y + 'px)';
-          const hd = S.q('.hd'); hd.classList.toggle('on', y < -4);
-          if (dy > 0 && y < -60) hd.classList.add('hid'); if (dy < 0) hd.classList.remove('hid');
-        });
-      },
     },
   });
 
@@ -226,13 +227,21 @@
     ask: '캔버스 아래 가운데에 floating toolbar를 넣어 줘. 도구는 선택, 펜, 도형, 글자야. 고른 도구는 검은 배경으로 표시해 줘.',
     rel: ['gnb', 'icon-button', 'segmented'],
     parts: [
-      ['.tb2', 'Toolbar', '툴바', 1, 0],
+      ['.tb2', 'Toolbar', '툴바', .5, 1],
       ['.tl:nth-child(2)', 'Tool button', '도구 버튼', .5, 0],
-      ['.tl.on', 'Active tool', '고른 도구', 0, 0],
+      ['.tl.on', 'Active tool', '고른 도구', 0, .5],
       ['.sp2', 'Separator', '구분선', .5, 0],
-      ['.bm', 'Text selection toolbar', '선택 툴바', 1, .5, S => { S.on('.sel2'); S.on('.bm'); }],
-      ['.sel2', 'Text selection', '선택한 글자', .5, 1, S => { S.on('.sel2'); S.on('.bm'); }],
+      ['.bm', 'Text selection toolbar', '선택 툴바', 1, .5],
+      ['.sel2', 'Text selection', '선택한 글자', .5, 1],
     ],
+    anat: {
+      html: '<div class="sp"><div class="tb2 sf"><span class="tl on">' + I.arrowUp + '</span><span class="tl">' + I.edit + '</span><span class="tl">' + I.grid + '</span><span class="tl">T</span><i class="sp2"></i><span class="tl">' + I.trash + '</span></div></div>' +
+        '<div class="sp s2"><div class="bm"><span><b>B</b></span><span><i>I</i></span><span>' + I.link + '</span></div><div class="tx3"><span class="sel2">가입 절차</span> 줄이기</div></div>',
+      css: '$ .tb2{display:flex;align-items:center;gap:2px;padding:4px;border-radius:12px}$ .tl{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;font-weight:700;font-size:15px}$ .tl .ic{width:18px;height:18px}$ .tl.on{background:var(--b2);color:var(--b)}' +
+        '$ .sp2{width:1px;height:22px;background:#d1d6db;margin:0 3px}' +
+        '$ .s2{display:flex;flex-direction:column;align-items:flex-start}$ .bm{display:flex;gap:2px;padding:3px;border-radius:8px;background:#1d2129;color:#fff;margin-bottom:6px}$ .bm span{width:28px;height:26px;display:grid;place-items:center}$ .bm .ic{width:14px;height:14px}' +
+        '$ .tx3{font-size:16px;font-weight:600}$ .sel2{background:#cfe0ff}',
+    },
     merged: [
       { id: 'bubble-menu', ko: '선택 툴바', part: 'Text selection toolbar', en: 'Bubble menu',
         aka: ['버블 메뉴', '플로팅 서식 툴바', '인라인 툴바', 'Selection Toolbar', 'Floating Format Bar'],
@@ -276,14 +285,6 @@
         S.off('.bm span', 'hov'); S.off('.bm'); S.off('.sel2');
         await S.w(700); S.off('.sel2', 'bd'); S.hide();
       },
-      live: S => {
-        S.qa('.tl').forEach(n => { n.style.cursor = 'pointer'; n.addEventListener('click', () => { S.off('.tl'); n.classList.add('on'); }); });
-        const bm = S.q('.bm'), sel = S.q('.sel2');
-        sel.style.cursor = 'text';
-        sel.addEventListener('click', e => { e.stopPropagation(); sel.classList.add('on'); bm.classList.add('on'); });
-        S.qa('.bm span').forEach((b, i) => { b.style.cursor = 'pointer'; b.addEventListener('click', e => { e.stopPropagation(); if (i === 0) sel.classList.toggle('bd'); if (i === 1) sel.style.fontStyle = sel.style.fontStyle ? '' : 'italic'; }); });
-        S.root.addEventListener('click', () => { sel.classList.remove('on'); bm.classList.remove('on'); });
-      },
     },
   });
 
@@ -297,10 +298,15 @@
     ask: '상품 상세 화면에 sticky bottom CTA를 넣어 줘. 버튼은 ‘장바구니’와 ‘바로 구매’야. 버튼 영역 위쪽에 흰 그라데이션을 깔아 줘.',
     rel: ['sticky-header', 'button', 'fab'],
     parts: [
-      ['.cta .btn', 'Sticky CTA button', '고정 버튼', 1, 0],
-      ['.cta', 'Fade overlay', '위쪽 흐림 배경', 0, 0],
-      ['.ct', 'Scrolling content', '스크롤되는 내용', 1, 0],
+      ['.cta .btn', 'Sticky CTA button', '고정 버튼', 1, .5],
+      ['.fd', 'Fade overlay', '위쪽 흐림 배경', 0, .5],
+      ['.ct', 'Scrolling content', '스크롤되는 내용', 0, .3],
     ],
+    anat: {
+      html: '<div class="sp vp"><div class="ct">' + [90,70,85,60,80,90,65,75,85,70].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><i class="fd"></i><div class="cta"><span class="ib">' + I.heart + '</span><span class="btn grow">구매하기</span></div></div>',
+      css: '$ .vp{width:170px;height:200px}$ .ct{padding-top:12px}$ .fd{position:absolute;left:0;right:0;bottom:52px;height:34px;background:linear-gradient(rgba(255,255,255,0),#fff)}' +
+        '$ .cta{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px;background:#fff;border-top:1px solid var(--ln)}$ .ib{width:36px;height:36px;display:grid;place-items:center;border-radius:8px;border:1px solid #d1d6db}$ .ib .ic{width:17px;height:17px}$ .btn{height:36px;border-radius:8px}',
+    },
     demo: {
       html: '<div class="phone"><div class="ct"><div class="th c4" style="width:100%;height:70px"></div><div class="t3 mt8">한라봉 선물세트</div><div class="sm mut">29,900원</div>' + H.lines([90, 80, 85, 70, 90, 60, 80, 75]) + '</div><div class="cta"><span class="ib">' + I.heart + '</span><button class="btn grow">구매하기</button></div></div>',
       css: '$ .ct{padding:10px}$ .cta{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 8px;display:flex;gap:6px;background:linear-gradient(rgba(255,255,255,0),#fff 35%)}' +
@@ -316,11 +322,6 @@
         await S.drag(0, 50, 800, t => ct.style.transform = 'translateY(' + (-70 + 70 * t) + 'px)', 'out');
         S.hide();
       },
-      live: S => {
-        let y = 0;
-        S.scrollable('.phone', dy => { y = Math.max(-90, Math.min(0, y - dy)); S.q('.ct').style.transform = 'translateY(' + y + 'px)'; });
-        S.pressable('.cta .btn, .cta .ib');
-      },
     },
   });
 
@@ -334,9 +335,13 @@
     ask: '블로그 글 화면 맨 위에 3px 두께의 reading progress bar를 붙여 줘. 읽은 만큼 파란색으로 채워 줘.',
     rel: ['progress-bar', 'scrollspy', 'sticky-header'],
     parts: [
-      ['.pb', 'Progress track', '진행 막대 자리', .9, 1],
-      ['.pb i', 'Progress fill', '읽은 만큼 채워진 부분', 1, 1, S => S.css('.pb i', { width: '40%' })],
+      ['.pb', 'Progress track', '진행 막대 자리', 1, .5],
+      ['.pb i', 'Progress fill', '읽은 만큼 채워진 부분', .5, 0],
     ],
+    anat: {
+      html: '<div class="sp vp"><div class="pb"><i></i></div><div class="ct"><b>겨울 여행지 5곳</b>' + [95,85,90,70,92,80,88,60].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div></div>',
+      css: '$ .pb{height:4px;background:var(--ln)}$ .pb i{display:block;width:40%;height:100%;background:var(--b)}$ .ct{padding-top:12px}$ .ct b{display:block;padding:0 12px 10px}',
+    },
     demo: {
       html: '<div class="phone"><div class="pb"><i></i></div><div class="ct"><div class="t3">겨울 여행지 5곳</div><div class="sm mut">5분 읽기</div><div class="th c3" style="width:100%;height:50px;margin-top:6px"></div>' + H.lines([95, 85, 90, 70, 92, 80, 88, 60, 90, 85, 75, 90, 66]) + '</div></div>',
       css: '$ .pb{position:absolute;top:0;left:0;right:0;height:3px;background:var(--ln);z-index:2}$ .pb i{display:block;height:100%;width:0;background:var(--b)}$ .ct{padding:12px 10px}',
@@ -349,10 +354,6 @@
           if (a === 0) await S.to('.phone', { y: .6, d: 300 });
         }
         S.hide();
-      },
-      live: S => {
-        let p = 0;
-        S.scrollable('.phone', dy => { p = Math.max(0, Math.min(1, p + dy / 300)); S.q('.ct').style.transform = 'translateY(' + (-150 * p) + 'px)'; S.css('.pb i', { width: p * 100 + '%' }); });
       },
     },
   });

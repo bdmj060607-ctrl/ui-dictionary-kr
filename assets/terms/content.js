@@ -12,11 +12,16 @@
     ask: '여행지 목록을 card 형태로 바꿔 줘. 위에는 사진, 아래에는 제목과 가격을 넣어 줘. 모서리는 16px로 둥글게 하고 옅은 그림자를 줘.',
     rel: ['list', 'grid-view', 'press-state', 'skeleton'],
     parts: [
-      ['.cd:nth-child(1)', 'Card', '카드', 0, 0],
-      ['.cd:nth-child(1) .im', 'Media', '사진', 1, 0],
-      ['.cd:nth-child(1) .tx b', 'Title', '제목', 1, 0],
-      ['.cd:nth-child(1) .tx span', 'Supporting text', '보조 설명', 1, 1],
+      ['.cd', 'Card', '카드', 0, .5],
+      ['.cd .im', 'Media', '사진', 1, .5],
+      ['.cd .tx b', 'Title', '제목', 1, .5],
+      ['.cd .tx span', 'Supporting text', '보조 설명', .5, 1],
     ],
+    anat: {
+      side: { 2: 'r' },
+      html: '<div class="sp cd sf"><div class="im"></div><div class="tx"><b>제주 한 달 살기</b><span class="cap">4박부터 · 320,000원</span></div></div>',
+      css: '$ .cd{width:200px;overflow:hidden}$ .im{height:110px;background:#cfe0ff}$ .tx{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px 12px}',
+    },
     demo: {
       mouse: true,
       html: '<div class="cs"><div class="cd c1x"><div class="im c3"></div><div class="tx"><b>제주 한 달 살기</b><span>4박부터 · 320,000원</span></div></div><div class="cd"><div class="im c2"></div><div class="tx"><b>강릉 바다 숙소</b><span>2박부터 · 180,000원</span></div></div></div>',
@@ -27,10 +32,6 @@
         S.off('.cd'); await S.to('.cd:nth-child(2)'); S.on('.cd:nth-child(2)'); await S.w(800);
         await S.tap('.cd:nth-child(2)', { nopress: true });
         S.off('.cd'); await S.toXY(S._px, S._py + 60, 300); S.hide();
-      },
-      live: S => {
-        S.hoverable('.cd');
-        S.pressable('.cd');
       },
     },
   });
@@ -45,12 +46,19 @@
     ask: '설정 화면을 list view로 만들어 줘. 항목마다 왼쪽에 아이콘, 가운데에 제목, 오른쪽에 › 화살표를 넣어 줘. 항목 사이에 divider를 넣어 줘.',
     rel: ['card', 'divider', 'swipe-action', 'grid-view'],
     parts: [
-      ['.li:nth-child(1) .ld', 'Leading icon', '앞 요소', 0, 0],
-      ['.li:nth-child(1) .grow b', 'Primary text', '제목', 1, 0],
-      ['.li:nth-child(1) .grow span', 'Secondary text', '보조 설명', 1, 1],
-      ['.li:nth-child(3) em', 'Trailing meta', '뒤쪽 값', .5, 0],
-      ['.li:nth-child(1) > .ic', 'Chevron', '이동 표시', 1, 0],
+      ['.li:nth-child(1) .ld', 'Leading icon', '앞 요소', 0, .5],
+      ['.li:nth-child(1) .grow b', 'Primary text', '제목', .5, 0],
+      ['.li:nth-child(3) .grow span', 'Secondary text', '보조 설명', .5, 1],
+      ['.li:nth-child(1) em', 'Trailing meta', '뒤쪽 값', .5, 0],
+      ['.li:nth-child(1) > .ic', 'Chevron', '이동 표시', 1, .5],
     ],
+    anat: {
+      side: { 1: 't', 3: 't' },
+      html: '<div class="sp ls sf">' + [['c4', I.globe, '언어', '', '한국어'], ['c3', I.bell, '알림', '푸시, 이메일', ''], ['c2', I.lock, '보안', '비밀번호, 2단계 인증', '']].map(r => '<div class="li"><span class="ld ' + r[0] + 'x">' + r[1] + '</span><div class="grow"><b>' + r[2] + '</b>' + (r[3] ? '<span class="cap">' + r[3] + '</span>' : '') + '</div>' + (r[4] ? '<em>' + r[4] + '</em>' : '') + I.chevR + '</div>').join('') + '</div>',
+      css: '$ .ls{width:250px;padding:0 12px}$ .li{display:flex;align-items:center;gap:10px;min-height:50px}$ .li+.li{border-top:1px solid var(--ln)}$ .grow{display:flex;flex-direction:column}' +
+        '$ .ld{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff}$ .ld .ic{width:16px;height:16px}$ .c4x{background:#f2b84b}$ .c3x{background:#5b8def}$ .c2x{background:#3fb68b}' +
+        '$ .li em{font-style:normal;color:var(--mut)}$ .li > .ic{width:16px;height:16px;color:#b0b8c1}',
+    },
     demo: {
       html: '<div class="scr" style="padding:4px 12px"><div class="li"><span class="ld c3">' + I.bell + '</span><div class="grow"><b>알림</b><span>푸시, 이메일</span></div>' + I.chevR + '</div><div class="li"><span class="ld c2">' + I.lock + '</span><div class="grow"><b>보안</b><span>비밀번호, 2단계 인증</span></div>' + I.chevR + '</div><div class="li"><span class="ld c4">' + I.globe + '</span><div class="grow"><b>언어</b></div><em>한국어</em>' + I.chevR + '</div></div><div class="ann"><span class="a1">리딩</span><span class="a2">본문</span><span class="a3">트레일링</span></div>',
       css: '$ .li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);transition:background .15s}$ .li:last-child{border:0}$ .li>.ic{width:14px;height:14px;color:#c4cad1}' +
@@ -67,10 +75,6 @@
         await S.tap(li, { nopress: true }); li.classList.add('hl'); await S.w(300); li.classList.remove('hl');
         S.hide();
       },
-      live: S => {
-        S.q('.ann').style.display = 'none';
-        S.onTap('.li', li => { li.classList.add('hl'); setTimeout(() => li.classList.remove('hl'), 250); });
-      },
     },
   });
 
@@ -84,10 +88,15 @@
     ask: 'FAQ를 accordion으로 만들어 줘. 질문을 누르면 답을 부드럽게 펼치고 화살표를 위로 돌려 줘. 다른 질문을 펼치면 이전 질문은 접어 줘.',
     rel: ['tree', 'read-more', 'list'],
     parts: [
-      ['.ac:nth-child(2) .q', 'Header', '질문 줄', 0, 0],
-      ['.ac:nth-child(2) .q .ic', 'Chevron', '펼침 화살표', 1, 0],
-      ['.ac:nth-child(2) .a', 'Panel', '펼쳐지는 내용', 1, 0],
+      ['.ac:nth-child(1) .q', 'Header', '질문 줄', 0, .5],
+      ['.ac:nth-child(1) .q .ic', 'Chevron', '펼침 화살표', 1, .5],
+      ['.ac:nth-child(1) .a', 'Panel', '펼쳐지는 내용', 0, .5],
     ],
+    anat: {
+      html: '<div class="sp"><div class="ac op"><div class="q">배송은 얼마나 걸리나요?' + I.chevD + '</div><div class="a">보통 2~3일 안에 도착해요.</div></div><div class="ac"><div class="q">주문을 취소할 수 있나요?' + I.chevD + '</div></div></div>',
+      css: '$ .sp{width:250px}$ .ac{border-bottom:1px solid #d1d6db}$ .ac:first-child{border-top:1px solid #d1d6db}$ .q{display:flex;align-items:center;justify-content:space-between;height:44px;font-weight:700}$ .q .ic{width:16px;height:16px;color:var(--mut)}' +
+        '$ .op .q .ic{transform:rotate(180deg)}$ .a{padding:0 0 12px;color:#4e5968;font-size:12.5px}',
+    },
     demo: {
       html: '<div class="scr"><div class="t1">자주 묻는 질문</div><div class="ac"><div class="q">배송은 얼마나 걸리나요?' + I.chevD + '</div><div class="a"><p>보통 2~3일 안에 도착해요.</p></div></div><div class="ac"><div class="q">주문을 취소할 수 있나요?' + I.chevD + '</div><div class="a"><p>배송 시작 전까지 마이페이지에서 취소할 수 있어요.</p></div></div></div>',
       css: '$ .ac{border-bottom:1px solid var(--ln)}$ .ac:last-child{border:0}$ .q{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-weight:700;transition:transform .12s}$ .q .ic{width:14px;height:14px;color:var(--mut);transition:transform .3s}' +
@@ -97,9 +106,6 @@
         await S.tap('.ac:nth-child(3) .q'); S.off('.ac'); S.on('.ac:nth-child(3)'); await S.w(1200);
         await S.tap('.ac:nth-child(3) .q'); S.off('.ac'); await S.w(500);
         S.hide();
-      },
-      live: S => {
-        S.onTap('.ac .q', q => { const ac = q.parentNode, on = !ac.classList.contains('on'); S.off('.ac'); ac.classList.toggle('on', on); });
       },
     },
   });
@@ -114,11 +120,18 @@
     ask: '메인 상단에 이벤트 배너 carousel을 넣어 줘. 3초마다 자동으로 넘겨 줘. 좌우 스와이프도 되게 해 줘. 아래에 page indicator dots를 넣어 줘.',
     rel: ['horizontal-scroll', 'hero', 'onboarding', 'step-indicator'],
     parts: [
-      ['.vw', 'Viewport', '보이는 영역', 0, 0],
-      ['.sl2.a', 'Slide', '슬라이드', 1, 0],
-      ['.ar2.r', 'Next arrow', '다음 화살표', 1, 0],
-      ['.dts', 'Page indicator dots', '페이지 인디케이터', 1, .5],
+      ['.vw', 'Viewport', '보이는 영역', .5, 0],
+      ['.sl2.a', 'Slide', '슬라이드', 0, .8],
+      ['.ar2.r', 'Next arrow', '다음 화살표', 1, .5],
+      ['.dts', 'Page indicator dots', '페이지 인디케이터', .5, 1],
     ],
+    anat: {
+      side: { 1: 'l' },
+      html: '<div class="sp"><div class="vw"><div class="tr"><div class="sl2 a"><b>겨울 세일</b><span>최대 50%</span></div><div class="sl2 b"><b>신규 회원 쿠폰</b></div></div><span class="ar2 l">' + I.chevL + '</span><span class="ar2 r">' + I.chevR + '</span></div><div class="dts"><i class="on"></i><i></i><i></i></div></div>',
+      css: '$ .vw{position:relative;width:250px;height:120px;border-radius:10px;overflow:hidden}$ .tr{display:flex;gap:8px;height:100%}$ .sl2{flex:none;width:200px;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}' +
+        '$ .sl2 b{font-size:16px}$ .a{background:#3f63d8}$ .b{background:#2fa27a}$ .ar2{position:absolute;top:calc(50% - 14px);width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #d1d6db;display:grid;place-items:center}$ .ar2 .ic{width:15px;height:15px}$ .ar2.l{left:6px}$ .ar2.r{right:6px}' +
+        '$ .dts{display:flex;justify-content:center;gap:6px;margin-top:10px}$ .dts i{width:6px;height:6px;border-radius:50%;background:#c4cad1}$ .dts .on{background:var(--ink);width:16px;border-radius:3px}',
+    },
     merged: [
       { id: 'page-indicator', ko: '페이지 인디케이터', part: 'Page indicator dots',
         aka: ['인디케이터', '도트 인디케이터', '페이지 컨트롤', '페이지 점', '캐러셀 점', 'Pagination dots'],
@@ -143,16 +156,6 @@
         await S.w(500);
       },
       rest: 300,
-      live: S => {
-        let i = 0;
-        const go = n => { i = (n + 3) % 3; S.css('.tr', { transform: 'translateX(' + (-100 * i) + '%)' }); S.qa('.dts i').forEach((d, k) => d.classList.toggle('on', k === i)); };
-        S.pressable('.ar2');
-        S.onTap('.ar2.r', () => go(i + 1)); S.onTap('.ar2.l', () => go(i - 1));
-        S.onTap('.dts i', (d, k) => go(k));
-        const vw = S.q('.vw'); vw.style.touchAction = 'pan-y';
-        let x0 = 0;
-        S.grab(vw, (x, y, ph) => { if (ph === 'down') x0 = x; if (ph === 'up' && Math.abs(x - x0) > 30) go(i + (x < x0 ? 1 : -1)); });
-      },
     },
   });
 
@@ -166,10 +169,15 @@
     ask: '홈의 ‘최근 본 상품’을 horizontal scroll list로 만들어 줘. 다음 카드가 살짝 보이게 해 줘. 손을 떼면 카드 단위로 scroll snap되게 해 줘.',
     rel: ['carousel', 'chip', 'card'],
     parts: [
-      ['.vw', 'Scroll container', '옆으로 넘기는 영역', 1, 0],
-      ['.hc:nth-child(1)', 'Item', '항목', 0, 0],
-      ['.hc:nth-child(4)', 'Peeking item', '살짝 보이는 다음 항목', 1, 0],
+      ['.vw', 'Scroll container', '옆으로 넘기는 영역', .5, 0],
+      ['.hc:nth-child(1)', 'Item', '항목', 0, .5],
+      ['.hc:nth-child(4)', 'Peeking item', '살짝 보이는 다음 항목', .08, .4],
     ],
+    anat: {
+      side: { 2: 'r' },
+      html: '<div class="sp"><div class="vw"><div class="tr">' + [['#ffd0be', '머그컵'], ['#cfe0ff', '러그'], ['#f8e3a8', '조명'], ['#c3f0dc', '화분']].map(c => '<div class="hc"><i style="background:' + c[0] + '"></i>' + c[1] + '</div>').join('') + '</div></div></div>',
+      css: '$ .vw{width:250px;overflow:hidden;border-right:1px dashed #9aa4b0}$ .tr{display:flex;gap:10px}$ .hc{flex:none;width:70px;display:flex;flex-direction:column;gap:5px;font-size:12px}$ .hc i{height:70px;border-radius:8px}',
+    },
     demo: {
       html: '<div class="scr" style="padding:12px 0 12px 12px"><div class="t3">최근 본 상품</div><div class="vw"><div class="tr"><div class="hc"><i class="c1"></i>머그컵</div><div class="hc"><i class="c3"></i>러그</div><div class="hc"><i class="c4"></i>조명</div><div class="hc"><i class="c2"></i>화분</div><div class="hc"><i class="c5"></i>쿠션</div></div></div></div>',
       css: '$ .vw{overflow:hidden;margin-top:8px}$ .tr{display:flex;gap:8px}$ .hc{flex:none;width:82px;font-size:10px;font-weight:600}$ .hc i{display:block;height:82px;border-radius:10px;margin-bottom:4px}',
@@ -187,19 +195,6 @@
         await S.anim(600, t => tr.style.transform = 'translateX(' + (x * (1 - t)) + 'px)');
         S.hide();
       },
-      live: S => {
-        const tr = S.q('.tr'), vw = S.q('.vw');
-        const max = tr.scrollWidth - vw.offsetWidth + 12;
-        let x = 0, x0 = 0, s0 = 0;
-        vw.style.touchAction = 'pan-y'; vw.style.cursor = 'grab';
-        const set = v => { x = Math.max(-max, Math.min(0, v)); tr.style.transform = 'translateX(' + x + 'px)'; };
-        S.wheel(vw, e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) { set(x - (e.deltaX || e.deltaY)); } });
-        S.grab(vw, (px, py, ph) => {
-          if (ph === 'down') { x0 = px; s0 = x; tr.style.transition = 'none'; return; }
-          set(s0 + px - x0);
-          if (ph === 'up') { tr.style.transition = 'transform .3s cubic-bezier(.3,.8,.3,1)'; set(Math.round(x / 90) * 90); }
-        });
-      },
     },
   });
 
@@ -214,9 +209,14 @@
     rel: ['drag-drop', 'card'],
     parts: [
       ['.co:nth-child(1)', 'Column', '단계 열', .5, 1],
-      ['.co:nth-child(1) b', 'Column header', '열 이름', 1, .5],
-      ['.mv', 'Card', '업무 카드', 1, .5],
+      ['.co:nth-child(1) b', 'Column header', '열 이름', 0, .5],
+      ['.mv', 'Card', '업무 카드', 0, .5],
     ],
+    anat: {
+      html: '<div class="sp kb3"><div class="co"><b>할 일</b><div class="kc mv">로고 수정</div><div class="kc">문구 검토</div></div><div class="co"><b>진행 중</b><div class="kc">홈 화면</div></div><div class="co"><b>완료</b><div class="kc">회원가입</div></div></div>',
+      css: '$ .kb3{display:flex;gap:6px}$ .co{width:84px;min-height:130px;padding:6px;border-radius:8px;background:#e5e8eb;display:flex;flex-direction:column;gap:6px}$ .co b{font-size:12px;padding:2px 2px 0}' +
+        '$ .kc{padding:8px;border-radius:6px;background:#fff;border:1px solid #d1d6db;font-size:11.5px}',
+    },
     demo: {
       mouse: true,
       html: '<div class="scr wide" style="padding:8px"><div class="kb3"><div class="co"><b>할 일</b><div class="kc mv">로고 수정</div><div class="kc">문구 검토</div></div><div class="co"><b>진행 중</b><div class="kc">홈 화면</div></div><div class="co"><b>완료</b><div class="kc dn">회원가입</div></div></div></div>',
@@ -235,23 +235,6 @@
         co2.appendChild(c);
         await S.w(1200); S.hide();
       },
-      live: S => {
-        const cols = S.qa('.co');
-        S.qa('.kc').forEach(c => {
-          c.style.cursor = 'grab'; c.style.touchAction = 'none';
-          let x0, y0;
-          S.grab(c, (x, y, ph) => {
-            if (ph === 'down') { x0 = x; y0 = y; c.classList.add('up'); return; }
-            c.style.transform = 'translate(' + (x - x0) + 'px,' + (y - y0) + 'px) rotate(2deg)';
-            if (ph === 'up') {
-              c.classList.remove('up'); c.style.transform = '';
-              const R = S.root.getBoundingClientRect();
-              const tgt = cols.find(co => { const r = co.getBoundingClientRect(); return x + R.left >= r.left && x + R.left <= r.right; });
-              if (tgt && tgt !== c.parentNode) tgt.appendChild(c);
-            }
-          });
-        });
-      },
     },
   });
 
@@ -265,13 +248,20 @@
     ask: '댓글 작성자 이름 왼쪽에 32px 원형 avatar를 넣어 줘. 프로필 사진이 없으면 이름 첫 글자와 무작위 배경색으로 보여 줘. avatar 오른쪽 아래에 presence indicator를 붙여 줘. 모임 카드에는 참가자 avatar stack을 넣어 줘. 4명까지 겹쳐 보여 주고 나머지는 ‘+N’ 원으로 표시해 줘.',
     rel: ['badge', 'chat-bubble'],
     parts: [
-      ['.s1', 'Image avatar', '사진 아바타', 1, 0],
-      ['.s2', 'Initials avatar', '이니셜 아바타', 1, 0],
-      ['.s4', 'Fallback avatar', '기본 아바타', 1, 0],
-      ['.p2 .sd2', 'Presence indicator', '상태 표시 점', 1, 1],
+      ['.s1 .av', 'Image avatar', '사진 아바타', .5, 0],
+      ['.s2 .av', 'Initials avatar', '이니셜 아바타', .5, 0],
+      ['.s4 .av', 'Fallback avatar', '기본 아바타', .5, 0],
+      ['.s2 .sd2', 'Presence indicator', '상태 표시 점', .5, 1],
       ['.ag', 'Avatar stack', '아바타 그룹', 0, .5],
-      ['.ag .mr', 'Overflow count', '나머지 인원', 1, 0],
+      ['.ag .mr', 'Overflow count', '나머지 인원', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp s1"><span class="av im3"><i></i></span></div><div class="sp s2"><span class="av a2">하</span><i class="sd2"></i></div><div class="sp s4"><span class="av df">' + I.user + '</span></div>' +
+        '<div class="sp ag"><span class="av">민</span><span class="av a2">하</span><span class="av a3">준</span><span class="av a4">홍</span><span class="av mr">+5</span></div>',
+      css: '$ .av{width:44px;height:44px;font-size:15px;box-shadow:0 0 0 2px #fff}$ .im3{background:#cfdcff;overflow:hidden;display:block;position:relative}$ .im3 i{position:absolute;left:12px;top:9px;width:20px;height:20px;border-radius:50%;background:#7d93c9}$ .im3::after{content:"";position:absolute;left:5px;top:31px;width:34px;height:30px;border-radius:50%;background:#7d93c9}' +
+        '$ .sd2{position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:var(--grn);border:2px solid #fff}$ .df{background:#e5e8eb;color:#9aa4b0}$ .df .ic{width:24px;height:24px}' +
+        '$ .ag{display:flex}$ .ag .av{width:34px;height:34px;font-size:12px}$ .ag .av+.av{margin-left:-8px}$ .mr{background:#e5e8eb;color:#4e5968}',
+    },
     merged: [
       { id: 'status-dot', ko: '상태 표시 점', part: 'Presence indicator', en: 'Status indicator',
         aka: ['온라인 표시', '접속 상태', '프레즌스', '초록 불', '라이브 표시', 'Presence dot'],
@@ -297,11 +287,6 @@
         S.on('.ag', 'sp'); await S.w(1200); S.off('.ag', 'sp'); await S.w(600);
       },
       rest: 300,
-      live: S => {
-        S.hoverable('.ag', 'sp');
-        const st = ['on', 'aw2', '', 'off'];
-        S.onTap('.aw', el => { const d = el.querySelector('.sd2'); if (!d) return; const k = (st.indexOf(d.className.replace('sd2', '').trim()) + 1) % 3; d.className = 'sd2 ' + st[k]; });
-      },
     },
   });
 
@@ -315,11 +300,18 @@
     ask: '1:1 문의 화면을 chat bubbles 형태로 바꿔 줘. 내 메시지는 오른쪽 파란 말풍선, 상담원 메시지는 왼쪽 회색 말풍선이야. 옆에 보낸 시간을 작게 넣어 줘. 상담원이 답을 쓰는 동안 typing indicator를 보여 줘.',
     rel: ['avatar', 'spinner'],
     parts: [
-      ['.yo .bb', 'Received message', '받은 메시지', 1, .5],
-      ['.me .bb', 'Sent message', '보낸 메시지', 0, .5],
-      ['.me .tm2', 'Timestamp', '보낸 시간', 0, 1],
+      ['.yo .bb', 'Received message', '받은 메시지', 0, .5],
+      ['.me .bb', 'Sent message', '보낸 메시지', 1, .5],
+      ['.me .tm2', 'Timestamp', '보낸 시간', 0, .5],
       ['.ty', 'Typing indicator', '입력 중 표시', 1, .5],
     ],
+    anat: {
+      side: { 2: 'l', 3: 'r' },
+      html: '<div class="sp"><div class="yo"><span class="bb">내일 몇 시에 만나요?</span></div><div class="me"><span class="tm2">오후 3:12</span><span class="bb">7시 어때요?</span></div><div class="yo"><span class="bb ty"><i></i><i></i><i></i></span></div></div>',
+      css: '$ .sp{width:240px;display:flex;flex-direction:column;gap:8px}$ .yo,$ .me{display:flex;align-items:flex-end;gap:6px}$ .me{justify-content:flex-end}$ .bb{padding:8px 12px;border-radius:14px;font-size:12.5px}' +
+        '$ .yo .bb{background:#e5e8eb;border-bottom-left-radius:4px}$ .me .bb{background:var(--b);color:#fff;border-bottom-right-radius:4px}$ .tm2{font-size:10.5px;color:var(--mut)}' +
+        '$ .ty{display:flex;gap:4px;padding:12px}$ .ty i{width:6px;height:6px;border-radius:50%;background:#8b95a1}$ .ty i+i{opacity:.6}$ .ty i+i+i{opacity:.35}',
+    },
     merged: [
       { id: 'typing-indicator', ko: '입력 중 표시', part: 'Typing indicator',
         aka: ['타이핑 인디케이터', '작성 중 표시', '... 말풍선'],
@@ -358,9 +350,14 @@
     rel: ['accordion', 'pagination', 'tooltip'],
     parts: [
       ['.nm3', 'Text truncation (ellipsis)', '말줄임표', 1, .5],
-      ['.rv', 'Truncated text', '잘린 글', 1, 0],
-      ['.mr2', 'Read more toggle', '더보기 버튼', 1, 0],
+      ['.rv', 'Truncated text', '잘린 글', 0, .5],
+      ['.mr2', 'Read more toggle', '더보기 버튼', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp"><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터</b></div>' +
+        '<div class="sp s2"><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨요.</p><span class="mr2">더보기</span></div>',
+      css: '$ .nm3{display:block;width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}$ .s2{width:220px}$ .rv{margin:0;color:#4e5968;font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}$ .mr2{display:inline-block;margin-top:4px;font-weight:700;color:var(--mut);font-size:12px}',
+    },
     merged: [
       { id: 'truncate', ko: '말줄임표', part: 'Text truncation (ellipsis)', en: 'Truncation / Ellipsis',
         aka: ['말줄임', '엘립시스', '텍스트 자르기', '줄임표 처리', '...처리', 'Line Clamp'],
@@ -374,9 +371,6 @@
         await S.tap('.mr2'); S.on('.rv'); S.txt('.mr2', '접기'); await S.w(1600);
         await S.tap('.mr2'); S.off('.rv'); S.txt('.mr2', '더보기'); await S.w(400);
         S.hide();
-      },
-      live: S => {
-        S.onTap('.mr2', () => { const on = !S.q('.rv').classList.contains('on'); S.q('.rv').classList.toggle('on', on); S.txt('.mr2', on ? '접기' : '더보기'); });
       },
     },
   });

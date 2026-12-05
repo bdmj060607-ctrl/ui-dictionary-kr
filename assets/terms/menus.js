@@ -12,10 +12,16 @@
     ask: '댓글마다 오른쪽 끝에 kebab menu(⋮)를 넣어 줘. 누르면 수정과 삭제가 있는 작은 메뉴를 열어 줘.',
     rel: ['dropdown-menu', 'drawer', 'bottom-sheet', 'popover'],
     parts: [
-      ['.kb', 'Kebab button (⋮)', '케밥 버튼', 1, 0],
-      ['.mb', 'Meatball button (⋯)', '미트볼 버튼', 1, .5],
-      ['.p1', 'Overflow menu', '숨은 메뉴', 1, 0],
+      ['.s1 .kb', 'Kebab button (⋮)', '케밥 버튼', .5, 0],
+      ['.mb', 'Meatball button (⋯)', '미트볼 버튼', .5, 0],
+      ['.s1 .mn', 'Overflow menu', '숨은 메뉴', 0, .5],
     ],
+    anat: {
+      html: '<div class="sp s1"><span class="kb ib">' + I.moreV + '</span><div class="mn sf"><span>' + I.edit + '수정</span><span class="rd">' + I.trash + '삭제</span></div></div>' +
+        '<div class="sp"><span class="mb ib">' + I.moreH + '</span></div>',
+      css: '$ .s1{display:flex;flex-direction:column;align-items:flex-end}$ .ib{width:36px;height:36px;display:grid;place-items:center;border-radius:8px;background:var(--bg2)}$ .ib .ic{width:20px;height:20px}' +
+        '$ .s1 .mn{margin-top:4px;width:130px}$ .mn .rd,$ .mn .rd .ic{color:var(--red)}',
+    },
     merged: [
       { id: 'meatball', ko: '미트볼 메뉴', part: 'Meatball button (⋯)', en: 'Meatball menu',
         aka: ['가로 점 세 개', '더보기', '⋯ 버튼', '오버플로 메뉴'],
@@ -47,19 +53,6 @@
         S.off('.p2'); S.off('.mb');
         await S.w(400); S.hide();
       },
-      live: S => {
-        const close = () => { S.off('.pm'); S.off('.kb'); S.off('.mb'); };
-        const open = (btn, pm, top) => { const on = !pm.classList.contains('on'); close(); if (top != null) pm.style.top = top + 'px'; pm.classList.toggle('on', on); btn.classList.toggle('on', on); };
-        S.onTap('.kb', k => {
-          const pm = S.q('.p1'), h = pm.offsetHeight;
-          let top = k.offsetTop + 30;
-          if (top + h > k.offsetParent.clientHeight - 4) top = k.offsetTop - h - 4;
-          open(k, pm, top);
-        });
-        S.onTap('.mb', m => open(m, S.q('.p2')));
-        S.onTap('.pm span', close);
-        S.root.addEventListener('click', close);
-      },
     },
   });
 
@@ -73,10 +66,16 @@
     ask: '헤더 오른쪽에 waffle menu를 넣어 줘. 누르면 메일, 캘린더, 드라이브 등 6개 서비스를 3열 격자로 보여 줘.',
     rel: ['drawer', 'kebab', 'account-menu'],
     parts: [
-      ['.wf', 'Waffle icon', '점 9개 아이콘', 0, 0],
-      ['.lp3', 'Launcher panel', '앱 목록 창', 1, 0],
-      ['.ap:nth-child(1)', 'App tile', '앱 타일', 0, 0],
+      ['.wf', 'Waffle icon', '점 9개 아이콘', .5, 0],
+      ['.lp3', 'Launcher panel', '앱 목록 창', 0, .75],
+      ['.ap:nth-child(1)', 'App tile', '앱 타일', .5, 0],
     ],
+    anat: {
+      side: { 2: 't' },
+      html: '<div class="sp"><span class="wf">' + '<i></i>'.repeat(9) + '</span><div class="lp3 sf">' + [['메일', '#3182f6'], ['캘린더', '#12b886'], ['드라이브', '#f5b83d'], ['문서', '#4e5968'], ['사진', '#f04452'], ['지도', '#8d6cf0']].map(a => '<span class="ap"><i style="background:' + a[1] + '"></i>' + a[0] + '</span>').join('') + '</div></div>',
+      css: '$ .sp{display:flex;flex-direction:column;align-items:flex-end}$ .wf{width:36px;height:36px;padding:9px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:8px;background:var(--bg2)}$ .wf i{border-radius:50%;background:#4e5968}' +
+        '$ .lp3{margin-top:4px;width:210px;padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 4px}$ .ap{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px}$ .ap i{width:30px;height:30px;border-radius:8px}',
+    },
     demo: {
       mouse: true,
       html: '<div class="scr wide" style="padding:0;height:180px"><div class="hdr"><b>메일</b><span class="wf">' + '<i></i>'.repeat(9) + '</span></div><div class="bd2">' + H.lines([80, 60, 90, 70, 75]) + '</div>' +
@@ -92,17 +91,6 @@
         await S.tap('.ap:nth-child(2)'); S.off('.ap', 'hov'); S.off('.lp3'); S.off('.wf'); S.txt('.hdr b', '캘린더');
         await S.w(900); S.txt('.hdr b', '메일'); S.hide();
       },
-      live: S => {
-        const wf = S.q('.wf'), lp = S.q('.lp3');
-        wf.style.cursor = 'pointer';
-        wf.addEventListener('click', e => { e.stopPropagation(); lp.classList.toggle('on'); wf.classList.toggle('on'); });
-        S.qa('.ap').forEach(a => {
-          a.style.cursor = 'pointer';
-          a.addEventListener('pointerenter', () => a.classList.add('hov'));
-          a.addEventListener('pointerleave', () => a.classList.remove('hov'));
-          a.addEventListener('click', () => { S.txt('.hdr b', a.textContent); lp.classList.remove('on'); wf.classList.remove('on'); a.classList.remove('hov'); });
-        });
-      },
     },
   });
 
@@ -116,11 +104,15 @@
     ask: '헤더 오른쪽 avatar를 누르면 account menu를 열어 줘. 맨 위에 이름과 이메일, 그 아래에 ‘프로필’, ‘설정’을 넣어 줘. 구분선 아래에 ‘로그아웃’을 넣어 줘.',
     rel: ['avatar', 'dropdown-menu', 'gnb'],
     parts: [
-      ['.hdr .av', 'Avatar trigger', '여는 버튼', 0, 0],
-      ['.am .who', 'User info', '사용자 정보', 1, 0],
-      ['.am .mi:nth-child(2)', 'Menu item', '메뉴 항목', 1, .5],
-      ['.am .mi.out', 'Sign out', '로그아웃', 1, .5],
+      ['.av', 'Avatar trigger', '여는 버튼', .5, 0],
+      ['.who', 'User info', '사용자 정보', 0, .5],
+      ['.mn .mi:nth-child(2)', 'Menu item', '메뉴 항목', 0, .5],
+      ['.mn .out', 'Sign out', '로그아웃', 0, .5],
     ],
+    anat: {
+      html: '<div class="sp"><span class="av a3">홍</span><div class="mn sf"><div class="who"><b>홍길동</b><span class="cap">hong@example.com</span></div><span class="mi">' + I.user + '프로필</span><span class="mi">' + I.sliders + '설정</span><span class="mi out">로그아웃</span></div></div>',
+      css: '$ .sp{display:flex;flex-direction:column;align-items:flex-end}$ .av{width:34px;height:34px}$ .mn{margin-top:4px;width:190px}$ .who{display:flex;flex-direction:column;padding:6px 8px 8px;margin-bottom:4px;border-bottom:1px solid var(--ln)}$ .out{color:var(--red)}',
+    },
     demo: {
       mouse: true,
       html: '<div class="scr wide" style="padding:0;height:180px"><div class="hdr"><b>Workspace</b><span class="av a3">홍</span></div><div class="bd2">' + H.lines([80, 60, 90, 70]) + '</div>' +
@@ -137,13 +129,6 @@
         await S.tap('.bd2'); S.off('.am'); S.off('.hdr .av');
         await S.w(400); S.hide();
       },
-      live: S => {
-        const av = S.q('.hdr .av'), am = S.q('.am');
-        av.style.cursor = 'pointer';
-        av.addEventListener('click', e => { e.stopPropagation(); am.classList.toggle('on'); av.classList.toggle('on'); });
-        S.root.addEventListener('click', e => { if (!am.contains(e.target)) { am.classList.remove('on'); av.classList.remove('on'); } });
-        S.qa('.mi').forEach(m => { m.style.cursor = 'pointer'; m.addEventListener('pointerenter', () => m.classList.add('hov')); m.addEventListener('pointerleave', () => m.classList.remove('hov')); });
-      },
     },
   });
 
@@ -157,13 +142,22 @@
     ask: '‘새로 만들기’ 버튼 바로 아래에 dropdown menu를 열어 줘. 항목은 문서, 폴더, 공유야. ‘공유’에 마우스를 올리면 오른쪽에 nested submenu로 ‘링크 복사’, ‘이메일’을 열어 줘.',
     rel: ['select', 'kebab', 'context-menu', 'split-button', 'cascader'],
     parts: [
-      ['.bt', 'Trigger button', '여는 버튼', 1, 0],
-      ['.dd', 'Menu', '메뉴', 0, .5],
-      ['.dd span:nth-child(2)', 'Menu item', '메뉴 항목', 1, .5],
-      ['.dd span:nth-child(1) .ic', 'Item icon', '항목 아이콘', 0, 0],
-      ['.dd .par', 'Submenu trigger', '하위 메뉴가 있는 항목', 1, .5, S => { S.on('.bt'); S.on('.dd'); S.on('.par', 'hv'); }],
-      ['.sbm', 'Nested submenu', '하위 메뉴', 1, .5, S => { S.on('.bt'); S.on('.dd'); S.on('.par', 'hv'); S.on('.sbm'); }],
+      ['.bt', 'Trigger button', '여는 버튼', .5, 0],
+      ['.dd', 'Menu', '메뉴', .5, 1],
+      ['.dd .i1', 'Menu item', '메뉴 항목', 0, .5],
+      ['.dd .i2 .ic', 'Item icon', '항목 아이콘', 0, .5],
+      ['.dd .par', 'Submenu trigger', '하위 메뉴가 있는 항목', 0, .5],
+      ['.sbm', 'Nested submenu', '하위 메뉴', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp"><span class="bt">' + I.plus + '새로 만들기' + I.chevD + '</span>' +
+        '<div class="dd sf"><span class="i1">' + I.file + '문서</span><span class="i2">' + I.folder + '폴더</span><span class="par">' + I.upload + '공유<em>›</em></span></div>' +
+        '<div class="sbm sf"><span>링크 복사</span><span>이메일</span><span>메시지</span></div></div>',
+      css: '$ .sp{width:272px;height:212px}' +
+        '$ .bt{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid #d1d6db;border-radius:8px;background:#fff;font-weight:700}$ .bt .ic{width:14px;height:14px}' +
+        '$ .dd{position:absolute;left:0;top:42px;width:150px;padding:5px}$ .sbm{position:absolute;left:156px;top:111px;width:116px;padding:5px}' +
+        '$ .dd span,$ .sbm span{display:flex;gap:8px;align-items:center;height:30px;padding:0 8px;border-radius:6px;font-weight:600}$ .dd .ic{width:15px;height:15px;color:var(--mut)}$ .dd em{margin-left:auto;font-style:normal;color:var(--mut)}$ .dd .par{background:var(--bg2)}',
+    },
     merged: [
       { id: 'submenu', ko: '하위 메뉴', part: 'Nested submenu', en: 'Submenu',
         aka: ['서브메뉴', '중첩 메뉴', '플라이아웃 메뉴', 'Flyout Menu', 'Cascading Menu'],
@@ -193,19 +187,6 @@
         S.off('.sbm'); S.off('.dd'); S.off('.bt'); S.off('span', 'hv');
         await S.w(500); S.hide();
       },
-      live: S => {
-        const close = () => { S.off('.dd'); S.off('.bt'); S.off('.sbm'); S.off('span', 'hv'); };
-        S.onTap('.bt', () => { const on = !S.q('.dd').classList.contains('on'); close(); if (on) { S.on('.bt'); S.on('.dd'); } });
-        let t;
-        const par = S.q('.par'), sbm = S.q('.sbm');
-        const open = () => { clearTimeout(t); par.classList.add('hv'); sbm.classList.add('on'); };
-        const shut = () => { t = setTimeout(() => { par.classList.remove('hv'); sbm.classList.remove('on'); }, 250); };
-        par.addEventListener('pointerenter', open); par.addEventListener('pointerleave', shut);
-        sbm.addEventListener('pointerenter', open); sbm.addEventListener('pointerleave', shut);
-        S.hoverable('.dd span:not(.par), .sbm span', 'hv');
-        S.onTap('.dd span:not(.par), .sbm span', close);
-        S.root.addEventListener('click', close);
-      },
     },
   });
 
@@ -219,12 +200,21 @@
     ask: '파일 아이콘을 오른쪽 클릭하면 마우스 위치에 context menu를 열어 줘. 항목은 열기, 이름 바꾸기, 삭제야.',
     rel: ['dropdown-menu', 'kebab', 'swipe-action'],
     parts: [
-      ['.f:nth-child(2)', 'Target item', '우클릭한 항목', 0, 0],
-      ['.cx', 'Context menu', '우클릭 메뉴', 1, 0, S => { const f = S.qa('.f')[1], p = S.pt(f, .5, .4), o = S.pt('.scr', 0, 0); f.classList.add('on'); S.css('.cx', { left: p.x - o.x + 2 + 'px', top: p.y - o.y + 4 + 'px' }); S.on('.cx'); }],
-      ['.cx i', 'Separator', '구분선', 1, .5, S => { const f = S.qa('.f')[1], p = S.pt(f, .5, .4), o = S.pt('.scr', 0, 0); f.classList.add('on'); S.css('.cx', { left: p.x - o.x + 2 + 'px', top: p.y - o.y + 4 + 'px' }); S.on('.cx'); }],
-      ['.rc', 'Long press', '길게 누르기', 1, .5],
-      ['.cx .rd', 'Destructive action', '위험한 동작', 1, .5, S => { const f = S.qa('.f')[1], p = S.pt(f, .5, .4), o = S.pt('.scr', 0, 0); f.classList.add('on'); S.css('.cx', { left: p.x - o.x + 2 + 'px', top: p.y - o.y + 4 + 'px' }); S.on('.cx'); }],
+      ['.f:nth-child(2)', 'Target item', '우클릭한 항목', .5, 0],
+      ['.cx', 'Context menu', '우클릭 메뉴', 1, .3],
+      ['.cx i', 'Separator', '구분선', 0, .5],
+      ['.lp', 'Long press', '길게 누르기', 1, .5],
+      ['.cx .rd', 'Destructive action', '위험한 동작', 1, .5],
     ],
+    anat: {
+      side: { 2: 'l' },
+      html: '<div class="sp s1"><div class="fs"><div class="f"><span>' + I.folder + '</span>사진</div><div class="f on"><span>' + I.file + '</span>기획서</div><div class="f"><span>' + I.image + '</span>로고</div><div class="f"><span>' + I.file + '</span>메모</div></div>' +
+        '<div class="cx sf mn"><span>열기</span><span>이름 바꾸기</span><span>복사</span><i></i><span class="rd">삭제</span></div></div>' +
+        '<div class="sp lp"><div class="f on"><span>' + I.file + '</span>기획서</div><i class="tap"><b></b><b></b></i></div>',
+      css: '$ .s1{width:250px}$ .fs{display:flex;gap:10px}$ .f{width:54px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border-radius:8px;font-size:11.5px}$ .f span .ic{width:26px;height:26px;color:#4e5968}$ .f.on{background:var(--b2)}' +
+        '$ .cx{margin:4px 0 0 88px;width:150px}$ .cx i{display:block;height:1px;margin:4px 2px;background:var(--ln)}$ .cx .rd{color:var(--red)}' +
+        '$ .lp .f{width:70px}$ .tap{position:absolute;left:38px;top:22px;width:30px;height:30px}$ .tap b{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(25,31,40,.55)}$ .tap b+b{inset:7px;background:rgba(25,31,40,.35);border:0}',
+    },
     merged: [
       { id: 'long-press', ko: '길게 누르기', part: 'Long press',
         aka: ['롱프레스', '꾹 누르기', '롱 탭', '터치 앤 홀드', 'Press and Hold'],
@@ -257,26 +247,6 @@
         S.off('.cx'); f.classList.remove('on');
         await S.w(400); S.hide();
       },
-      live: S => {
-        const cx = S.q('.cx');
-        const openAt = (f, e) => {
-          const R = S.q('.scr').getBoundingClientRect();
-          S.off('.f'); f.classList.add('on');
-          cx.style.left = Math.min(e.clientX - R.left, R.width - 118) + 'px'; cx.style.top = Math.min(e.clientY - R.top, R.height - 110) + 'px';
-          cx.classList.add('on');
-        };
-        S.qa('.f').forEach(f => {
-          f.addEventListener('contextmenu', e => { e.preventDefault(); openAt(f, e); });
-          let lp;
-          f.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; lp = setTimeout(() => openAt(f, e), 550); });
-          ['pointerup', 'pointerleave', 'pointercancel', 'pointermove'].forEach(ev => f.addEventListener(ev, () => clearTimeout(lp)));
-        });
-        S.hoverable('.cx span', 'hv');
-        const close = () => { cx.classList.remove('on'); S.off('.f'); };
-        S.onTap('.cx span', close);
-        S.root.addEventListener('click', close);
-        S.txt('.rc', '오른쪽 클릭 · 길게 누르기'); S.on('.rc'); S.css('.rc', { left: '14px', top: 'auto', bottom: '10px' });
-      },
     },
   });
 
@@ -290,10 +260,16 @@
     ask: '주소 입력에 cascader를 써 줘. 시·도, 시·군·구, 동 순서로 열을 열어 줘. 고른 값은 ‘서울 / 강남구 / 역삼동’ 형식으로 보여 줘.',
     rel: ['select', 'dropdown-menu', 'drill-down'],
     parts: [
-      ['.fld', 'Input', '입력칸', 1, 0],
-      ['.cc .col:nth-child(1)', 'Column', '단계 열', .5, 0],
-      ['.cc .col:nth-child(1) span:nth-child(1)', 'Selected option', '고른 항목', 1, .5, S => { S.on('.fld'); S.on('.cc'); S.on('.col:nth-child(1) span:nth-child(1)'); S.css('.c2x', { display: 'flex' }); }],
+      ['.fl', 'Input', '입력칸', 1, .5],
+      ['.cc .col:nth-child(1)', 'Column', '단계 열', .5, 1],
+      ['.cc .col:nth-child(1) span:nth-child(1)', 'Selected option', '고른 항목', 0, .5],
     ],
+    anat: {
+      html: '<div class="sp"><div class="fl on"><span>서울 / 강남구 / 역삼동</span>' + I.chevD + '</div><div class="cc sf">' +
+        [['서울', '부산', '대구'], ['강남구', '서초구', '송파구'], ['역삼동', '삼성동', '대치동']].map((c, k) => '<div class="col">' + c.map((v, n) => '<span' + (n ? '' : ' class="sel"') + '>' + v + (k < 2 ? '<em>›</em>' : '') + '</span>').join('') + '</div>').join('') + '</div></div>',
+      css: '$ .sp{width:252px}$ .cc{margin-top:4px;display:flex;overflow:hidden}$ .col{flex:1;padding:4px}$ .col+.col{border-left:1px solid var(--ln)}' +
+        '$ .col span{display:flex;align-items:center;height:30px;padding:0 8px;border-radius:6px}$ .col em{margin-left:auto;font-style:normal;color:var(--mut)}$ .col .sel{background:var(--b2);color:var(--b);font-weight:700}',
+    },
     demo: {
       mouse: true,
       html: '<div class="scr wide" style="height:180px"><div class="t2">지역</div><div class="fld mt4"><span class="v ph">시·구·동 선택</span>' + I.chevD + '</div>' +
@@ -314,25 +290,6 @@
         S.off('.cc'); S.off('.fld'); S.txt('.fld .v', '서울 / 강남구 / 역삼동'); S.off('.fld .v', 'ph');
         await S.w(1200); S.hide();
       },
-      live: S => {
-        const cc = S.q('.cc'), fld = S.q('.fld'), v = S.q('.fld .v');
-        const path = [];
-        fld.style.cursor = 'pointer';
-        fld.addEventListener('click', e => { e.stopPropagation(); cc.classList.toggle('on'); fld.classList.toggle('on'); });
-        S.qa('.col').forEach((col, ci) => col.querySelectorAll('span').forEach(sp => {
-          sp.style.cursor = 'pointer';
-          sp.addEventListener('click', e => {
-            e.stopPropagation();
-            col.querySelectorAll('span').forEach(x => x.classList.remove('on')); sp.classList.add('on');
-            path[ci] = sp.textContent; path.length = ci + 1;
-            S.qa('.col').forEach((c, j) => { if (j > ci + 1) { c.style.display = 'none'; c.querySelectorAll('span').forEach(x => x.classList.remove('on')); } });
-            const next = S.qa('.col')[ci + 1];
-            if (next) next.style.display = 'flex';
-            else { v.textContent = path.join(' / '); v.classList.remove('ph'); cc.classList.remove('on'); fld.classList.remove('on'); }
-          });
-        }));
-        S.root.addEventListener('click', () => { cc.classList.remove('on'); fld.classList.remove('on'); });
-      },
     },
   });
 
@@ -346,10 +303,16 @@
     ask: '모바일 카테고리 메뉴를 drill-down menu로 만들어 줘. 항목을 누르면 하위 목록을 오른쪽에서 밀어 넣어 줘. 맨 위에 ‘‹ 상위 이름’ 뒤로 버튼을 넣어 줘.',
     rel: ['dropdown-menu', 'drawer', 'page-transition'],
     parts: [
-      ['.lv2 .bk', 'Back button', '뒤로 버튼', 1, .5, S => S.on('.vp2', 'dn')],
-      ['.lv1 .it:nth-child(2)', 'Menu item', '메뉴 항목', 0, .5],
-      ['.lv1 .it:nth-child(2) em', 'Chevron', '다음 단계 표시', .5, 0],
+      ['.lv2 .bk', 'Back button', '뒤로 버튼', 0, .5],
+      ['.lv1 .it:nth-child(3)', 'Menu item', '메뉴 항목', 0, .5],
+      ['.lv1 .it:nth-child(3) em', 'Chevron', '다음 단계 표시', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp lv lv1 sf"><div class="hh">카테고리</div><div class="it">의류<em>›</em></div><div class="it hv">신발<em>›</em></div><div class="it">가방<em>›</em></div></div>' +
+        '<div class="sp lv lv2 sf"><div class="hh bk">‹ 신발</div><div class="it">운동화</div><div class="it">구두</div><div class="it">샌들</div></div>',
+      css: '$ .lv{width:160px;overflow:hidden}$ .hh{padding:10px 12px;font-weight:700;border-bottom:1px solid var(--ln)}$ .it{display:flex;align-items:center;height:36px;padding:0 12px}$ .it+.it{border-top:1px solid var(--ln)}' +
+        '$ .it em{margin-left:auto;font-style:normal;color:var(--mut);font-size:15px}$ .it.hv{background:var(--bg2)}',
+    },
     demo: {
       html: '<div class="phone"><div class="vp2"><div class="lv lv1"><div class="hh">카테고리</div><div class="it">의류<em>›</em></div><div class="it">신발<em>›</em></div><div class="it">가방<em>›</em></div><div class="it">액세서리<em>›</em></div></div>' +
         '<div class="lv lv2"><div class="hh bk">‹ 신발</div><div class="it">운동화</div><div class="it">구두</div><div class="it">샌들</div><div class="it">부츠</div></div></div></div>',
@@ -361,10 +324,6 @@
         await S.w(1300);
         await S.tap('.bk'); S.off('.vp2', 'dn');
         await S.w(800); S.hide();
-      },
-      live: S => {
-        S.qa('.lv1 .it').forEach(it => { it.style.cursor = 'pointer'; it.addEventListener('click', () => { S.txt('.bk', '‹ ' + it.firstChild.textContent); S.on('.vp2', 'dn'); }); });
-        const bk = S.q('.bk'); bk.style.cursor = 'pointer'; bk.addEventListener('click', () => S.off('.vp2', 'dn'));
       },
     },
   });
@@ -379,11 +338,16 @@
     ask: 'Ctrl+K(Mac은 ⌘K)를 누르면 화면 중앙에 command palette를 열어 줘. 입력한 글자에 맞춰 명령 목록을 걸러 줘.',
     rel: ['search-bar', 'modal'],
     parts: [
-      ['.cp', 'Command palette', '명령 창', 1, 0],
-      ['.ip', 'Search input', '검색칸', 1, .5],
-      ['.ls span.sel', 'Highlighted command', '고른 명령', 1, .5],
-      ['.dim', 'Backdrop', '어두운 배경', .05, .95],
+      ['.cp', 'Command palette', '명령 창', 1, .5],
+      ['.ip', 'Search input', '검색칸', .5, 0],
+      ['.ls .sel', 'Highlighted command', '고른 명령', 0, .5],
+      ['.bd', 'Backdrop', '어두운 배경', .5, 1],
     ],
+    anat: {
+      html: '<div class="sp bd"><div class="cp"><div class="ip">' + I.search + '<span>설정</span></div><div class="ls mn"><span class="sel">' + I.sliders + '설정 열기</span><span>' + I.moon + '설정: 테마 바꾸기</span><span>' + I.link + '공유 링크 복사</span></div></div></div>',
+      css: '$ .bd{padding:22px 20px;border-radius:10px;background:rgba(25,31,40,.55)}$ .cp{width:220px;background:#fff;border-radius:10px;overflow:hidden}' +
+        '$ .ip{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-bottom:1px solid var(--ln)}$ .ip .ic{width:16px;height:16px;color:var(--mut)}$ .ls .sel{background:var(--b2)}',
+    },
     demo: {
       html: '<div class="scr wide" style="height:174px;padding:12px">' + H.lines([60, 90, 75, 85, 70, 80]) + '<div class="kk"><kbd>⌘</kbd><kbd>K</kbd></div><div class="dim"></div><div class="cp"><div class="ip">' + I.search + '<span class="tx caret"></span><span class="ph">명령어 검색</span></div><div class="ls"><span data-k="새 문서 만들기">' + I.file + '새 문서 만들기</span><span data-k="설정 열기">' + I.sliders + '설정 열기</span><span data-k="설정: 테마 바꾸기">' + I.moon + '설정: 테마 바꾸기</span><span data-k="공유 링크 복사">' + I.link + '공유 링크 복사</span></div></div></div>',
       css: '$ .kk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);display:flex;gap:4px;opacity:0;transition:all .2s;z-index:7}$ .kk.on{opacity:1;transform:translate(-50%,-50%) scale(1)}' +
@@ -413,27 +377,6 @@
         await S.w(700);
         S.off('.cp'); S.off('.dim');
       },
-      live: S => {
-        const open = () => { S.on('.dim'); S.on('.cp'); S.off('.kk'); setTimeout(() => inp.focus(), 50); };
-        const filter = v => {
-          S.qa('.ls span').forEach(e => e.classList.toggle('hide', !e.dataset.k.includes(v)));
-          S.off('.ls span', 'sel');
-          const f = S.qa('.ls span').find(e => !e.classList.contains('hide')); if (f) f.classList.add('sel');
-        };
-        const inp = S.input('.ip', '.tx', { keep: true, on: filter });
-        inp.addEventListener('keydown', e => {
-          const vis = S.qa('.ls span').filter(x => !x.classList.contains('hide'));
-          let i = vis.findIndex(x => x.classList.contains('sel'));
-          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); i = (i + (e.key === 'ArrowDown' ? 1 : -1) + vis.length) % vis.length; S.off('.ls span', 'sel'); vis[i].classList.add('sel'); }
-          if (e.key === 'Escape') { S.off('.cp'); S.off('.dim'); S.on('.kk'); }
-          if (e.key === 'Enter') { S.off('.cp'); S.off('.dim'); S.on('.kk'); }
-        });
-        S.onTap('.ls span', () => { S.off('.cp'); S.off('.dim'); S.on('.kk'); });
-        S.on('.kk'); S.onTap('.kk', open);
-        S.root.tabIndex = -1;
-        S.root.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); } });
-        filter('');
-      },
     },
   });
 
@@ -447,10 +390,15 @@
     ask: '마이페이지 왼쪽에 sidebar navigation을 넣어 줘. 항목은 주문 내역, 쿠폰, 포인트, 회원 정보야. 현재 페이지 항목은 배경색으로 강조해 줘.',
     rel: ['gnb', 'tabs', 'drawer'],
     parts: [
-      ['.as', 'Sidebar', '옆 메뉴', 1, 0],
-      ['.hl', 'Active item', '고른 항목', 1, .5],
-      ['.mc', 'Content area', '내용 영역', 1, 0],
+      ['.as', 'Sidebar', '옆 메뉴', 0, .6],
+      ['.hl', 'Active item', '고른 항목', .5, 0],
+      ['.mc', 'Content area', '내용 영역', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp bx sf"><div class="as"><span class="hl">주문 내역</span><span>쿠폰</span><span>포인트</span><span>회원 정보</span></div><div class="mc"><b>주문 내역</b>' + H.lines([90, 75, 85, 60]) + '</div></div>',
+      css: '$ .bx{display:flex;width:260px;height:160px;overflow:hidden}$ .as{width:96px;padding:6px;border-right:1px solid var(--ln);display:flex;flex-direction:column}' +
+        '$ .as span{height:30px;display:flex;align-items:center;padding:0 8px;border-radius:6px}$ .as .hl{background:var(--b2);color:var(--b);font-weight:700}$ .mc{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px}',
+    },
     demo: {
       mouse: true,
       html: '<div class="scr wide" style="padding:0"><div class="tp"><div class="lg"></div><span>마이페이지</span></div><div class="bx"><div class="as"><i class="hl"></i><span>주문 내역</span><span>쿠폰</span><span>포인트</span><span>회원 정보</span></div><div class="mc"><div class="t1 tt">주문 내역</div>' + H.lines([90, 75, 85, 60]) + '</div></div></div>',
@@ -472,12 +420,6 @@
           await S.w(800);
         }
         S.hide();
-      },
-      live: S => {
-        S.onTap('.as span', s => {
-          S.off('.as span'); s.classList.add('on'); S.place('.hl', s, { v: true });
-          S.txt('.tt', s.textContent);
-        });
       },
     },
   });
