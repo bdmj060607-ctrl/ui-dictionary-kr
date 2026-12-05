@@ -595,7 +595,7 @@
       };
       pts = t.parts.map((p, i) => {
         const el = fx.querySelector('.ax ' + p[0].split(',')[0]);
-        if (!el) return null;
+        if (!el || getComputedStyle(el).visibility === 'hidden') return null;
         const R = rel(el.getBoundingClientRect()), P = spBox(el.closest('.sp') || fx.querySelector('.ax'));
         const ax = p[3] == null ? 1 : p[3], ay = p[4] == null ? .5 : p[4];
         const x = R.l + R.w * ax, y = R.t + R.h * ay;

@@ -10,7 +10,7 @@
     find: '맨 위 메뉴 상단 메뉴 줄 홈페이지 위쪽 메뉴 헤더',
     more: '모든 페이지 맨 위에 있는 주 메뉴예요. 한국 웹 업계에서는 GNB라고 불러요. AI에게는 top navigation bar라고 말하세요. 메뉴에 마우스를 올리면 넓은 패널이 내려오고 하위 메뉴가 여러 열로 보이기도 해요. 이것을 mega menu라고 해요. 하위 메뉴가 많은 쇼핑몰에서 많이 써요. 바를 화면 끝에 붙이지 않고 조금 띄워 둥글게 만들면 floating navbar라고 해요. 랜딩 페이지에서 자주 써요.',
     ask: 'top navigation bar의 메뉴에 마우스를 올리면 그 메뉴 아래로 밑줄이 이동하게 해 줘. ‘쇼핑’에 마우스를 올리면 mega menu를 열어 패션, 뷰티, 리빙 세 열로 보여 줘.',
-    rel: ['lnb', 'sticky-header', 'account-menu', 'waffle-menu'],
+    rel: ['lnb', 'sticky-header', 'account-menu', 'menu-icon'],
     parts: [
       ['.s1 .lg', 'Logo', '로고', 0, .5],
       ['.s1 .mn span:nth-child(2)', 'Nav link', '메뉴', .5, 0],
