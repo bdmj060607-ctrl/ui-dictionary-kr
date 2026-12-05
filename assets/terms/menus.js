@@ -157,13 +157,22 @@
     ask: '‘새로 만들기’ 버튼 바로 아래에 dropdown menu를 열어 줘. 항목은 문서, 폴더, 공유야. ‘공유’에 마우스를 올리면 오른쪽에 nested submenu로 ‘링크 복사’, ‘이메일’을 열어 줘.',
     rel: ['select', 'kebab', 'context-menu', 'split-button', 'cascader'],
     parts: [
-      ['.bt', 'Trigger button', '여는 버튼', 1, 0],
-      ['.dd', 'Menu', '메뉴', 0, .5],
-      ['.dd span:nth-child(2)', 'Menu item', '메뉴 항목', 1, .5],
-      ['.dd span:nth-child(1) .ic', 'Item icon', '항목 아이콘', 0, 0],
-      ['.dd .par', 'Submenu trigger', '하위 메뉴가 있는 항목', 1, .5, S => { S.on('.bt'); S.on('.dd'); S.on('.par', 'hv'); }],
-      ['.sbm', 'Nested submenu', '하위 메뉴', 1, .5, S => { S.on('.bt'); S.on('.dd'); S.on('.par', 'hv'); S.on('.sbm'); }],
+      ['.bt', 'Trigger button', '여는 버튼', .5, 0],
+      ['.dd', 'Menu', '메뉴', .5, 1],
+      ['.dd .i1', 'Menu item', '메뉴 항목', 0, .5],
+      ['.dd .i2 .ic', 'Item icon', '항목 아이콘', 0, .5],
+      ['.dd .par', 'Submenu trigger', '하위 메뉴가 있는 항목', 0, .5],
+      ['.sbm', 'Nested submenu', '하위 메뉴', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp"><span class="bt">' + I.plus + '새로 만들기' + I.chevD + '</span>' +
+        '<div class="dd sf"><span class="i1">' + I.file + '문서</span><span class="i2">' + I.folder + '폴더</span><span class="par">' + I.upload + '공유<em>›</em></span></div>' +
+        '<div class="sbm sf"><span>링크 복사</span><span>이메일</span><span>메시지</span></div></div>',
+      css: '$ .sp{width:272px;height:212px}' +
+        '$ .bt{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid #d1d6db;border-radius:8px;background:#fff;font-weight:700}$ .bt .ic{width:14px;height:14px}' +
+        '$ .dd{position:absolute;left:0;top:42px;width:150px;padding:5px}$ .sbm{position:absolute;left:156px;top:111px;width:116px;padding:5px}' +
+        '$ .dd span,$ .sbm span{display:flex;gap:8px;align-items:center;height:30px;padding:0 8px;border-radius:6px;font-weight:600}$ .dd .ic{width:15px;height:15px;color:var(--mut)}$ .dd em{margin-left:auto;font-style:normal;color:var(--mut)}$ .dd .par{background:var(--bg2)}',
+    },
     merged: [
       { id: 'submenu', ko: '하위 메뉴', part: 'Nested submenu', en: 'Submenu',
         aka: ['서브메뉴', '중첩 메뉴', '플라이아웃 메뉴', 'Flyout Menu', 'Cascading Menu'],

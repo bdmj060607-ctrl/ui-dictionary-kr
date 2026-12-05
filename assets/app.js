@@ -39,7 +39,8 @@
   /* 데모 CSS 모으기 */
   const css = ordered.filter(t => t.demo && t.demo.css)
     .map(t => t.demo.css.replace(/\$/g, '.d-' + t.id)).join('\n') +
-    '\n' + Object.entries(window.POSE_CSS || {}).map(([id, c]) => c.replace(/\$/g, '.d-' + id)).join('\n');
+    '\n' + Object.entries(window.POSE_CSS || {}).map(([id, c]) => c.replace(/\$/g, '.d-' + id)).join('\n') +
+    '\n' + ordered.filter(t => t.anat && t.anat.css).map(t => t.anat.css.replace(/\$/g, '.ax-' + t.id)).join('\n');
   const st = document.createElement('style');
   st.textContent = css;
   document.head.appendChild(st);
@@ -633,9 +634,88 @@
     };
     tick();
   }
-  const hotOf = e => { const li = e.target.closest('.parts li, .anat .pm'); return li ? +li.dataset.i : -1; };
-  $('#dt').addEventListener('pointerover', e => { anatHot = hotOf(e); });
-  $('#dt').addEventListener('pointerleave', () => { anatHot = -1; });
+
+  /* 구성 요소 그림 (anat)
+   * 직접 해 보기 화면과 따로, 용어의 구성 요소만 떼어 그린 멈춘 그림이다. 모든 요소가 한꺼번에 보인다.
+   * 그림은 .sp(표본) 여러 개로 나뉜다. 번호는 표본 바깥 여백에 두고, 가리킬 점(ax, ay)에서 가장 가까운 변 쪽으로 곧게 선을 긋는다.
+   * anat.side: { 번호(0부터): 'l'|'r'|'t'|'b' } 로 방향을 정할 수 있다. */
+  let figRO = null;
+  function stopFig() { if (figRO) { figRO.disconnect(); figRO = null; } }
+  function startFig(t) {
+    stopFig();
+    const box = $('#fig');
+    const svg = box.querySelector(':scope > svg'), ring = box.querySelector(':scope > .pr'), marks = box.querySelectorAll(':scope > .pm');
+    const lines = t.parts.map(() => {
+      const g = document.createElementNS(SVGNS, 'g');
+      g.innerHTML = '<line/><circle r="2"/>';
+      svg.appendChild(g);
+      return g;
+    });
+    const OFF = 28, MIN = 22, side = (t.anat.side || {});
+    let pts = [];
+    const layout = () => {
+      const B = box.getBoundingClientRect();
+      const rel = r => ({ l: r.left - B.left, t: r.top - B.top, r: r.right - B.left, b: r.bottom - B.top, w: r.width, h: r.height });
+      // 표본의 영역: 표본 상자와, 그 밖으로 삐져나온 자식까지 합친 범위
+      const spBox = sp => {
+        const u = rel(sp.getBoundingClientRect());
+        sp.querySelectorAll('*').forEach(e => {
+          const r = rel(e.getBoundingClientRect());
+          if (!r.w && !r.h) return;
+          u.l = Math.min(u.l, r.l); u.t = Math.min(u.t, r.t); u.r = Math.max(u.r, r.r); u.b = Math.max(u.b, r.b);
+        });
+        return u;
+      };
+      pts = t.parts.map((p, i) => {
+        const el = box.querySelector('.ax ' + p[0].split(',')[0]);
+        if (!el) return null;
+        const R = rel(el.getBoundingClientRect()), P = spBox(el.closest('.sp') || box.querySelector('.ax'));
+        const ax = p[3] == null ? 1 : p[3], ay = p[4] == null ? .5 : p[4];
+        const x = R.l + R.w * ax, y = R.t + R.h * ay;
+        const d = { l: x - P.l, r: P.r - x, t: y - P.t, b: P.b - y };
+        const sd = side[i] || Object.keys(d).reduce((a, k) => d[k] < d[a] ? k : a, 'r');
+        const pos = sd === 'l' ? P.l - OFF : sd === 'r' ? P.r + OFF : sd === 't' ? P.t - OFF : P.b + OFF;
+        return { i, R, P, x, y, sd, pos, c: sd === 'l' || sd === 'r' ? y : x };
+      });
+      // 같은 표본·같은 변에 놓인 번호끼리 겹치지 않게 민다
+      const groups = {};
+      pts.forEach(q => { if (q) (groups[q.P.l + ',' + q.P.t + q.sd] = groups[q.P.l + ',' + q.P.t + q.sd] || []).push(q); });
+      Object.values(groups).forEach(g => {
+        g.sort((a, b) => a.c - b.c);
+        for (let k = 1; k < g.length; k++) g[k].c = Math.max(g[k].c, g[k - 1].c + MIN);
+        // 밀린 만큼 전체를 되돌려 가리킬 점들의 가운데에 맞춘다
+        const want = g.reduce((a, q) => a + ((q.sd === 'l' || q.sd === 'r') ? q.y : q.x), 0) / g.length;
+        const have = g.reduce((a, q) => a + q.c, 0) / g.length;
+        g.forEach(q => { q.c -= (have - want); });
+      });
+      draw();
+    };
+    const draw = () => {
+      pts.forEach((q, i) => {
+        const m = marks[i], g = lines[i], hot = i === anatHot;
+        m.classList.toggle('hot', hot);
+        g.classList.toggle('hot', hot);
+        if (!q) { m.style.display = 'none'; g.style.display = 'none'; return; }
+        const h = q.sd === 'l' || q.sd === 'r';
+        const mx = h ? q.pos : q.c, my = h ? q.c : q.pos;
+        m.style.transform = 'translate(' + Math.round(mx - 8) + 'px,' + Math.round(my - 8) + 'px)';
+        const ln = g.firstChild, dot = g.lastChild;
+        const sx = mx + (q.sd === 'l' ? 8 : q.sd === 'r' ? -8 : 0), sy = my + (q.sd === 't' ? 8 : q.sd === 'b' ? -8 : 0);
+        ln.setAttribute('x1', sx); ln.setAttribute('y1', sy); ln.setAttribute('x2', q.x); ln.setAttribute('y2', q.y);
+        dot.setAttribute('cx', q.x); dot.setAttribute('cy', q.y);
+        if (hot) ring.style.cssText = 'display:block;left:' + (q.R.l - 3) + 'px;top:' + (q.R.t - 3) + 'px;width:' + (q.R.w + 6) + 'px;height:' + (q.R.h + 6) + 'px';
+      });
+      if (anatHot < 0 || !pts[anatHot]) ring.style.display = 'none';
+    };
+    box.drawFig = draw;
+    figRO = new ResizeObserver(layout);
+    figRO.observe(box);
+    layout();
+  }
+  const setHot = i => { if (i === anatHot) return; anatHot = i; const f = $('#fig'); if (f && f.drawFig) f.drawFig(); };
+  const hotOf = e => { const li = e.target.closest('.parts li, .anat .pm, .fig .pm'); return li ? +li.dataset.i : -1; };
+  $('#dt').addEventListener('pointerover', e => setHot(hotOf(e)));
+  $('#dt').addEventListener('pointerleave', () => setHot(-1));
 
   let pointTimer = 0;
   function openDetail(t, pi) {
@@ -648,7 +728,10 @@
       '<div class="dt-nm"><h2 id="dt-name">' + esc(t.ko) + '</h2><span class="en">' + esc(t.ai) + '</span>' +
       copyBtn(t.ai, 'name-copy') + '</div>' +
       '<p class="dt-ds">' + esc(t.desc) + '</p>' +
-      '<div class="dt-wrap"><div class="stage dt-stage" id="dt-stage"></div><div class="anat" id="anat" aria-hidden="true"></div></div>' +
+      (t.anat && t.parts
+        ? '<div class="fig" id="fig" aria-hidden="true"><div class="dm ax ax-' + t.id + '">' + t.anat.html + '</div><svg class="pl"></svg><i class="pr"></i>' +
+          t.parts.map((p, i) => '<span class="pm" data-i="' + i + '">' + (i + 1) + '</span>').join('') + '</div>'
+        : '<div class="dt-wrap"><div class="stage dt-stage" id="dt-stage"></div><div class="anat" id="anat" aria-hidden="true"></div></div>') +
       (t.parts ? '<div class="dt-sec"><h4>구성 요소</h4><ol class="parts">' + t.parts.map((p, i) =>
         '<li data-i="' + i + '"><span class="pn">' + (i + 1) + '</span><code>' + esc(p[1]) + '</code>' + (p[2] ? '<span class="pk">' + esc(p[2]) + '</span>' : '') + copyBtn(p[1], 'sm') + '</li>').join('') + '</ol></div>' : '') +
       (t.more ? '<div class="dt-sec"><h4>설명</h4>' + esc(t.more).split('\n\n').map(p => '<p>' + p + '</p>').join('') + '</div>' : '') +
@@ -657,10 +740,14 @@
       (rel.length ? '<div class="dt-sec"><h4>함께 보면 좋은 용어</h4><div class="rel">' + rel.map(r => '<a href="#/' + r.id + '"><b>' + esc(r.ko) + '</b><span>' + esc(r.desc) + '</span></a>').join('') + '</div></div>' : '') +
       '<div class="dt-nav">' + (prev ? '<a href="#/' + prev.id + '">‹ ' + esc(prev.ko) + '</a>' : '<span></span>') +
       (next ? '<a href="#/' + next.id + '">' + esc(next.ko) + ' ›</a>' : '') + '</div>';
-    if (dtScene) dtScene.stop();
-    dtScene = new Scene($('#dt-stage'), Object.assign({ id: t.id }, t.demo));
-    startStage(t);
-    startAnat(t);
+    if (dtScene) { dtScene.stop(); dtScene = null; }
+    stopAnat(); stopFig();
+    if (t.anat && t.parts) startFig(t);
+    else {
+      dtScene = new Scene($('#dt-stage'), Object.assign({ id: t.id }, t.demo));
+      startStage(t);
+      startAnat(t);
+    }
     if ($('#detail').hidden) {
       lastScroll = window.scrollY;
       $('#detail').hidden = false;
@@ -676,14 +763,14 @@
     if (pi >= 0) {
       const li = $('#dt .parts li[data-i="' + pi + '"]');
       if (li) li.classList.add('hot');
-      anatHot = pi;
-      pointTimer = setTimeout(() => { if (li) li.classList.remove('hot'); if (anatHot === pi) anatHot = -1; }, 2600);
+      setHot(pi);
+      pointTimer = setTimeout(() => { if (li) li.classList.remove('hot'); if (anatHot === pi) setHot(-1); }, 2600);
     }
   }
 
   function closeDetail() {
     if (dtScene) { dtScene.stop(); dtScene = null; }
-    stopAnat();
+    stopAnat(); stopFig();
     const wasSplit = document.body.classList.contains('split');
     $('#detail').hidden = true;
     curId = null;

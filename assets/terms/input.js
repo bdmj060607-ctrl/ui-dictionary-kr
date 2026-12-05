@@ -14,15 +14,24 @@
     ask: '회원가입 화면의 이름 text input 위에 라벨을 둬. 비밀번호 칸 오른쪽에 password visibility toggle을 넣어 줘. 휴대폰 번호 칸에는 input mask를 넣어 010-1234-5678 형식으로 맞춰 줘. 자기소개는 textarea로 하고 오른쪽 아래에 character counter를 넣어 줘.',
     rel: ['floating-label', 'validation', 'sign-in-form', 'otp'],
     parts: [
-      ['.ca .lb', 'Label', '라벨', 1, .5],
-      ['.f1', 'Input field', '입력칸', 1, .5],
-      ['.f1 .ph, .f1 .lv-in', 'Placeholder', '플레이스홀더', .5, 1],
-      ['.hp', 'Helper text', '헬퍼 텍스트', 1, .5],
+      ['.s1 .lb', 'Label', '라벨', 0, .5],
+      ['.s1 .fl', 'Input field', '입력칸', .85, 0],
+      ['.s1 .ph', 'Placeholder', '플레이스홀더', 1, .5],
+      ['.s1 .hp', 'Helper text', '헬퍼 텍스트', 0, .5],
       ['.ey', 'Password visibility toggle', '비밀번호 보기 토글', 1, .5],
-      ['.mk', 'Input mask', '입력 마스크', 1, .5],
-      ['.ta', 'Textarea', '텍스트 영역', 1, .2],
-      ['.cc', 'Character counter', '글자 수 카운터', 1, .5],
+      ['.mk', 'Input mask', '입력 마스크', .5, 1],
+      ['.ta', 'Textarea', '텍스트 영역', 1, .3],
+      ['.cc', 'Character counter', '글자 수 카운터', .5, 1],
     ],
+    anat: {
+      side: { 1: 't', 2: 'r' },
+      html: '<div class="sp s1"><span class="lb">이메일</span><div class="fl"><span class="ph">이메일 주소 입력</span></div><span class="hp">로그인할 때 쓰는 주소예요</span></div>' +
+        '<div class="sp s2"><span class="lb">비밀번호</span><div class="fl"><span class="dots">••••••••</span><span class="ey">' + I.eye + '</span></div></div>' +
+        '<div class="sp s3"><span class="lb">휴대폰 번호</span><div class="fl"><span>010<b class="mk">-</b>1234-5678</span></div></div>' +
+        '<div class="sp s4"><span class="lb">자기소개</span><div class="ta">안녕하세요. 사진 찍기와 산책을 좋아해요.</div><span class="cc"><b>23</b>/80</span></div>',
+      css: '$ .sp{width:180px}$ .dots{letter-spacing:.1em}$ .ey{margin-left:auto}$ .ey .ic{color:var(--ink)}$ .mk{font-weight:400}' +
+        '$ .ta{height:70px;padding:9px 12px;background:#fff;border:1px solid #d1d6db;border-radius:8px}$ .cc{display:block;width:max-content;margin:6px 0 0 auto;font-size:11.5px;color:var(--mut)}$ .cc b{color:var(--ink)}',
+    },
     merged: [
       { id: 'placeholder', ko: '플레이스홀더', part: 'Placeholder', en: 'Placeholder text',
         aka: ['안내 문구', '힌트 텍스트', '입력 예시', '회색 글씨'],
@@ -497,13 +506,25 @@
     rel: ['chip', 'segmented', 'select', 'dark-mode'],
     parts: [
       ['.all i', 'Select-all checkbox', '전체 선택 체크박스', 0, .5],
-      ['.it:nth-child(3) i', 'Checkbox', '체크박스', 0, .5],
-      ['.it:nth-child(3)', 'Label', '라벨', 0, 1],
-      ['.rd:nth-child(3) i', 'Radio button', '라디오 버튼', 1, 0],
-      ['.rd.on', 'Radio card', '선택 카드', 1, .5],
-      ['.sw .tg', 'Toggle switch', '토글 스위치', 1, .5],
-      ['.sw .tg b', 'Thumb', '손잡이', .5, 1],
+      ['.i1 i', 'Checkbox', '체크박스', 0, .5],
+      ['.i1 span', 'Label', '라벨', 1, .5],
+      ['.rb.on i', 'Radio button', '라디오 버튼', 0, .5],
+      ['.rc.on', 'Radio card', '선택 카드', .5, 0],
+      ['.tg', 'Toggle switch', '토글 스위치', 1, .5],
+      ['.tg b', 'Thumb', '손잡이', .5, 1],
     ],
+    anat: {
+      html: '<div class="sp g1"><div class="cb all mid"><i></i><b>전체 동의</b></div><div class="sep"></div><div class="cb on i1"><i></i><span>이용약관 (필수)</span></div><div class="cb"><i></i><span>마케팅 (선택)</span></div></div>' +
+        '<div class="sp g2"><div class="rb on"><i></i>일반 배송</div><div class="rb"><i></i>빠른 배송</div></div>' +
+        '<div class="sp g3"><div class="rc on"><i></i><b>월간</b><span>9,900원</span></div><div class="rc"><i></i><b>연간</b><span>99,000원</span></div></div>' +
+        '<div class="sp g4"><span>푸시 알림</span><i class="tg"><b></b></i></div>',
+      css: '$ .cb{display:flex;align-items:center;gap:8px;height:28px}$ .cb i,$ .rb i,$ .rc i{width:18px;height:18px;border-radius:5px;border:1.5px solid #c4cad1;display:grid;place-items:center;flex:none}' +
+        '$ .cb.on i,$ .cb.mid i{background:var(--b);border-color:var(--b)}$ .cb.on i::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-1px) rotate(-45deg)}$ .cb.mid i::after{content:"";width:8px;height:2px;background:#fff}' +
+        '$ .sep{height:1px;background:var(--ln);margin:4px 0}' +
+        '$ .rb{display:flex;align-items:center;gap:8px;height:28px}$ .rb i,$ .rc i{border-radius:50%}$ .rb.on i,$ .rc.on i{border:5px solid var(--b)}' +
+        '$ .g3{display:flex;gap:8px}$ .rc{width:92px;padding:10px;border:1px solid #d1d6db;border-radius:10px;background:#fff;display:flex;flex-direction:column;gap:2px}$ .rc.on{border:1.5px solid var(--b);background:#f5f9ff}$ .rc i{margin-bottom:4px}$ .rc span{font-size:11.5px;color:var(--mut)}' +
+        '$ .g4{display:flex;align-items:center;gap:16px;font-weight:600}$ .tg{position:relative;width:44px;height:26px;border-radius:13px;background:var(--b)}$ .tg b{position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}',
+    },
     merged: [
       { id: 'radio', ko: '라디오 버튼', part: 'Radio button', en: 'Radio Button',
         aka: ['라디오', '단일 선택', '옵션 버튼'],

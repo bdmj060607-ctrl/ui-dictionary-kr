@@ -12,15 +12,30 @@
     ask: '‘쿠폰 받기’를 누르면 화면 가운데에 modal dialog를 열어 쿠폰 내용을 보여 줘. 뒤 화면은 backdrop으로 어둡게 덮어 줘. 바깥을 누르면 닫히게 해 줘. 게시물 삭제 버튼에는 confirmation dialog를 열어 취소(회색)와 삭제(빨간색) 버튼을 보여 줘.',
     rel: ['bottom-sheet', 'side-sheet', 'blur', 'banner'],
     parts: [
-      ['.md', 'Modal dialog', '가운데 창', 1, 0],
-      ['.xx', 'Close button', '닫기 버튼', 0, 0],
-      ['.ok', 'Primary action', '주요 버튼', 1, 1],
-      ['.dim', 'Backdrop', '어두운 배경', .08, .92],
-      ['.al', 'Confirmation dialog', '얼럿 (확인 창)', 1, .3, S => { S.on('.dim'); S.on('.al'); }],
-      ['.al .d', 'Destructive button', '위험한 동작 버튼', 1, 1, S => { S.on('.dim'); S.on('.al'); }],
-      ['.lp', 'Promotional popup', '레이어 팝업', 1, .3, S => { S.on('.dim'); S.on('.lp'); }],
-      ['.td2', 'Don\'t show today', '오늘 하루 보지 않기', 0, 1, S => { S.on('.dim'); S.on('.lp'); }],
+      ['.m1 .md', 'Modal dialog', '가운데 창', 1, .62],
+      ['.m1 .xx', 'Close button', '닫기 버튼', .5, 0],
+      ['.m1 .ok', 'Primary action', '주요 버튼', .5, 1],
+      ['.m1', 'Backdrop', '어두운 배경', 0, .15],
+      ['.al', 'Confirmation dialog', '얼럿 (확인 창)', 0, .3],
+      ['.al .d', 'Destructive button', '위험한 동작 버튼', .5, 1],
+      ['.lp', 'Promotional popup', '레이어 팝업', 1, .35],
+      ['.td2', 'Don\'t show today', '오늘 하루 보지 않기', .5, 1],
     ],
+    anat: {
+      html: '<div class="sp m1"><div class="md"><span class="xx">' + I.x + '</span><div class="cpn">10%</div><b>첫 구매 쿠폰</b><span class="sm">3만 원 이상 구매 시</span><span class="ok">받기</span></div></div>' +
+        '<div class="sp al sf"><b>게시물을 삭제할까요?</b><p>삭제하면 되돌릴 수 없어요.</p><div class="bt"><span class="c">취소</span><span class="d">삭제</span></div></div>' +
+        '<div class="sp lp"><div class="ev"><b>WINTER SALE</b><span>최대 50% 할인</span></div><div class="ft"><span class="td2">오늘 하루 보지 않기</span><span>닫기</span></div></div>',
+      css: '$ .m1{width:190px;height:190px;border-radius:10px;background:rgba(25,31,40,.55);display:grid;place-items:center}' +
+        '$ .md{position:relative;width:150px;background:#fff;border-radius:12px;padding:16px 12px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}' +
+        '$ .xx{position:absolute;right:6px;top:6px;width:22px;height:22px;display:grid;place-items:center}$ .xx .ic{width:13px;height:13px}' +
+        '$ .cpn{font-size:24px;font-weight:900;color:var(--b);line-height:1.1}$ .md .sm{font-size:11px;color:var(--mut)}' +
+        '$ .ok{margin-top:8px;align-self:stretch;height:30px;border-radius:8px;background:var(--b);color:#fff;font-weight:700;display:grid;place-items:center}' +
+        '$ .al{width:180px;text-align:center;overflow:hidden}$ .al b{display:block;padding:16px 10px 2px}$ .al p{margin:0 0 14px;font-size:11.5px;color:var(--mut)}' +
+        '$ .al .bt{display:flex;border-top:1px solid var(--ln)}$ .al .bt span{flex:1;padding:10px 0;font-weight:700}$ .al .c{color:#4e5968;border-right:1px solid var(--ln)}$ .al .d{color:var(--red)}' +
+        '$ .lp{width:180px;border-radius:10px;overflow:hidden;border:1px solid #d1d6db}' +
+        '$ .ev{height:110px;background:#2b4bd1;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}$ .ev b{font-size:16px;letter-spacing:.04em}$ .ev span{font-size:11px}' +
+        '$ .ft{display:flex;font-size:10.5px;background:#1d2129;color:#fff}$ .ft span{flex:1;text-align:center;padding:9px 0}$ .td2{border-right:1px solid rgba(255,255,255,.2);white-space:nowrap}',
+    },
     merged: [
       { id: 'dim', ko: '딤', part: 'Backdrop', en: 'Scrim',
         aka: ['딤 처리', '딤드', '스크림', '오버레이', '백드롭', '어두운 배경', 'Dim', 'Backdrop overlay'],
@@ -47,7 +62,7 @@
         '$ .bt{display:flex;border-top:1px solid var(--ln)}$ .bt span{flex:1;padding:8px 0;font-weight:700;font-size:11px;transition:background .15s}$ .bt .c{color:#4e5968;border-right:1px solid var(--ln)}$ .bt .d{color:var(--red)}$ .bt span.pressed{background:var(--bg2)}' +
         '$ .lp{top:30px;border-radius:10px;overflow:hidden;transform:translateY(10px)}' +
         '$ .ev{height:90px;background:#2b4bd1;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}$ .ev b{font-size:14px;letter-spacing:.04em}$ .ev span{font-size:10px}' +
-        '$ .ft{display:flex;font-size:9px;background:#1d2129;color:#fff}$ .ft span{flex:1;text-align:center;padding:7px 0;transition:background .15s}$ .td2{border-right:1px solid rgba(255,255,255,.2)}$ .ft span.pressed{background:#3a404a}',
+        '$ .ft{display:flex;font-size:9px;background:#1d2129;color:#fff}$ .ft span{flex:1;text-align:center;padding:7px 0;transition:background .15s}$ .td2{border-right:1px solid rgba(255,255,255,.2);white-space:nowrap}$ .ft span.pressed{background:#3a404a}',
       play: async S => {
         await S.w(500);
         S.on('.dim'); S.on('.lp');
