@@ -83,8 +83,16 @@
       html: '<div class="sp s1"><span class="lb">이메일</span><div class="fl"><span class="ph">이메일 주소 입력</span></div></div>' +
         '<div class="sp s2"><div class="fb"><label>휴대폰 번호</label></div></div>' +
         '<div class="sp s3"><div class="fb on"><label>휴대폰 번호</label><span>010-1234-5678</span></div></div>',
-      css: '$ .sp{width:180px}$ .fb{position:relative;height:48px;border:1px solid #d1d6db;border-radius:8px;background:#fff;padding:22px 12px 0}$ .fb label{position:absolute;left:12px;top:14px;color:var(--mut)}' +
+      css: '$ .sp{width:180px}$ .fb{position:relative;height:48px;border:1px solid #d1d6db;border-radius:8px;background:#fff;padding:22px 12px 0}$ .fb label{position:absolute;left:12px;top:14px;color:var(--mut);transition:top .2s,font-size .2s,color .2s}' +
         '$ .fb.on{border:1.5px solid var(--b)}$ .fb.on label{top:6px;font-size:10.5px;font-weight:700;color:var(--b)}',
+      // 칸을 누르면 플로팅 라벨이 위로 떠오르고, 글자를 친다
+      init: S => { S.off('.s3 .fb'); S.txt('.s3 .fb span', ''); },
+      play: async S => {
+        await S.tap('.s1 .fl'); S.on('.s1 .fl'); S.txt('.s1 .fl span', ''); S.q('.s1 .fl span').className = '';
+        await S.type('.s1 .fl span', 'hong@mail.com', 70); S.off('.s1 .fl'); await S.w(300);
+        await S.tap('.s3 .fb'); S.on('.s3 .fb'); await S.w(350);
+        await S.type('.s3 .fb span', '010-1234-5678', 70); await S.w(900); S.hide();
+      },
     },
     demo: {
       html: '<div class="scr wide lf"><div class="ca">' + lab('이메일') + '<div class="fld f1"><span class="tx te"></span><span class="ph">이메일 주소 입력</span></div></div>' +
@@ -199,7 +207,21 @@
         '<div class="sp"><div class="ot"><i>4</i><i>8</i><i>2</i><i>9</i><i>1</i><i>7</i></div><div class="ok2">' + I.check + '인증되었어요</div></div>',
       css: '$ .ot{display:flex;gap:6px}$ .ot i{width:30px;height:40px;border:1px solid #d1d6db;border-radius:8px;background:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:17px}' +
         '$ .ot i.cur{border:1.5px solid var(--b)}$ .ot i.cur::after{content:"";width:1.5px;height:17px;background:var(--b)}' +
-        '$ .ok2{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:10px;color:var(--grn);font-weight:700}$ .ok2 .ic{width:15px;height:15px}',
+        '$ .ok2{transition:opacity .2s}$ .ot i{transition:border-color .15s}$ .ok2{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:10px;color:var(--grn);font-weight:700}$ .ok2 .ic{width:15px;height:15px}',
+      // 숫자를 하나 치면 다음 칸으로 넘어간다. 다 채우면 완료 문구가 뜬다
+      init: S => { S.qa('.ot i').forEach(i => { i.textContent = ''; i.classList.remove('cur'); }); S.css('.ok2', { opacity: 0 }); },
+      play: async S => {
+        for (const sp of S.qa('.sp')) {
+          const bs = sp.querySelectorAll('i');
+          for (let k = 0; k < 6; k++) {
+            bs.forEach((b, j) => b.classList.toggle('cur', j === k));
+            await S.w(260); bs[k].textContent = '482917'[k];
+          }
+          bs.forEach(b => b.classList.remove('cur'));
+          if (sp.querySelector('.ok2')) S.css('.ok2', { opacity: 1 });
+        }
+        await S.w(1200);
+      },
     },
     demo: {
       html: '<div class="scr" style="text-align:center"><div class="t3">인증번호를 입력해 주세요</div><div class="t2">010-****-5678로 보냈어요</div><div class="ot"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ok2">' + I.check + '인증되었어요</div></div>',
@@ -242,7 +264,24 @@
       html: '<div class="sp s1"><span class="lb">이메일</span><div class="fl"><span class="ph">이메일 입력</span></div><span class="hp">로그인할 때 쓰는 주소예요</span></div>' +
         '<div class="sp s2"><span class="lb">이메일</span><div class="fl er"><span>hong@example</span></div><span class="msg">올바른 이메일 형식이 아니에요</span></div>' +
         '<div class="sp s3"><span class="lb">휴대폰 번호</span><div class="fl"><span>010<b class="mk">-</b>1234-5678</span></div></div>',
-      css: '$ .sp{width:180px}$ .er{border:1.5px solid var(--red)}$ .msg{display:block;margin-top:6px;font-size:11.5px;color:var(--red)}$ .mk{font-weight:400}',
+      css: '$ .sp{width:180px}$ .er{border:1.5px solid var(--red)}$ .msg{display:block;margin-top:6px;font-size:11.5px;color:var(--red)}$ .mk{font-weight:400}$ .msg{transition:opacity .2s}$ .ok3{border:1.5px solid var(--grn)}',
+      // 틀린 형식을 치면 빨간 오류 문구가 뜨고, 고치면 사라진다. 휴대폰 번호는 숫자만 쳐도 줄표가 저절로 들어간다
+      init: S => { S.off('.s2 .fl', 'er'); S.txt('.s2 .fl span', ''); S.css('.s2 .msg', { opacity: 0 }); S.txt('.s3 .fl span', ''); },
+      play: async S => {
+        await S.tap('.s2 .fl', { nopress: true });
+        await S.type('.s2 .fl span', 'hong@example', 70);
+        S.on('.s2 .fl', 'er'); S.css('.s2 .msg', { opacity: 1 }); await S.w(1000);
+        await S.type('.s2 .fl span', '.com', 90);
+        S.off('.s2 .fl', 'er'); S.css('.s2 .msg', { opacity: 0 }); S.on('.s2 .fl', 'ok3'); await S.w(600);
+        await S.tap('.s3 .fl', { nopress: true });
+        const d = '01012345678', e = S.q('.s3 .fl span');
+        for (let k = 1; k <= d.length; k++) {
+          const v = d.slice(0, k);
+          e.innerHTML = v.slice(0, 3) + (k > 3 ? '<b class="mk">-</b>' + v.slice(3, 7) : '') + (k > 7 ? '-' + v.slice(7) : '');
+          await S.w(110);
+        }
+        await S.w(1000); S.hide();
+      },
     },
     merged: [
       { id: 'helper-text', ko: '헬퍼 텍스트', part: 'Helper text',
@@ -309,6 +348,15 @@
       html: '<div class="sp"><span class="lb">태그</span><div class="ti"><span class="chip">여행<i>' + I.x + '</i></span><span class="chip">제주<i>' + I.x + '</i></span><span class="caret">맛집</span></div></div>',
       css: '$ .sp{width:240px}$ .ti{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:42px;padding:7px;border:1.5px solid var(--b);border-radius:8px;background:#fff}' +
         '$ .chip i{display:grid;place-items:center}$ .chip .ic{width:11px;height:11px}',
+      // 글자를 치고 엔터를 누르면 태그 칩이 된다. ×를 누르면 그 태그가 지워진다
+      init: S => S.txt('.caret', ''),
+      play: async S => {
+        await S.tap('.ti', { x: .85, nopress: true });
+        await S.type('.caret', '맛집', 160); await S.w(400);
+        const c = document.createElement('span'); c.className = 'chip'; c.innerHTML = '맛집<i>' + I.x + '</i>';
+        S.q('.ti').insertBefore(c, S.q('.caret')); S.txt('.caret', ''); await S.w(800);
+        await S.tap('.ti .chip:nth-child(2) i'); S.q('.ti .chip:nth-child(2)').remove(); await S.w(900); S.hide();
+      },
     },
     demo: {
       html: '<div class="scr">' + lab('태그') + '<div class="ti"><span class="chip c">여행<i>' + I.x + '</i></span><span class="tx caret"></span></div><div class="kb2"><kbd>Enter ↵</kbd></div></div>',
@@ -419,7 +467,30 @@
         '<div class="sp s2"><span class="lb">관심 분야</span><div class="fl on"><span class="chip">디자인<i>×</i></span><span class="chip">개발<i>×</i></span>' + I.chevD + '</div>' +
         '<div class="mn sf"><span><i class="ck on">' + I.check + '</i>디자인</span><span><i class="ck on">' + I.check + '</i>개발</span><span><i class="ck"></i>마케팅</span></div></div>',
       css: '$ .sp{width:210px}$ .mn{margin-top:4px}$ .s2 .fl{padding-left:6px;gap:4px}$ .s2 .chip{height:24px;padding:0 8px}$ .chip i{font-style:normal}' +
-        '$ .ck{width:16px;height:16px;border-radius:4px;border:1.5px solid #c4cad1;display:grid;place-items:center}$ .ck.on{background:var(--b);border-color:var(--b)}$ .mn .ck .ic{width:11px;height:11px;color:#fff}',
+        '$ .fl{cursor:pointer}$ .mn span{cursor:pointer}$ .mn span:hover{background:var(--bg2)}$ .x{visibility:hidden}$ .ck{width:16px;height:16px;border-radius:4px;border:1.5px solid #c4cad1;display:grid;place-items:center}$ .ck.on{background:var(--b);border-color:var(--b)}$ .mn .ck .ic{width:11px;height:11px;color:#fff}',
+      // 칸을 누르면 목록이 열리고 닫힌다. 위는 하나를 고르면 닫히고, 아래는 여러 개를 고르면 칩이 늘고 준다
+      live: root => {
+        const [s1, s2] = root.querySelectorAll('.sp');
+        const chips = () => {
+          const fl = s2.querySelector('.fl');
+          fl.querySelectorAll('.chip').forEach(c => c.remove());
+          [...s2.querySelectorAll('.mn span')].filter(o => o.querySelector('.ck.on')).forEach(o => {
+            const c = document.createElement('span'); c.className = 'chip'; c.innerHTML = o.textContent + '<i>×</i>';
+            fl.insertBefore(c, fl.querySelector('.ic'));
+          });
+        };
+        root.addEventListener('click', e => {
+          const sp = e.target.closest('.sp'); if (!sp) return;
+          const mn = sp.querySelector('.mn'), x = e.target.closest('.chip i'), o = e.target.closest('.mn span');
+          if (x) {
+            const t = x.parentElement.textContent.slice(0, -1);
+            [...s2.querySelectorAll('.mn span')].forEach(s => { if (s.textContent === t) s.querySelector('.ck').classList.remove('on'); });
+            chips();
+          } else if (o && sp === s1) { s1.querySelector('.fl > span').textContent = o.textContent; s1.querySelector('.fl > span').className = ''; mn.querySelectorAll('span').forEach(s => s.classList.toggle('hv', s === o)); mn.classList.add('x'); }
+          else if (o) { o.querySelector('.ck').classList.toggle('on'); chips(); }
+          else if (e.target.closest('.fl')) mn.classList.toggle('x');
+        });
+      },
     },
     merged: [
       { id: 'multi-select', ko: '다중 선택 드롭다운', part: 'Multi-select dropdown',
@@ -493,7 +564,20 @@
         '$ .sep{height:1px;background:var(--ln);margin:4px 0}' +
         '$ .rb{display:flex;align-items:center;gap:8px;height:28px}$ .rb i,$ .rc i{border-radius:50%}$ .rb.on i,$ .rc.on i{border:5px solid var(--b)}' +
         '$ .g3{display:flex;gap:8px}$ .rc{width:92px;padding:10px;border:1px solid #d1d6db;border-radius:10px;background:#fff;display:flex;flex-direction:column;gap:2px}$ .rc.on{border:1.5px solid var(--b);background:#f5f9ff}$ .rc i{margin-bottom:4px}$ .rc span{font-size:11.5px;color:var(--mut)}' +
-        '$ .g4{display:flex;align-items:center;gap:16px;font-weight:600}$ .tg{position:relative;width:44px;height:26px;border-radius:13px;background:var(--b)}$ .tg b{position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}',
+        '$ .g4{display:flex;align-items:center;gap:16px;font-weight:600}$ .tg{position:relative;width:44px;height:26px;border-radius:13px;background:var(--b)}$ .tg b{position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:right .2s}' +
+        '$ .tg{transition:background .2s;cursor:pointer}$ .tg.off{background:#c4cad1}$ .tg.off b{right:21px}$ .cb,$ .rb,$ .rc{cursor:pointer}',
+      // 눌러서 켜고 끈다. ‘전체 동의’는 아래 항목을 함께 바꾸고, 일부만 켜지면 가운데 줄 모양이 된다
+      live: root => {
+        const g1 = root.querySelector('.g1'), all = g1.querySelector('.all'), items = [...g1.querySelectorAll('.cb:not(.all)')];
+        const sync = () => { const n = items.filter(i => i.classList.contains('on')).length; all.classList.toggle('on', n === items.length); all.classList.toggle('mid', n > 0 && n < items.length); };
+        root.addEventListener('click', e => {
+          const cb = e.target.closest('.cb'), rb = e.target.closest('.rb, .rc'), tg = e.target.closest('.tg, .g4');
+          if (cb === all) { const on = !all.classList.contains('on'); items.forEach(i => i.classList.toggle('on', on)); sync(); }
+          else if (cb) { cb.classList.toggle('on'); sync(); }
+          else if (rb) rb.parentElement.querySelectorAll('.' + rb.classList[0]).forEach(r => r.classList.toggle('on', r === rb));
+          else if (tg) root.querySelector('.tg').classList.toggle('off');
+        });
+      },
     },
     merged: [
       { id: 'radio', ko: '라디오 버튼', part: 'Radio button', en: 'Radio Button',
@@ -567,7 +651,27 @@
         '<div class="sp s2"><div class="hd"><span>가격</span><b>2만 원 ~ 14만 원</b></div><div class="trk"><i class="fill" style="left:10%;width:60%"></i><i class="k" style="left:10%"></i><i class="k" style="left:70%"></i></div></div>',
       css: '$ .sp{width:220px;padding-bottom:10px}$ .hd{display:flex;justify-content:space-between;font-weight:600;margin-bottom:14px}' +
         '$ .trk{position:relative;height:6px;border-radius:3px;background:#dfe3e8}$ .fill{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--b)}' +
-        '$ .k{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;border:1.5px solid var(--b)}',
+        '$ .k{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;border:1.5px solid var(--b)}' +
+        '$ .trk{cursor:pointer}$ .trk::before{content:"";position:absolute;inset:-12px -10px}',
+      // 트랙을 누르거나 손잡이를 끌면 값이 바뀐다. 범위 슬라이더는 가까운 손잡이가 움직인다
+      live: (root, api) => {
+        const won = v => Math.round(v * 20) + '만 원';
+        root.querySelectorAll('.trk').forEach((trk, n) => {
+          const ks = trk.querySelectorAll('.k'), fill = trk.querySelector('.fill');
+          const val = k => parseFloat(k.style.left) / 100;
+          let k = null;
+          api.drag(trk, (dx, dy, e, first) => {
+            const r = trk.getBoundingClientRect(), v = api.clamp((e.clientX - r.left) / r.width);
+            if (first) k = [...ks].reduce((a, b) => Math.abs(val(b) - v) < Math.abs(val(a) - v) ? b : a);
+            k.style.left = v * 100 + '%';
+            const vs = [...ks].map(val), lo = ks.length > 1 ? Math.min(...vs) : 0, hi = Math.max(...vs);
+            fill.style.left = lo * 100 + '%'; fill.style.width = (hi - lo) * 100 + '%';
+            const b = trk.parentElement.querySelector('.hd b');
+            b.textContent = n ? won(lo) + ' ~ ' + won(hi) : Math.round(hi * 100);
+            api.relayout();
+          });
+        });
+      },
     },
     merged: [
       { id: 'range-slider', ko: '범위 슬라이더', part: 'Range slider',
@@ -624,8 +728,18 @@
     ],
     anat: {
       html: '<div class="sp"><div class="qs"><span class="mi">' + I.minus + '</span><b class="n">2</b><span class="pl">' + I.plus + '</span></div></div>',
-      css: '$ .qs{display:flex;align-items:center;border:1px solid #d1d6db;border-radius:8px;background:#fff}$ .qs span{width:38px;height:38px;display:grid;place-items:center}' +
+      css: '$ .qs{display:flex;align-items:center;border:1px solid #d1d6db;border-radius:8px;background:#fff}$ .qs span{width:38px;height:38px;display:grid;place-items:center;cursor:pointer}$ .qs span.off{color:#c4cad1;cursor:default}' +
         '$ .n{width:44px;text-align:center;font-size:15px;line-height:38px;border-left:1px solid var(--ln);border-right:1px solid var(--ln)}',
+      // − 와 + 를 누르면 숫자가 하나씩 바뀐다. 1보다 작아지지 않는다
+      live: root => {
+        const n = root.querySelector('.n'), mi = root.querySelector('.mi');
+        root.addEventListener('click', e => {
+          const d = e.target.closest('.mi') ? -1 : e.target.closest('.pl') ? 1 : 0;
+          if (!d) return;
+          const v = Math.max(1, Math.min(99, +n.textContent + d));
+          n.textContent = v; mi.classList.toggle('off', v === 1);
+        });
+      },
     },
     demo: {
       html: '<div class="scr"><div class="hstack"><div class="th c4" style="width:40px;height:40px"></div><div class="grow"><div class="t3">유기농 귤 3kg</div><div class="t2 pr">15,900원</div></div></div><div class="between mt12"><span class="t2">수량</span><div class="qs"><span class="mi off">' + I.minus + '</span><b class="n">1</b><span class="pl">' + I.plus + '</span></div></div></div>',
@@ -678,7 +792,42 @@
         '$ .band{position:absolute;left:6px;right:6px;top:40px;height:34px;border-radius:7px;background:var(--bg2)}$ .wp div{position:relative}' +
         '$ .dial{width:124px;height:124px;border-radius:50%;background:#fff;border:1px solid #d1d6db}$ .dial span{position:absolute;font-weight:600;font-size:12px;transform:translate(-50%,-50%)}' +
         '$ .n0{left:50%;top:14px}$ .n1{left:calc(100% - 14px);top:50%}$ .n2{left:50%;top:calc(100% - 14px)}$ .n3{left:14px;top:50%}' +
-        '$ .hand{position:absolute;left:50%;top:calc(50% - 1px);width:40px;height:2px;background:var(--b)}$ .ctr{position:absolute;left:calc(50% - 4px);top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--b)}',
+        '$ .hand{position:absolute;left:50%;top:calc(50% - 1px);width:40px;height:2px;background:var(--b)}$ .g i:not(.wd):not(:empty),$ .mh .ic,$ .tf span{cursor:pointer}$ .wp div,$ .dial{cursor:grab;touch-action:none}$ .ctr{position:absolute;left:calc(50% - 4px);top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--b)}',
+      // 날짜를 누르면 고른 날이 바뀐다. 화살표로 달을 넘긴다. 휠은 위아래로, 시계 바늘은 돌려서 끈다
+      live: (root, api) => {
+        const cal = root.querySelector('.cal'), g = cal.querySelector('.g'), dp = root.querySelector('.dp span'), mh = cal.querySelector('.mh b');
+        let y = 2026, m = 11, sel = 24;
+        const draw = () => {
+          const first = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate();
+          g.innerHTML = ['일', '월', '화', '수', '목', '금', '토'].map(d => '<i class="wd">' + d + '</i>').join('') + '<i></i>'.repeat(first) +
+            Array.from({ length: n }, (_, k) => '<i' + (y === 2026 && m === 11 && k === 4 ? ' class="td"' : '') + (k + 1 === sel ? ' class="sel"' : '') + '>' + (k + 1) + '</i>').join('');
+          mh.textContent = y + '년 ' + (m + 1) + '월';
+        };
+        cal.addEventListener('click', e => {
+          const nav = e.target.closest('.mh .ic');
+          if (nav) { m += nav === cal.querySelector('.mh .ic') ? -1 : 1; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } sel = 0; draw(); return; }
+          const d = e.target.closest('.g i');
+          if (!d || d.classList.contains('wd') || !d.textContent) return;
+          sel = +d.textContent; draw(); dp.textContent = y + '. ' + (m + 1) + '. ' + sel;
+        });
+        const tf = root.querySelector('.tf');
+        tf.addEventListener('click', e => { const s = e.target.closest('span'); if (s) tf.querySelectorAll('span').forEach(x => x.classList.toggle('hh', x === s)); });
+        const cols = [['', '오전', '오후', ''], ['', ...Array.from({ length: 12 }, (_, k) => String(k + 1).padStart(2, '0')), ''], ['', ...Array.from({ length: 12 }, (_, k) => String(k * 5).padStart(2, '0')), '']];
+        const at = [2, 3, 7];
+        root.querySelectorAll('.wp div').forEach((c, n) => {
+          const put = i => { at[n] = Math.min(cols[n].length - 2, Math.max(1, i)); c.innerHTML = [-1, 0, 1].map(d => '<span>' + (cols[n][at[n] + d] || '&nbsp;') + '</span>').join(''); };
+          let i0 = 0;
+          api.drag(c, (dx, dy, e, first) => { if (first) i0 = at[n]; put(i0 - Math.round(dy / 34)); });
+        });
+        const dial = root.querySelector('.dial'), hand = dial.querySelector('.hand');
+        hand.style.transformOrigin = '0 50%';
+        api.drag(dial, (dx, dy, e) => {
+          const r = dial.getBoundingClientRect(), a = Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2);
+          const h = Math.round(a / (Math.PI / 6));
+          hand.style.transform = 'rotate(' + h * 30 + 'deg)';
+          tf.querySelector('span:nth-child(2)').textContent = String(((h + 3 + 12) % 12) || 12).padStart(2, '0');
+        });
+      },
     },
     merged: [
       { id: 'time-field', ko: '시간 입력 필드', part: 'Segmented time input', en: 'Time Field / Segmented Time Input',
@@ -782,7 +931,18 @@
       html: '<div class="sp"><div class="hd">색상: <b class="nm2">크림</b></div><div class="pv"></div><div class="sw2">' +
         ['#efe3c8', '#2f3a56', '#c8553d', '#7c9c76', '#1d1d1f'].map((c, k) => '<i style="--c:' + c + '"' + (k ? '' : ' class="on"') + '></i>').join('') + '</div></div>',
       css: '$ .sp{width:200px}$ .pv{height:90px;border-radius:10px;background:#efe3c8;border:1px solid #d1d6db}$ .hd{margin-bottom:8px}$ .pv{margin-bottom:10px}$ .nm2{font-weight:700}' +
-        '$ .sw2{display:flex;gap:10px}$ .sw2 i{width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}$ .sw2 i.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}',
+        '$ .sw2{display:flex;gap:10px}$ .sw2 i{width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}$ .sw2 i{cursor:pointer}$ .pv{transition:background .2s}$ .sw2 i.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}',
+      // 견본을 누르면 미리보기와 색 이름이 바뀐다
+      live: root => {
+        const nm = ['크림', '네이비', '테라코타', '세이지', '블랙'];
+        root.querySelector('.sw2').addEventListener('click', e => {
+          const s = e.target.closest('i'); if (!s) return;
+          const all = [...root.querySelectorAll('.sw2 i')];
+          all.forEach(i => i.classList.toggle('on', i === s));
+          root.querySelector('.pv').style.background = s.style.getPropertyValue('--c');
+          root.querySelector('.nm2').textContent = nm[all.indexOf(s)];
+        });
+      },
     },
     demo: {
       html: '<div class="scr"><div class="pv"><div class="cup"></div></div><div class="between mt8"><span class="t3">색상: <span class="nm2">크림</span></span></div><div class="sw2"><i style="--c:#efe3c8" data-n="크림" class="on"></i><i style="--c:#2f3a56" data-n="네이비"></i><i style="--c:#c8553d" data-n="테라코타"></i><i style="--c:#7c9c76" data-n="세이지"></i><i style="--c:#1d1d1f" data-n="블랙"></i></div></div>',
@@ -818,7 +978,17 @@
     ],
     anat: {
       html: '<div class="sp"><div class="st">' + I.star.repeat(5) + '</div><div class="lb2">좋아요</div></div>',
-      css: '$ .st{display:flex;gap:4px}$ .st .ic{width:30px;height:30px;color:#d1d6db}$ .st .ic:nth-child(-n+4){color:#ffc61a;fill:#ffc61a}$ .lb2{text-align:center;margin-top:6px;font-weight:600}',
+      css: '$ .st{display:flex;gap:4px}$ .st .ic{width:30px;height:30px;color:#d1d6db}$ .st .ic:nth-child(-n+4){color:#ffc61a;fill:#ffc61a}$ .st .ic{cursor:pointer}$ .st .ic.f{color:#ffc61a;fill:#ffc61a}$ .st.lv .ic:nth-child(-n+4){color:#d1d6db;fill:none}$ .st.lv .ic.f{color:#ffc61a;fill:#ffc61a}$ .lb2{text-align:center;margin-top:6px;font-weight:600}',
+      // 마우스를 올리면 그 별까지 미리 채워지고, 누르면 점수가 정해진다
+      live: root => {
+        const st = root.querySelector('.st'), ss = [...st.querySelectorAll('.ic')], lb = root.querySelector('.lb2');
+        const words = ['별로예요', '그저 그래요', '괜찮아요', '좋아요', '최고예요'];
+        let v = 4;
+        const fill = n => { st.classList.add('lv'); ss.forEach((s, k) => s.classList.toggle('f', k < n)); lb.textContent = words[n - 1]; };
+        st.addEventListener('pointermove', e => { const k = ss.indexOf(e.target.closest('.ic')); if (k >= 0) fill(k + 1); });
+        st.addEventListener('pointerleave', () => fill(v));
+        st.addEventListener('click', e => { const k = ss.indexOf(e.target.closest('.ic')); if (k >= 0) { v = k + 1; fill(v); } });
+      },
     },
     demo: {
       mouse: true,
@@ -859,7 +1029,20 @@
     ],
     anat: {
       html: '<div class="sp"><div class="hstack"><span class="chip" data-f="f">' + I.sliders + '</span><span class="chip on" data-f="a">' + I.check + '무료배송</span><span class="chip">할인 중</span><span class="chip">오늘 출발</span></div><div class="cap cn mt8">상품 128개</div></div>',
-      css: '$ .chip .ic{width:13px;height:13px}$ .chip{height:30px;padding:0 12px;font-size:12px}',
+      css: '$ .chip .ic{width:13px;height:13px}$ .chip{height:30px;padding:0 12px;font-size:12px;cursor:pointer}',
+      // 칩을 누르면 켜지고 꺼지며, 결과 수가 바뀐다
+      live: root => {
+        const cn = root.querySelector('.cn'), base = { '무료배송': 0.55, '할인 중': 0.4, '오늘 출발': 0.3 };
+        root.addEventListener('click', e => {
+          const c = e.target.closest('.chip'); if (!c || c.dataset.f === 'f') return;
+          const on = c.classList.toggle('on');
+          const ic = c.querySelector('.ic');
+          if (on && !ic) c.insertAdjacentHTML('afterbegin', I.check); else if (!on && ic) ic.remove();
+          let n = 233;
+          root.querySelectorAll('.chip.on').forEach(x => { n = Math.round(n * (base[x.textContent] || 1)); });
+          cn.textContent = '상품 ' + n + '개';
+        });
+      },
     },
     demo: {
       html: '<div class="scr"><div class="hstack fc"><span class="chip" data-f="f">' + I.sliders + '</span><span class="chip" data-f="a">무료배송</span><span class="chip" data-f="b">할인 중</span><span class="chip" data-f="c">오늘 출발</span></div><div class="t2 mt8 cn">상품 128개</div><div class="ls">' + H.rows([['기모 후드티', '무료배송 · 20%', 'c5'], ['코듀로이 팬츠', '오늘 출발', 'c4']]) + '</div></div>',
@@ -892,7 +1075,16 @@
         '<div class="sp fi sf"><span class="fic">' + I.file + '</span><div class="grow"><div class="between"><b>기획안.pdf</b><span class="cap">60%</span></div><div class="pb"><i></i></div></div></div>',
       css: '$ .dz{width:210px;height:110px;border:1.5px dashed #b0b8c1;border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}$ .dz .ic{width:22px;height:22px;color:var(--mut)}' +
         '$ .fi{width:210px;display:flex;gap:10px;align-items:center;padding:10px 12px}$ .fic{width:32px;height:32px;border-radius:8px;background:var(--bg2);display:grid;place-items:center}$ .fic .ic{color:var(--mut)}' +
-        '$ .pb{height:5px;border-radius:3px;background:var(--ln);margin-top:6px;overflow:hidden}$ .pb i{display:block;width:60%;height:100%;background:var(--b)}',
+        '$ .dz{transition:border-color .2s,background .2s}$ .dz.ov{border-color:var(--b);background:var(--b2)}$ .fi{transition:opacity .2s}$ .pb{height:5px;border-radius:3px;background:var(--ln);margin-top:6px;overflow:hidden}$ .pb i{display:block;width:60%;height:100%;background:var(--b)}',
+      // 파일을 끌어다 놓으면 영역이 파랗게 바뀌고, 올린 파일의 진행 막대가 찬다
+      init: S => { S.css('.fi', { opacity: 0 }); S.css('.pb i', { width: '0%' }); S.txt('.fi .cap', '0%'); },
+      play: async S => {
+        await S.to('.dz', { x: .1, y: .1 }); S.down();
+        await S.drag(80, 40, 700, t => { if (t > .3) S.on('.dz', 'ov'); });
+        await S.w(200); S.off('.dz', 'ov'); S.css('.fi', { opacity: 1 }); S.hide();
+        await S.anim(1600, t => { S.css('.pb i', { width: t * 100 + '%' }); S.txt('.fi .cap', Math.round(t * 100) + '%'); }, 'lin');
+        await S.w(1000);
+      },
     },
     demo: {
       mouse: true,
