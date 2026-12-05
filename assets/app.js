@@ -618,7 +618,15 @@
       pts = t.parts.map((p, i) => {
         const el = fx.querySelector('.ax ' + p[0].split(',')[0]);
         if (!el || getComputedStyle(el).visibility === 'hidden') return null;
-        const R = rel(el.getBoundingClientRect()), P = spBox(el.closest('.sp') || fx.querySelector('.ax'));
+        let R = rel(el.getBoundingClientRect());
+        // 넘친 부분을 자르는 조상(슬라이드 창 등) 밖으로 나간 부분은 빼고, 완전히 밖이면 번호를 숨긴다
+        if (R.w && R.h) for (let a = el.parentElement; a && a !== fx; a = a.parentElement) {
+          if (getComputedStyle(a).overflow === 'visible') continue;
+          const c = rel(a.getBoundingClientRect()), l = Math.max(R.l, c.l), r = Math.min(R.r, c.r), tp = Math.max(R.t, c.t), b = Math.min(R.b, c.b);
+          if (r - l < 2 || b - tp < 2) return null;
+          R = { l, t: tp, r, b, w: r - l, h: b - tp };
+        }
+        const P = spBox(el.closest('.sp') || fx.querySelector('.ax'));
         const ax = p[3] == null ? 1 : p[3], ay = p[4] == null ? .5 : p[4];
         const x = R.l + R.w * ax, y = R.t + R.h * ay;
         const d = { l: x - P.l, r: P.r - x, t: y - P.t, b: P.b - y };

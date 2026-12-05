@@ -20,7 +20,14 @@
     anat: {
       html: '<div class="sp"><div class="ts">' + I.check + '모두 읽음으로 표시했어요</div></div><div class="sp"><div class="sb"><span>삭제했어요</span><b class="ud">실행 취소</b></div></div>',
       css: '$ .ts,$ .sb{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;background:#1d2129;color:#fff;font-size:12.5px}$ .ts .ic{width:16px;height:16px;color:#4ad395}' +
-        '$ .sb{width:230px;justify-content:space-between}$ .ud{color:#8cb8ff}',
+        '$ .sb{width:230px;justify-content:space-between}$ .ud{color:#8cb8ff}$ .ts,$ .sb{transition:opacity .25s,transform .25s}$ .hz{opacity:0;transform:translateY(12px)}',
+      init: S => { S.on('.ts', 'hz'); S.on('.sb', 'hz'); },
+      play: async S => {
+        await S.w(200); S.off('.ts', 'hz'); await S.w(1000); S.off('.sb', 'hz'); await S.w(1000);
+        S.on('.ts', 'hz'); await S.w(500);
+        await S.tap('.ud'); S.on('.sb', 'hz'); await S.w(300); S.hide();
+        await S.w(500); S.off('.ts', 'hz'); S.off('.sb', 'hz'); await S.w(1200);
+      },
     },
     merged: [
       { id: 'snackbar', ko: '스낵바', part: 'Snackbar', en: 'Snackbar with undo',

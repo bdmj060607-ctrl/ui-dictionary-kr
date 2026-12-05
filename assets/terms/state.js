@@ -86,8 +86,14 @@
     anat: {
       side: { 3: 'b' },
       html: '<div class="sp s1"><span class="lb">이름</span><div class="fl"><span class="ph">이름 입력</span></div><span class="btn ds">다음</span></div>' +
-        '<div class="sp s2"><span class="lb">이름</span><div class="fl"><span>홍길동</span></div><span class="btn"><i class="spin"></i></span></div>',
-      css: '$ .sp{width:180px;display:flex;flex-direction:column}$ .btn{height:38px;margin-top:10px;border-radius:8px;font-size:13px}$ .ds{background:#e5e8eb;color:#b0b8c1}$ .spin{animation:none}',
+        '<div class="sp s2"><span class="lb">이름</span><div class="fl"><span>홍길동</span></div><span class="btn"><i class="spin"></i><span class="bl">다음</span></span></div>',
+      css: '$ .sp{width:180px;display:flex;flex-direction:column}$ .btn{height:38px;margin-top:10px;border-radius:8px;font-size:13px}$ .ds{background:#e5e8eb;color:#b0b8c1}$ .spin{animation:none}$ .bl{display:none}$ .idle .bl{display:inline}$ .idle .spin{display:none}$ .spin.go{animation:spin .8s linear infinite}$ .fl.on{border-color:var(--b)}',
+      init: S => { S.on('.s2 .btn', 'idle'); },
+      play: async S => {
+        await S.tap('.s1 .fl'); S.on('.s1 .fl'); const e = S.q('.s1 .fl span'); e.className = ''; e.textContent = '';
+        await S.type('.s1 .fl span', '홍길동', 180); await S.w(200); S.off('.s1 .btn', 'ds'); S.off('.s1 .fl'); await S.w(700);
+        await S.tap('.s2 .btn'); S.off('.s2 .btn', 'idle'); S.on('.s2 .spin', 'go'); S.hide(); await S.w(1800);
+      },
     },
     merged: [
       { id: 'loading-button', ko: '로딩 버튼', part: 'Loading button', en: 'Loading button',
@@ -137,6 +143,20 @@
         '<div class="sp s2">' + [[12, 8, 20, '#3182f6'], [40, 30, -30, '#f04452'], [78, 4, 45, '#ffc23d'], [120, 22, 10, '#12b886'], [160, 6, -50, '#ae3ec9'], [190, 34, 30, '#ff922b'], [20, 120, 60, '#ffc23d'], [70, 132, -20, '#12b886'], [150, 128, 15, '#3182f6'], [196, 112, -35, '#f04452']].map(p => '<i class="pc" style="left:' + p[0] + 'px;top:' + p[1] + 'px;transform:rotate(' + p[2] + 'deg);background:' + p[3] + '"></i>').join('') + '<b>첫 주문 축하해요!</b><span class="cap">1,000 포인트를 드렸어요</span></div>',
       css: '$ .sp{display:flex;flex-direction:column;align-items:center;gap:4px;width:210px}$ .ck{width:52px;height:52px;margin-bottom:6px}$ .ck circle{fill:#e6f8f1;stroke:var(--grn);stroke-width:3}$ .ck path{fill:none;stroke:var(--grn);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}' +
         '$ .s1 .btn{width:100%;height:36px;margin-top:10px;border-radius:8px}$ .s2{height:150px;justify-content:center}$ .pc{position:absolute;width:8px;height:11px;border-radius:2px}',
+      init: S => {
+        S.css('.ck path', { strokeDasharray: 34, strokeDashoffset: 34 }); S.css('.ck circle', { transformOrigin: '26px 26px', transform: 'scale(.6)', opacity: 0 });
+        S.qa('.pc').forEach(e => { e.dataset.t = e.style.transform; e.style.opacity = 0; });
+      },
+      play: async S => {
+        await S.anim(300, t => S.css('.ck circle', { transform: 'scale(' + (.6 + .4 * t) + ')', opacity: t }), 'out');
+        await S.anim(400, t => S.css('.ck path', { strokeDashoffset: 34 * (1 - t) }), 'out');
+        await S.w(800);
+        await S.anim(1100, (t, l) => S.qa('.pc').forEach((e, i) => {
+          e.style.transform = 'translateY(' + (-70 * (1 - t)) + 'px) ' + e.dataset.t.replace(/-?\d+/, n => +n + 240 * (1 - t) * (i % 2 ? 1 : -1));
+          e.style.opacity = Math.min(1, l * 4);
+        }), 'out');
+        await S.w(1400);
+      },
     },
     merged: [
       { id: 'confetti', ko: '컨페티', part: 'Confetti', en: 'Confetti animation',
