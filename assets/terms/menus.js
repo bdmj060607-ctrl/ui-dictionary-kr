@@ -101,7 +101,18 @@
     ],
     anat: {
       html: '<div class="sp"><span class="av a3">홍</span><div class="mn sf"><div class="who"><b>홍길동</b><span class="cap">hong@example.com</span></div><span class="mi">' + I.user + '프로필</span><span class="mi">' + I.sliders + '설정</span><span class="mi out">로그아웃</span></div></div>',
-      css: '$ .sp{display:flex;flex-direction:column;align-items:flex-end}$ .av{width:34px;height:34px}$ .mn{margin-top:4px;width:190px}$ .who{display:flex;flex-direction:column;padding:6px 8px 8px;margin-bottom:4px;border-bottom:1px solid var(--ln)}$ .out{color:var(--red)}',
+      css: '$ .sp{display:flex;flex-direction:column;align-items:flex-end}$ .av{width:34px;height:34px}$ .mn{margin-top:4px;width:190px}$ .who{display:flex;flex-direction:column;padding:6px 8px 8px;margin-bottom:4px;border-bottom:1px solid var(--ln)}$ .out{color:var(--red)}$ .mn{transition:opacity .18s,visibility .18s}$ .mn.hz{visibility:hidden;opacity:0}$ .av,$ .mi{cursor:pointer}$ .mi:hover,$ .mi.hv{background:var(--bg2)}',
+      // 프로필 사진을 누르면 계정 메뉴가 열리고, 항목을 고르면 닫힌다
+      init: S => S.on('.mn', 'hz'),
+      play: async S => {
+        await S.tap('.av'); S.off('.mn', 'hz'); await S.w(400);
+        for (const k of [2, 3]) { await S.to('.mi:nth-child(' + k + ')', { x: .3, d: 350 }); S.off('.mi', 'hv'); S.on('.mi:nth-child(' + k + ')', 'hv'); await S.w(450); }
+        await S.tap('.mi:nth-child(3)'); S.off('.mi', 'hv'); S.on('.mn', 'hz'); await S.w(300); S.hide();
+      },
+      live: root => {
+        const mn = root.querySelector('.mn');
+        root.addEventListener('click', e => { if (e.target.closest('.av')) mn.classList.toggle('hz'); else if (e.target.closest('.mi')) mn.classList.add('hz'); });
+      },
     },
     demo: {
       mouse: true,
@@ -269,6 +280,15 @@
     },
   });
 
+  /* 캐스케이더 데이터와 열 그리기: 고른 경로(path)에 따라 열을 다시 만든다 */
+  const CC = { 서울: { 강남구: ['역삼동', '삼성동', '대치동'], 서초구: ['반포동', '방배동', '서초동'], 송파구: ['잠실동', '문정동', '가락동'] }, 부산: { 해운대구: ['우동', '중동', '좌동'], 수영구: ['광안동', '남천동', '민락동'], 부산진구: ['부전동', '전포동', '양정동'] }, 대구: { 중구: ['동인동', '삼덕동', '대봉동'], 수성구: ['범어동', '만촌동', '수성동'], 달서구: ['감삼동', '두류동', '본리동'] } };
+  const ccDraw = (cc, path) => {
+    const lists = [Object.keys(CC)];
+    if (path[0]) lists.push(Object.keys(CC[path[0]]));
+    if (path[1]) lists.push(CC[path[0]][path[1]]);
+    cc.innerHTML = lists.map((c, k) => '<div class="col">' + c.map(v => '<span' + (v === path[k] ? ' class="sel"' : '') + '>' + v + (k < 2 ? '<em>›</em>' : '') + '</span>').join('') + '</div>').join('') + '<div class="col"></div>'.repeat(3 - lists.length);
+  };
+
   T(N, {
     id: 'cascader', ko: '캐스케이더', en: 'Cascader / Cascading Select',
     ai: 'Cascader (cascading select)',
@@ -287,7 +307,29 @@
       html: '<div class="sp"><div class="fl on"><span>서울 / 강남구 / 역삼동</span>' + I.chevD + '</div><div class="cc sf">' +
         [['서울', '부산', '대구'], ['강남구', '서초구', '송파구'], ['역삼동', '삼성동', '대치동']].map((c, k) => '<div class="col">' + c.map((v, n) => '<span' + (n ? '' : ' class="sel"') + '>' + v + (k < 2 ? '<em>›</em>' : '') + '</span>').join('') + '</div>').join('') + '</div></div>',
       css: '$ .sp{width:252px}$ .cc{margin-top:4px;display:flex;overflow:hidden}$ .col{flex:1;padding:4px}$ .col+.col{border-left:1px solid var(--ln)}' +
-        '$ .col span{display:flex;align-items:center;height:30px;padding:0 8px;border-radius:6px}$ .col em{margin-left:auto;font-style:normal;color:var(--mut)}$ .col .sel{background:var(--b2);color:var(--b);font-weight:700}',
+        '$ .col span{display:flex;align-items:center;height:30px;padding:0 8px;border-radius:6px}$ .col em{margin-left:auto;font-style:normal;color:var(--mut)}$ .col .sel{background:var(--b2);color:var(--b);font-weight:700}$ .cc{transition:opacity .18s,visibility .18s}$ .cc.hz{visibility:hidden;opacity:0}$ .fl,$ .col span{cursor:pointer}$ .col span:not(.sel):hover{background:var(--bg2)}',
+      // 칸을 누르면 열리고, 열마다 차례로 고르면 다음 열이 나온다. 마지막 열에서 고르면 값이 정해지고 닫힌다
+      init: S => { S.on('.cc', 'hz'); ccDraw(S.q('.cc'), []); },
+      play: async S => {
+        await S.tap('.fl'); S.off('.cc', 'hz'); await S.w(400);
+        const path = [];
+        for (const [k, v] of [[0, '부산'], [1, '해운대구'], [2, '우동']]) {
+          const it = [...S.qa('.col')[k].querySelectorAll('span')].find(e => e.textContent.replace('›', '') === v);
+          await S.tap(it); path[k] = v; ccDraw(S.q('.cc'), path); await S.w(350);
+        }
+        S.txt('.fl span', path.join(' / ')); S.on('.cc', 'hz'); await S.w(900); S.hide();
+      },
+      live: root => {
+        const cc = root.querySelector('.cc'), fl = root.querySelector('.fl');
+        let path = ['서울', '강남구', '역삼동'];
+        root.addEventListener('click', e => {
+          if (e.target.closest('.fl')) { cc.classList.toggle('hz'); return; }
+          const it = e.target.closest('.col span'); if (!it) return;
+          const k = [...cc.children].indexOf(it.parentElement), v = it.textContent.replace('›', '');
+          path = path.slice(0, k); path[k] = v; ccDraw(cc, path);
+          if (k === 2) { fl.querySelector('span').textContent = path.join(' / '); setTimeout(() => cc.classList.add('hz'), 250); }
+        });
+      },
     },
     demo: {
       mouse: true,
@@ -331,6 +373,17 @@
         '<div class="sp lv lv2 sf"><div class="hh bk">‹ 신발</div><div class="it">운동화</div><div class="it">구두</div><div class="it">샌들</div></div>',
       css: '$ .lv{width:160px;overflow:hidden}$ .hh{padding:10px 12px;font-weight:700;border-bottom:1px solid var(--ln)}$ .it{display:flex;align-items:center;height:36px;padding:0 12px}$ .it+.it{border-top:1px solid var(--ln)}' +
         '$ .it em{margin-left:auto;font-style:normal;color:var(--mut);font-size:15px}$ .it.hv{background:var(--bg2)}',
+      // 항목을 누르면 메뉴 전체가 옆으로 밀려 다음 단계 목록으로 바뀐다. ‘‹’를 누르면 돌아온다
+      play: async S => {
+        const l1 = S.q('.lv1'), l2 = S.q('.lv2'), a = l1.innerHTML, b = l2.innerHTML;
+        const slide = async (html, dir) => {
+          await S.anim(260, t => l1.querySelectorAll(':scope > *').forEach(e => { e.style.transform = 'translateX(' + (-dir * t * 100) + '%)'; }), 'in');
+          l1.innerHTML = html;
+          await S.anim(300, t => l1.querySelectorAll(':scope > *').forEach(e => { e.style.transform = 'translateX(' + (dir * (1 - t) * 100) + '%)'; }), 'out');
+        };
+        await S.tap('.lv1 .it:nth-child(3)'); await slide(b, 1); await S.w(900);
+        await S.tap('.lv1 .bk'); await slide(a, -1); await S.w(700); S.hide();
+      },
     },
     demo: {
       html: '<div class="phone"><div class="vp2"><div class="lv lv1"><div class="hh">카테고리</div><div class="it">의류<em>›</em></div><div class="it">신발<em>›</em></div><div class="it">가방<em>›</em></div><div class="it">액세서리<em>›</em></div></div>' +
@@ -365,7 +418,16 @@
     anat: {
       html: '<div class="sp bd"><div class="cp"><div class="ip">' + I.search + '<span>설정</span></div><div class="ls mn"><span class="sel">' + I.sliders + '설정 열기</span><span>' + I.moon + '설정: 테마 바꾸기</span><span>' + I.link + '공유 링크 복사</span></div></div></div>',
       css: '$ .bd{padding:22px 20px;border-radius:10px;background:rgba(25,31,40,.55)}$ .cp{width:220px;background:#fff;border-radius:10px;overflow:hidden}' +
-        '$ .ip{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-bottom:1px solid var(--ln)}$ .ip .ic{width:16px;height:16px;color:var(--mut)}$ .ls .sel{background:var(--b2)}',
+        '$ .ip{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-bottom:1px solid var(--ln)}$ .ip .ic{width:16px;height:16px;color:var(--mut)}$ .ls .sel{background:var(--b2)}$ .bd{transition:background .2s}$ .bd.off{background:transparent}$ .cp{transition:opacity .18s,transform .18s}$ .bd.off .cp{opacity:0;transform:scale(.96)}$ .ls span{transition:background .12s}$ .kc{position:absolute;right:8px;bottom:6px;font:700 11px/1 ui-monospace,monospace;padding:4px 6px;border:1px solid #d1d6db;border-radius:5px;background:#fff;opacity:0;transition:opacity .2s}$ .kc.on{opacity:1}',
+      // 단축키(⌘K)를 누르면 창이 뜬다. 글자를 치고, 화살표로 명령을 고르고, Enter로 실행하면 닫힌다
+      init: S => { S.on('.bd', 'off'); S.txt('.ip span', ''); S.q('.bd').insertAdjacentHTML('beforeend', '<span class="kc">⌘ K</span>'); },
+      play: async S => {
+        await S.w(300); S.on('.kc'); await S.w(500); S.off('.kc'); S.off('.bd', 'off'); await S.w(400);
+        await S.type('.ip span', '설정', 220); await S.w(300);
+        const ls = S.qa('.ls span');
+        for (const k of [1, 0]) { await S.w(450); ls.forEach((e, j) => e.classList.toggle('sel', j === k)); }
+        await S.w(600); S.on('.bd', 'off'); await S.w(500);
+      },
     },
     demo: {
       html: '<div class="scr wide" style="height:174px;padding:12px">' + H.lines([60, 90, 75, 85, 70, 80]) + '<div class="kk"><kbd>⌘</kbd><kbd>K</kbd></div><div class="dim"></div><div class="cp"><div class="ip">' + I.search + '<span class="tx caret"></span><span class="ph">명령어 검색</span></div><div class="ls"><span data-k="새 문서 만들기">' + I.file + '새 문서 만들기</span><span data-k="설정 열기">' + I.sliders + '설정 열기</span><span data-k="설정: 테마 바꾸기">' + I.moon + '설정: 테마 바꾸기</span><span data-k="공유 링크 복사">' + I.link + '공유 링크 복사</span></div></div></div>',

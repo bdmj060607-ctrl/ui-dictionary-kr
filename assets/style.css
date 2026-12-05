@@ -341,10 +341,11 @@ body.locked { overflow: hidden; }
 .fig .fx > .dm { position: relative; inset: auto; }
 /* 넓은 카드: 한 상자를 점선으로 나눈다. 왼쪽 애니메이션(번호, 한 줄에 표본 3개), 오른쪽 직접 해 보기. 넓은 화면에서는 상세 창을 넓힌다 */
 .fig-w { container-type: inline-size; }
-.fw { display: grid; grid-template-columns: minmax(0, 1fr) 280px; }
+.fw { display: grid; grid-template-columns: minmax(0, 1fr) 320px; }
 .fc { position: relative; min-width: 0; }
 .fd { border-left: 1px dashed #c4cad1; display: flex; flex-direction: column; }
 .fd > .fx { flex: 1; display: grid; place-items: center; padding: 40px 0 24px; }
+.fd .dm.ax { padding: 12px 16px; }
 .fig-w .fc:first-child .dm.ax { padding-top: 64px; gap: 56px 48px; }
 @container (max-width: 640px) {
   .fw { grid-template-columns: minmax(0, 1fr); }
