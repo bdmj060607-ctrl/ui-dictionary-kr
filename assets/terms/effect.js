@@ -3,19 +3,46 @@
   const N = 'effect';
 
   T(N, {
-    id: 'page-transition', ko: '화면 전환', en: 'Screen Transition (Push · Modal · Fade)',
+    id: 'page-transition', ko: '화면 전환', en: 'Screen Transition (Push · Modal · Fade · Shared Element)',
     ai: 'Screen transition',
-    desc: '화면이 바뀔 때 옆에서 밀려오거나 아래서 올라오는 움직임',
+    desc: '화면이 바뀔 때 밀려오거나 커지며 이어지는 움직임',
     aka: ['페이지 트랜지션', '푸시 전환', '슬라이드 전환', '모달 전환', '페이드 전환', '네비게이션 애니메이션'],
-    find: '화면 넘어갈 때 옆에서 들어옴 아래에서 올라옴 화면 바뀌는 애니메이션',
-    more: '화면이 바뀔 때의 움직임이에요. 대표적인 것은 세 가지예요. push는 오른쪽에서 밀려 들어와요. modal transition은 아래에서 올라와요. fade는 서서히 바뀌어요.',
-    ask: '목록에서 상세로 갈 때는 push screen transition을 써 줘. 글쓰기 화면은 아래에서 올라오는 modal transition으로 열어 줘.',
-    rel: ['shared-element', 'app-bar', 'bottom-sheet'],
+    find: '화면 넘어갈 때 옆에서 들어옴 아래에서 올라옴 화면 바뀌는 애니메이션 사진 눌렀더니 그대로 커짐',
+    more: '화면이 바뀔 때의 움직임이에요. 대표적인 것은 세 가지예요. push는 오른쪽에서 밀려 들어와요. modal transition은 아래에서 올라와요. fade는 서서히 바뀌어요.\n\nShared element transition은 두 화면에 같이 있는 요소를 끊김 없이 이어서 움직여요. 예: 누른 썸네일이 커지며 다음 화면의 큰 사진이 돼요. 웹에서는 View Transitions API로 만들어요.',
+    ask: '목록에서 상세로 갈 때는 push screen transition을 써 줘. 글쓰기 화면은 아래에서 올라오는 modal transition으로 열어 줘. 앨범 사진을 누르면 shared element transition으로 썸네일이 상세 화면의 큰 사진으로 이어지게 해 줘.',
+    rel: ['app-bar', 'bottom-sheet', 'lightbox'],
+    parts: [
+      ['.s1 .nw', 'Push transition', '푸시', .5, 0],
+      ['.s2 .nw', 'Modal transition', '모달 전환', 1, .5],
+      ['.s3 .nw', 'Fade transition', '페이드', 1, .5],
+      ['.s4 .src', 'Shared element', '공유 요소', 1, .5],
+    ],
+    anat: {
+      side: { 0: 't' },
+      html: '<div class="sp s1"><div class="vp"><div class="od">' + '<i class="ln2"></i><i class="ln2"></i><i class="ln2"></i>' + '</div><div class="nw nr"><i class="im c3"></i><i class="ln2"></i></div></div><span class="cap">푸시</span></div>' +
+        '<div class="sp s2"><div class="vp"><div class="od"><i class="ln2"></i><i class="ln2"></i><i class="ln2"></i></div><div class="nw nb"><i class="ln2"></i><i class="ln2"></i></div></div><span class="cap">모달 전환</span></div>' +
+        '<div class="sp s3"><div class="vp"><div class="od fo"><i class="ln2"></i><i class="ln2"></i><i class="ln2"></i></div><div class="nw nf"><i class="im c3"></i><i class="ln2"></i></div></div><span class="cap">페이드</span></div>' +
+        '<div class="sp s4"><div class="vp"><div class="gd"><i class="c1"></i><i class="c3 src"></i><i class="c2"></i><i class="c4"></i></div><div class="to"></div></div><span class="cap">공유 요소 전환</span></div>',
+      css: '$ .sp{display:flex;flex-direction:column;align-items:center;gap:8px}$ .vp{width:110px;height:140px}$ .od{padding-top:14px}' +
+        '$ .nw{position:absolute;background:#fff;padding-top:14px}$ .nr{left:46px;top:0;bottom:0;width:110px;border-left:1px solid #9aa4b0}$ .nb{left:0;right:0;top:56px;bottom:0;border-top:1px solid #9aa4b0;border-radius:10px 10px 0 0;padding-top:12px}' +
+        '$ .fo{opacity:.4}$ .nf{inset:0;opacity:.6}$ .im{display:block;height:44px;margin:0 12px 9px;border-radius:6px}' +
+        '$ .gd{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:52px 12px 0}$ .gd i{height:34px;border-radius:6px}$ .to{position:absolute;left:8px;right:8px;top:8px;height:36px;border:1px dashed #9aa4b0;border-radius:6px}',
+    },
+    merged: [
+      { id: 'shared-element', ko: '공유 요소 전환', part: 'Shared element', en: 'Shared element transition',
+        aka: ['히어로 애니메이션', '매직 무브', '컨테이너 트랜스폼', '뷰 트랜지션', 'Hero Transition'],
+        find: '사진 눌렀더니 그대로 커지면서 상세 화면 썸네일 확대 전환 이어지는 애니메이션' },
+    ],
     demo: {
-      html: '<div class="phone"><div class="v v0"><div class="t3">목록</div>' + H.rows([['항목 A', '', 'c1'], ['항목 B', '', 'c3']]) + '</div><div class="v v1"><div class="t3">‹ 상세</div><div class="th c1" style="width:100%;height:60px;margin-top:6px"></div></div><div class="v v2"><div class="t3">새 글 쓰기</div><div class="fld mt8" style="height:60px"></div></div><div class="lb5"></div></div>',
-      css: '$ .v{position:absolute;inset:0;background:#fff;padding:16px 8px;transition:transform .45s cubic-bezier(.3,.8,.3,1),opacity .4s}$ .row{padding:5px 6px;margin-top:6px}$ .th{width:22px;height:22px}' +
+      html: '<div class="two"><div class="phone p1"><div class="v v0"><div class="t3">목록</div>' + H.rows([['항목 A', '', 'c1'], ['항목 B', '', 'c3']]) + '</div><div class="v v1"><div class="t3">‹ 상세</div><div class="th c1" style="width:100%;height:60px;margin-top:6px"></div></div><div class="v v2"><div class="t3">새 글 쓰기</div><div class="fld mt8" style="height:60px"></div></div><div class="lb5"></div></div>' +
+        '<div class="phone p2"><div class="pg"><div class="t3">앨범</div><div class="gd"><i class="c1"></i><i class="c3 src"></i><i class="c2"></i><i class="c4"></i></div></div><div class="big2 c3"></div><div class="dt2"><b>강릉 바다</b><span>2026.11.30</span></div></div></div>',
+      css: '$ .two{display:flex;gap:14px}' +
+        '$ .v{position:absolute;inset:0;background:#fff;padding:16px 8px;transition:transform .45s cubic-bezier(.3,.8,.3,1),opacity .4s}$ .row{padding:5px 6px;margin-top:6px}$ .th{width:22px;height:22px}' +
         '$ .v1{transform:translateX(100%);box-shadow:-8px 0 16px rgba(0,0,0,.08)}$ .v1.on{transform:none}$ .v0.pushed{transform:translateX(-30%)}$ .v2{transform:translateY(100%);border-radius:14px 14px 0 0;top:10px;box-shadow:0 -6px 16px rgba(0,0,0,.12)}$ .v2.on{transform:none}' +
-        '$ .lb5{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:9px;font-weight:800;padding:3px 8px;border-radius:9px;z-index:5;opacity:0;transition:opacity .2s;white-space:nowrap}$ .lb5.on{opacity:1}',
+        '$ .lb5{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:9px;font-weight:800;padding:3px 8px;border-radius:9px;z-index:5;opacity:0;transition:opacity .2s;white-space:nowrap}$ .lb5.on{opacity:1}' +
+        '$ .pg{padding:16px 8px}$ .gd{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}$ .gd i{height:58px;border-radius:8px}' +
+        '$ .big2{position:absolute;border-radius:8px;opacity:0;z-index:4;transition:all .45s cubic-bezier(.3,.8,.3,1)}$ .dt2{position:absolute;left:10px;top:120px;opacity:0;transition:opacity .3s .2s;z-index:5}$ .dt2 b{display:block;font-size:12px}$ .dt2 span{font-size:9px;color:var(--mut)}$ .dt2.on{opacity:1}' +
+        '$ .ph5{position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .35s;z-index:3}',
       play: async S => {
         S.txt('.lb5', '푸시 (Push)'); S.on('.lb5');
         await S.w(400); S.on('.v1'); S.on('.v0', 'pushed'); await S.w(1100);
@@ -26,42 +53,22 @@
         S.css('.v1', { transition: 'opacity .5s', transform: 'none', opacity: 0 }); await S.w(50); S.css('.v1', { opacity: 1 }); await S.w(1100);
         S.css('.v1', { opacity: 0 }); await S.w(500);
         S.off('.lb5');
-      },
-      rest: 300,
-    },
-  });
-
-  T(N, {
-    id: 'shared-element', ko: '공유 요소 전환', en: 'Shared Element Transition',
-    ai: 'Shared element transition',
-    desc: '누른 썸네일이 그대로 커지며 다음 화면의 큰 이미지가 됨',
-    aka: ['히어로 애니메이션', '매직 무브', '컨테이너 트랜스폼', '뷰 트랜지션', 'Hero Transition'],
-    find: '사진 눌렀더니 그대로 커지면서 상세 화면 썸네일 확대 전환 이어지는 애니메이션',
-    more: '두 화면에 같이 있는 요소를 끊김 없이 이어서 움직여요. 예: 누른 썸네일이 커지며 다음 화면의 큰 사진이 돼요. 웹에서는 View Transitions API로 만들어요.',
-    ask: '앨범 목록의 사진을 누르면 shared element transition을 넣어 줘. 썸네일이 커지면서 상세 화면의 큰 사진으로 이어지게 해 줘.',
-    rel: ['page-transition', 'lightbox', 'card'],
-    demo: {
-      html: '<div class="phone"><div class="pg"><div class="t3">앨범</div><div class="gd"><i class="c1"></i><i class="c3 src"></i><i class="c2"></i><i class="c4"></i></div></div><div class="big2 c3"></div><div class="dt2"><b>강릉 바다</b><span>2026.11.30</span></div></div>',
-      css: '$ .pg{padding:16px 8px}$ .gd{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}$ .gd i{height:58px;border-radius:8px}' +
-        '$ .big2{position:absolute;border-radius:8px;opacity:0;z-index:4;transition:all .45s cubic-bezier(.3,.8,.3,1)}$ .dt2{position:absolute;left:10px;top:120px;opacity:0;transition:opacity .3s .2s;z-index:5}$ .dt2 b{display:block;font-size:12px}$ .dt2 span{font-size:9px;color:var(--mut)}$ .dt2.on{opacity:1}' +
-        '$ .ph5{position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .35s;z-index:3}',
-      play: async S => {
-        const src = S.q('.src'), b = S.q('.big2');
-        const r = () => { const p = S.pt(src, 0, 0); return { left: p.x + 'px', top: p.y + 'px', width: src.offsetWidth + 'px', height: src.offsetHeight + 'px' }; };
-        const bg = document.createElement('div'); bg.className = 'ph5'; S.q('.phone').appendChild(bg);
+        const src = S.q('.src'), b = S.q('.big2'), ph2 = S.q('.p2');
+        const bg = document.createElement('div'); bg.className = 'ph5'; ph2.appendChild(bg);
         await S.tap(src);
-        const ph = S.q('.phone').getBoundingClientRect(), R = S.root.getBoundingClientRect();
-        const o = { x: ph.left - R.left + 5, y: ph.top - R.top + 5 };
-        const s = r(); b.style.transition = 'none'; Object.assign(b.style, { left: parseFloat(s.left) - o.x + 'px', top: parseFloat(s.top) - o.y + 'px', width: s.width, height: s.height, opacity: 1 });
+        const ph = ph2.getBoundingClientRect(), sr = src.getBoundingClientRect();
+        const s = { left: sr.left - ph.left - 5 + 'px', top: sr.top - ph.top - 5 + 'px', width: src.offsetWidth + 'px', height: src.offsetHeight + 'px' };
+        b.style.transition = 'none'; Object.assign(b.style, s, { opacity: 1 });
         void b.offsetWidth; b.style.transition = '';
         bg.style.opacity = 1;
         Object.assign(b.style, { left: '0px', top: '0px', width: '140px', height: '110px', borderRadius: '0px' });
         S.on('.dt2'); S.hide();
         await S.w(1400);
         S.off('.dt2'); bg.style.opacity = 0;
-        Object.assign(b.style, { left: parseFloat(s.left) - o.x + 'px', top: parseFloat(s.top) - o.y + 'px', width: s.width, height: s.height, borderRadius: '8px' });
+        Object.assign(b.style, s, { borderRadius: '8px' });
         await S.w(500);
       },
+      rest: 300,
     },
   });
 
@@ -194,79 +201,46 @@
     },
   });
 
+  const EZ = [['linear', t => t], ['ease-in', t => t * t * t], ['ease-out', t => 1 - Math.pow(1 - t, 3)], ['spring', t => 1 - Math.exp(-6 * t) * Math.cos(10 * t)]];
+  const ezPath = f => 'M' + Array.from({ length: 41 }, (_, i) => (100 * i / 40).toFixed(1) + ' ' + (70 - 55 * f(i / 40)).toFixed(1)).join(' L');
+
   T(N, {
-    id: 'easing', ko: '이징', en: 'Easing',
+    id: 'easing', ko: '이징·스프링', en: 'Easing / Spring Animation',
     ai: 'Easing curve',
-    desc: '움직임이 시작·끝에서 빨라지고 느려지는 속도 곡선',
-    aka: ['이징 커브', '가속 감속', 'ease-in', 'ease-out', '베지어 곡선', '스프링', '바운스'],
+    desc: '움직임이 빨라지고 느려지고 튕기는 속도 곡선',
+    aka: ['이징', '이징 커브', '가속 감속', 'ease-in', 'ease-out', '베지어 곡선', '바운스'],
     find: '움직임 부드럽게 천천히 멈춤 가속 감속 튕기며 멈춤 애니메이션 속도',
-    more: '움직임의 속도 변화 곡선이에요. linear는 기계적이에요. 끝에서 느려지는 ease-out은 자연스러워요. 살짝 넘쳤다 돌아오는 spring은 경쾌해요. “더 부드럽게”보다 곡선 이름을 말하면 정확해요.',
-    ask: 'bottom sheet가 올라오는 easing curve를 linear에서 ease-out으로 바꿔 줘. 시간은 0.3초로 해 줘. 버튼을 누를 때는 살짝 튕기는 spring을 써 줘.',
-    rel: ['reveal', 'pull-to-refresh', 'page-transition'],
+    more: '움직임의 속도 변화 곡선이에요. linear는 기계적이에요. 처음에 느린 ease-in은 화면 밖으로 나갈 때 맞아요. 끝에서 느려지는 ease-out은 자연스러워요. “더 부드럽게”보다 곡선 이름을 말하면 정확해요.\n\nSpring animation은 목표를 살짝 지나쳤다가 흔들리며 멈춰요. 시간과 곡선 대신 stiffness(단단함)와 damping(멈추는 힘)으로 정해요. 끌던 요소를 놓을 때 자연스러워요.',
+    ask: 'bottom sheet가 올라오는 easing curve를 linear에서 ease-out으로 바꿔 줘. 시간은 0.3초로 해 줘. 카드를 끌다가 놓으면 spring animation으로 제자리에 돌아가게 해 줘. stiffness 300, damping 20 정도로 살짝만 튕기게 해 줘.',
+    rel: ['reveal', 'pull-to-refresh', 'page-transition', 'drag-drop'],
+    parts: [
+      ['.s0 svg', 'Linear', '일정한 속도', .5, 0],
+      ['.s1 svg', 'Ease-in', '점점 빠르게', .5, 0],
+      ['.s2 svg', 'Ease-out', '점점 느리게', .5, 0],
+      ['.s3 svg', 'Spring animation', '스프링', .5, 0],
+    ],
+    anat: {
+      html: EZ.map(([n, f], k) => '<div class="sp s' + k + '"><svg viewBox="0 0 100 80"><path class="ax0" d="M0 70 H100 M0 70 V0"/><path class="gl" d="M0 15 H100"/><path d="' + ezPath(f) + '"/></svg><span class="cap">' + n + '</span></div>').join(''),
+      css: '$ .sp{display:flex;flex-direction:column;align-items:center;gap:6px}$ svg{width:110px;height:88px;overflow:visible}$ path{fill:none;stroke:var(--ink);stroke-width:2}$ .ax0{stroke:#c4cad1;stroke-width:1}$ .gl{stroke:#c4cad1;stroke-width:1;stroke-dasharray:3 3}$ .cap{font-family:ui-monospace,monospace}',
+    },
+    merged: [
+      { id: 'spring', ko: '스프링 애니메이션', part: 'Spring animation', en: 'Spring animation',
+        aka: ['스프링', '스프링 물리', '탄성 애니메이션', 'Spring Physics', 'Bouncy Animation'],
+        find: '튕기듯 움직임 용수철 출렁 살짝 넘쳤다 돌아옴 끌었다 놓으면 튕겨 돌아감' },
+    ],
     demo: {
-      html: '<div class="scr"><div class="ez"><span>linear</span><div class="tk"><i class="e1"></i></div></div><div class="ez"><span>ease-in</span><div class="tk"><i class="e2"></i></div></div><div class="ez"><span>ease-out</span><div class="tk"><i class="e3"></i></div></div><div class="ez"><span>spring</span><div class="tk"><i class="e4"></i></div></div></div>',
+      html: '<div class="scr">' + EZ.map(([n], k) => '<div class="ez"><span>' + n + '</span><div class="tk"><i class="e' + (k + 1) + '"></i></div></div>').join('') + '</div>',
       css: '$ .ez{display:flex;align-items:center;gap:8px;padding:5px 0}$ .ez span{width:54px;font-size:10px;font-weight:700;color:#4e5968;font-family:ui-monospace,monospace}$ .tk{flex:1;height:18px;border-radius:9px;background:var(--bg2);position:relative}' +
         '$ .tk i{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--b)}$ .e2{background:#f76707 !important}$ .e3{background:#0ca678 !important}$ .e4{background:#ae3ec9 !important}',
       play: async S => {
         const W = S.q('.tk').offsetWidth - 18;
-        const f = [t => t, t => t * t * t, t => 1 - Math.pow(1 - t, 3), t => 1 - Math.exp(-6 * t) * Math.cos(10 * t)];
         const ds = S.qa('.tk i');
-        await S.anim(1300, t => ds.forEach((d, i) => d.style.transform = 'translateX(' + W * f[i](t) + 'px)'), 'lin');
+        await S.anim(1300, t => ds.forEach((d, i) => d.style.transform = 'translateX(' + W * EZ[i][1](t) + 'px)'), 'lin');
         await S.w(700);
         await S.anim(500, t => ds.forEach(d => d.style.transform = 'translateX(' + W * (1 - t) + 'px)'));
         await S.w(300);
       },
       rest: 200,
-    },
-  });
-
-  T(N, {
-    id: 'spring', ko: '스프링 애니메이션', en: 'Spring Animation',
-    ai: 'Spring animation',
-    desc: '용수철처럼 목표를 살짝 지나쳤다가 흔들리며 멈추는 움직임',
-    aka: ['스프링 물리', '탄성 애니메이션', '바운스', 'Spring Physics', 'Bouncy Animation'],
-    find: '튕기듯 움직임 용수철 출렁 살짝 넘쳤다 돌아옴 끌었다 놓으면 튕겨 돌아감',
-    more: '시간과 곡선 대신 stiffness(단단함)와 damping(멈추는 힘)으로 움직임을 정해요. 목표를 살짝 지나쳤다가 흔들리며 자리를 잡아요. 끌던 요소를 놓을 때 자연스러워요. easing curve의 한 종류로 보기도 해요.',
-    ask: '카드를 끌다가 놓으면 spring animation으로 제자리에 돌아가게 해 줘. stiffness 300, damping 20 정도로 살짝만 튕기게 해 줘.',
-    rel: ['easing', 'drag-drop', 'swipe'],
-    parts: [
-      ['.bx2', 'Dragged element', '움직이는 요소', 1, .5],
-      ['.home', 'Rest position', '돌아갈 자리', 0, .5],
-    ],
-    anat: {
-      html: '<div class="sp"><i class="home"></i><svg class="spr" viewBox="0 0 110 20"><path d="M0 10 l8 -8 l10 16 l10 -16 l10 16 l10 -16 l10 16 l10 -16 l10 16 l10 -16 l10 16 l12 -8" fill="none" stroke="#9aa4b0" stroke-width="1.5"/></svg><div class="bx2">' + I.heart + '</div></div>',
-      css: '$ .sp{width:250px;height:70px}$ .home{position:absolute;left:0;top:5px;width:60px;height:60px;border-radius:14px;border:1.5px dashed #9aa4b0}$ .spr{position:absolute;left:62px;top:25px;width:120px;height:20px}' +
-        '$ .bx2{position:absolute;left:186px;top:5px;width:60px;height:60px;border-radius:14px;background:var(--b);color:#fff;display:grid;place-items:center}$ .bx2 .ic{width:26px;height:26px}',
-    },
-    demo: {
-      html: '<div class="scr wide" style="height:170px"><div class="t2">끌었다가 놓아 보세요</div><i class="home"></i><div class="bx2">' + I.heart + '</div></div>',
-      css: '$ .home{position:absolute;left:50%;top:60%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:16px;border:1.5px dashed #c4cad1}' +
-        '$ .bx2{position:absolute;left:50%;top:60%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:16px;background:var(--b);color:#fff;display:grid;place-items:center;box-shadow:0 6px 14px rgba(49,130,246,.35);touch-action:none}$ .bx2 .ic{width:22px;height:22px}$.live .bx2{cursor:grab}',
-      init: S => {
-        S._spring = (x0, y0, done) => {
-          let x = x0, y = y0, vx = 0, vy = 0, last = performance.now();
-          const k = 260, c = 14, el = S.q('.bx2');
-          const step = now => {
-            const dt = Math.min(.032, (now - last) / 1000); last = now;
-            vx += (-k * x - c * vx) * dt; vy += (-k * y - c * vy) * dt; x += vx * dt; y += vy * dt;
-            el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-            if (Math.abs(x) + Math.abs(y) + Math.abs(vx) + Math.abs(vy) > .3 && S.q('.bx2') === el) requestAnimationFrame(step);
-            else { el.style.transform = ''; if (done) done(); }
-          };
-          requestAnimationFrame(step);
-        };
-      },
-      play: async S => {
-        const el = S.q('.bx2');
-        for (const [dx, dy] of [[-90, -40], [80, 30]]) {
-          await S.to('.bx2'); S.down();
-          const p = S.pt('.bx2');
-          await S.anim(600, t => { el.style.transform = 'translate(' + dx * t + 'px,' + dy * t + 'px)'; S._setPtr(p.x + dx * t, p.y + dy * t); });
-          S.down(false); S.hide();
-          await new Promise(r => S._spring(dx, dy, r));
-          await S.w(500);
-        }
-      },
     },
   });
 
@@ -328,38 +302,6 @@
           await S.w(450);
         }
         S.hide();
-      },
-    },
-  });
-
-  T(N, {
-    id: 'confetti', ko: '컨페티', en: 'Confetti',
-    ai: 'Confetti animation',
-    desc: '축하할 때 색종이 조각이 터져 흩날리는 효과',
-    aka: ['폭죽 효과', '축하 애니메이션', '색종이 효과', '파티클'],
-    find: '색종이 터짐 축하 폭죽 빵빠레 완료 축하 효과',
-    more: '축하할 때 색종이 조각이 터져 흩날리는 효과예요. 목표 달성이나 첫 구매처럼 특별한 순간에만 써요.',
-    ask: '첫 주문을 완료하면 화면 위에서 confetti animation을 터뜨려 줘. ‘첫 주문 축하해요!’ 문구도 보여 줘.',
-    rel: ['success-check', 'count-up'],
-    demo: {
-      html: '<div class="scr" style="text-align:center;overflow:visible"><div class="t1">첫 주문 축하해요!</div><div class="t2">1,000 포인트를 드렸어요</div></div><div class="cf"></div>',
-      css: '$ .cf{position:absolute;inset:0;pointer-events:none}$ .cf i{position:absolute;left:50%;top:45%;width:7px;height:10px;border-radius:2px}',
-      play: async S => {
-        const cf = S.q('.cf');
-        const cols = ['#3182f6', '#f04452', '#ffc23d', '#12b886', '#ae3ec9', '#ff922b'];
-        const ps = [];
-        for (let i = 0; i < 46; i++) {
-          const e = document.createElement('i');
-          e.style.background = cols[i % cols.length];
-          cf.appendChild(e);
-          const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 110;
-          ps.push({ e, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90, r: Math.random() * 720 });
-        }
-        await S.anim(1800, (t, raw) => {
-          const s = raw * 1.8;
-          ps.forEach(p => { p.e.style.transform = 'translate(' + p.vx * s + 'px,' + (p.vy * s + 140 * s * s) + 'px) rotate(' + p.r * s + 'deg)'; p.e.style.opacity = 1 - raw * raw; });
-        }, 'lin');
-        await S.w(300);
       },
     },
   });

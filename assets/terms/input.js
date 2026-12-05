@@ -298,7 +298,7 @@
     find: '엔터 치면 태그로 변함 해시태그 여러 키워드 입력 x 눌러 삭제',
     more: '단어를 입력하고 Enter를 누르면 칩으로 바뀌어요. 한 칸에 여러 값을 받아요. 칩의 X를 누르면 지워져요.',
     ask: '게시글 태그 입력칸을 tag input으로 바꿔 줘. 단어를 입력하고 Enter를 누르면 칩으로 바꿔 줘. 칩의 X를 누르면 지워 줘.',
-    rel: ['chip', 'text-field', 'search-bar'],
+    rel: ['tag', 'text-field', 'search-bar'],
     parts: [
       ['.ti', 'Tag input', '태그 입력칸', 1, .5],
       ['.ti .chip:nth-child(1)', 'Tag chip', '태그', .5, 1],
@@ -473,7 +473,7 @@
     find: '네모 체크 여러개 선택 약관 동의 전체 동의 v 표시',
     more: 'Checkbox는 여러 항목을 각각 켜고 꺼요. 여러 개를 동시에 고를 수 있어요. ‘전체 동의’처럼 하위 항목을 한 번에 켜는 상위 checkbox도 흔해요. 일부만 켜지면 ‘–’ 모양(indeterminate)으로 보여 줘요.\n\nRadio button은 여러 보기 중 하나만 골라요. 하나를 누르면 나머지는 꺼져요. 보기가 적을 때 써요. 보기가 많으면 select dropdown을 써요. 보기마다 설명이 길면 줄 전체를 테두리 있는 카드로 만들어요. 이것을 radio cards(choice cards)라고 해요.\n\nToggle switch는 켜짐과 꺼짐을 바꾸는 스위치예요. 누르는 즉시 설정이 적용될 때 써요. ‘저장’을 눌러야 적용되는 항목에는 checkbox가 더 맞아요.',
     ask: '약관 동의 화면에 ‘전체 동의’ checkbox를 넣어 줘. 하위 항목이 모두 켜지면 ‘전체 동의’도 자동으로 켜 줘. 배송 방법은 radio buttons로 바꿔 줘. 푸시 알림 항목은 toggle switch로 바꿔 줘.',
-    rel: ['chip', 'segmented', 'select', 'dark-mode'],
+    rel: ['tag', 'tabs', 'select', 'dark-mode'],
     parts: [
       ['.all i', 'Select-all checkbox', '전체 선택 체크박스', 0, .5],
       ['.i1 i', 'Checkbox', '체크박스', 0, .5],
@@ -650,7 +650,7 @@
     find: '달력 날짜 고르기 캘린더 팝업 예약 날짜 선택 시간 고르기',
     more: '날짜 칸을 누르면 달력이 열려요. 날짜를 누르면 칸에 들어가요. 시작일과 종료일을 함께 고르면 date range picker라고 해요.\n\n시간 칸은 시, 분, 오전/오후 칸으로 나뉘어 있어요(segmented time input). 칸을 누르고 숫자를 치거나 위·아래 화살표 키로 바꿔요. 키보드 입력이 빠른 데스크톱에 맞아요.\n\n모바일에서는 시계 아이콘을 누르면 시간 선택기가 열려요. 여러 열을 위아래로 굴려 가운데 줄의 값을 고르는 것은 wheel picker예요. iOS 알람 시간 설정이 대표적이에요. 원판 둘레의 숫자를 누르거나 바늘을 끌어 고르는 것은 clock dial이에요. Android의 Material 시간 선택기가 대표적이에요. 시를 고르면 분 고르기로 넘어가요.',
     ask: '예약 날짜 칸을 누르면 date picker를 열어 줘. 오늘 이전 날짜는 흐리게 하고 고를 수 없게 해 줘. 시간은 segmented time input으로 만들고 분은 5분 단위로 해 줘. 모바일에서는 iOS 스타일 wheel picker로 시간을 고르게 해 줘.',
-    rel: ['select', 'popover', 'bottom-sheet', 'text-field'],
+    rel: ['select', 'tooltip', 'bottom-sheet', 'text-field'],
     parts: [
       ['.dp', 'Date input', '날짜 입력칸', 0, .5],
       ['.cal .mh', 'Month navigation', '월 이동', 0, .5],
@@ -771,7 +771,7 @@
     find: '색 고르기 동그라미 색깔 선택 상품 색상 옵션',
     more: '정해 둔 색 견본(swatch) 중 하나를 골라요. 고른 색은 바깥 링으로 표시해요. 색을 자유롭게 고르는 판도 color picker라고 해요.',
     ask: '상품 색상 선택을 동그란 color swatch picker로 바꿔 줘. 선택된 색은 바깥 링으로 표시해 줘.',
-    rel: ['checkbox', 'chip'],
+    rel: ['checkbox', 'tag'],
     parts: [
       ['.sw2 i:nth-child(2)', 'Color swatch', '색 견본', .5, 1],
       ['.sw2 i.on', 'Selected swatch', '고른 색', 0, .5],
@@ -851,7 +851,7 @@
     find: '알약 버튼 여러개 눌러서 필터 무료배송 할인 조건 버튼 거르기',
     more: '목록 위에 가로로 놓인 칩이에요. 칩을 눌러 조건을 켜고 꺼요. 여러 개를 동시에 켤 수 있어요. 켜진 칩은 색이 채워져요.',
     ask: '상품 목록 위에 filter chips를 가로 스크롤로 넣어 줘. 칩은 ‘무료배송’, ‘할인 중’, ‘오늘 출발’이야. 켜진 칩은 검은 배경으로 해 줘.',
-    rel: ['chip', 'segmented', 'slider', 'checkbox'],
+    rel: ['tag', 'tabs', 'slider', 'checkbox'],
     parts: [
       ['.chip[data-f=a]', 'Filter chip', '필터 칩', .5, 0],
       ['.chip[data-f=f]', 'Filter settings', '필터 설정', 0, .5],

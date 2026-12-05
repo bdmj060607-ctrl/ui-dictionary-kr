@@ -3,80 +3,67 @@
   const N = 'tabs';
 
   T(N, {
-    id: 'tabs', ko: '탭', en: 'Tabs',
-    ai: 'Tabs',
-    desc: '같은 화면 안에서 콘텐츠 영역을 바꿔 보는 UI',
-    aka: ['탭 메뉴', '상단 탭', '탭 바(콘텐츠)'],
-    find: '메뉴 위에 밑줄 이동 카테고리 전환 상단 탭 글자 아래 줄',
-    more: '나란히 있는 제목을 누르면 아래 내용이 바뀌어요. 선택된 탭 아래에서 밑줄이 따라 움직이는 형태가 흔해요. 화면 맨 아래 고정 메뉴는 bottom tab bar라고 해요.',
-    ask: '목록 위에 ‘추천 / 내 주변’ tabs를 넣어 줘. 선택된 탭 아래의 밑줄이 미끄러지며 이동하게 해 줘.',
-    rel: ['segmented', 'tab-bar', 'chip'],
+    id: 'tabs', ko: '탭·세그먼트 컨트롤', en: 'Tabs / Segmented Control',
+    ai: 'Tabs and segmented control',
+    desc: '나란한 선택지 하나로 내용이나 보기를 바꾸는 UI',
+    aka: ['탭', '탭 메뉴', '상단 탭', '탭 바(콘텐츠)'],
+    find: '메뉴 위에 밑줄 이동 카테고리 전환 상단 탭 글자 아래 줄 알약 모양 선택 일간 주간 월간 붙어있는 버튼 보기 전환',
+    more: 'Tabs는 나란히 있는 제목을 누르면 아래 내용이 바뀌어요. 선택된 탭 아래에서 밑줄이 따라 움직이는 형태가 흔해요. 화면 맨 아래 고정 메뉴는 bottom tab bar라고 해요.\n\nSegmented control은 붙어 있는 버튼 중 하나를 골라요. 선택 표시가 고른 칸으로 미끄러져요. 같은 데이터를 다른 방식으로 볼 때 써요. 예: 일간·주간·월간. 완전히 다른 내용을 오갈 때는 tabs를 써요.',
+    ask: '가계부 화면 위에 ‘소비 / 수입’ tabs를 넣어 줘. 선택된 탭 아래의 밑줄이 미끄러지며 이동하게 해 줘. 그 아래에 ‘일간 / 주간 / 월간’ segmented control을 넣어 줘. 선택하면 흰 배경이 그 칸으로 미끄러지게 해 줘.',
+    rel: ['tab-bar', 'filter-chip', 'checkbox'],
     parts: [
       ['.tbs span:nth-child(1)', 'Tab', '탭', .5, 0],
       ['.ind', 'Active indicator', '선택 표시줄', 0, .5],
       ['.ls', 'Tab panel', '탭 내용', 1, .5],
-    ],
-    anat: {
-      html: '<div class="sp"><div class="tbs"><span class="on">추천</span><span>내 주변</span><i class="ind"></i></div><div class="ls">' + H.rows([['모노 커피', '인기 장소', 'c4'], ['포레스트 스튜디오', '새로 오픈', 'c2']]) + '</div></div>',
-      css: '$ .sp{width:240px}$ .tbs{position:relative;display:flex;border-bottom:1px solid #d1d6db}$ .tbs span{flex:1;text-align:center;padding:10px 0;color:var(--mut);font-weight:600}$ .tbs .on{color:var(--ink)}' +
-        '$ .ind{position:absolute;left:0;bottom:-1px;width:50%;height:2px;background:var(--ink)}$ .ls{padding-top:10px}$ .ls .th{background:#e5e8eb}',
-    },
-    demo: {
-      html: '<div class="scr"><div class="t1">장소를 둘러보세요</div><div class="tbs"><span class="on">추천</span><span>내 주변</span><i class="ind"></i></div><div class="ls">' + H.rows([['모노 커피', '인기 장소', 'c4'], ['포레스트 스튜디오', '새로 오픈', 'c2']]) + '</div></div>',
-      css: '$ .tbs{display:flex;position:relative;margin-top:10px;border-bottom:1px solid var(--ln)}' +
-        '$ .tbs span{flex:1;text-align:center;padding:8px 0;font-weight:700;color:var(--mut);transition:color .2s}$ .tbs span.on{color:var(--b)}' +
-        '$ .ind{position:absolute;bottom:-1px;height:2.5px;background:var(--b);border-radius:2px;transition:left .3s,width .3s}' +
-        '$ .ls{margin-top:8px;transition:opacity .2s,transform .25s}$ .ls.out{opacity:0;transform:translateX(-8px)}',
-      init: S => S.place('.ind', '.tbs span:nth-child(1)', { instant: true }),
-      play: async S => {
-        const sets = { 2: [['동네 빵집', '320m', 'c1'], ['한강 산책로', '1.2km', 'c3']], 1: [['모노 커피', '인기 장소', 'c4'], ['포레스트 스튜디오', '새로 오픈', 'c2']] };
-        for (const n of [2, 1]) {
-          const s = '.tbs span:nth-child(' + n + ')';
-          await S.tap(s);
-          S.off('.tbs span'); S.on(s); S.place('.ind', s);
-          S.on('.ls', 'out'); await S.w(200);
-          S.q('.ls').innerHTML = H.rows(sets[n]); S.off('.ls', 'out');
-          await S.w(1000);
-        }
-        S.hide();
-      },
-    },
-  });
-
-  T(N, {
-    id: 'segmented', ko: '세그먼트 컨트롤', en: 'Segmented Control',
-    ai: 'Segmented control',
-    desc: '붙어 있는 버튼 묶음에서 보기 옵션 하나를 고르는 UI',
-    aka: ['세그먼티드 버튼', '토글 버튼 그룹', '스위치 탭', '알약 탭'],
-    find: '알약 모양 선택 일간 주간 월간 붙어있는 버튼 보기 전환',
-    more: '붙어 있는 버튼 중 하나를 골라요. 선택 표시가 고른 칸으로 미끄러져요. 같은 데이터를 다른 방식으로 볼 때 써요. 완전히 다른 내용을 오갈 때는 tabs를 써요.',
-    ask: '소비 내역 그래프 위에 ‘일간 / 주간 / 월간’ segmented control을 넣어 줘. 선택하면 흰 배경이 그 칸으로 미끄러지게 해 줘.',
-    rel: ['tabs', 'checkbox'],
-    parts: [
-      ['.sg', 'Segmented control', '묶인 버튼', 0, .5],
-      ['.sg span:nth-of-type(1)', 'Segment', '선택지', .5, 0],
+      ['.sg', 'Segmented control', '세그먼트 컨트롤', 0, .5],
       ['.sg .on', 'Selected segment', '고른 칸', .5, 1],
     ],
     anat: {
-      html: '<div class="sp"><div class="sg"><span>일간</span><span class="on">주간</span><span>월간</span></div></div>',
-      css: '$ .sg{display:flex;width:240px;padding:3px;border-radius:9px;background:#e5e8eb}$ .sg span{flex:1;text-align:center;padding:7px 0;border-radius:7px;color:#4e5968;font-weight:600}$ .sg .on{background:#fff;color:var(--ink);box-shadow:0 0 0 1px #d1d6db}',
+      html: '<div class="sp st"><div class="tbs"><span class="on">추천</span><span>내 주변</span><i class="ind"></i></div><div class="ls">' + H.rows([['모노 커피', '인기 장소', 'c4'], ['포레스트 스튜디오', '새로 오픈', 'c2']]) + '</div></div>' +
+        '<div class="sp"><div class="sg"><span>일간</span><span class="on">주간</span><span>월간</span></div></div>',
+      css: '$ .st{width:240px}$ .tbs{position:relative;display:flex;border-bottom:1px solid #d1d6db}$ .tbs span{flex:1;text-align:center;padding:10px 0;color:var(--mut);font-weight:600}$ .tbs .on{color:var(--ink)}' +
+        '$ .ind{position:absolute;left:0;bottom:-1px;width:50%;height:2px;background:var(--ink)}$ .ls{padding-top:10px}$ .ls .th{background:#e5e8eb}' +
+        '$ .sg{display:flex;width:240px;padding:3px;border-radius:9px;background:#e5e8eb}$ .sg span{flex:1;text-align:center;padding:7px 0;border-radius:7px;color:#4e5968;font-weight:600}$ .sg .on{background:#fff;color:var(--ink);box-shadow:0 0 0 1px #d1d6db}',
     },
+    merged: [
+      { id: 'segmented', ko: '세그먼트 컨트롤', part: 'Segmented control', en: 'Segmented control',
+        aka: ['세그먼티드 버튼', '토글 버튼 그룹', '스위치 탭', '알약 탭'],
+        find: '알약 모양 선택 일간 주간 월간 붙어있는 버튼 보기 전환' },
+    ],
     demo: {
-      html: '<div class="scr"><div class="t1">소비 내역</div><div class="t2">기간별 소비를 확인해 보세요</div><div class="sg"><i class="pill"></i><span>일간</span><span class="on">주간</span><span>월간</span></div><div class="t2 mt8">선택한 기간의 소비</div><div class="big amt">780,000원</div></div>',
-      css: '$ .sg{position:relative;display:flex;background:var(--bg2);border-radius:10px;padding:3px;margin-top:10px}' +
+      html: '<div class="scr"><div class="tbs"><span class="on">소비</span><span>수입</span><i class="ind"></i></div><div class="ls"><div class="sg"><i class="pill"></i><span>일간</span><span class="on">주간</span><span>월간</span></div><div class="t2 mt8 lbl">이번 주 소비</div><div class="big amt">780,000원</div></div></div>',
+      css: '$ .tbs{display:flex;position:relative;border-bottom:1px solid var(--ln)}' +
+        '$ .tbs span{flex:1;text-align:center;padding:8px 0;font-weight:700;color:var(--mut);transition:color .2s}$ .tbs span.on{color:var(--b)}' +
+        '$ .ind{position:absolute;bottom:-1px;height:2.5px;background:var(--b);border-radius:2px;transition:left .3s,width .3s}' +
+        '$ .ls{margin-top:10px;transition:opacity .2s,transform .25s}$ .ls.out{opacity:0;transform:translateX(-8px)}' +
+        '$ .sg{position:relative;display:flex;background:var(--bg2);border-radius:10px;padding:3px}' +
         '$ .sg span{position:relative;flex:1;text-align:center;padding:6px 0;font-weight:700;color:var(--mut);font-size:11px;transition:color .2s;z-index:1}$ .sg span.on{color:var(--ink)}' +
         '$ .pill{position:absolute;top:3px;bottom:3px;border-radius:8px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);transition:left .3s cubic-bezier(.3,.8,.3,1),width .3s}' +
         '$ .amt{transition:opacity .15s}',
-      init: S => S.place('.pill', '.sg span:nth-of-type(2)', { instant: true }),
+      init: S => { S.place('.ind', '.tbs span:nth-child(1)', { instant: true }); S.place('.pill', '.sg span:nth-of-type(2)', { instant: true }); },
       play: async S => {
-        for (const [n, v] of [[3, '3,120,000원'], [1, '42,500원'], [2, '780,000원']]) {
+        const V = { 소비: ['42,500원', '780,000원', '3,120,000원'], 수입: ['0원', '250,000원', '3,400,000원'] }, P = ['오늘', '이번 주', '이번 달'];
+        let tab = '소비', seg = 2;
+        const show = () => { S.txt('.lbl', P[seg - 1] + ' ' + tab); S.txt('.amt', V[tab][seg - 1]); };
+        for (const n of [3, 1]) {
           const s = '.sg span:nth-of-type(' + n + ')';
           await S.tap(s);
-          S.off('.sg span'); S.on(s); S.place('.pill', s);
+          S.off('.sg span'); S.on(s); S.place('.pill', s); seg = n;
           S.css('.amt', { opacity: 0 }); await S.w(150);
-          S.txt('.amt', v); S.css('.amt', { opacity: 1 });
-          await S.w(750);
+          show(); S.css('.amt', { opacity: 1 });
+          await S.w(700);
         }
+        for (const [n, t] of [[2, '수입'], [1, '소비']]) {
+          const s = '.tbs span:nth-child(' + n + ')';
+          await S.tap(s);
+          S.off('.tbs span'); S.on(s); S.place('.ind', s); tab = t;
+          S.on('.ls', 'out'); await S.w(200);
+          show(); S.off('.ls', 'out');
+          await S.w(900);
+        }
+        const s = '.sg span:nth-of-type(2)';
+        await S.tap(s); S.off('.sg span'); S.on(s); S.place('.pill', s); seg = 2; show();
+        await S.w(500);
         S.hide();
       },
     },
@@ -139,7 +126,7 @@
     find: '페이지 넘기기 쪽 넘기기 1 2 3 4 5 번호 다음 페이지 이전 페이지 숫자 버튼 게시판 아래',
     more: '긴 목록을 다 보여 주지 않고 나눠서 보여 주는 방법은 세 가지예요.\n\nPagination은 목록을 쪽으로 나눠요. 번호를 눌러 쪽을 넘겨요. 게시판과 검색 결과에서 많이 써요.\n\nLoad more button은 누를 때마다 다음 내용을 목록 아래에 붙여요. 사용자가 원할 때만 불러와요. 남은 개수를 함께 보여 주기도 해요.\n\nInfinite scroll은 목록 끝에 닿으면 다음 내용을 자동으로 불러와 붙여요. 불러오는 동안 목록 끝에 spinner를 보여 줘요. SNS 피드에서 흔해요.',
     ask: '게시판 목록 아래에 pagination을 넣어 줘. 번호는 한 번에 5개를 보여 줘. 양옆에 이전/다음 화살표를 둬. 리뷰 목록은 load more button으로 3개씩 더 불러와 줘. 피드는 infinite scroll로 바꿔 줘.',
-    rel: ['table', 'spinner', 'pull-to-refresh', 'read-more'],
+    rel: ['table', 'spinner', 'pull-to-refresh', 'accordion'],
     parts: [
       ['.pn span:nth-child(1)', 'Previous button', '이전 버튼', 0, .5],
       ['.pn span.on', 'Current page', '현재 페이지', .5, 1],

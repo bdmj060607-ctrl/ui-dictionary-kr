@@ -79,122 +79,123 @@
   });
 
   T(N, {
-    id: 'accordion', ko: '아코디언', en: 'Accordion',
-    ai: 'Accordion',
-    desc: '제목을 누르면 아래 내용이 펼쳐지고 접히는 목록',
-    aka: ['접이식 메뉴', '펼침 메뉴', '익스팬더', 'Collapse', '토글 목록', 'FAQ 목록'],
-    find: '누르면 펼쳐짐 접었다 폈다 자주 묻는 질문 FAQ 화살표 눌러서 내용 보기',
-    more: '제목을 누르면 아래 내용이 펼쳐지고, 다시 누르면 접혀요. FAQ처럼 내용이 많을 때 써요. 하나만 펼치는 방식과 여러 개를 함께 펼치는 방식이 있어요.',
-    ask: 'FAQ를 accordion으로 만들어 줘. 질문을 누르면 답을 부드럽게 펼치고 화살표를 위로 돌려 줘. 다른 질문을 펼치면 이전 질문은 접어 줘.',
-    rel: ['tree', 'read-more', 'list'],
+    id: 'accordion', ko: '아코디언·더보기', en: 'Accordion / Read More',
+    ai: 'Accordion and read more toggle',
+    desc: '접어 둔 내용을 눌러서 펼치고 다시 접는 UI',
+    aka: ['아코디언', '접이식 메뉴', '펼침 메뉴', '익스팬더', 'Collapse', '토글 목록', 'FAQ 목록'],
+    find: '누르면 펼쳐짐 접었다 폈다 자주 묻는 질문 FAQ 화살표 눌러서 내용 보기 글 더보기 긴 글 접힘',
+    more: 'Accordion은 제목을 누르면 아래 내용이 펼쳐지고, 다시 누르면 접혀요. FAQ처럼 항목이 많을 때 써요. 하나만 펼치는 방식과 여러 개를 함께 펼치는 방식이 있어요.\n\nRead more toggle은 긴 글을 몇 줄만 보여 주고 끝에 ‘더보기’를 붙여요. 누르면 전체가 펼쳐지고 ‘접기’로 바뀌어요. 목록에 항목을 더 불러오는 load more button과 달라요.\n\n칸보다 긴 글자를 잘라 끝에 ‘…’을 붙이는 처리는 text truncation이에요. 한 줄만 남기거나 몇 줄까지 보여 주고 자를 수 있어요(line clamp).',
+    ask: 'FAQ를 accordion으로 만들어 줘. 질문을 누르면 답을 부드럽게 펼치고 화살표를 위로 돌려 줘. 리뷰 본문에는 read more toggle을 넣어 줘. 처음에는 2줄만 보여 주고 ‘더보기’를 누르면 전체를 펼쳐 줘. 상품명이 길면 한 줄로 자르고 ellipsis(…)를 붙여 줘.',
+    rel: ['tree', 'list', 'pagination'],
     parts: [
-      ['.ac:nth-child(1) .q', 'Header', '질문 줄', 0, .5],
+      ['.ac:nth-child(1) .q', 'Accordion header', '질문 줄', 0, .5],
       ['.ac:nth-child(1) .q .ic', 'Chevron', '펼침 화살표', 1, .5],
       ['.ac:nth-child(1) .a', 'Panel', '펼쳐지는 내용', 0, .5],
+      ['.nm3', 'Text truncation (ellipsis)', '말줄임표', 1, .5],
+      ['.rv', 'Truncated text', '잘린 글', 0, .5],
+      ['.mr2', 'Read more toggle', '더보기 버튼', 1, .5],
     ],
     anat: {
-      html: '<div class="sp"><div class="ac op"><div class="q">배송은 얼마나 걸리나요?' + I.chevD + '</div><div class="a">보통 2~3일 안에 도착해요.</div></div><div class="ac"><div class="q">주문을 취소할 수 있나요?' + I.chevD + '</div></div></div>',
-      css: '$ .sp{width:250px}$ .ac{border-bottom:1px solid #d1d6db}$ .ac:first-child{border-top:1px solid #d1d6db}$ .q{display:flex;align-items:center;justify-content:space-between;height:44px;font-weight:700}$ .q .ic{width:16px;height:16px;color:var(--mut)}' +
-        '$ .op .q .ic{transform:rotate(180deg)}$ .a{padding:0 0 12px;color:#4e5968;font-size:12.5px}',
+      html: '<div class="sp s1"><div class="ac op"><div class="q">배송은 얼마나 걸리나요?' + I.chevD + '</div><div class="a">보통 2~3일 안에 도착해요.</div></div><div class="ac"><div class="q">주문을 취소할 수 있나요?' + I.chevD + '</div></div></div>' +
+        '<div class="sp"><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터</b></div>' +
+        '<div class="sp s3"><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨요.</p><span class="mr2">더보기</span></div>',
+      css: '$ .s1{width:250px}$ .ac{border-bottom:1px solid #d1d6db}$ .ac:first-child{border-top:1px solid #d1d6db}$ .q{display:flex;align-items:center;justify-content:space-between;height:44px;font-weight:700}$ .q .ic{width:16px;height:16px;color:var(--mut)}' +
+        '$ .op .q .ic{transform:rotate(180deg)}$ .a{padding:0 0 12px;color:#4e5968;font-size:12.5px}' +
+        '$ .nm3{display:block;width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}$ .s3{width:220px}$ .rv{margin:0;color:#4e5968;font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}$ .mr2{display:inline-block;margin-top:4px;font-weight:700;color:var(--mut);font-size:12px}',
     },
+    merged: [
+      { id: 'read-more', ko: '더보기 (글 펼치기)', part: 'Read more toggle', en: 'Read more toggle',
+        aka: ['더보기', '펼치기', '접기', '전체 보기', 'See More', 'Show More', 'Expandable Text'],
+        find: '글 더보기 눌러서 펼치기 긴 글 접힘 ...더보기 접기' },
+      { id: 'truncate', ko: '말줄임표', part: 'Text truncation (ellipsis)', en: 'Truncation / Ellipsis',
+        aka: ['말줄임', '엘립시스', '텍스트 자르기', '줄임표 처리', '...처리', 'Line Clamp'],
+        find: '글자 잘림 점점점 ... 처리 한줄로 자르기 제목 길면 잘림 두줄 말줄임' },
+    ],
     demo: {
-      html: '<div class="scr"><div class="t1">자주 묻는 질문</div><div class="ac"><div class="q">배송은 얼마나 걸리나요?' + I.chevD + '</div><div class="a"><p>보통 2~3일 안에 도착해요.</p></div></div><div class="ac"><div class="q">주문을 취소할 수 있나요?' + I.chevD + '</div><div class="a"><p>배송 시작 전까지 마이페이지에서 취소할 수 있어요.</p></div></div></div>',
-      css: '$ .ac{border-bottom:1px solid var(--ln)}$ .ac:last-child{border:0}$ .q{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-weight:700;transition:transform .12s}$ .q .ic{width:14px;height:14px;color:var(--mut);transition:transform .3s}' +
-        '$ .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}$ .a p{overflow:hidden;margin:0;font-size:11px;color:#4e5968}$ .ac.on .a{grid-template-rows:1fr}$ .ac.on .a p{padding-bottom:10px}$ .ac.on .q .ic{transform:rotate(180deg)}',
+      html: '<div class="scr"><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터 5컬러</b><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨서 만족합니다.</p><span class="mr2">더보기</span>' +
+        '<div class="fq"><div class="ac"><div class="q">배송은 얼마나 걸리나요?' + I.chevD + '</div><div class="a"><p>보통 2~3일 안에 도착해요.</p></div></div><div class="ac"><div class="q">주문을 취소할 수 있나요?' + I.chevD + '</div><div class="a"><p>배송 시작 전까지 취소할 수 있어요.</p></div></div></div></div>',
+      css: '$ .nm3{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}$ .rv{margin:6px 0 2px;font-size:11px;line-height:1.5;color:#333;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}$ .rv.on{-webkit-line-clamp:6}' +
+        '$ .mr2{font-size:10.5px;font-weight:700;color:var(--mut);border-radius:5px;padding:2px 3px;transition:background .15s}' +
+        '$ .fq{margin-top:6px;border-top:1px solid var(--ln)}$ .ac{border-bottom:1px solid var(--ln)}$ .ac:last-child{border:0}$ .q{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-weight:700;font-size:11.5px;transition:transform .12s}$ .q .ic{width:14px;height:14px;color:var(--mut);transition:transform .3s}' +
+        '$ .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}$ .a p{overflow:hidden;margin:0;font-size:11px;color:#4e5968}$ .ac.on .a{grid-template-rows:1fr}$ .ac.on .a p{padding-bottom:8px}$ .ac.on .q .ic{transform:rotate(180deg)}',
       play: async S => {
-        await S.tap('.ac:nth-child(2) .q'); S.on('.ac:nth-child(2)'); await S.w(1100);
-        await S.tap('.ac:nth-child(3) .q'); S.off('.ac'); S.on('.ac:nth-child(3)'); await S.w(1200);
-        await S.tap('.ac:nth-child(3) .q'); S.off('.ac'); await S.w(500);
+        await S.w(600);
+        await S.tap('.mr2'); S.on('.rv'); S.txt('.mr2', '접기'); await S.w(1400);
+        await S.tap('.mr2'); S.off('.rv'); S.txt('.mr2', '더보기'); await S.w(500);
+        await S.tap('.ac:nth-child(1) .q'); S.on('.ac:nth-child(1)'); await S.w(1000);
+        await S.tap('.ac:nth-child(2) .q'); S.off('.ac'); S.on('.ac:nth-child(2)'); await S.w(1100);
+        await S.tap('.ac:nth-child(2) .q'); S.off('.ac'); await S.w(500);
         S.hide();
       },
     },
   });
 
   T(N, {
-    id: 'carousel', ko: '캐러셀', en: 'Carousel / Slider',
+    id: 'carousel', ko: '캐러셀·가로 스크롤', en: 'Carousel / Horizontal Scroll List',
     ai: 'Carousel',
-    desc: '여러 장의 콘텐츠를 옆으로 넘겨 보는 회전 영역',
-    aka: ['슬라이더', '롤링 배너', '슬라이드 배너', '배너 슬라이드', '이미지 슬라이더', '스와이퍼'],
-    find: '옆으로 넘기는 배너 자동으로 넘어가는 이미지 메인 배너 좌우 화살표 넘기기',
-    more: '여러 장의 내용을 한 자리에서 옆으로 넘겨 보여 줘요. 자동으로 넘어가거나 스와이프로 넘겨요. 아래 점(page indicator)으로 지금 몇 번째인지 알려요. 현재 점을 길쭉하게 늘리거나 ‘1/5’처럼 숫자로 보여 주기도 해요. 한국에서는 ‘롤링 배너’라고도 불러요.',
-    ask: '메인 상단에 이벤트 배너 carousel을 넣어 줘. 3초마다 자동으로 넘겨 줘. 좌우 스와이프도 되게 해 줘. 아래에 page indicator dots를 넣어 줘.',
-    rel: ['horizontal-scroll', 'hero', 'onboarding', 'step-indicator'],
+    desc: '옆으로 넘겨 보는 영역: 한 장씩, 또는 자유롭게',
+    aka: ['캐러셀', '슬라이더', '롤링 배너', '슬라이드 배너', '배너 슬라이드', '이미지 슬라이더', '스와이퍼'],
+    find: '옆으로 넘기는 배너 자동으로 넘어가는 이미지 메인 배너 좌우 화살표 넘기기 옆으로 밀어서 보는 목록 오른쪽이 잘려 보임',
+    more: 'Carousel은 여러 장의 내용을 한 자리에서 한 장씩 옆으로 넘겨 보여 줘요. 자동으로 넘어가거나 스와이프로 넘겨요. 아래 점(page indicator)으로 지금 몇 번째인지 알려요. 현재 점을 길쭉하게 늘리거나 ‘1/5’처럼 숫자로 보여 주기도 해요. 한국에서는 ‘롤링 배너’라고도 불러요.\n\nHorizontal scroll list는 옆으로 밀어서 보는 한 줄 목록이에요. 한 번에 여러 항목이 보여요. 다음 항목이 오른쪽에서 일부 보여서 더 있다는 걸 알려 줘요. 손을 떼면 항목이 정해진 위치에 맞춰 멈추는 효과를 scroll snap이라고 해요.',
+    ask: '메인 상단에 이벤트 배너 carousel을 넣어 줘. 3초마다 자동으로 넘겨 줘. 아래에 page indicator dots를 넣어 줘. ‘최근 본 상품’은 horizontal scroll list로 만들어 줘. 다음 카드가 살짝 보이게 해 줘. 손을 떼면 카드 단위로 scroll snap되게 해 줘.',
+    rel: ['hero', 'onboarding', 'swipe', 'card'],
     parts: [
-      ['.vw', 'Viewport', '보이는 영역', .5, 0],
+      ['.s1 .vw', 'Viewport', '보이는 영역', .5, 0],
       ['.sl2.a', 'Slide', '슬라이드', 0, .8],
       ['.ar2.r', 'Next arrow', '다음 화살표', 1, .5],
       ['.dts', 'Page indicator dots', '페이지 인디케이터', .5, 1],
+      ['.s2 .hv', 'Horizontal scroll list', '가로 스크롤 목록', .5, 0],
+      ['.hc:nth-child(1)', 'Item', '항목', 0, .5],
+      ['.hc:nth-child(4)', 'Peeking item', '살짝 보이는 다음 항목', .08, .4],
     ],
     anat: {
-      side: { 1: 'l' },
-      html: '<div class="sp"><div class="vw"><div class="tr"><div class="sl2 a"><b>겨울 세일</b><span>최대 50%</span></div><div class="sl2 b"><b>신규 회원 쿠폰</b></div></div><span class="ar2 l">' + I.chevL + '</span><span class="ar2 r">' + I.chevR + '</span></div><div class="dts"><i class="on"></i><i></i><i></i></div></div>',
+      side: { 1: 'l', 6: 'r' },
+      html: '<div class="sp s1"><div class="vw"><div class="tr"><div class="sl2 a"><b>겨울 세일</b><span>최대 50%</span></div><div class="sl2 b"><b>신규 회원 쿠폰</b></div></div><span class="ar2 l">' + I.chevL + '</span><span class="ar2 r">' + I.chevR + '</span></div><div class="dts"><i class="on"></i><i></i><i></i></div></div>' +
+        '<div class="sp s2"><div class="hv"><div class="htr">' + [['#ffd0be', '머그컵'], ['#cfe0ff', '러그'], ['#f8e3a8', '조명'], ['#c3f0dc', '화분']].map(c => '<div class="hc"><i style="background:' + c[0] + '"></i>' + c[1] + '</div>').join('') + '</div></div></div>',
       css: '$ .vw{position:relative;width:250px;height:120px;border-radius:10px;overflow:hidden}$ .tr{display:flex;gap:8px;height:100%}$ .sl2{flex:none;width:200px;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}' +
         '$ .sl2 b{font-size:16px}$ .a{background:#3f63d8}$ .b{background:#2fa27a}$ .ar2{position:absolute;top:calc(50% - 14px);width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #d1d6db;display:grid;place-items:center}$ .ar2 .ic{width:15px;height:15px}$ .ar2.l{left:6px}$ .ar2.r{right:6px}' +
-        '$ .dts{display:flex;justify-content:center;gap:6px;margin-top:10px}$ .dts i{width:6px;height:6px;border-radius:50%;background:#c4cad1}$ .dts .on{background:var(--ink);width:16px;border-radius:3px}',
+        '$ .dts{display:flex;justify-content:center;gap:6px;margin-top:10px}$ .dts i{width:6px;height:6px;border-radius:50%;background:#c4cad1}$ .dts .on{background:var(--ink);width:16px;border-radius:3px}' +
+        '$ .s2{margin-top:28px}$ .hv{width:250px;overflow:hidden;border-right:1px dashed #9aa4b0}$ .htr{display:flex;gap:10px}$ .hc{flex:none;width:70px;display:flex;flex-direction:column;gap:5px;font-size:12px}$ .hc i{height:70px;border-radius:8px}',
     },
     merged: [
       { id: 'page-indicator', ko: '페이지 인디케이터', part: 'Page indicator dots',
         aka: ['인디케이터', '도트 인디케이터', '페이지 컨트롤', '페이지 점', '캐러셀 점', 'Pagination dots'],
         find: '점 여러개 슬라이드 위치 동그라미 점 넘기기 몇번째 배너 점' },
+      { id: 'horizontal-scroll', ko: '가로 스크롤 목록', part: 'Horizontal scroll list', en: 'Horizontal scroll list',
+        aka: ['가로 스크롤', '수평 스크롤', '스크롤 스냅', '가로 리스트', '횡스크롤'],
+        find: '옆으로 밀어서 보는 목록 가로로 넘기는 카드 오른쪽이 잘려 보임 스냅' },
     ],
     demo: {
-      html: '<div class="scr wide" style="padding:10px"><div class="vw"><div class="tr"><div class="sl2 a"><b>겨울 세일</b><span>최대 50%</span></div><div class="sl2 b"><b>신규 회원 쿠폰</b><span>첫 구매 10%</span></div><div class="sl2 c"><b>무료 배송 주간</b><span>12/1 ~ 12/7</span></div></div><span class="ar2 l">' + I.chevL + '</span><span class="ar2 r">' + I.chevR + '</span></div><div class="dts"><i class="on"></i><i></i><i></i></div></div>',
-      css: '$ .vw{position:relative;overflow:hidden;border-radius:12px}$ .tr{display:flex;transition:transform .5s cubic-bezier(.3,.8,.3,1)}' +
-        '$ .sl2{flex:none;width:100%;height:100px;padding:14px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}$ .sl2 b{font-size:15px}$ .sl2 span{font-size:10px;opacity:.85}' +
+      html: '<div class="scr wide" style="padding:10px"><div class="vw"><div class="tr"><div class="sl2 a"><b>겨울 세일</b><span>최대 50%</span></div><div class="sl2 b"><b>신규 회원 쿠폰</b><span>첫 구매 10%</span></div><div class="sl2 c"><b>무료 배송 주간</b><span>12/1 ~ 12/7</span></div></div><span class="ar2 l">' + I.chevL + '</span><span class="ar2 r">' + I.chevR + '</span></div><div class="dts"><i class="on"></i><i></i><i></i></div>' +
+        '<div class="t3 mt8">최근 본 상품</div><div class="hv"><div class="htr"><div class="hc"><i class="c1"></i>머그컵</div><div class="hc"><i class="c3"></i>러그</div><div class="hc"><i class="c4"></i>조명</div><div class="hc"><i class="c2"></i>화분</div><div class="hc"><i class="c5"></i>쿠션</div><div class="hc"><i class="c6"></i>시계</div></div></div></div>',
+      css: '$ .vw{position:relative;overflow:hidden;border-radius:10px}$ .tr{display:flex;transition:transform .5s cubic-bezier(.3,.8,.3,1)}' +
+        '$ .sl2{flex:none;width:100%;height:68px;padding:10px 34px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}$ .sl2 b{font-size:13px}$ .sl2 span{font-size:9.5px;opacity:.85}' +
         '$ .a{background:linear-gradient(135deg,#3b5bdb,#748ffc)}$ .b{background:linear-gradient(135deg,#e8590c,#ffa94d)}$ .c{background:linear-gradient(135deg,#0ca678,#63e6be)}' +
-        '$ .ar2{position:absolute;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;transition:transform .12s}$ .ar2 .ic{width:13px;height:13px}$ .l{left:6px}$ .r{right:6px}' +
-        '$ .dts{display:flex;justify-content:center;gap:5px;margin-top:8px}$ .dts i{width:6px;height:6px;border-radius:3px;background:#d1d6db;transition:all .3s}$ .dts i.on{width:16px;background:var(--ink)}',
+        '$ .ar2{position:absolute;top:50%;margin-top:-11px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;transition:transform .12s}$ .ar2 .ic{width:12px;height:12px}$ .l{left:6px}$ .r{right:6px}' +
+        '$ .dts{display:flex;justify-content:center;gap:5px;margin-top:6px}$ .dts i{width:6px;height:6px;border-radius:3px;background:#d1d6db;transition:all .3s}$ .dts i.on{width:16px;background:var(--ink)}' +
+        '$ .t3{font-size:10.5px}$ .hv{overflow:hidden;margin:4px -10px 0 0}$ .htr{display:flex;gap:6px}$ .hc{flex:none;width:58px;font-size:9px;font-weight:600}$ .hc i{display:block;height:40px;border-radius:8px;margin-bottom:2px}',
       play: async S => {
         const go = i => { S.css('.tr', { transform: 'translateX(' + (-100 * i) + '%)' }); S.qa('.dts i').forEach((d, k) => d.classList.toggle('on', k === i)); };
-        await S.w(1300); go(1);
-        await S.w(1300);
+        await S.w(1000); go(1);
+        await S.w(900);
         await S.tap('.r'); go(2);
-        await S.w(1000);
-        await S.tap('.l'); go(1);
-        await S.w(700); S.hide();
-        await S.w(500); go(0);
-        await S.w(500);
-      },
-      rest: 300,
-    },
-  });
-
-  T(N, {
-    id: 'horizontal-scroll', ko: '가로 스크롤 목록', en: 'Horizontal Scroll List',
-    ai: 'Horizontal scroll list',
-    desc: '옆으로 밀어서 보는 한 줄짜리 목록',
-    aka: ['가로 스크롤', '수평 스크롤', '스크롤 스냅', '가로 리스트', '횡스크롤'],
-    find: '옆으로 밀어서 보는 목록 가로로 넘기는 카드 오른쪽이 잘려 보임 스냅',
-    more: '옆으로 밀어서 보는 한 줄 목록이에요. 다음 카드가 화면 오른쪽에서 일부 보여서 더 있다는 걸 알려 줘요. 손을 떼면 카드가 정해진 위치에 맞춰 멈추는 효과를 scroll snap이라고 해요.',
-    ask: '홈의 ‘최근 본 상품’을 horizontal scroll list로 만들어 줘. 다음 카드가 살짝 보이게 해 줘. 손을 떼면 카드 단위로 scroll snap되게 해 줘.',
-    rel: ['carousel', 'chip', 'card'],
-    parts: [
-      ['.vw', 'Scroll container', '옆으로 넘기는 영역', .5, 0],
-      ['.hc:nth-child(1)', 'Item', '항목', 0, .5],
-      ['.hc:nth-child(4)', 'Peeking item', '살짝 보이는 다음 항목', .08, .4],
-    ],
-    anat: {
-      side: { 2: 'r' },
-      html: '<div class="sp"><div class="vw"><div class="tr">' + [['#ffd0be', '머그컵'], ['#cfe0ff', '러그'], ['#f8e3a8', '조명'], ['#c3f0dc', '화분']].map(c => '<div class="hc"><i style="background:' + c[0] + '"></i>' + c[1] + '</div>').join('') + '</div></div></div>',
-      css: '$ .vw{width:250px;overflow:hidden;border-right:1px dashed #9aa4b0}$ .tr{display:flex;gap:10px}$ .hc{flex:none;width:70px;display:flex;flex-direction:column;gap:5px;font-size:12px}$ .hc i{height:70px;border-radius:8px}',
-    },
-    demo: {
-      html: '<div class="scr" style="padding:12px 0 12px 12px"><div class="t3">최근 본 상품</div><div class="vw"><div class="tr"><div class="hc"><i class="c1"></i>머그컵</div><div class="hc"><i class="c3"></i>러그</div><div class="hc"><i class="c4"></i>조명</div><div class="hc"><i class="c2"></i>화분</div><div class="hc"><i class="c5"></i>쿠션</div></div></div></div>',
-      css: '$ .vw{overflow:hidden;margin-top:8px}$ .tr{display:flex;gap:8px}$ .hc{flex:none;width:82px;font-size:10px;font-weight:600}$ .hc i{display:block;height:82px;border-radius:10px;margin-bottom:4px}',
-      play: async S => {
-        const tr = S.q('.tr');
+        await S.w(900);
+        const tr = S.q('.htr');
         let x = 0;
-        for (const to of [-90 * 1 - 20, -180, -270]) {
-          await S.to('.vw', { x: .7, y: .4 });
-          const x0 = x, over = to - 25;
+        for (const to of [-84, -168]) {
+          await S.to('.hv', { x: .7, y: .4 });
+          const x0 = x, over = to - 20;
           await S.drag(-60, 0, 450, t => { x = x0 + (over - x0) * t; tr.style.transform = 'translateX(' + x + 'px)'; });
-          const s0 = x, snap = Math.round(to / 90) * 90;
+          const s0 = x, snap = Math.round(to / 64) * 64;
           await S.anim(350, t => { x = s0 + (snap - s0) * t; tr.style.transform = 'translateX(' + x + 'px)'; }, 'out');
           await S.w(350);
         }
-        await S.anim(600, t => tr.style.transform = 'translateX(' + (x * (1 - t)) + 'px)');
         S.hide();
+        await S.anim(600, t => tr.style.transform = 'translateX(' + (x * (1 - t)) + 'px)');
+        go(0);
+        await S.w(500);
       },
+      rest: 300,
     },
   });
 
@@ -339,39 +340,4 @@
     },
   });
 
-  T(N, {
-    id: 'read-more', ko: '더보기 (글 펼치기)', en: 'Read More / Expandable Text',
-    ai: 'Read more toggle',
-    desc: '긴 글을 접어 두고 ‘더보기’를 누르면 전체를 펼침',
-    aka: ['더보기', '펼치기', '접기', '전체 보기', 'See More', 'Show More'],
-    find: '글 더보기 눌러서 펼치기 긴 글 접힘 ...더보기 접기',
-    more: '긴 글을 몇 줄만 보여 주고 끝에 ‘더보기’를 붙여요. 누르면 전체가 펼쳐지고 ‘접기’로 바뀌어요. 칸보다 긴 글자를 잘라 끝에 ‘…’을 붙이는 처리는 text truncation이에요. 한 줄만 남기거나 몇 줄까지 보여 주고 자를 수 있어요(line clamp). 전체 내용은 tooltip이나 상세 화면에서 보여 줘요. 목록에 항목을 더 불러오는 load more button과 달라요.',
-    ask: '리뷰 본문에 read more toggle을 넣어 줘. 처음에는 3줄만 보여 줘. ‘더보기’를 누르면 전체를 펼치고 ‘접기’로 바꿔 줘. 상품명이 길면 한 줄로 자르고 ellipsis(…)를 붙여 줘.',
-    rel: ['accordion', 'pagination', 'tooltip'],
-    parts: [
-      ['.nm3', 'Text truncation (ellipsis)', '말줄임표', 1, .5],
-      ['.rv', 'Truncated text', '잘린 글', 0, .5],
-      ['.mr2', 'Read more toggle', '더보기 버튼', 1, .5],
-    ],
-    anat: {
-      html: '<div class="sp"><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터</b></div>' +
-        '<div class="sp s2"><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨요.</p><span class="mr2">더보기</span></div>',
-      css: '$ .nm3{display:block;width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}$ .s2{width:220px}$ .rv{margin:0;color:#4e5968;font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}$ .mr2{display:inline-block;margin-top:4px;font-weight:700;color:var(--mut);font-size:12px}',
-    },
-    merged: [
-      { id: 'truncate', ko: '말줄임표', part: 'Text truncation (ellipsis)', en: 'Truncation / Ellipsis',
-        aka: ['말줄임', '엘립시스', '텍스트 자르기', '줄임표 처리', '...처리', 'Line Clamp'],
-        find: '글자 잘림 점점점 ... 처리 한줄로 자르기 제목 길면 잘림 두줄 말줄임' },
-    ],
-    demo: {
-      html: '<div class="scr"><div class="pc2"><div class="th c5"></div><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터 5컬러</b></div><div class="hstack"><div class="av a4" style="width:24px;height:24px">윤</div><b class="sm">윤아</b><span class="sm" style="color:#f5a623">★★★★★</span></div><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨서 만족합니다. 다른 색도 하나 더 사려고요!</p><span class="mr2">더보기</span></div>',
-      css: '$ .pc2{display:flex;gap:8px;align-items:center;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--ln)}$ .pc2 .th{width:28px;height:28px;flex:none}$ .nm3{flex:1;min-width:0;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}$ .rv{margin:8px 0 2px;font-size:11.5px;line-height:1.55;color:#333;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}$ .rv.on{-webkit-line-clamp:8}$ .mr2{font-size:11px;font-weight:700;color:var(--mut);border-radius:5px;padding:2px 3px;transition:background .15s}',
-      play: async S => {
-        await S.w(700);
-        await S.tap('.mr2'); S.on('.rv'); S.txt('.mr2', '접기'); await S.w(1600);
-        await S.tap('.mr2'); S.off('.rv'); S.txt('.mr2', '더보기'); await S.w(400);
-        S.hide();
-      },
-    },
-  });
 })();

@@ -3,60 +3,53 @@
   const N = 'emphasis';
 
   T(N, {
-    id: 'tag', ko: '태그', en: 'Tag / Label',
-    ai: 'Status tag',
-    desc: '상태나 분류를 알려 주는 작은 글자 상자',
-    aka: ['라벨', '상태 라벨', '상태 뱃지', '플래그', '스티커'],
-    find: '배송중 표시 작은 색깔 박스 상태 표시 품절 NEW BEST 라벨',
-    more: '상태나 분류를 알려 주는 작은 글자 상자예요. ‘배송 중’, ‘품절’, ‘NEW’ 같은 것이에요. 누를 수 없어서 chip과 달라요. 색으로 종류를 나눠요.',
-    ask: '주문 목록의 주문 상태를 색깔 status tag로 보여 줘. 결제 완료는 파랑, 배송 중은 주황, 배송 완료는 초록, 취소는 회색으로 해 줘.',
-    rel: ['chip', 'badge'],
-    demo: {
-      html: '<div class="scr"><div class="or"><span class="grow">주문 #2041 · 머플러</span><i class="tg2 t0">결제 완료</i></div><div class="or"><span class="grow">주문 #2040 · 장갑</span><i class="tg2 t1">배송 중</i></div><div class="or"><span class="grow">주문 #2039 · 니트</span><i class="tg2 t2">배송 완료</i></div></div>',
-      css: '$ .or{display:flex;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln);font-size:11.5px}$ .or:last-child{border:0}' +
-        '$ .tg2{font-style:normal;font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px;transition:all .3s}$ .t0{background:#e8f1fe;color:#1b64da}$ .t1{background:#fff1e0;color:#d9480f}$ .t2{background:#e3f8ee;color:#0c8a5f}$ .t3{background:#f2f4f6;color:#6b7684}',
-      play: async S => {
-        const states = [['t0', '결제 완료'], ['t1', '배송 중'], ['t2', '배송 완료']];
-        const tg = S.qa('.tg2');
-        await S.w(900);
-        tg[0].className = 'tg2 t1'; tg[0].textContent = '배송 중';
-        await S.w(900);
-        tg[1].className = 'tg2 t2'; tg[1].textContent = '배송 완료';
-        await S.w(1300);
-        tg.forEach((t, i) => { t.className = 'tg2 ' + states[i][0]; t.textContent = states[i][1]; });
-      },
-    },
-  });
-
-  T(N, {
-    id: 'chip', ko: '칩', en: 'Chip',
-    ai: 'Chip',
-    desc: '짧은 정보·선택값을 담는 작은 알약 모양 요소',
-    aka: ['필 버튼', '알약 버튼', '칩 버튼', 'Pill', '태그 버튼'],
-    find: '알약 모양 동그란 네모 작은 버튼 선택된 키워드 둥근 라벨',
-    more: '짧은 정보나 선택값을 담는 작은 알약 모양 요소예요. 누를 수 있다는 점이 tag와 달라요. 용도에 따라 filter chip, choice chip, input chip, suggestion chip으로 나눠요.',
-    ask: '검색창 아래에 추천 검색어를 chip으로 보여 줘. chip을 누르면 그 검색어로 바로 검색해 줘.',
-    rel: ['filter-chip', 'tag', 'tag-input', 'segmented'],
+    id: 'tag', ko: '태그·칩', en: 'Tag / Label / Chip',
+    ai: 'Tag and chip',
+    desc: '상태를 알리는 글자 상자와 누를 수 있는 작은 선택값',
+    aka: ['태그', '라벨', '상태 라벨', '상태 뱃지', '플래그', '스티커'],
+    find: '배송중 표시 작은 색깔 박스 상태 표시 품절 NEW BEST 라벨 알약 모양 작은 버튼 추천 검색어',
+    more: 'Tag는 상태나 분류를 알려 주는 작은 글자 상자예요. ‘배송 중’, ‘품절’, ‘NEW’ 같은 것이에요. 누를 수 없어요. 색으로 종류를 나눠요.\n\nChip은 짧은 정보나 선택값을 담는 작은 상자예요. 누를 수 있어요. 이 점이 tag와 달라요. 용도에 따라 filter chip, choice chip, input chip, suggestion chip으로 나눠요. 목록을 걸러 내는 chip은 filter chip에서, 입력값을 chip으로 바꾸는 칸은 tag input에서 설명해요.',
+    ask: '주문 목록의 주문 상태를 색깔 status tag로 보여 줘. 결제 완료는 파랑, 배송 중은 주황, 배송 완료는 초록으로 해 줘. 검색창 아래에는 추천 검색어를 chip으로 보여 줘. chip을 누르면 그 검색어로 바로 검색해 줘.',
+    rel: ['badge', 'filter-chip', 'tag-input'],
     parts: [
-      ['.cs .chip:nth-child(1)', 'Chip', '칩', 0, .5],
-      ['.fl', 'Input filled by chip', '칩을 누르면 채워지는 칸', 1, .5],
+      ['.s1 .tg2:nth-child(1)', 'Status tag', '태그', 1, .5],
+      ['.s2 .chip:nth-child(1)', 'Chip', '칩', .5, 0],
+      ['.s2 .fl', 'Input filled by chip', '칩을 누르면 채워지는 칸', 1, .5],
     ],
     anat: {
-      html: '<div class="sp cs"><span class="chip">크리스마스 선물</span><span class="chip">패딩</span><span class="chip">가습기</span></div>' +
-        '<div class="sp"><div class="fl">' + I.search + '<span>패딩</span></div></div>',
-      css: '$ .cs{display:flex;gap:6px}$ .chip{height:30px;padding:0 12px;font-size:12px}$ .fl{width:200px}$ .fl .ic{margin:0}',
+      html: '<div class="sp s1"><i class="tg2 k0">결제 완료</i><i class="tg2 k1">배송 중</i><i class="tg2 k2">배송 완료</i></div>' +
+        '<div class="sp s2"><div class="cs"><span class="chip">크리스마스 선물</span><span class="chip">패딩</span><span class="chip">가습기</span></div><div class="fl">' + I.search + '<span>패딩</span></div></div>',
+      css: '$ .s1{display:flex;flex-direction:column;align-items:flex-start;gap:8px}$ .tg2{font-style:normal;font-size:12px;font-weight:700;padding:4px 9px;border-radius:6px}$ .k0{background:#e8f1fe;color:#1b64da}$ .k1{background:#fff1e0;color:#d9480f}$ .k2{background:#e3f8ee;color:#0c8a5f}' +
+        '$ .cs{display:flex;gap:6px;margin-bottom:10px}$ .chip{height:30px;padding:0 12px;font-size:12px}$ .fl{width:200px}$ .fl .ic{margin:0}',
     },
+    merged: [
+      { id: 'chip', ko: '칩', part: 'Chip', en: 'Chip',
+        aka: ['필 버튼', '알약 버튼', '칩 버튼', 'Pill', '태그 버튼', '추천 칩', 'Suggestion Chip'],
+        find: '알약 모양 동그란 네모 작은 버튼 선택된 키워드 둥근 라벨 추천 검색어 버튼' },
+    ],
     demo: {
-      html: '<div class="scr"><div class="t2">추천 검색어</div><div class="hstack mt4 wr"><span class="chip">크리스마스 선물</span><span class="chip">패딩</span><span class="chip">가습기</span><span class="chip">핫팩</span></div><div class="fld mt12"><span class="tx"></span></div></div>',
-      css: '$ .wr{flex-wrap:wrap}',
+      html: '<div class="scr"><div class="or"><span class="grow">주문 #2041 · 머플러</span><i class="tg2 k0">결제 완료</i></div><div class="or"><span class="grow">주문 #2040 · 장갑</span><i class="tg2 k1">배송 중</i></div>' +
+        '<div class="t2 mt8">추천 검색어</div><div class="hstack mt4 wr"><span class="chip">크리스마스 선물</span><span class="chip">패딩</span><span class="chip">가습기</span></div><div class="fld mt8"><span class="tx"></span></div></div>',
+      css: '$ .or{display:flex;align-items:center;padding:6px 0;border-bottom:1px solid var(--ln);font-size:11.5px}' +
+        '$ .tg2{font-style:normal;font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px;transition:all .3s}$ .k0{background:#e8f1fe;color:#1b64da}$ .k1{background:#fff1e0;color:#d9480f}$ .k2{background:#e3f8ee;color:#0c8a5f}' +
+        '$ .wr{flex-wrap:wrap}$ .chip{height:24px;font-size:10.5px}$ .fld{height:30px}',
       play: async S => {
-        for (const n of [2, 4]) {
+        const tg = S.qa('.tg2');
+        await S.w(800);
+        tg[0].className = 'tg2 k1'; tg[0].textContent = '배송 중';
+        await S.w(700);
+        tg[1].className = 'tg2 k2'; tg[1].textContent = '배송 완료';
+        await S.w(700);
+        for (const n of [2, 3]) {
           const s = '.chip:nth-child(' + n + ')';
           await S.tap(s); S.on(s);
           S.txt('.tx', S.q(s).textContent); S.on('.fld');
           await S.w(800); S.off(s); S.off('.fld');
         }
-        S.txt('.tx', ''); S.hide();
+        S.txt('.tx', '');
+        tg[0].className = 'tg2 k0'; tg[0].textContent = '결제 완료';
+        tg[1].className = 'tg2 k1'; tg[1].textContent = '배송 중';
+        S.hide();
       },
     },
   });

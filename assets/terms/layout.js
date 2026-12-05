@@ -3,85 +3,61 @@
   const N = 'layout';
 
   T(N, {
-    id: 'grid-view', ko: '그리드 뷰', en: 'Grid View',
-    ai: 'Grid view',
-    desc: '항목을 바둑판처럼 여러 열로 배치한 보기',
-    aka: ['격자형', '갤러리 뷰', '바둑판 배열', '타일 뷰', '그리드 레이아웃'],
-    find: '바둑판 모양 격자 2열 3열 사진 여러개 나란히 리스트 그리드 전환',
-    more: '항목을 여러 열로 나란히 배치해요. 사진 중심 내용에는 grid view가, 글 중심 내용에는 list view가 잘 맞아요. 두 보기를 아이콘으로 바꾸는 기능도 흔해요.',
-    ask: '상품 목록 오른쪽 위에 보기 전환 아이콘을 넣어 줘. 누르면 list view와 2열 grid view를 바꿔 줘.',
-    rel: ['list', 'card', 'masonry', 'bento'],
+    id: 'grid-view', ko: '그리드·메이슨리·벤토', en: 'Grid View / Masonry Layout / Bento Grid',
+    ai: 'Grid layout',
+    desc: '항목을 여러 열로 놓는 세 가지 격자 배치',
+    aka: ['그리드 뷰', '격자형', '갤러리 뷰', '바둑판 배열', '타일 뷰', '그리드 레이아웃'],
+    find: '바둑판 모양 격자 2열 3열 사진 여러개 나란히 리스트 그리드 전환 높이 다른 사진 크기 다른 칸',
+    more: 'Grid view는 같은 크기의 항목을 여러 열로 나란히 놓아요. 사진 중심 내용에는 grid view가, 글 중심 내용에는 list view가 잘 맞아요. 두 보기를 아이콘으로 바꾸는 기능도 흔해요.\n\nMasonry grid는 높이가 다른 카드를 빈틈없이 쌓아요. 열마다 카드 높이가 달라요. Pinterest가 대표적이에요.\n\nBento grid는 크고 작은 칸을 격자 위에 맞춰 넣어요. 핵심 기능은 큰 칸에, 부가 정보는 작은 칸에 둬요. 제품 소개 페이지에서 많이 써요.',
+    ask: '상품 목록 오른쪽 위에 보기 전환 아이콘을 넣어 줘. 누르면 list view와 2열 grid view를 바꿔 줘. 사진 갤러리는 2열 masonry grid로 바꿔 줘. 기능 소개 섹션은 bento grid로 만들어 줘. 대표 기능은 2×2 큰 칸, 나머지는 1×1 작은 칸으로 해 줘.',
+    rel: ['list', 'card', 'responsive'],
     parts: [
       ['.vt', 'View toggle', '보기 전환 버튼', .5, 0],
-      ['.gi:nth-child(1)', 'Grid item', '격자 항목', 0, .5],
+      ['.gi:nth-child(1)', 'Grid view', '그리드 뷰', 0, .5],
+      ['.s2 .mc', 'Masonry grid', '메이슨리', .5, 0],
+      ['.s3 .bt', 'Bento grid', '벤토 그리드', .5, 1],
     ],
     anat: {
-      html: '<div class="sp"><div class="between"><b>전체 상품</b><span class="vt"><i class="on">' + I.grid + '</i><i>' + I.list + '</i></span></div><div class="gv">' + [['#ffd0be', '베레모'], ['#cfe0ff', '머플러'], ['#f8e3a8', '니트 장갑'], ['#c3f0dc', '털모자']].map(g => '<div class="gi"><i style="background:' + g[0] + '"></i>' + g[1] + '</div>').join('') + '</div></div>',
-      css: '$ .sp{width:220px}$ .vt{display:flex;border:1px solid #d1d6db;border-radius:7px;overflow:hidden;background:#fff}$ .vt i{width:28px;height:26px;display:grid;place-items:center;color:var(--mut)}$ .vt i.on{background:var(--b2);color:var(--b)}$ .vt .ic{width:15px;height:15px}' +
-        '$ .gv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}$ .gi{display:flex;flex-direction:column;gap:4px;font-size:12px}$ .gi i{height:62px;border-radius:8px}',
+      side: { 3: 'b' },
+      html: '<div class="sp s1"><div class="between"><b>전체 상품</b><span class="vt"><i class="on">' + I.grid + '</i><i>' + I.list + '</i></span></div><div class="gv">' + [['#ffd0be', '베레모'], ['#cfe0ff', '머플러'], ['#f8e3a8', '니트 장갑'], ['#c3f0dc', '털모자']].map(g => '<div class="gi"><i style="background:' + g[0] + '"></i>' + g[1] + '</div>').join('') + '</div></div>' +
+        '<div class="sp s2"><div class="mc"><div><i style="height:50px;background:#ffd0be"></i><i style="height:80px;background:#cfe0ff"></i><i style="height:40px;background:#c3f0dc"></i></div><div><i style="height:76px;background:#f8e3a8"></i><i style="height:46px;background:#e5dbff"></i><i style="height:48px;background:#ffd0be"></i></div></div></div>' +
+        '<div class="sp s3"><div class="bt"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i></div></div>',
+      css: '$ .s1{width:220px}$ .vt{display:flex;border:1px solid #d1d6db;border-radius:7px;overflow:hidden;background:#fff}$ .vt i{width:28px;height:26px;display:grid;place-items:center;color:var(--mut)}$ .vt i.on{background:var(--b2);color:var(--b)}$ .vt .ic{width:15px;height:15px}' +
+        '$ .gv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}$ .gi{display:flex;flex-direction:column;gap:4px;font-size:12px}$ .gi i{height:62px;border-radius:8px}' +
+        '$ .mc{display:flex;gap:6px;width:150px}$ .mc>div{flex:1;display:flex;flex-direction:column;gap:6px}$ .mc i{display:block;border-radius:6px}' +
+        '$ .bt{display:grid;grid-template-columns:repeat(3,50px);grid-template-rows:50px 50px 40px;gap:6px}$ .bt i{border-radius:8px;border:1px solid #d1d6db;background:#fff}$ .k1{grid-column:span 2;grid-row:span 2;background:#e8f1fe !important}$ .k2{grid-row:span 2}$ .k3{grid-column:span 2}',
     },
+    merged: [
+      { id: 'masonry', ko: '메이슨리 레이아웃', part: 'Masonry grid', en: 'Masonry grid',
+        aka: ['메이슨리', '핀터레스트 레이아웃', '벽돌 레이아웃', '워터폴 레이아웃', '엇갈린 그리드'],
+        find: '핀터레스트처럼 높이 다른 사진 엇갈려 쌓임 벽돌 배치 들쭉날쭉 그리드' },
+      { id: 'bento', ko: '벤토 그리드', part: 'Bento grid', en: 'Bento grid',
+        aka: ['벤토', '벤토 레이아웃', '도시락 레이아웃', '타일 레이아웃', '비대칭 그리드'],
+        find: '크기 다른 칸 도시락 칸막이 큰 칸 작은 칸 섞인 그리드 애플 소개 페이지' },
+    ],
     demo: {
-      html: '<div class="scr" style="height:180px"><div class="between"><b>전체 상품</b><span class="vt">' + I.grid + '</span></div><div class="gv"><div class="gi"><i class="c1"></i><b>베레모</b></div><div class="gi"><i class="c3"></i><b>머플러</b></div><div class="gi"><i class="c4"></i><b>니트 장갑</b></div><div class="gi"><i class="c2"></i><b>털모자</b></div></div></div>',
-      css: '$ .vt{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--bg2)}$ .vt .ic{width:14px;height:14px}' +
-        '$ .gv{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}$ .gi{display:flex;align-items:center;gap:8px;font-size:11px}$ .gi i{width:26px;height:26px;border-radius:7px;flex:none;transition:all .3s}' +
-        '$ .gv.on{grid-template-columns:1fr 1fr 1fr 1fr}$ .gv.on .gi{flex-direction:column;align-items:flex-start;gap:3px}$ .gv.on .gi i{width:100%;height:58px;border-radius:9px}$ .gv.on b{font-size:9.5px}' +
-        '$ .gv.fade{opacity:0;transition:opacity .15s}',
+      html: '<div class="scr wide" style="padding:10px"><div class="three">' +
+        '<div class="pn"><div class="gg">' + ['c1', 'c3', 'c4', 'c2', 'c5', 'c6'].map(c => '<i class="it ' + c + '"></i>').join('') + '</div><span class="cp">그리드</span></div>' +
+        '<div class="pn"><div class="ms"><div class="cl3"><i class="it c1" style="height:40px"></i><i class="it c3" style="height:62px"></i><i class="it c5" style="height:30px"></i></div><div class="cl3"><i class="it c4" style="height:58px"></i><i class="it c2" style="height:34px"></i><i class="it c6" style="height:40px"></i></div></div><span class="cp">메이슨리</span></div>' +
+        '<div class="pn"><div class="bg2"><i class="it b1"></i><i class="it b2"></i><i class="it b3"></i><i class="it b4"></i></div><span class="cp">벤토</span></div>' +
+        '</div></div>',
+      css: '$ .three{display:flex;gap:8px}$ .pn{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}$ .cp{font-size:9.5px;font-weight:700;color:var(--mut);text-align:center}' +
+        '$ .it{display:block;border-radius:6px;opacity:0;transform:translateY(10px);transition:all .4s cubic-bezier(.3,.8,.3,1)}$ .it.on{opacity:1;transform:none}' +
+        '$ .gg{display:grid;grid-template-columns:1fr 1fr;gap:5px;height:140px;grid-auto-rows:1fr}' +
+        '$ .ms{display:flex;gap:5px;height:140px;overflow:hidden}$ .cl3{flex:1;display:flex;flex-direction:column;gap:5px}' +
+        '$ .bg2{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:5px;height:140px}$ .b1{grid-column:span 2;grid-row:span 2;background:linear-gradient(140deg,#3182f6,#7fb2ff)}$ .b2{grid-row:span 2;background:#ffe5d0}$ .b3{grid-column:span 2;background:#d3f9e6}$ .b4{background:#fff3bf}',
       play: async S => {
-        for (let i = 0; i < 2; i++) {
-          await S.w(800);
-          await S.tap('.vt');
-          S.on('.gv', 'fade'); await S.w(150);
-          S.tg('.gv'); S.q('.vt').innerHTML = S.q('.gv').classList.contains('on') ? I.list : I.grid;
-          S.off('.gv', 'fade');
-          await S.w(800);
+        const g = S.qa('.gg .it'), cols = S.qa('.cl3').map(c => Array.from(c.children)), b = S.qa('.bg2 .it');
+        for (let r = 0; r < 3; r++) {
+          g[r * 2].classList.add('on'); g[r * 2 + 1].classList.add('on');
+          cols[0][r].classList.add('on'); cols[1][r].classList.add('on');
+          if (b[r]) b[r].classList.add('on');
+          await S.w(200);
         }
-        S.hide();
-      },
-    },
-  });
-
-  T(N, {
-    id: 'masonry', ko: '메이슨리 레이아웃', en: 'Masonry Layout',
-    ai: 'Masonry grid',
-    desc: '높이가 다른 카드를 벽돌처럼 빈틈없이 쌓는 배치',
-    aka: ['핀터레스트 레이아웃', '벽돌 레이아웃', '워터폴 레이아웃', '엇갈린 그리드'],
-    find: '핀터레스트처럼 높이 다른 사진 엇갈려 쌓임 벽돌 배치 들쭉날쭉 그리드',
-    more: '높이가 다른 카드를 빈틈없이 쌓아요. 열마다 카드 높이가 달라요. Pinterest가 대표적이에요. 같은 높이로 줄을 맞추는 일반 grid와 달라요.',
-    ask: '사진 갤러리를 2열 masonry grid로 바꿔 줘. 사진은 원래 비율을 유지해 줘. 높이가 달라도 빈틈없이 쌓아 줘.',
-    rel: ['grid-view', 'bento', 'pagination'],
-    demo: {
-      html: '<div class="scr" style="padding:8px;height:180px;overflow:hidden"><div class="ms"><div class="cl3"><i class="c1" style="height:60px"></i><i class="c3" style="height:90px"></i><i class="c5" style="height:50px"></i></div><div class="cl3"><i class="c4" style="height:84px"></i><i class="c2" style="height:56px"></i><i class="c6" style="height:70px"></i></div><div class="cl3"><i class="c3" style="height:46px"></i><i class="c5" style="height:76px"></i><i class="c1" style="height:66px"></i></div></div></div>',
-      css: '$ .ms{display:flex;gap:6px}$ .cl3{flex:1;display:flex;flex-direction:column;gap:6px}$ .cl3 i{display:block;border-radius:8px;opacity:0;transform:translateY(14px);transition:all .4s cubic-bezier(.3,.8,.3,1)}$ .cl3 i.on{opacity:1;transform:none}',
-      play: async S => {
-        const cols = S.qa('.cl3').map(c => Array.from(c.children));
-        for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { cols[c][r].classList.add('on'); await S.w(140); }
-        await S.w(1400);
-        S.qa('.cl3 i').forEach(e => e.classList.remove('on'));
+        b[3].classList.add('on');
+        await S.w(1800);
+        S.qa('.it').forEach(e => e.classList.remove('on'));
         await S.w(400);
-      },
-      rest: 0,
-    },
-  });
-
-  T(N, {
-    id: 'bento', ko: '벤토 그리드', en: 'Bento Grid',
-    ai: 'Bento grid',
-    desc: '크기가 다른 네모 칸을 도시락처럼 짜 맞춘 배치',
-    aka: ['벤토 레이아웃', '도시락 레이아웃', '타일 레이아웃', '비대칭 그리드'],
-    find: '크기 다른 칸 도시락 칸막이 큰 칸 작은 칸 섞인 그리드 애플 소개 페이지',
-    more: '크고 작은 칸을 격자 위에 맞춰 넣는 배치예요. 핵심 기능은 큰 칸에, 부가 정보는 작은 칸에 둬요. 제품 소개 페이지에서 많이 써요.',
-    ask: '기능 소개 섹션을 bento grid로 만들어 줘. 대표 기능은 2×2 큰 칸, 나머지는 1×1 작은 칸으로 해 줘.',
-    rel: ['grid-view', 'masonry', 'card'],
-    demo: {
-      html: '<div class="scr wide" style="padding:8px"><div class="bg2"><div class="b1"><b>빠른 송금</b><span>수수료 0원</span></div><div class="b2"><b>카드</b></div><div class="b3"><b>적금</b></div><div class="b4"><b>투자</b><span>소수점 주식</span></div><div class="b5"><b>보험</b></div></div></div>',
-      css: '$ .bg2{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:52px 52px 44px;gap:6px}$ .bg2>div{border-radius:10px;padding:8px;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transform:scale(.9);transition:all .35s cubic-bezier(.3,.9,.3,1.2)}$ .bg2>div.on{opacity:1;transform:none}' +
-        '$ .bg2 b{font-size:11px}$ .bg2 span{font-size:9px;opacity:.75}' +
-        '$ .b1{grid-column:span 2;grid-row:span 2;background:linear-gradient(140deg,#3182f6,#7fb2ff);color:#fff}$ .b1 b{font-size:14px}$ .b2{grid-column:span 2;background:#ffe5d0}$ .b3{background:#d3f9e6}$ .b4{grid-column:1/span 3;background:#ece5ff}$ .b5{grid-column:4;grid-row:2/span 2;background:#fff3bf}' +
-        '$ .b3{grid-column:3;grid-row:2}',
-      play: async S => {
-        for (const c of ['.b1', '.b2', '.b3', '.b5', '.b4']) { S.on(c); await S.w(180); }
-        await S.w(1600);
-        S.off('.bg2>div'); await S.w(400);
       },
       rest: 0,
     },
@@ -95,7 +71,7 @@
     find: '화면 두개로 나눔 가운데 선 끌어서 크기 조절 왼쪽 목록 오른쪽 내용',
     more: '화면을 두 칸으로 나눠요. 왼쪽에 목록, 오른쪽에 상세를 두는 구성을 master-detail이라고 해요. 가운데 경계선(resize handle)을 끌어 두 칸의 너비를 바꿔요. 여러 줄 입력칸이나 패널의 오른쪽 아래 모서리에 있는 작은 빗금도 resize handle이에요. 끌면 상자의 너비나 높이가 바뀌어요.',
     ask: '메일 화면을 resizable split view로 만들어 줘. 왼쪽은 목록, 오른쪽은 본문이야. 가운데 경계선을 끌면 목록 너비를 바꿔 줘.',
-    rel: ['side-sheet', 'lnb', 'responsive', 'comparison-slider'],
+    rel: ['bottom-sheet', 'lnb', 'responsive', 'comparison-slider'],
     parts: [
       ['.lp2', 'Master pane', '목록 칸', 0, .5],
       ['.hn', 'Resize handle', '경계선 손잡이', .5, 0],
@@ -293,7 +269,7 @@
     find: '목록 끝이 흐려짐 아래 더 있다는 표시 가장자리 그라데이션 스크롤 그림자 잘린 느낌',
     more: '스크롤되는 영역의 끝을 흐리게 해요. 내용이 더 있다는 신호예요. 맨 끝까지 내리면 흐림이 사라져요. 맨 위에서 내려오면 위쪽에도 흐림이 생겨요. CSS의 mask-image로 만들어요.',
     ask: '설정 목록에 scroll-edge fade를 넣어 줘. 아래에 더 내용이 있으면 아래 24px를 흐리게 해 줘. 맨 아래에 닿으면 흐림을 없애 줘. 위로 스크롤할 내용이 있으면 위쪽도 흐리게 해 줘.',
-    rel: ['horizontal-scroll', 'list', 'scroll-progress'],
+    rel: ['carousel', 'list', 'scroll-progress'],
     parts: [
       ['.sc', 'Scroll container', '스크롤 영역', 1, .4],
       ['.fd', 'Bottom fade', '아래쪽 흐림', .5, 1],
@@ -355,7 +331,7 @@
     find: '요금제 비교 베이직 프로 가격 카드 추천 플랜 강조 월간 연간',
     more: '요금제를 카드로 나란히 놓고 기능 차이를 비교해요. 추천 요금제는 테두리와 ‘인기’ badge로 강조해요. 위에 월간/연간 전환을 두는 경우가 많아요.',
     ask: '요금제 페이지에 pricing table을 만들어 줘. 무료, 프로, 팀 세 카드를 나란히 놓아 줘. 프로는 ‘가장 인기’ badge와 파란 테두리로 강조해 줘. 위에 월간/연간 segmented control을 넣어 줘.',
-    rel: ['segmented', 'card', 'badge'],
+    rel: ['tabs', 'card', 'badge'],
     demo: {
       html: '<div class="scr wide" style="padding:10px"><div class="sg2"><span class="on">월간</span><span>연간 <em>-20%</em></span></div><div class="pl"><div class="pc3"><b>무료</b><div class="pr2" data-m="0원" data-y="0원">0원</div><span>기본 기능</span></div><div class="pc3 hi"><i class="pop2">가장 인기</i><b>프로</b><div class="pr2" data-m="9,900원" data-y="7,900원">9,900원</div><span>모든 기능</span></div><div class="pc3"><b>팀</b><div class="pr2" data-m="29,000원" data-y="23,000원">29,000원</div><span>5명까지</span></div></div></div>',
       css: '$ .sg2{display:flex;width:150px;margin:0 auto 10px;background:var(--bg2);border-radius:9px;padding:2px}$ .sg2 span{flex:1;text-align:center;padding:4px 0;font-size:10px;font-weight:700;color:var(--mut);border-radius:7px;transition:all .2s}$ .sg2 span.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}$ .sg2 em{font-style:normal;color:var(--red)}' +

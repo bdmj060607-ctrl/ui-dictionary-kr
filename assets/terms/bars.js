@@ -112,106 +112,110 @@
     desc: '화면 맨 위에서 뒤로 가기, 제목, 주요 버튼을 담는 줄',
     aka: ['내비게이션 바', '툴바', '헤더', '타이틀 바', '앱 헤더'],
     find: '화면 위 제목 줄 뒤로가기 화살표 위쪽 바 상단 제목',
-    more: '화면 맨 위의 줄이에요. 왼쪽에 뒤로 가기, 가운데에 제목, 오른쪽에 액션 아이콘이 있어요. iOS에서는 navigation bar라고 해요. 첫 화면에서는 제목을 크게 보여 주기도 해요. 스크롤하면 큰 제목이 작아져 바 가운데로 들어가요. 이것을 collapsing header라고 해요. iOS에서는 large title, Android에서는 collapsing toolbar라고 해요.',
-    ask: '상품 상세 화면에 top app bar를 넣어 줘. 왼쪽은 뒤로 가기, 가운데는 상품명, 오른쪽은 공유와 장바구니 아이콘이야. 목록 화면 제목은 collapsing header로 만들어 줘.',
-    rel: ['sticky-header', 'icon-button', 'tab-bar', 'parallax'],
+    more: '화면 맨 위의 줄이에요. 왼쪽에 뒤로 가기, 가운데에 제목, 오른쪽에 액션 아이콘이 있어요. iOS에서는 navigation bar라고 해요. Android에서는 top app bar 또는 toolbar라고 해요. 스크롤할 때 바가 붙거나 숨거나 작아지는 방식은 sticky header에서 설명해요.',
+    ask: '상품 상세 화면에 top app bar를 넣어 줘. 왼쪽은 뒤로 가기, 가운데는 상품명, 오른쪽은 공유 아이콘이야.',
+    rel: ['sticky-header', 'icon-button', 'tab-bar'],
     parts: [
-      ['.s1 .ab', 'Top app bar', '상단 앱 바', .5, 1],
-      ['.lt', 'Large title', '큰 제목 (접히는 헤더)', 0, .5],
-      ['.s1 .bk', 'Back button', '뒤로 가기', 0, .5],
-      ['.s1 .ab span:last-child', 'Action icon', '액션 아이콘', 1, .5],
+      ['.ab', 'Top app bar', '상단 앱 바', .5, 1],
+      ['.bk', 'Back button', '뒤로 가기', 0, .5],
+      ['.ab b', 'Title', '제목', .5, 0],
+      ['.ab span:last-child', 'Action icon', '액션 아이콘', 1, .5],
     ],
     anat: {
-      html: '<div class="sp s1"><div class="ab sf"><span class="bk">' + I.chevL + '</span><b>데님 재킷</b><span>' + I.share + '</span></div></div>' +
-        '<div class="sp s2 sf"><div class="ab"><span></span><span>' + I.search + '</span></div><div class="lt">장바구니</div></div>',
-      css: '$ .sp{width:220px}$ .ab{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 10px}$ .ab span{width:24px;display:grid;place-items:center}$ .ab .ic{width:20px;height:20px}' +
-        '$ .s2{padding-bottom:12px}$ .lt{font-size:24px;font-weight:800;letter-spacing:-.02em;padding:0 14px}',
+      side: { 2: 't' },
+      html: '<div class="sp"><div class="ab sf"><span class="bk">' + I.chevL + '</span><b>데님 재킷</b><span>' + I.share + '</span></div></div>',
+      css: '$ .sp{width:240px}$ .ab{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 10px}$ .ab span{width:24px;display:grid;place-items:center}$ .ab .ic{width:20px;height:20px}',
     },
-    merged: [
-      { id: 'large-title', ko: '접히는 헤더', part: 'Large title', en: 'Collapsing header',
-        aka: ['라지 타이틀', '컬랩싱 툴바', '축소 헤더', 'Shrinking Header', 'Large Title'],
-        find: '스크롤하면 제목이 작아짐 큰 제목 줄어드는 헤더 아이폰 설정 제목' },
-    ],
     demo: {
       html: '<div class="phone"><div class="stat"><span>9:41</span><span>●●●</span></div>' +
-        '<div class="v1"><div class="nb ab"><span></span><b class="sm2">장바구니</b><span>' + I.search + '</span></div><div class="ct"><div class="lt">장바구니</div>' + H.rows([['데님 재킷', '59,000원', 'c3'], ['니트 머플러', '29,000원', 'c1'], ['가죽 장갑', '39,000원', 'c6'], ['울 양말', '9,000원', 'c2'], ['캔버스 백', '25,000원', 'c4']]) + '</div></div>' +
+        '<div class="v1"><div class="ab"><span></span><b>장바구니</b><span>' + I.search + '</span></div><div class="ct">' + H.rows([['데님 재킷', '59,000원', 'c3'], ['니트 머플러', '29,000원', 'c1'], ['가죽 장갑', '39,000원', 'c6'], ['울 양말', '9,000원', 'c2'], ['캔버스 백', '25,000원', 'c4']]) + '</div></div>' +
         '<div class="v2"><div class="ab"><span class="bk">' + I.chevL + '</span><b>데님 재킷</b><span>' + I.share + '</span></div><div class="pg"><div class="im c3"></div><div class="t3 mt8">데님 재킷</div><div class="sm mut">59,000원</div></div></div></div>',
       css: '$ .v1,$ .v2{position:absolute;top:14px;left:0;right:0;bottom:0;background:#fff;overflow:hidden;transition:transform .35s cubic-bezier(.3,.8,.3,1)}' +
         '$ .v2{transform:translateX(100%);box-shadow:-6px 0 14px rgba(0,0,0,.08)}$ .on.v2{transform:none}$ .on.v1{transform:translateX(-30%)}' +
         '$ .ab{display:flex;align-items:center;justify-content:space-between;height:30px;padding:0 6px;border-bottom:1px solid var(--ln);font-size:11px;background:#fff}' +
-        '$ .nb{position:absolute;top:0;left:0;right:0;z-index:2;border-bottom-color:transparent;transition:border-color .2s}$ .nb.on{border-bottom-color:var(--ln)}' +
-        '$ .sm2{opacity:0;transition:opacity .2s}$ .nb.on .sm2{opacity:1}' +
         '$ .ab span{width:24px;height:24px;display:grid;place-items:center;border-radius:6px}$ .ab .ic{width:14px;height:14px}' +
-        '$ .ct{padding:30px 8px 8px}$ .lt{font-size:20px;font-weight:800;padding:0 4px 6px;transform-origin:left center}' +
-        '$ .pg{padding:8px}$ .row{padding:5px 6px}$ .th{width:22px;height:22px}$ .im{height:70px;border-radius:10px}',
-      init: S => {
-        S.col = t => {
-          const ct = S.q('.ct'), lt = S.q('.lt');
-          ct.style.transform = 'translateY(' + (-40 * t) + 'px)';
-          lt.style.opacity = String(Math.max(0, 1 - t * 1.4)); lt.style.transform = 'scale(' + (1 - .3 * t) + ')';
-          S.q('.nb').classList.toggle('on', t > .5);
-        };
-      },
+        '$ .ct{padding:4px 8px 8px}$ .pg{padding:8px}$ .row{padding:5px 6px}$ .th{width:22px;height:22px}$ .im{height:70px;border-radius:10px}',
       play: async S => {
-        await S.to('.phone', { y: .8 });
-        await S.drag(0, -40, 800, t => S.col(t), 'out');
-        await S.w(500);
+        await S.w(400);
         await S.tap('.v1 .row');
         S.on('.v1'); S.on('.v2');
-        await S.w(1100);
+        await S.w(1300);
         await S.tap('.bk');
         S.off('.v1'); S.off('.v2');
-        await S.w(500);
-        await S.to('.phone', { y: .4 });
-        await S.drag(0, 40, 800, t => S.col(1 - t), 'out');
+        await S.w(700);
         S.hide();
       },
     },
   });
 
   T(N, {
-    id: 'sticky-header', ko: '스티키 헤더', en: 'Sticky Header',
+    id: 'sticky-header', ko: '스티키 헤더', en: 'Sticky Header / Hide-on-scroll Header / Collapsing Header',
     ai: 'Sticky header',
-    desc: '스크롤해도 화면 위에 붙어 따라오는 머리 영역',
-    aka: ['고정 헤더', '플로팅 헤더', 'Fixed Header'],
-    find: '스크롤해도 위에 고정 따라오는 상단 바 붙어있는 헤더',
-    more: '스크롤해도 헤더가 화면 맨 위에 남아요. 스크롤이 시작되면 그림자나 배경을 더하는 경우가 많아요. 아래로 스크롤할 때는 헤더를 숨기고, 위로 조금만 올려도 다시 보여 주는 방식도 있어요. 이것을 hide-on-scroll header라고 해요. 읽는 동안 화면을 넓게 쓸 수 있어요.',
-    ask: '헤더를 sticky header로 만들어 줘. 스크롤이 시작되면 헤더 아래에 옅은 그림자를 넣어 줘. 모바일에서는 hide-on-scroll header로 바꿔서 아래로 스크롤하면 숨겨 줘.',
-    rel: ['app-bar', 'gnb', 'sticky-cta'],
+    desc: '스크롤할 때 헤더가 위에 붙거나, 숨거나, 작아지는 방식',
+    aka: ['고정 헤더', '플로팅 헤더', 'Fixed Header', '스크롤 헤더'],
+    find: '스크롤해도 위에 고정 따라오는 상단 바 붙어있는 헤더 스크롤하면 헤더 사라짐 제목 작아짐',
+    more: 'Sticky header는 스크롤해도 화면 맨 위에 남아요. 스크롤이 시작되면 아래에 선이나 배경을 더하는 경우가 많아요.\n\nHide-on-scroll header는 아래로 스크롤하면 숨어요. 위로 조금만 올려도 다시 보여요. 읽는 동안 화면을 넓게 쓸 수 있어요.\n\nCollapsing header는 처음에 제목을 크게 보여 줘요. 스크롤하면 큰 제목이 작아져 바 가운데로 들어가요. iOS에서는 large title, Android에서는 collapsing toolbar라고 해요.',
+    ask: '헤더를 sticky header로 만들어 줘. 스크롤이 시작되면 헤더 아래에 1px 선을 넣어 줘. 모바일에서는 hide-on-scroll header로 바꿔서 아래로 스크롤하면 숨겨 줘. 목록 화면 제목은 collapsing header로 만들어 줘.',
+    rel: ['app-bar', 'gnb', 'sticky-cta', 'parallax'],
     parts: [
       ['.s1 .hd', 'Sticky header', '붙어 있는 헤더', 1, .5],
       ['.s1 .ct', 'Scrolling content', '스크롤되는 내용', 0, .5],
       ['.s2 .hd', 'Hide-on-scroll header', '스크롤 시 숨는 헤더', 1, .5],
+      ['.s3 .lt', 'Collapsing header', '접히는 헤더 (큰 제목)', 0, .5],
     ],
     anat: {
       html: '<div class="sp s1 vp"><div class="hd"><b>피드</b>' + I.bell + '</div><div class="ct">' + [80,60,90,70,85,55,75].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div></div>' +
-        '<div class="sp s2"><div class="hd gh"><b>피드</b>' + I.bell + '</div><div class="vp"><div class="ct">' + [80,60,90,70,85,55,75,65].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div></div></div>',
+        '<div class="sp s2"><div class="hd gh"><b>피드</b>' + I.bell + '</div><div class="vp"><div class="ct">' + [80,60,90,70,85,55,75,65].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div></div></div>' +
+        '<div class="sp s3 vp"><div class="hd nb"><span></span>' + I.search + '</div><div class="lt">장바구니</div><div class="ct">' + [80,60,90,70].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div></div>',
       css: '$ .hd{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;background:#fff;border-bottom:1px solid #d1d6db}$ .hd .ic{width:17px;height:17px}$ .ct{padding-top:12px}' +
-        '$ .s1 .ct{opacity:.9}$ .gh{width:150px;border:1px dashed #9aa4b0;border-radius:10px 10px 0 0;color:#9aa4b0;margin-bottom:-1px;position:relative}',
+        '$ .s1 .ct{opacity:.9}$ .gh{width:150px;border:1px dashed #9aa4b0;border-radius:10px 10px 0 0;color:#9aa4b0;margin-bottom:-1px;position:relative}' +
+        '$ .s3 .nb{border-bottom:0}$ .lt{font-size:22px;font-weight:800;letter-spacing:-.02em;padding:0 12px}$ .s3 .ct{padding-top:8px}',
     },
     merged: [
       { id: 'hide-header', ko: '스크롤 시 숨는 헤더', part: 'Hide-on-scroll header',
         aka: ['자동 숨김 헤더', '스마트 헤더', 'Headroom', 'Auto-hide Header', 'Quick Return'],
         find: '내리면 헤더 사라짐 올리면 다시 나타남 스크롤 방향 따라 숨는 상단 바' },
+      { id: 'large-title', ko: '접히는 헤더', part: 'Collapsing header', en: 'Collapsing header',
+        aka: ['라지 타이틀', '컬랩싱 툴바', '축소 헤더', 'Shrinking Header', 'Large Title'],
+        find: '스크롤하면 제목이 작아짐 큰 제목 줄어드는 헤더 아이폰 설정 제목' },
     ],
     demo: {
-      html: '<div class="phone"><div class="hd"><b>피드</b>' + I.bell + '</div><div class="ct">' + H.rows([['오늘의 소식', '방금', 'c1'], ['새 댓글 3개', '5분 전', 'c2'], ['주간 리포트', '1시간 전', 'c3'], ['사진 12장 추가', '어제', 'c4'], ['친구 요청', '어제', 'c5'], ['이벤트 안내', '2일 전', 'c6'], ['업데이트', '3일 전', 'c1']]) + '</div></div>',
-      css: '$ .hd{position:absolute;top:0;left:0;right:0;height:38px;padding:14px 12px 0;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.92);z-index:2;transition:box-shadow .25s}' +
-        '$ .hd{transition:box-shadow .25s,transform .3s}$ .hd.on{box-shadow:0 4px 10px rgba(0,0,0,.08)}$ .hd.hid{transform:translateY(-40px)}$ .hd .ic{width:14px;height:14px}' +
-        '$ .ct{padding:44px 8px 8px}$ .row{padding:5px 6px}$ .th{width:22px;height:22px}',
+      html: '<div class="two"><div class="phone p1"><div class="hd"><b>피드</b>' + I.bell + '</div><div class="ct">' + H.rows([['오늘의 소식', '방금', 'c1'], ['새 댓글 3개', '5분 전', 'c2'], ['주간 리포트', '1시간 전', 'c3'], ['사진 12장 추가', '어제', 'c4'], ['친구 요청', '어제', 'c5'], ['이벤트 안내', '2일 전', 'c6'], ['업데이트', '3일 전', 'c1']]) + '</div></div>' +
+        '<div class="phone p2"><div class="stat"><span>9:41</span><span>●●●</span></div><div class="v1"><div class="nb"><span></span><b class="sm2">장바구니</b><span>' + I.search + '</span></div><div class="ct"><div class="lt">장바구니</div>' + H.rows([['데님 재킷', '59,000원', 'c3'], ['니트 머플러', '29,000원', 'c1'], ['가죽 장갑', '39,000원', 'c6'], ['울 양말', '9,000원', 'c2'], ['캔버스 백', '25,000원', 'c4']]) + '</div></div></div></div>',
+      css: '$ .two{display:flex;gap:14px}' +
+        '$ .hd{position:absolute;top:0;left:0;right:0;height:38px;padding:14px 12px 0;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.92);z-index:2;border-bottom:1px solid transparent;transition:border-color .25s,transform .3s}' +
+        '$ .hd.on{border-bottom-color:var(--ln)}$ .hd.hid{transform:translateY(-40px)}$ .hd .ic{width:14px;height:14px}' +
+        '$ .p1 .ct{padding:44px 8px 8px}$ .row{padding:5px 6px}$ .th{width:22px;height:22px}' +
+        '$ .v1{position:absolute;top:14px;left:0;right:0;bottom:0;background:#fff;overflow:hidden}' +
+        '$ .nb{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:30px;padding:0 6px;font-size:11px;background:#fff;border-bottom:1px solid transparent;transition:border-color .2s}$ .nb.on{border-bottom-color:var(--ln)}' +
+        '$ .nb span{width:24px;height:24px;display:grid;place-items:center}$ .nb .ic{width:14px;height:14px}$ .sm2{opacity:0;transition:opacity .2s}$ .nb.on .sm2{opacity:1}' +
+        '$ .p2 .ct{padding:30px 8px 8px}$ .lt{font-size:20px;font-weight:800;padding:0 4px 6px;transform-origin:left center}',
+      init: S => {
+        S.col = t => {
+          const ct = S.q('.p2 .ct'), lt = S.q('.lt');
+          ct.style.transform = 'translateY(' + (-40 * t) + 'px)';
+          lt.style.opacity = String(Math.max(0, 1 - t * 1.4)); lt.style.transform = 'scale(' + (1 - .3 * t) + ')';
+          S.q('.nb').classList.toggle('on', t > .5);
+        };
+      },
       play: async S => {
-        await S.to('.phone', { y: .75 });
+        await S.to('.p1', { y: .75 });
         S.on('.hd');
-        const ct = S.q('.ct');
+        const ct = S.q('.p1 .ct');
         await S.drag(0, -60, 900, t => ct.style.transform = 'translateY(' + (-150 * t) + 'px)', 'out');
         await S.w(700);
-        await S.to('.phone', { y: .8 });
+        await S.to('.p1', { y: .8 });
         S.on('.hd', 'hid');
         await S.drag(0, -20, 500, t => ct.style.transform = 'translateY(' + (-150 - 30 * t) + 'px)', 'out');
         await S.w(700);
         S.off('.hd', 'hid');
         await S.drag(0, 60, 900, t => ct.style.transform = 'translateY(' + (-180 + 180 * t) + 'px)', 'out');
         S.off('.hd');
+        await S.to('.p2', { y: .8 });
+        await S.drag(0, -40, 800, t => S.col(t), 'out');
+        await S.w(900);
+        await S.to('.p2', { y: .4 });
+        await S.drag(0, 40, 800, t => S.col(1 - t), 'out');
         S.hide();
       },
     },
@@ -225,7 +229,7 @@
     find: '그림판 도구 모음 떠있는 아이콘 묶음 펜 선택 도구 아래쪽 떠 있는 바',
     more: '편집 화면 위에 도구 버튼을 한 줄로 띄워 둬요. 고른 도구는 진하게 표시해요. 디자인 툴과 화이트보드에서 흔해요. 페이지 이동 메뉴인 floating navbar와 달리 지금 화면에서 쓰는 도구를 담아요. 글자를 드래그해 고르면 그 바로 위에 작은 서식 툴바가 뜨기도 해요. 이것을 text selection toolbar(bubble menu)라고 해요. 굵게, 기울임, 링크 같은 버튼이 있고 선택을 풀면 사라져요.',
     ask: '캔버스 아래 가운데에 floating toolbar를 넣어 줘. 도구는 선택, 펜, 도형, 글자야. 고른 도구는 검은 배경으로 표시해 줘.',
-    rel: ['gnb', 'icon-button', 'segmented'],
+    rel: ['gnb', 'icon-button', 'tabs'],
     parts: [
       ['.tb2', 'Toolbar', '툴바', .5, 1],
       ['.tl:nth-child(2)', 'Tool button', '도구 버튼', .5, 0],
