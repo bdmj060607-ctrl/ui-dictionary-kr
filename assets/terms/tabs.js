@@ -23,7 +23,17 @@
         '<div class="sp"><div class="sg"><span>일간</span><span class="on">주간</span><span>월간</span></div></div>',
       css: '$ .st{width:240px}$ .tbs{position:relative;display:flex;border-bottom:1px solid #d1d6db}$ .tbs span{flex:1;text-align:center;padding:10px 0;color:var(--mut);font-weight:600}$ .tbs .on{color:var(--ink)}' +
         '$ .ind{position:absolute;left:0;bottom:-1px;width:50%;height:2px;background:var(--ink)}$ .ls{padding-top:10px}$ .ls .th{background:#e5e8eb}' +
-        '$ .sg{display:flex;width:240px;padding:3px;border-radius:9px;background:#e5e8eb}$ .sg span{flex:1;text-align:center;padding:7px 0;border-radius:7px;color:#4e5968;font-weight:600}$ .sg .on{background:#fff;color:var(--ink);box-shadow:0 0 0 1px #d1d6db}',
+        '$ .sg{display:flex;width:240px;padding:3px;border-radius:9px;background:#e5e8eb}$ .sg span{flex:1;text-align:center;padding:7px 0;border-radius:7px;color:#4e5968;font-weight:600}$ .sg .on{background:#fff;color:var(--ink);box-shadow:0 0 0 1px #d1d6db}$ .ind{transition:left .25s}$ .tbs span,$ .sg span{cursor:pointer}$ .sg span{transition:background .15s}',
+      // 탭을 누르면 표시줄이 옮겨 가고 내용이 바뀐다. 세그먼트 컨트롤은 누른 칸이 골라진다
+      live: root => {
+        const tabs = [...root.querySelectorAll('.tbs span')], ind = root.querySelector('.ind'), ls = root.querySelector('.ls');
+        const rows = [H.rows([['모노 커피', '인기 장소', 'c4'], ['포레스트 스튜디오', '새로 오픈', 'c2']]), H.rows([['한강 공원', '1.2km', 'c3'], ['동네 서점', '800m', 'c1']])];
+        root.addEventListener('click', e => {
+          const t = e.target.closest('.tbs span'), g = e.target.closest('.sg span');
+          if (t) { const k = tabs.indexOf(t); tabs.forEach(x => x.classList.toggle('on', x === t)); ind.style.left = k * 50 + '%'; ls.innerHTML = rows[k]; }
+          if (g) g.parentElement.querySelectorAll('span').forEach(x => x.classList.toggle('on', x === g));
+        });
+      },
     },
     merged: [
       { id: 'segmented', ko: '세그먼트 컨트롤', part: 'Segmented control', en: 'Segmented control',
@@ -141,7 +151,22 @@
         '<div class="sp p3 sf">' + '<i class="it"></i>'.repeat(3) + '<div class="ld"><i class="spin"></i></div></div>',
       css: '$ .pn{display:flex;gap:4px}$ .pn span{min-width:34px;height:34px;display:grid;place-items:center;border-radius:8px;border:1px solid #d1d6db;background:#fff;font-weight:600}$ .pn .ic{width:16px;height:16px}$ .pn .on{background:var(--ink);border-color:var(--ink);color:#fff}' +
         '$ .p2,$ .p3{width:150px;padding:8px}$ .it{display:block;height:30px;border-radius:6px;background:var(--bg2)}$ .it+.it{margin-top:6px}' +
-        '$ .lm{margin-top:8px;height:32px;border:1px solid #d1d6db;border-radius:6px;display:grid;place-items:center;font-weight:600;font-size:12px}$ .ld{height:40px;display:grid;place-items:center}$ .spin{animation:none}',
+        '$ .lm{margin-top:8px;height:32px;border:1px solid #d1d6db;border-radius:6px;display:grid;place-items:center;font-weight:600;font-size:12px}$ .ld{height:40px;display:grid;place-items:center}$ .spin{animation:none}$ .p3{overflow:hidden}$ .p3 .it,$ .p3 .ld{transition:none}$ .pn span{transition:background .15s,color .15s}$ .lm.ld2{color:var(--mut)}$ .it.new{background:var(--b2)}$ .it{transition:background .4s}',
+      // 번호를 누르면 그 페이지로 간다. ‘더 보기’를 누르면 아래에 더 불러온다. 끝까지 스크롤하면 저절로 더 불러온다
+      play: async S => {
+        const ps = S.qa('.pn span');
+        for (const k of [2, 3]) { await S.tap(ps[k]); ps.forEach((p, j) => p.classList.toggle('on', j === k)); await S.w(350); }
+        await S.tap('.lm'); S.on('.lm', 'ld2'); S.txt('.lm', '불러오는 중…'); await S.w(700);
+        S.txt('.lm', '더 보기'); S.off('.lm', 'ld2'); S.qa('.p2 .it').forEach(i => i.classList.add('new')); await S.w(500); S.qa('.p2 .it').forEach(i => i.classList.remove('new'));
+        const p3 = S.q('.p3'), its = S.qa('.p3 .it, .p3 .ld');
+        S.css('.p3 .spin', { animation: '' });
+        await S.to(p3, { y: .7 }); S.down();
+        await S.anim(700, t => its.forEach(e => { e.style.transform = 'translateY(' + (-36 * t) + 'px)'; }));
+        S.down(false); S.hide(); await S.w(700);
+        p3.insertAdjacentHTML('beforeend', '');
+        its.forEach(e => { e.style.transform = 'translateY(-36px)'; });
+        await S.w(600);
+      },
     },
     merged: [
       { id: 'load-more', ko: '더 보기 버튼', part: 'Load more button', en: 'Load More Button',
