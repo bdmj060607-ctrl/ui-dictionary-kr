@@ -21,7 +21,20 @@
       html: '<div class="sp st"><div class="cd2 b2x"></div><div class="cd2 top"><div class="ph3"></div><b>북한산 둘레길</b><span class="cap">난이도 쉬움 · 2시간</span><i class="lk3">좋아요</i></div><span class="ar">→</span></div>',
       css: '$ .st{width:200px;height:210px}$ .cd2{position:absolute;left:20px;top:0;width:150px;height:190px;border-radius:12px;background:#fff;border:1px solid #d1d6db}$ .b2x{top:12px;transform:scale(.94);background:#f8f9fb}' +
         '$ .top{transform:translateX(14px) rotate(7deg);transform-origin:50% 100%;padding:8px;display:flex;flex-direction:column;gap:2px}$ .ph3{height:110px;border-radius:8px;background:#c3e4d4;margin-bottom:6px}' +
-        '$ .lk3{position:absolute;left:14px;top:18px;font-style:normal;font-weight:800;font-size:13px;color:var(--grn);border:2px solid var(--grn);border-radius:6px;padding:2px 6px;transform:rotate(-12deg);background:rgba(255,255,255,.85)}$ .ar{position:absolute;right:0;top:80px;font-size:20px;color:#9aa4b0}',
+        '$ .lk3{position:absolute;left:14px;top:18px;font-style:normal;font-weight:800;font-size:13px;color:var(--grn);border:2px solid var(--grn);border-radius:6px;padding:2px 6px;transform:rotate(-12deg);background:rgba(255,255,255,.85)}$ .ar{position:absolute;right:0;top:80px;font-size:20px;color:#9aa4b0}$ .top{cursor:grab;touch-action:none;user-select:none}$ .top.go{transition:transform .3s,opacity .3s}$ .ar.hz{opacity:0}',
+      // 직접 해 보기: 카드를 옆으로 끌어 넘긴다. 오른쪽으로 끌면 좋아요 표시가 진해진다
+      live: (root, api) => {
+        const c = root.querySelector('.top'), lk = root.querySelector('.lk3');
+        let x = 14;
+        const set = v => { x = v; c.style.transform = 'translateX(' + v + 'px) rotate(' + Math.sign(v) * (Math.min(Math.abs(v), 14) / 2 + Math.max(0, Math.abs(v) - 14) / 10) + 'deg)'; lk.style.opacity = api.clamp(v / 40); };
+        let x0 = 14;
+        api.drag(c, (dx, dy, e, first) => { if (first) { x0 = x; c.classList.remove('go'); root.querySelector('.ar').classList.add('hz'); } set(x0 + dx); }, () => {
+          c.classList.add('go');
+          if (Math.abs(x) < 90) return set(0);
+          set(x > 0 ? 260 : -260); c.style.opacity = 0;
+          setTimeout(() => { c.classList.remove('go'); set(0); requestAnimationFrame(() => { c.classList.add('go'); c.style.opacity = 1; }); }, 350);
+        });
+      },
     },
     demo: {
       html: '<div class="sp4"><div class="cd2 b3"></div><div class="cd2 b2x"></div><div class="cd2 top"><div class="ph3 c2"></div><b>북한산 둘레길</b><span>난이도 쉬움 · 2시간</span><i class="lk3">좋아요</i><i class="no2">별로</i></div></div>',
@@ -54,10 +67,24 @@
       ['.dl', 'Destructive action', '삭제 동작', 1, .5],
     ],
     anat: {
-      html: '<div class="sp"><div class="sw3"><div class="fr2"><b>주문하신 상품이 출발했어요</b><span class="cap">오전 10:24</span></div><span class="ar3">' + I.box + '보관</span><span class="dl">' + I.trash + '삭제</span></div><div class="sw3"><div class="fr2 n"><b>리뷰를 남기면 포인트 적립</b><span class="cap">어제</span></div></div></div>',
+      html: '<div class="sp"><div class="sw3"><div class="fr2"><b>주문하신 상품이 출발했어요</b><span class="cap">오전 10:24</span></div><span class="ar3">' + I.box + '보관</span><span class="dl">' + I.trash + '삭제</span></div><div class="sw3"><div class="fr2 n"><b>리뷰를 남기면 포인트 적립</b><span class="cap">어제</span></div><span class="ar3">' + I.box + '보관</span><span class="dl">' + I.trash + '삭제</span></div></div>',
       css: '$ .sp{width:260px;border:1px solid #d1d6db;border-radius:10px;overflow:hidden;background:#fff}$ .sw3{display:flex;height:52px}$ .sw3+.sw3{border-top:1px solid var(--ln)}' +
         '$ .fr2{flex:none;width:150px;margin-left:-40px;padding:8px 12px 8px 52px;display:flex;flex-direction:column;justify-content:center;white-space:nowrap;overflow:hidden;font-size:12px;background:#fff}$ .fr2.n{width:260px;margin:0;padding-left:12px}' +
-        '$ .ar3,$ .dl{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;font-size:11px;font-weight:700}$ .ar3{background:#8b95a1}$ .dl{background:var(--red)}$ .ar3 .ic,$ .dl .ic{width:16px;height:16px}',
+        '$ .ar3,$ .dl{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;font-size:11px;font-weight:700}$ .ar3{background:#8b95a1}$ .dl{background:var(--red)}$ .ar3 .ic,$ .dl .ic{width:16px;height:16px}$ .ar3,$ .dl{min-width:0;overflow:hidden;cursor:pointer}$ .sw3{transition:height .25s}$ .sw3.gone{height:0;border:0}$ .fr2{touch-action:none;cursor:grab;user-select:none}$ .fr2.go{transition:width .25s}',
+      // 직접 해 보기: 행을 왼쪽으로 밀어 버튼을 꺼내고, 버튼을 누른다
+      live: (root, api) => {
+        root.querySelectorAll('.sw3').forEach(row => {
+          const f = row.querySelector('.fr2');
+          let o = f.classList.contains('n') ? 0 : 150, o0 = o;
+          const set = v => { o = v; f.style.cssText = 'width:' + (300 - v) + 'px;margin-left:-40px;padding-left:52px'; };
+          set(o);
+          api.drag(f, (dx, dy, e, first) => { if (first) { o0 = o; f.classList.remove('go'); } set(api.clamp(o0 - dx, 0, 170)); }, () => { f.classList.add('go'); set(o > 70 ? 150 : 0); });
+          row.addEventListener('click', e => {
+            if (e.target.closest('.ar3')) { f.classList.add('go'); set(0); }
+            if (e.target.closest('.dl')) { row.classList.add('gone'); setTimeout(() => { f.classList.remove('go'); set(0); row.classList.remove('gone'); api.relayout(); }, 1400); }
+          });
+        });
+      },
     },
     demo: {
       html: '<div class="scr" style="padding:8px"><div class="sw3"><div class="bk2"><span class="ar3">' + I.box + '보관</span><span class="dl">' + I.trash + '삭제</span></div><div class="fr2">' + H.rows([['주문하신 상품이 출발했어요', '오전 10:24', 'c3']]) + '</div></div><div class="sw3 mt4"><div class="fr2">' + H.rows([['리뷰를 남기면 포인트 적립', '어제', 'c4']]) + '</div></div></div>',
@@ -166,10 +193,20 @@
       ['.pn2', 'Map pin', '지도 핀', 1, .5],
     ],
     anat: {
-      html: '<div class="sp map"><i class="rd1"></i><i class="rd2"></i><i class="pn2">' + I.pin + '</i><i class="f f1"></i><i class="f f2"></i><em class="a1">↖</em><em class="a2">↘</em></div>',
+      html: '<div class="sp map"><div class="zm"><i class="rd1"></i><i class="rd2"></i><i class="pn2">' + I.pin + '</i></div><i class="f f1"></i><i class="f f2"></i><em class="a1">↖</em><em class="a2">↘</em></div>',
       css: '$ .map{width:210px;height:170px;border-radius:10px;overflow:hidden;background:#e6efe1;border:1px solid #d1d6db}$ .rd1,$ .rd2{position:absolute;background:#fff}$ .rd1{left:0;right:0;top:70px;height:14px}$ .rd2{top:0;bottom:0;left:120px;width:12px}' +
         '$ .pn2{position:absolute;left:96px;top:52px;color:var(--red)}$ .pn2 .ic{width:30px;height:30px}' +
-        '$ .f{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(25,31,40,.3);border:1.5px solid rgba(25,31,40,.55)}$ .f1{left:40px;top:28px}$ .f2{left:150px;top:116px}$ .a1,$ .a2{position:absolute;font-style:normal;color:#4e5968;font-size:15px}$ .a1{left:22px;top:8px}$ .a2{left:176px;top:138px}',
+        '$ .f{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(25,31,40,.3);border:1.5px solid rgba(25,31,40,.55)}$ .f1{left:40px;top:28px}$ .f2{left:150px;top:116px}$ .a1,$ .a2{position:absolute;font-style:normal;color:#4e5968;font-size:15px}$ .a1{left:22px;top:8px}$ .a2{left:176px;top:138px}$ .zm{position:absolute;inset:0;transform-origin:110px 70px}',
+      // 두 손가락이 벌어지면 지도가 커지고, 모이면 작아진다
+      play: async S => {
+        const go = (a, b) => S.anim(1100, t => {
+          const k = a + (b - a) * t;
+          S.css('.zm', { transform: 'scale(' + (1 + k * .8) + ')' });
+          S.css('.f1', { transform: 'translate(' + -k * 24 + 'px,' + -k * 18 + 'px)' }); S.css('.f2', { transform: 'translate(' + k * 24 + 'px,' + k * 18 + 'px)' });
+          S.css('.a1,.a2', { opacity: 1 - k });
+        });
+        await S.w(400); await go(0, 1); await S.w(900); await go(1, 0); await S.w(500);
+      },
     },
     demo: {
       html: '<div class="phone" style="background:#111"><div class="zm"><div class="map"><i class="pn2">' + I.pin + '</i></div></div><i class="f1x"></i><i class="f2x"></i></div>',
@@ -208,7 +245,22 @@
     anat: {
       html: '<div class="sp vp"><div class="rf"><i class="spin"></i></div><div class="ls">' + ['주문이 접수됐어요', '쿠폰이 도착했어요', '리뷰를 남겨 주세요', '배송이 시작됐어요'].map(x => '<div class="li3">' + x + '</div>').join('') + '</div></div>',
       css: '$ .vp{width:170px;height:210px;background:#f8f9fb}$ .rf{height:50px;display:grid;place-items:center}$ .spin{animation:none;width:22px;height:22px}$ .ls{background:#fff;border-top:1px solid #d1d6db;border-radius:10px 10px 0 0}' +
-        '$ .li3{padding:10px 12px;font-size:12px;border-bottom:1px solid var(--ln)}',
+        '$ .li3{padding:10px 12px;font-size:12px;border-bottom:1px solid var(--ln)}$ .vp{overflow:hidden;touch-action:none;cursor:grab;user-select:none}$ .go .rf,$ .go .ls{transition:transform .3s}$ .spin.on{animation:spin .8s linear infinite}$ .li3.nw{background:var(--b2)}',
+      // 직접 해 보기: 목록을 아래로 당겼다 놓으면 새로고침한다
+      live: (root, api) => {
+        const vp = root.querySelector('.vp'), sp = root.querySelector('.spin'), ls = root.querySelector('.ls');
+        let y = 0, y0 = 0, busy = false;
+        const set = v => { y = v; [root.querySelector('.rf'), ls].forEach(e => e.style.transform = 'translateY(' + v + 'px)'); sp.style.transform = 'rotate(' + (v + 50) * 5 + 'deg)'; };
+        api.drag(vp, (dx, dy, e, first) => { if (busy) return false; if (first) { y0 = y; vp.classList.remove('go'); } set(api.clamp(y0 + dy * .5, -50, 50)); }, () => {
+          vp.classList.add('go');
+          if (y < -10) return set(-50);
+          busy = true; set(0); sp.style.transform = ''; sp.classList.add('on');
+          setTimeout(() => {
+            sp.classList.remove('on'); const n = document.createElement('div'); n.className = 'li3 nw'; n.textContent = '새 알림이 왔어요'; ls.prepend(n);
+            set(-50); busy = false; setTimeout(api.relayout, 350);
+          }, 1200);
+        });
+      },
     },
     merged: [
       { id: 'overscroll', ko: '오버스크롤 바운스', part: 'Overscroll bounce', en: 'Overscroll / Rubber-band Effect',
