@@ -10,7 +10,7 @@
     find: '옆으로 밀기 넘기기 쓸어넘기기 카드 좌우로 넘기기 손가락으로 밀기',
     more: '손가락을 대고 한 방향으로 빠르게 미는 동작이에요. 사진 넘기기, 카드 넘기기, 뒤로 가기에 써요.',
     ask: '추천 카드에 swipe gesture를 넣어 줘. 오른쪽으로 밀면 ‘관심 있음’, 왼쪽으로 밀면 ‘관심 없음’으로 처리해 줘. 처리된 카드는 화면 밖으로 날려 줘.',
-    rel: ['swipe-action', 'carousel', 'context-menu'],
+    rel: ['swipe-action', 'carousel', 'dropdown-menu'],
     parts: [
       ['.top', 'Swipeable card', '넘길 카드', 0, .5],
       ['.lk3', 'Like stamp', '좋아요 표시', .5, 0],

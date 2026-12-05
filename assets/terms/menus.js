@@ -3,60 +3,6 @@
   const N = 'menus';
 
   T(N, {
-    id: 'kebab', ko: '케밥 메뉴', en: 'Kebab Menu (⋮)',
-    ai: 'Kebab menu',
-    desc: '점 세 개 아이콘(⋮ ⋯), 누르면 추가 옵션이 나옴',
-    aka: ['더보기 버튼', '세로 점 세 개', '오버플로 메뉴', '⋮ 버튼', '옵션 메뉴'],
-    find: '점 세 개 세로 점3개 더보기 아이콘 ⋮ 옵션 버튼',
-    more: '세로 점 세 개(⋮) 버튼이에요. 누르면 수정, 삭제 같은 추가 옵션이 나와요. 점이 가로로 있으면(⋯) meatball menu라고 해요. 역할은 같아요. meatball menu는 카드 오른쪽 위와 iOS 앱에서 자주 보여요. 두 버튼이 여는 메뉴를 overflow menu라고 해요.',
-    ask: '댓글마다 오른쪽 끝에 kebab menu(⋮)를 넣어 줘. 누르면 수정과 삭제가 있는 작은 메뉴를 열어 줘.',
-    rel: ['dropdown-menu', 'drawer', 'bottom-sheet', 'popover'],
-    parts: [
-      ['.s1 .kb', 'Kebab button (⋮)', '케밥 버튼', .5, 0],
-      ['.mb', 'Meatball button (⋯)', '미트볼 버튼', .5, 0],
-      ['.s1 .mn', 'Overflow menu', '숨은 메뉴', 0, .5],
-    ],
-    anat: {
-      html: '<div class="sp s1"><span class="kb ib">' + I.moreV + '</span><div class="mn sf"><span>' + I.edit + '수정</span><span class="rd">' + I.trash + '삭제</span></div></div>' +
-        '<div class="sp"><span class="mb ib">' + I.moreH + '</span></div>',
-      css: '$ .s1{display:flex;flex-direction:column;align-items:flex-end}$ .ib{width:36px;height:36px;display:grid;place-items:center;border-radius:8px;background:var(--bg2)}$ .ib .ic{width:20px;height:20px}' +
-        '$ .s1 .mn{margin-top:4px;width:130px}$ .mn .rd,$ .mn .rd .ic{color:var(--red)}',
-    },
-    merged: [
-      { id: 'meatball', ko: '미트볼 메뉴', part: 'Meatball button (⋯)', en: 'Meatball menu',
-        aka: ['가로 점 세 개', '더보기', '⋯ 버튼', '오버플로 메뉴'],
-        find: '점 세 개 가로 점3개 ... 더보기 아이콘 게시물 옵션' },
-    ],
-    demo: {
-      html: '<div class="scr" style="height:170px"><div class="cm"><div class="av a5">하</div><div class="grow"><div class="t3">하늘사진관</div><div class="sm mut">2시간 전</div></div><span class="mb">' + I.moreH + '</span></div>' +
-        '<div class="hr"></div>' +
-        '<div class="cm"><div class="av a3">민</div><div class="grow"><div class="t3">민지</div><div class="sm mut">사진 너무 예뻐요!</div></div><span class="kb">' + I.moreV + '</span></div>' +
-        '<div class="cm mt8"><div class="av a2">준</div><div class="grow"><div class="t3">준호</div><div class="sm mut">저도 가 보고 싶네요</div></div><span class="kb">' + I.moreV + '</span></div>' +
-        '<div class="pm p1"><span>' + I.edit + '수정</span><span class="rd">' + I.trash + '삭제</span></div>' +
-        '<div class="pm p2"><span>' + I.share + '공유</span><span>' + I.bookmark + '저장</span><span class="rd">' + I.alert + '신고</span></div></div>',
-      css: '$ .cm{display:flex;gap:8px;align-items:center}$ .hr{height:1px;background:var(--ln);margin:9px 0}' +
-        '$ .kb,$ .mb{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;color:#4e5968;transition:background .2s,transform .12s}$ .kb.on,$ .mb.on{background:var(--bg2)}' +
-        '$ .pm{position:absolute;right:16px;width:104px;background:#fff;border-radius:11px;padding:4px;box-shadow:0 8px 22px rgba(0,0,0,.15),0 0 0 1px rgba(0,0,0,.04);transform-origin:top right;transform:scale(.85);opacity:0;transition:all .18s;z-index:2;pointer-events:none}' +
-        '$ .p1{top:96px}$ .p2{top:44px}' +
-        '$ .pm.on{opacity:1;transform:none;pointer-events:auto}$ .pm span{display:flex;gap:7px;align-items:center;padding:6px 7px;font-weight:600;border-radius:7px}$ .pm .ic{width:13px;height:13px}$ .rd{color:var(--red)}',
-      play: async S => {
-        await S.tap('.kb');
-        S.on('.kb'); S.on('.p1');
-        await S.w(1300);
-        await S.tap('.p1 span:nth-child(1)');
-        S.off('.p1'); S.off('.kb');
-        await S.w(500);
-        await S.tap('.mb');
-        S.on('.mb'); S.on('.p2');
-        await S.w(1300);
-        await S.tap('.p2 span:nth-child(2)');
-        S.off('.p2'); S.off('.mb');
-        await S.w(400); S.hide();
-      },
-    },
-  });
-
-  T(N, {
     id: 'waffle-menu', ko: '와플 메뉴', en: 'Waffle Menu / App Launcher',
     ai: 'App launcher (waffle menu)',
     desc: '점 9개 아이콘을 누르면 다른 서비스 목록이 격자로 열림',
@@ -64,7 +10,7 @@
     find: '점 아홉개 네모 격자 아이콘 다른 서비스로 이동 구글 앱 목록',
     more: '점 9개가 3×3으로 놓인 아이콘이에요. 누르면 같은 회사의 다른 서비스가 격자로 열려요. Google과 Microsoft 365가 대표적이에요. 메뉴를 여는 hamburger menu와 모양과 쓰임이 달라요.',
     ask: '헤더 오른쪽에 waffle menu를 넣어 줘. 누르면 메일, 캘린더, 드라이브 등 6개 서비스를 3열 격자로 보여 줘.',
-    rel: ['drawer', 'kebab', 'account-menu'],
+    rel: ['drawer', 'dropdown-menu', 'account-menu'],
     parts: [
       ['.wf', 'Waffle icon', '점 9개 아이콘', .5, 0],
       ['.lp3', 'Launcher panel', '앱 목록 창', 0, .75],
@@ -133,118 +79,110 @@
   });
 
   T(N, {
-    id: 'dropdown-menu', ko: '드롭다운 메뉴', en: 'Dropdown Menu',
-    ai: 'Dropdown menu',
-    desc: '버튼을 누르면 아래로 펼쳐지는 명령 목록',
-    aka: ['드롭다운', '풀다운 메뉴', '메뉴 버튼'],
-    find: '누르면 아래로 펼쳐지는 메뉴 화살표 버튼 목록 펼침',
-    more: '버튼을 누르면 아래로 명령 목록이 펼쳐져요. 값을 고르는 select와 모양이 비슷해요. 그러나 dropdown menu는 할 일을 고르는 데 써요. 항목 오른쪽에 ›가 있으면 하위 메뉴가 있다는 뜻이에요. 마우스를 올리면 옆으로 다음 단계 메뉴(nested submenu)가 열려요.',
-    ask: '‘새로 만들기’ 버튼 바로 아래에 dropdown menu를 열어 줘. 항목은 문서, 폴더, 공유야. ‘공유’에 마우스를 올리면 오른쪽에 nested submenu로 ‘링크 복사’, ‘이메일’을 열어 줘.',
-    rel: ['select', 'kebab', 'context-menu', 'split-button', 'cascader'],
+    id: 'dropdown-menu', ko: '드롭다운·컨텍스트·케밥 메뉴', en: 'Dropdown Menu / Context Menu / Kebab Menu',
+    ai: 'Dropdown menu, context menu, and kebab menu',
+    desc: '버튼·오른쪽 클릭·점 세 개로 여는 명령 목록',
+    aka: ['드롭다운 메뉴', '드롭다운', '풀다운 메뉴', '메뉴 버튼', '명령 메뉴'],
+    find: '누르면 아래로 펼쳐지는 메뉴 화살표 버튼 목록 펼침 오른쪽 클릭 우클릭 메뉴 점 세 개 더보기 아이콘',
+    more: '세 메뉴는 모두 할 일(명령)의 목록이에요. 여는 방법만 달라요. 값을 고르는 select와 모양이 비슷해요. 그러나 메뉴는 할 일을 고르는 데 써요.\n\nDropdown menu는 버튼을 누르면 아래로 펼쳐져요. 항목 오른쪽에 ›가 있으면 하위 메뉴가 있다는 뜻이에요. 마우스를 올리면 옆으로 다음 단계 메뉴(nested submenu)가 열려요.\n\nContext menu는 누른 대상에 맞는 명령만 보여 줘요. 데스크톱에서는 오른쪽 클릭으로, 모바일에서는 길게 눌러서(long press) 열어요. 마우스나 손가락이 있던 자리에 떠요.\n\nKebab menu는 세로 점 세 개(⋮) 버튼이에요. 누르면 수정, 삭제 같은 추가 옵션이 나와요. 점이 가로로 있으면(⋯) meatball menu라고 해요. 역할은 같아요. 두 버튼이 여는 메뉴를 overflow menu라고 해요.',
+    ask: '‘새로 만들기’ 버튼 바로 아래에 dropdown menu를 열어 줘. 항목은 문서, 폴더, 공유야. ‘공유’에 마우스를 올리면 nested submenu로 ‘링크 복사’, ‘이메일’을 열어 줘. 파일을 오른쪽 클릭하면 마우스 위치에 context menu를 열어 줘. 파일 줄마다 오른쪽 끝에 kebab menu(⋮)를 넣어 줘.',
+    rel: ['select', 'split-button', 'cascader', 'bottom-sheet'],
     parts: [
       ['.bt', 'Trigger button', '여는 버튼', .5, 0],
-      ['.dd', 'Menu', '메뉴', .5, 1],
+      ['.dd', 'Dropdown menu', '드롭다운 메뉴', 1, .12],
       ['.dd .i1', 'Menu item', '메뉴 항목', 0, .5],
-      ['.dd .i2 .ic', 'Item icon', '항목 아이콘', 0, .5],
-      ['.dd .par', 'Submenu trigger', '하위 메뉴가 있는 항목', 0, .5],
       ['.sbm', 'Nested submenu', '하위 메뉴', 1, .5],
+      ['.fs .f:nth-child(2)', 'Target item', '우클릭한 항목', .5, 0],
+      ['.cx', 'Context menu', '컨텍스트 메뉴', 1, .3],
+      ['.cx .rd', 'Destructive action', '위험한 동작', 1, .5],
+      ['.lp', 'Long press', '길게 누르기', 1, .5],
+      ['.sk .kb', 'Kebab button (⋮)', '케밥 버튼', .5, 0],
+      ['.mb', 'Meatball button (⋯)', '미트볼 버튼', .5, 0],
     ],
     anat: {
-      html: '<div class="sp"><span class="bt">' + I.plus + '새로 만들기' + I.chevD + '</span>' +
+      side: { 1: 'r', 2: 'l' },
+      html: '<div class="sp sd"><span class="bt">' + I.plus + '새로 만들기' + I.chevD + '</span>' +
         '<div class="dd sf"><span class="i1">' + I.file + '문서</span><span class="i2">' + I.folder + '폴더</span><span class="par">' + I.upload + '공유<em>›</em></span></div>' +
-        '<div class="sbm sf"><span>링크 복사</span><span>이메일</span><span>메시지</span></div></div>',
-      css: '$ .sp{width:272px;height:212px}' +
+        '<div class="sbm sf"><span>링크 복사</span><span>이메일</span><span>메시지</span></div></div>' +
+        '<div class="sp sc"><div class="fs"><div class="f"><span>' + I.folder + '</span>사진</div><div class="f on"><span>' + I.file + '</span>기획서</div><div class="f"><span>' + I.image + '</span>로고</div></div>' +
+        '<div class="cx sf mn"><span>열기</span><span>이름 바꾸기</span><i></i><span class="rd">삭제</span></div></div>' +
+        '<div class="sp lp"><div class="f on"><span>' + I.file + '</span>기획서</div><i class="tap"><b></b><b></b></i></div>' +
+        '<div class="sp sk"><span class="kb ib">' + I.moreV + '</span><div class="mn sf"><span>' + I.edit + '수정</span><span class="rd">' + I.trash + '삭제</span></div></div>' +
+        '<div class="sp"><span class="mb ib">' + I.moreH + '</span></div>',
+      css: '$ .sd{width:272px;height:212px}' +
         '$ .bt{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid #d1d6db;border-radius:8px;background:#fff;font-weight:700}$ .bt .ic{width:14px;height:14px}' +
         '$ .dd{position:absolute;left:0;top:42px;width:150px;padding:5px}$ .sbm{position:absolute;left:156px;top:111px;width:116px;padding:5px}' +
-        '$ .dd span,$ .sbm span{display:flex;gap:8px;align-items:center;height:30px;padding:0 8px;border-radius:6px;font-weight:600}$ .dd .ic{width:15px;height:15px;color:var(--mut)}$ .dd em{margin-left:auto;font-style:normal;color:var(--mut)}$ .dd .par{background:var(--bg2)}',
+        '$ .dd span,$ .sbm span{display:flex;gap:8px;align-items:center;height:30px;padding:0 8px;border-radius:6px;font-weight:600}$ .dd .ic{width:15px;height:15px;color:var(--mut)}$ .dd em{margin-left:auto;font-style:normal;color:var(--mut)}$ .dd .par{background:var(--bg2)}' +
+        '$ .sc{width:200px}$ .fs{display:flex;gap:10px}$ .f{width:54px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border-radius:8px;font-size:11.5px}$ .f span .ic{width:26px;height:26px;color:#4e5968}$ .f.on{background:var(--b2)}' +
+        '$ .cx{margin:4px 0 0 50px;width:150px}$ .cx i{display:block;height:1px;margin:4px 2px;background:var(--ln)}$ .rd{color:var(--red)}' +
+        '$ .lp .f{width:70px}$ .tap{position:absolute;left:38px;top:22px;width:30px;height:30px}$ .tap b{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(25,31,40,.55)}$ .tap b+b{inset:7px;background:rgba(25,31,40,.35);border:0}' +
+        '$ .sk{display:flex;flex-direction:column;align-items:flex-end}$ .ib{width:36px;height:36px;display:grid;place-items:center;border-radius:8px;background:var(--bg2)}$ .ib .ic{width:20px;height:20px}' +
+        '$ .sk .mn{margin-top:4px;width:130px}$ .mn .rd .ic{color:var(--red)}',
     },
     merged: [
       { id: 'submenu', ko: '하위 메뉴', part: 'Nested submenu', en: 'Submenu',
         aka: ['서브메뉴', '중첩 메뉴', '플라이아웃 메뉴', 'Flyout Menu', 'Cascading Menu'],
         find: '메뉴에서 옆으로 또 메뉴 펼쳐짐 화살표 있는 메뉴 항목 마우스 올리면 옆에 열림' },
-    ],
-    demo: {
-      mouse: true,
-      html: '<div class="scr wide" style="height:170px"><button class="btn bt">' + I.plus + '새로 만들기' + I.chevD + '</button><div class="dd"><span>' + I.file + '문서</span><span>' + I.folder + '폴더</span><span class="par">' + I.upload + '공유<em>›</em></span></div>' +
-        '<div class="sbm"><span>링크 복사</span><span>이메일</span><span>메시지</span></div></div>',
-      css: '$ .bt .ic{width:14px;height:14px}$ .bt .ic:last-child{transition:transform .25s}$ .bt.on .ic:last-child{transform:rotate(180deg)}' +
-        '$ .dd,$ .sbm{position:absolute;background:#fff;border-radius:12px;padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.04);opacity:0;transition:all .2s;pointer-events:none}' +
-        '$ .dd{left:14px;top:52px;width:140px;transform-origin:top left;transform:scale(.92) translateY(-6px)}$ .sbm{left:150px;top:118px;width:104px;transform:translateX(-4px)}' +
-        '$ .dd.on,$ .sbm.on{opacity:1;transform:none;pointer-events:auto}' +
-        '$ .dd span,$ .sbm span{display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:8px;font-weight:600;transition:background .15s}$ .dd span .ic{width:14px;height:14px;color:var(--mut)}$ .dd em{margin-left:auto;font-style:normal;color:var(--mut)}$ .dd span.hv,$ .sbm span.hv{background:var(--bg2)}',
-      play: async S => {
-        await S.tap('.bt');
-        S.on('.bt'); S.on('.dd');
-        for (const n of [1, 2]) {
-          await S.to('.dd span:nth-child(' + n + ')', { x: .4 });
-          S.off('.dd span', 'hv'); S.on('.dd span:nth-child(' + n + ')', 'hv');
-          await S.w(350);
-        }
-        await S.to('.par', { x: .5 }); S.off('.dd span', 'hv'); S.on('.par', 'hv'); await S.w(250); S.on('.sbm');
-        await S.w(400);
-        await S.to('.sbm span:nth-child(1)', { x: .4 }); S.on('.sbm span:nth-child(1)', 'hv'); await S.w(400);
-        await S.tap('.sbm span:nth-child(1)');
-        S.off('.sbm'); S.off('.dd'); S.off('.bt'); S.off('span', 'hv');
-        await S.w(500); S.hide();
-      },
-    },
-  });
-
-  T(N, {
-    id: 'context-menu', ko: '컨텍스트 메뉴', en: 'Context Menu',
-    ai: 'Context menu',
-    desc: '오른쪽 클릭이나 길게 누른 자리에 뜨는 메뉴',
-    aka: ['우클릭 메뉴', '오른쪽 클릭 메뉴', '바로가기 메뉴', '팝업 메뉴'],
-    find: '오른쪽 클릭 우클릭 마우스 오른쪽 버튼 메뉴 길게 누르면 나오는 메뉴',
-    more: '누른 대상에 맞는 명령만 보여 주는 메뉴예요. 데스크톱에서는 오른쪽 클릭으로, 모바일에서는 길게 눌러서 열어요. 손가락을 떼지 않고 0.5초쯤 누르고 있는 동작을 long press라고 해요. 모바일에서 오른쪽 클릭 대신 써요. 누르는 동안 대상을 살짝 키워 곧 열린다는 것을 보여 줘요.',
-    ask: '파일 아이콘을 오른쪽 클릭하면 마우스 위치에 context menu를 열어 줘. 항목은 열기, 이름 바꾸기, 삭제야.',
-    rel: ['dropdown-menu', 'kebab', 'swipe-action'],
-    parts: [
-      ['.f:nth-child(2)', 'Target item', '우클릭한 항목', .5, 0],
-      ['.cx', 'Context menu', '우클릭 메뉴', 1, .3],
-      ['.cx i', 'Separator', '구분선', 0, .5],
-      ['.lp', 'Long press', '길게 누르기', 1, .5],
-      ['.cx .rd', 'Destructive action', '위험한 동작', 1, .5],
-    ],
-    anat: {
-      side: { 2: 'l' },
-      html: '<div class="sp s1"><div class="fs"><div class="f"><span>' + I.folder + '</span>사진</div><div class="f on"><span>' + I.file + '</span>기획서</div><div class="f"><span>' + I.image + '</span>로고</div><div class="f"><span>' + I.file + '</span>메모</div></div>' +
-        '<div class="cx sf mn"><span>열기</span><span>이름 바꾸기</span><span>복사</span><i></i><span class="rd">삭제</span></div></div>' +
-        '<div class="sp lp"><div class="f on"><span>' + I.file + '</span>기획서</div><i class="tap"><b></b><b></b></i></div>',
-      css: '$ .s1{width:250px}$ .fs{display:flex;gap:10px}$ .f{width:54px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border-radius:8px;font-size:11.5px}$ .f span .ic{width:26px;height:26px;color:#4e5968}$ .f.on{background:var(--b2)}' +
-        '$ .cx{margin:4px 0 0 88px;width:150px}$ .cx i{display:block;height:1px;margin:4px 2px;background:var(--ln)}$ .cx .rd{color:var(--red)}' +
-        '$ .lp .f{width:70px}$ .tap{position:absolute;left:38px;top:22px;width:30px;height:30px}$ .tap b{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(25,31,40,.55)}$ .tap b+b{inset:7px;background:rgba(25,31,40,.35);border:0}',
-    },
-    merged: [
+      { id: 'context-menu', ko: '컨텍스트 메뉴', part: 'Context menu', en: 'Context menu',
+        aka: ['우클릭 메뉴', '오른쪽 클릭 메뉴', '바로가기 메뉴', '팝업 메뉴'],
+        find: '오른쪽 클릭 우클릭 마우스 오른쪽 버튼 메뉴 길게 누르면 나오는 메뉴' },
       { id: 'long-press', ko: '길게 누르기', part: 'Long press',
         aka: ['롱프레스', '꾹 누르기', '롱 탭', '터치 앤 홀드', 'Press and Hold'],
         find: '꾹 누르기 오래 누르면 메뉴 나옴 길게 터치 반응 확대 미리보기' },
+      { id: 'kebab', ko: '케밥 메뉴', part: 'Kebab button (⋮)', en: 'Kebab menu',
+        aka: ['더보기 버튼', '세로 점 세 개', '오버플로 메뉴', '⋮ 버튼', '옵션 메뉴'],
+        find: '점 세 개 세로 점3개 더보기 아이콘 ⋮ 옵션 버튼' },
+      { id: 'meatball', ko: '미트볼 메뉴', part: 'Meatball button (⋯)', en: 'Meatball menu',
+        aka: ['가로 점 세 개', '더보기', '⋯ 버튼', '오버플로 메뉴'],
+        find: '점 세 개 가로 점3개 ... 더보기 아이콘 게시물 옵션' },
     ],
     demo: {
       mouse: true,
-      html: '<div class="scr wide" style="height:170px"><div class="fs"><div class="f"><span>' + I.folder + '</span>사진</div><div class="f"><span>' + I.file + '</span>기획서</div><div class="f"><span>' + I.image + '</span>로고</div><div class="f"><span>' + I.file + '</span>메모</div></div><div class="rc">우클릭</div><div class="cx"><span>열기</span><span>이름 바꾸기</span><span>복사</span><i></i><span class="rd">삭제</span></div></div>',
-      css: '$ .fs{display:flex;gap:10px;flex-wrap:wrap}$ .f{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;width:52px;padding:6px 0;border-radius:8px;transition:background .2s}' +
-        '$ .f span{color:var(--b)}$ .f span .ic{width:26px;height:26px;stroke-width:1.6}$ .f.on{background:var(--b2)}' +
-        '$ .rc{position:absolute;font-size:9px;font-weight:800;background:var(--ink);color:#fff;border-radius:5px;padding:2px 5px;opacity:0;transition:opacity .2s;z-index:6}$ .rc.on{opacity:1}' +
-        '$ .cx{position:absolute;width:112px;background:#fff;border-radius:9px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.05);opacity:0;transform:scale(.95);transform-origin:top left;transition:opacity .15s,transform .15s;z-index:4}' +
-        '$ .cx.on{opacity:1;transform:none}$ .cx span{display:block;padding:5px 8px;font-size:11px;border-radius:5px}$ .cx span.hv{background:var(--b);color:#fff}$ .cx i{display:block;height:1px;background:var(--ln);margin:3px 4px}$ .rd{color:var(--red)}',
+      html: '<div class="scr wide" style="height:184px;padding:12px"><div class="between"><b>내 파일</b><button class="btn bt">' + I.plus + '새로 만들기' + I.chevD + '</button></div>' +
+        '<div class="fl2">' + [[I.folder, '사진'], [I.file, '기획서'], [I.file, '회의록']].map(f => '<div class="fr"><span class="fi">' + f[0] + '</span><span class="grow">' + f[1] + '</span><span class="kb">' + I.moreV + '</span></div>').join('') + '</div>' +
+        '<div class="dd"><span>' + I.file + '문서</span><span>' + I.folder + '폴더</span><span class="par">' + I.upload + '공유<em>›</em></span></div>' +
+        '<div class="sbm"><span>링크 복사</span><span>이메일</span></div>' +
+        '<div class="rc">우클릭</div><div class="cx"><span>열기</span><span>이름 바꾸기</span><i></i><span class="rd">삭제</span></div>' +
+        '<div class="pm"><span>' + I.edit + '수정</span><span class="rd">' + I.trash + '삭제</span></div></div>',
+      css: '$ .bt{height:28px;padding:0 10px;font-size:11px;gap:4px}$ .bt .ic{width:13px;height:13px}$ .bt .ic:last-child{transition:transform .25s}$ .bt.on .ic:last-child{transform:rotate(180deg)}' +
+        '$ .fl2{margin-top:8px}$ .fr{display:flex;align-items:center;gap:8px;padding:6px 4px;border-top:1px solid var(--ln);font-size:11px;font-weight:600;border-radius:6px;transition:background .2s}$ .fr.on{background:var(--b2)}$ .fi{color:var(--b);display:grid}$ .fi .ic{width:16px;height:16px}' +
+        '$ .kb{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;color:#4e5968;transition:background .2s}$ .kb .ic{width:14px;height:14px}$ .kb.on{background:var(--bg2)}' +
+        '$ .dd,$ .sbm,$ .cx,$ .pm{position:absolute;background:#fff;border-radius:10px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.04);opacity:0;transition:opacity .18s,transform .18s;pointer-events:none;z-index:4;font-size:11px}' +
+        '$ .dd{right:56px;top:44px;width:112px;transform-origin:top right;transform:scale(.92) translateY(-6px)}$ .sbm{right:12px;top:100px;width:84px;transform:translateX(4px);z-index:5}' +
+        '$ .cx{width:104px;transform:scale(.95);transform-origin:top left}$ .pm{right:14px;top:150px;width:92px;transform-origin:bottom right;transform:translateY(-100%) scale(.88)}' +
+        '$ .dd.on,$ .sbm.on,$ .cx.on{opacity:1;transform:none;pointer-events:auto}$ .pm.on{opacity:1;transform:translateY(-100%);pointer-events:auto}' +
+        '$ .dd span,$ .sbm span,$ .pm span{display:flex;gap:7px;align-items:center;padding:6px 7px;border-radius:7px;font-weight:600;transition:background .15s}$ .dd span .ic,$ .pm .ic{width:13px;height:13px;color:var(--mut)}$ .dd em{margin-left:auto;font-style:normal;color:var(--mut)}' +
+        '$ .dd span.hv,$ .sbm span.hv,$ .pm span.hv{background:var(--bg2)}$ .cx span{display:block;padding:5px 8px;border-radius:5px}$ .cx span.hv{background:var(--b);color:#fff}$ .cx i{display:block;height:1px;background:var(--ln);margin:3px 4px}$ .rd,$ .pm .rd .ic{color:var(--red)}' +
+        '$ .rc{position:absolute;font-size:9px;font-weight:800;background:var(--ink);color:#fff;border-radius:5px;padding:2px 5px;opacity:0;transition:opacity .2s;z-index:6}$ .rc.on{opacity:1}',
       play: async S => {
-        const f = S.qa('.f')[1];
-        await S.to(f, { y: .4 });
-        const p = S.pt(f, .5, .4), o = S.pt('.scr', 0, 0);
+        await S.tap('.bt');
+        S.on('.bt'); S.on('.dd');
+        await S.to('.dd span:nth-child(1)', { x: .4 }); S.on('.dd span:nth-child(1)', 'hv'); await S.w(300);
+        await S.to('.par', { x: .5 }); S.off('.dd span', 'hv'); S.on('.par', 'hv'); await S.w(250); S.on('.sbm');
+        await S.to('.sbm span:nth-child(1)', { x: .4 }); S.on('.sbm span:nth-child(1)', 'hv'); await S.w(350);
+        await S.tap('.sbm span:nth-child(1)');
+        S.off('.sbm'); S.off('.dd'); S.off('.bt'); S.off('span', 'hv');
+        await S.w(500);
+        const f = S.qa('.fr')[1];
+        await S.to(f, { x: .35 });
+        const p = S.pt(f, .35, .5), o = S.pt('.scr', 0, 0);
         p.x -= o.x; p.y -= o.y;
         S.css('.rc', { left: p.x + 12 + 'px', top: p.y - 22 + 'px' }); S.on('.rc');
         await S.tap(null);
         f.classList.add('on');
-        S.css('.cx', { left: p.x + 2 + 'px', top: p.y + 4 + 'px' }); S.on('.cx');
-        await S.w(400); S.off('.rc');
-        for (const n of [2, 3]) {
-          await S.to('.cx span:nth-of-type(' + n + ')', { x: .3, d: 300 });
-          S.off('.cx span', 'hv'); S.on('.cx span:nth-of-type(' + n + ')', 'hv');
-          await S.w(350);
-        }
+        const cx = S.q('.cx'), sh = S.q('.scr').clientHeight;
+        S.css('.cx', { left: p.x + 2 + 'px', top: Math.min(p.y + 4, sh - cx.offsetHeight - 6) + 'px' }); S.on('.cx');
+        await S.w(300); S.off('.rc');
+        await S.to('.cx span:nth-of-type(2)', { x: .3, d: 300 }); S.on('.cx span:nth-of-type(2)', 'hv'); await S.w(400);
         await S.tap('.cx span:nth-of-type(2)');
-        S.off('.cx'); f.classList.remove('on');
+        S.off('.cx'); S.off('.cx span', 'hv'); f.classList.remove('on');
+        await S.w(500);
+        const k = S.qa('.kb')[2];
+        await S.tap(k);
+        k.classList.add('on'); S.on('.pm');
+        await S.to('.pm span:nth-child(1)', { x: .4 }); S.on('.pm span:nth-child(1)', 'hv'); await S.w(500);
+        await S.tap('.pm span:nth-child(1)');
+        S.off('.pm'); S.off('.pm span', 'hv'); k.classList.remove('on');
         await S.w(400); S.hide();
       },
     },

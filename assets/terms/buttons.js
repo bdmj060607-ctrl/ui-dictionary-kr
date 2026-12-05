@@ -8,29 +8,24 @@
     desc: '중요도에 따라 모양을 나눈 버튼: 주요·보조·아웃라인·텍스트',
     aka: ['프라이머리 버튼', '세컨더리 버튼', '메인 버튼', '서브 버튼', 'CTA 버튼', 'Primary button', 'Secondary button', '버튼 위계'],
     find: '파란 버튼 회색 버튼 확인 취소 버튼 두개 중요한 버튼',
-    more: '중요도에 따라 버튼 모양을 나눠요. 누른 뒤 처리 중이면 버튼 글자 대신 spinner를 보여 줘요. 이것을 loading button이라고 해요. 처리 중에는 다시 누를 수 없어요. 가장 중요한 행동에는 진한 색의 primary button을 써요. 덜 중요한 행동에는 연한 secondary button을 써요. outline button은 배경 없이 테두리만 있어요. 사진 위에 놓는 투명한 테두리 버튼은 ghost button이라고 해요. text button은 글자만 있어요. ‘전체 보기’, ‘건너뛰기’처럼 가장 가벼운 행동에 써요. 사용자를 행동으로 이끄는 버튼은 CTA(call to action)라고도 해요.',
+    more: '중요도에 따라 버튼 모양을 나눠요. 가장 중요한 행동에는 진한 색의 primary button을 써요. 덜 중요한 행동에는 연한 secondary button을 써요. outline button은 배경 없이 테두리만 있어요. 사진 위에 놓는 투명한 테두리 버튼은 ghost button이라고 해요. text button은 글자만 있어요. ‘전체 보기’, ‘건너뛰기’처럼 가장 가벼운 행동에 써요. 사용자를 행동으로 이끄는 버튼은 CTA(call to action)라고도 해요. 누를 수 없는 상태(disabled, loading)는 따로 설명해요.',
     ask: '팝업 하단에 버튼 두 개를 나란히 둬. ‘취소’는 회색 secondary button, ‘삭제’는 빨간 primary button으로 해 줘. ‘자세히 보기’는 회색 outline button으로 바꿔 줘.',
-    rel: ['icon-button', 'link', 'sticky-cta', 'press-state'],
+    rel: ['icon-button', 'link', 'press-state', 'disabled-loading'],
     parts: [
       ['.b1', 'Primary button', '주요 버튼', .5, 0],
       ['.b2', 'Secondary button', '보조 버튼', .5, 0],
       ['.ob', 'Outline button', '아웃라인 버튼', .5, 0],
       ['.tb', 'Text button', '텍스트 버튼', .5, 0],
-      ['.b5', 'Loading button', '로딩 버튼', .5, 0],
     ],
     anat: {
       html: '<div class="sp"><span class="btn b1">시작하기</span></div><div class="sp"><span class="btn gr b2">나중에</span></div>' +
-        '<div class="sp"><span class="btn out ob">요금제 비교하기</span></div><div class="sp"><span class="btn txt tb">건너뛰기</span></div>' +
-        '<div class="sp"><span class="btn b5"><i class="spin"></i>저장 중</span></div>',
-      css: '$ .btn{height:38px;padding:0 18px;font-size:13px;border-radius:8px}$ .btn.gr{background:#e5e8eb}$ .btn.out{box-shadow:none;border:1px solid #d1d6db}$ .spin{animation:none;border-top-color:#fff}',
+        '<div class="sp"><span class="btn out ob">요금제 비교하기</span></div><div class="sp"><span class="btn txt tb">건너뛰기</span></div>',
+      css: '$ .btn{height:38px;padding:0 18px;font-size:13px;border-radius:8px}$ .btn.gr{background:#e5e8eb}$ .btn.out{box-shadow:none;border:1px solid #d1d6db}',
     },
     merged: [
       { id: 'outline-button', ko: '아웃라인 버튼', part: 'Outline button', en: 'Ghost button',
         aka: ['고스트 버튼', '라인 버튼', '외곽선 버튼', '테두리 버튼', 'Stroke Button'],
         find: '테두리만 있는 버튼 속이 빈 버튼 선 버튼 투명 버튼' },
-      { id: 'loading-button', ko: '로딩 버튼', part: 'Loading button',
-        aka: ['버튼 로딩 상태', '진행 중 버튼', '스피너 버튼'],
-        find: '버튼 누르면 빙글빙글 처리중 버튼 안에 로딩 결제 중 두번 클릭 방지' },
       { id: 'text-button', ko: '텍스트 버튼', part: 'Text button',
         aka: ['링크 버튼', '플랫 버튼', '글자 버튼', 'Tertiary Button'],
         find: '글자만 있는 버튼 파란 글씨 버튼 전체보기 건너뛰기' },
@@ -43,7 +38,7 @@
       play: async S => {
         await S.w(400);
         await S.tap('.b1', { hold: 220 });
-        S.q('.b1').innerHTML = '<div class="spin"></div>'; await S.w(1200); S.txt('.b1', '시작하기'); await S.w(300);
+        await S.w(300);
         await S.tap('.b2', { hold: 220 }); await S.w(300);
         await S.tap('.ob', { hold: 220 }); await S.w(300);
         await S.tap('.tb', { hold: 220 });

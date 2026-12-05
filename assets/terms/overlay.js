@@ -10,7 +10,7 @@
     find: '가운데 뜨는 창 팝업창 뒤가 어두워지는 창 닫아야 하는 창',
     more: '화면 가운데에 뜨는 창이에요. 창이 떠 있는 동안 뒤 화면을 쓸 수 없어요. 뒤 화면은 backdrop으로 어둡게 덮어요. backdrop은 반투명 검정 막이에요. Material Design에서는 scrim이라고 하고, 한국 업계에서는 ‘딤’이라고 불러요. X, 바깥 영역, Esc 키로 닫아요. 한국에서는 modal dialog를 흔히 ‘팝업’이라고 불러요. 되돌리기 어려운 행동 직전에 확인을 받는 작은 창은 confirmation dialog(alert dialog)라고 해요. 짧은 제목, 설명, ‘취소/확인’ 버튼만 있고, 위험한 행동의 버튼은 빨간색으로 강조해요. 페이지에 들어오자마자 뜨는 공지·이벤트 창은 promotional popup이에요. 아래에 ‘오늘 하루 보지 않기 | 닫기’가 있는 형태가 많아요. 한국 업계에서는 ‘레이어 팝업’이라고 불러요.',
     ask: '‘쿠폰 받기’를 누르면 화면 가운데에 modal dialog를 열어 쿠폰 내용을 보여 줘. 뒤 화면은 backdrop으로 어둡게 덮어 줘. 바깥을 누르면 닫히게 해 줘. 게시물 삭제 버튼에는 confirmation dialog를 열어 취소(회색)와 삭제(빨간색) 버튼을 보여 줘.',
-    rel: ['bottom-sheet', 'side-sheet', 'blur', 'banner'],
+    rel: ['bottom-sheet', 'blur', 'banner'],
     parts: [
       ['.m1 .md', 'Modal dialog', '가운데 창', 1, .62],
       ['.m1 .xx', 'Close button', '닫기 버튼', .5, 0],
@@ -87,45 +87,59 @@
   });
 
   T(N, {
-    id: 'bottom-sheet', ko: '바텀 시트', en: 'Bottom Sheet',
-    ai: 'Bottom sheet',
-    desc: '화면 아래에서 올라오는 패널',
-    aka: ['하단 시트', '바텀 팝업', '하단 팝업', '드로어(하단)', '슬라이드 업 패널'],
-    find: '아래에서 올라오는 창 밑에서 올라오는 팝업 하단에서 슬라이드 위로 올라오는 패널 손잡이',
-    more: '화면 아래에서 올라오는 패널이에요. 위쪽 가운데의 짧은 막대(grab handle)를 끌어 더 펼치거나 닫아요. 모바일에서 옵션 선택과 필터에 많이 써요. 행동 목록만 담고 맨 아래에 따로 떨어진 ‘취소’ 버튼이 있으면 action sheet라고 해요. iOS에서 자주 보여요.',
-    ask: '‘옵션 선택’을 누르면 화면 아래에서 bottom sheet를 올려 줘. 위쪽에 grab handle을 넣어 줘. 아래로 끌어내리면 닫히게 해 줘.',
-    rel: ['modal', 'side-sheet', 'kebab'],
+    id: 'bottom-sheet', ko: '바텀 시트·사이드 시트', en: 'Bottom Sheet / Side Sheet',
+    ai: 'Bottom sheet and side sheet',
+    desc: '화면 아래나 옆에서 밀려 나오는 패널',
+    aka: ['바텀 시트', '하단 시트', '바텀 팝업', '하단 팝업', '드로어(하단)', '슬라이드 업 패널'],
+    find: '아래에서 올라오는 창 밑에서 올라오는 팝업 하단에서 슬라이드 위로 올라오는 패널 손잡이 오른쪽에서 나오는 창 옆에서 슬라이드',
+    more: '화면 아래에서 올라오는 패널이에요. 위쪽 가운데의 짧은 막대(grab handle)를 끌어 더 펼치거나 닫아요. 모바일에서 옵션 선택과 필터에 많이 써요. 행동 목록만 담고 맨 아래에 따로 떨어진 ‘취소’ 버튼이 있으면 action sheet라고 해요. iOS에서 자주 보여요.\n\nSide sheet는 화면 옆(주로 오른쪽)에서 나오는 패널이에요. 목록을 그대로 둔 채 상세 정보나 필터를 보여 줘요. 데스크톱 관리 도구에서 많이 써요. side panel이라고도 해요. 메뉴를 담아 왼쪽에서 나오는 패널은 navigation drawer예요.',
+    ask: '‘옵션 선택’을 누르면 화면 아래에서 bottom sheet를 올려 줘. 위쪽에 grab handle을 넣어 줘. 아래로 끌어내리면 닫히게 해 줘. 주문 목록에서 행을 클릭하면 오른쪽에서 side sheet를 열어 주문 상세를 보여 줘.',
+    rel: ['modal', 'drawer', 'split-view'],
     parts: [
       ['.s1 .hd2', 'Drag handle', '끌기 손잡이', .5, 0],
       ['.s1 .bs', 'Bottom sheet', '아래 시트', 1, .5],
       ['.s1 .dm2', 'Backdrop', '어두운 배경', 0, .15],
       ['.as2 .gp', 'Action sheet', '액션 시트', 1, .5],
       ['.cn', 'Cancel button', '취소 버튼', 1, .5],
+      ['.ss', 'Side sheet', '사이드 시트', 1, .5],
+      ['.ss .xx', 'Close button', '닫기 버튼', .5, 0],
+      ['.tr2.sel', 'Selected row', '고른 행', 0, .5],
     ],
     anat: {
       side: { 0: 't' },
       html: '<div class="sp s1 vp"><div class="pg">' + [90,70,85,60].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><i class="dm2"></i><div class="bs"><i class="hd2"></i><b>사이즈</b><div class="hstack mt4"><span class="chip">S</span><span class="chip on">M</span><span class="chip">L</span></div><span class="btn full mt8">담기</span></div></div>' +
-        '<div class="sp s2 vp"><div class="pg">' + [90,70,85,60].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><i class="dm2"></i><div class="as2"><div class="gp"><span>공유하기</span><span>찜하기</span><span class="rd">신고하기</span></div><div class="gp cn"><span>취소</span></div></div></div>',
+        '<div class="sp s2 vp"><div class="pg">' + [90,70,85,60].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><i class="dm2"></i><div class="as2"><div class="gp"><span>공유하기</span><span>찜하기</span><span class="rd">신고하기</span></div><div class="gp cn"><span>취소</span></div></div></div>' +
+        '<div class="sp fr sf"><div class="ls"><b class="th2">주문 관리</b><div class="tr2"><span>#1024</span><span>배송중</span></div><div class="tr2 sel"><span>#1023</span><span>결제완료</span></div><div class="tr2"><span>#1022</span><span>배송완료</span></div></div>' +
+        '<div class="ss"><div class="between"><b>주문 #1023</b><span class="xx">' + I.x + '</span></div><span class="cap">결제완료</span>' + [90,70,80].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '<span class="btn sm2 full">배송 시작</span></div></div>',
       css: '$ .vp{width:170px;height:220px}$ .pg{padding-top:12px}$ .bs{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 12px;background:#fff;border-radius:14px 14px 0 0}' +
         '$ .hd2{position:absolute;left:calc(50% - 16px);top:6px;width:32px;height:4px;border-radius:2px;background:#c4cad1}$ .btn{height:32px;border-radius:8px}' +
         '$ .as2{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}$ .gp{background:#fff;border-radius:10px;overflow:hidden}' +
-        '$ .gp span{display:block;text-align:center;padding:8px 0;font-size:12px;color:var(--b)}$ .gp span+span{border-top:1px solid var(--ln)}$ .gp .rd{color:var(--red)}$ .cn span{font-weight:700}',
+        '$ .gp span{display:block;text-align:center;padding:8px 0;font-size:12px;color:var(--b)}$ .gp span+span{border-top:1px solid var(--ln)}$ .gp .rd{color:var(--red)}$ .cn span{font-weight:700}' +
+        '$ .fr{display:flex;width:270px;height:170px;overflow:hidden}$ .ls{flex:1;padding:10px 0}$ .th2{display:block;padding:0 10px 8px}$ .tr2{display:flex;justify-content:space-between;padding:8px 10px;font-size:11.5px;border-top:1px solid var(--ln)}$ .tr2.sel{background:var(--b2)}' +
+        '$ .ss{width:140px;padding:10px;border-left:1px solid #d1d6db;display:flex;flex-direction:column;gap:6px}$ .ss .ln2{margin:0;height:6px}$ .xx{width:20px;height:20px;display:grid;place-items:center}$ .xx .ic{width:14px;height:14px}',
     },
     merged: [
       { id: 'action-sheet', ko: '액션 시트', part: 'Action sheet',
         aka: ['옵션 시트', '선택 시트', '공유 시트', 'iOS 액션 시트'],
         find: '아래에서 올라오는 메뉴 목록 취소 버튼 사진 찍기 앨범에서 선택' },
+      { id: 'side-sheet', ko: '사이드 시트', part: 'Side sheet', en: 'Side sheet',
+        aka: ['사이드 패널', '오른쪽 패널', '슬라이드 패널', '디테일 패널', '오프캔버스', 'Side Panel'],
+        find: '오른쪽에서 나오는 창 옆에서 슬라이드 상세 패널 필터 패널' },
     ],
     demo: {
-      html: '<div class="phone"><div class="pg"><div class="th c5" style="width:100%;height:64px"></div><div class="between mt8"><span class="t3">울 코트</span><span class="mo2">' + I.moreH + '</span></div><div class="sm mut">129,000원</div><button class="btn full mt8 op2">옵션 선택</button></div><div class="dim"></div><div class="bs"><i class="hd2"></i><div class="t3">사이즈</div><div class="hstack mt4"><span class="chip">S</span><span class="chip on">M</span><span class="chip">L</span></div><div class="t3 mt8">색상</div><div class="hstack mt4"><span class="chip on">차콜</span><span class="chip">베이지</span></div><button class="btn full mt8" style="height:28px">담기</button></div>' +
-        '<div class="as2"><div class="gp"><span>공유하기</span><span>찜하기</span><span class="rd">신고하기</span></div><div class="gp cn"><span>취소</span></div></div></div>',
-      css: '$ .pg{padding:16px 10px}$ .op2{height:28px}' +
+      html: '<div class="two"><div class="phone"><div class="pg"><div class="th c5" style="width:100%;height:64px"></div><div class="between mt8"><span class="t3">울 코트</span><span class="mo2">' + I.moreH + '</span></div><div class="sm mut">129,000원</div><button class="btn full mt8 op2">옵션 선택</button></div><div class="dim"></div><div class="bs"><i class="hd2"></i><div class="t3">사이즈</div><div class="hstack mt4"><span class="chip">S</span><span class="chip on">M</span><span class="chip">L</span></div><div class="t3 mt8">색상</div><div class="hstack mt4"><span class="chip on">차콜</span><span class="chip">베이지</span></div><button class="btn full mt8" style="height:28px">담기</button></div>' +
+        '<div class="as2"><div class="gp"><span>공유하기</span><span>찜하기</span><span class="rd">신고하기</span></div><div class="gp cn"><span>취소</span></div></div></div>' +
+        '<div class="dk"><div class="tb2"><b>주문 관리</b></div><div class="ls"><div class="tr2"><span>#1024</span><span class="st2">배송중</span></div><div class="tr2 sel"><span>#1023</span><span class="st2">결제완료</span></div><div class="tr2"><span>#1022</span><span class="st2">배송완료</span></div></div><div class="ss"><div class="between"><b>#1023</b><span class="xx">' + I.x + '</span></div><div class="sm mut mt4">결제완료</div>' + H.lines([90, 70, 80]) + '<button class="btn sm2 full mt8">배송 시작</button></div></div></div>',
+      css: '$ .two{display:flex;gap:12px;align-items:center}$ .pg{padding:16px 10px}$ .op2{height:28px}' +
         '$ .bs{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:6px 10px 10px;z-index:6;transform:translateY(105%);transition:transform .35s cubic-bezier(.3,.8,.3,1)}$ .bs.on{transform:none}$ .bs.drag{transition:none}' +
         '$ .hd2{display:block;width:30px;height:4px;border-radius:2px;background:#d1d6db;margin:0 auto 8px}$ .chip{height:22px;font-size:10px}' +
         '$ .mo2{width:20px;height:20px;display:grid;place-items:center;color:#4e5968}$ .mo2 .ic{width:14px;height:14px}' +
         '$ .as2{position:absolute;left:6px;right:6px;bottom:6px;z-index:6;transform:translateY(110%);transition:transform .3s cubic-bezier(.3,.8,.3,1)}$ .as2.on{transform:none}' +
         '$ .gp{background:rgba(255,255,255,.96);border-radius:11px;overflow:hidden}$ .gp span{display:block;text-align:center;padding:7px 0;font-size:10.5px;color:var(--b);border-top:1px solid var(--ln);transition:background .15s}$ .gp span:first-child{border:0}' +
-        '$ .rd{color:var(--red) !important}$ .cn{margin-top:5px}$ .cn span{font-weight:700}$ .gp span.pressed{background:#e9ebee}',
+        '$ .rd{color:var(--red) !important}$ .cn{margin-top:5px}$ .cn span{font-weight:700}$ .gp span.pressed{background:#e9ebee}' +
+        '$ .dk{position:relative;overflow:hidden;width:180px;height:150px;background:#fff;border-radius:10px;box-shadow:0 0 0 1px var(--ln)}$ .tb2{padding:8px 10px;border-bottom:1px solid var(--ln);font-size:11px}$ .ls{padding:4px 6px}$ .tr2{display:flex;justify-content:space-between;padding:6px 6px;border-radius:7px;font-size:10px;transition:background .2s}$ .tr2 span:first-child{font-weight:700}$ .tr2.on{background:var(--b2)}' +
+        '$ .st2{color:var(--mut)}$ .ss{position:absolute;top:0;right:0;bottom:0;width:62%;background:#fff;box-shadow:-8px 0 20px rgba(0,0,0,.12);padding:10px;font-size:11px;transform:translateX(105%);transition:transform .35s cubic-bezier(.3,.8,.3,1);z-index:4}$ .ss.on{transform:none}' +
+        '$ .xx{width:20px;height:20px;display:grid;place-items:center}$ .xx .ic{width:12px;height:12px}$ .ss .btn{height:24px;font-size:10px}',
       play: async S => {
         await S.tap('.op2');
         S.on('.dim'); S.on('.bs');
@@ -142,38 +156,7 @@
         await S.w(1200);
         await S.tap('.cn span');
         S.off('.as2'); S.off('.dim');
-        await S.w(500); S.hide();
-      },
-    },
-  });
-
-  T(N, {
-    id: 'side-sheet', ko: '사이드 시트', en: 'Side Sheet / Side Panel',
-    ai: 'Side panel',
-    desc: '화면 옆(주로 오른쪽)에서 밀려 나오는 상세·설정 패널',
-    aka: ['사이드 패널', '오른쪽 패널', '슬라이드 패널', '디테일 패널', '오프캔버스'],
-    find: '오른쪽에서 나오는 창 옆에서 슬라이드 상세 패널 필터 패널',
-    more: '화면 옆(주로 오른쪽)에서 나오는 패널이에요. 목록을 그대로 둔 채 상세 정보나 필터를 보여 줘요. 데스크톱 관리 도구에서 많이 써요. Material Design에서는 side sheet라고 해요.',
-    ask: '주문 목록에서 행을 클릭하면 오른쪽에서 side panel을 열어 주문 상세를 보여 줘. 목록은 그대로 보이게 해 줘.',
-    rel: ['drawer', 'bottom-sheet', 'split-view'],
-    parts: [
-      ['.ss', 'Side sheet', '옆 패널', 1, .5],
-      ['.ss .xx', 'Close button', '닫기 버튼', .5, 0],
-      ['.tr2.sel', 'Selected row', '고른 행', 0, .5],
-    ],
-    anat: {
-      html: '<div class="sp fr sf"><div class="ls"><b class="th2">주문 관리</b><div class="tr2"><span>#1024</span><span>배송중</span></div><div class="tr2 sel"><span>#1023</span><span>결제완료</span></div><div class="tr2"><span>#1022</span><span>배송완료</span></div></div>' +
-        '<div class="ss"><div class="between"><b>주문 #1023</b><span class="xx">' + I.x + '</span></div><span class="cap">결제완료</span>' + [90,70,80].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '<span class="btn sm2 full">배송 시작</span></div></div>',
-      css: '$ .fr{display:flex;width:270px;height:170px;overflow:hidden}$ .ls{flex:1;padding:10px 0}$ .th2{display:block;padding:0 10px 8px}$ .tr2{display:flex;justify-content:space-between;padding:8px 10px;font-size:11.5px;border-top:1px solid var(--ln)}$ .tr2.sel{background:var(--b2)}' +
-        '$ .ss{width:140px;padding:10px;border-left:1px solid #d1d6db;display:flex;flex-direction:column;gap:6px}$ .ss .ln2{margin:0;height:6px}$ .xx{width:20px;height:20px;display:grid;place-items:center}$ .xx .ic{width:14px;height:14px}',
-    },
-    demo: {
-      mouse: true,
-      html: '<div class="scr wide" style="padding:0;height:172px"><div class="tb2"><b>주문 관리</b></div><div class="ls"><div class="tr2"><span>#1024</span><span>김*수</span><span class="st2">배송중</span></div><div class="tr2 sel"><span>#1023</span><span>이*진</span><span class="st2">결제완료</span></div><div class="tr2"><span>#1022</span><span>박*호</span><span class="st2">배송완료</span></div></div><div class="ss"><div class="between"><b>주문 #1023</b><span class="xx">' + I.x + '</span></div><div class="sm mut mt4">이*진 · 결제완료</div>' + H.lines([90, 70, 80, 60]) + '<button class="btn sm2 full mt8">배송 시작</button></div></div>',
-      css: '$ .tb2{padding:10px 12px;border-bottom:1px solid var(--ln)}$ .ls{padding:4px 8px}$ .tr2{display:flex;gap:12px;padding:7px 6px;border-radius:7px;font-size:11px;transition:background .2s}$ .tr2 span:first-child{font-weight:700}$ .tr2.on{background:var(--b2)}' +
-        '$ .st2{color:var(--mut)}$ .ss{position:absolute;top:0;right:0;bottom:0;width:58%;background:#fff;box-shadow:-8px 0 20px rgba(0,0,0,.12);padding:12px;transform:translateX(105%);transition:transform .35s cubic-bezier(.3,.8,.3,1);z-index:4}$ .ss.on{transform:none}' +
-        '$ .xx{width:20px;height:20px;display:grid;place-items:center}$ .xx .ic{width:12px;height:12px}',
-      play: async S => {
+        await S.w(500);
         await S.tap('.sel');
         S.on('.sel'); S.on('.ss');
         await S.w(1400);
@@ -192,7 +175,7 @@
     find: '왼쪽에서 나오는 메뉴 옆에서 튀어나오는 메뉴 서랍 슬라이드 메뉴',
     more: '평소에는 숨어 있는 메뉴 패널이에요. hamburger menu를 누르면 옆에서 나와요. hamburger menu는 가로줄 세 개(≡) 아이콘 버튼이에요. 메뉴가 열리면 아이콘이 X로 바뀌기도 해요. 뒤 화면은 어둡게 덮여요. 오른쪽에서 나오는 정보 패널은 side panel이라고 해요.',
     ask: 'hamburger menu를 누르면 왼쪽에서 navigation drawer가 나오게 해 줘. 너비는 화면의 80%로 해 줘. 바깥 backdrop을 누르면 닫히게 해 줘.',
-    rel: ['side-sheet', 'kebab', 'gnb'],
+    rel: ['bottom-sheet', 'dropdown-menu', 'gnb'],
     parts: [
       ['.mb', 'Hamburger button', '햄버거 버튼', .5, 0],
       ['.dr', 'Drawer', '옆 서랍', 0, .5],
@@ -239,7 +222,7 @@
     find: '사진 누르면 크게 보기 이미지 확대 검은 배경 사진 넘기기',
     more: '작은 사진을 누르면 어두운 배경 위에 크게 보여 줘요. 좌우로 넘겨 다른 사진을 봐요.',
     ask: '리뷰 사진 썸네일을 누르면 lightbox로 크게 열어 줘. 좌우로 넘기면 다른 사진을 보여 줘. X를 누르면 닫아 줘.',
-    rel: ['modal', 'pinch-zoom', 'shared-element', 'carousel'],
+    rel: ['modal', 'pinch-zoom', 'page-transition', 'carousel'],
     parts: [
       ['.lbx', 'Lightbox', '크게 보기 화면', 0, .5],
       ['.im2', 'Enlarged image', '큰 이미지', 1, .5],
@@ -349,113 +332,83 @@
   });
 
   T(N, {
-    id: 'tooltip', ko: '툴팁', en: 'Tooltip',
-    ai: 'Tooltip',
-    desc: '마우스를 올리면 옆에 뜨는 짧은 설명 말풍선',
-    aka: ['툴팁 말풍선', '도움말 말풍선', '힌트', '마우스오버 설명'],
-    find: '마우스 올리면 설명 말풍선 물음표 아이콘 설명 작은 검은 말풍선',
-    more: '마우스를 올리면 뜨는 짧은 설명이에요. 마우스가 벗어나면 사라져요. 안에 버튼이나 링크가 있으면 popover라고 해요.',
-    ask: '수수료 옆에 ⓘ 아이콘을 넣어 줘. 마우스를 올리면 위쪽에 tooltip을 보여 줘. 문구는 ‘결제 금액의 3%가 부과돼요’야.',
-    rel: ['popover', 'coachmark', 'icon-button'],
+    id: 'tooltip', ko: '툴팁·팝오버·호버 카드', en: 'Tooltip / Popover / Hover Card',
+    ai: 'Tooltip, popover, and hover card',
+    desc: '요소 옆에 뜨는 작은 설명, 패널, 미리보기 카드',
+    aka: ['툴팁', '툴팁 말풍선', '도움말 말풍선', '힌트', '마우스오버 설명'],
+    find: '마우스 올리면 설명 말풍선 물음표 아이콘 설명 작은 검은 말풍선 누르면 옆에 뜨는 작은 창 꼬리 달린 박스 이름에 마우스 올리면 프로필 카드',
+    more: 'Tooltip은 마우스를 올리면 뜨는 짧은 설명이에요. 마우스가 벗어나면 사라져요. 글자만 담고, 누를 것은 넣지 않아요.\n\nPopover는 누른 요소 옆에 뜨는 작은 패널이에요. tooltip보다 크고, 버튼이나 링크를 넣을 수 있어요. 바깥을 누르면 닫혀요. 뒤 화면을 막지 않는 점이 modal과 달라요.\n\nHover card는 @이름이나 링크에 마우스를 올리고 잠시 기다리면 떠요. 프로필 사진, 소개, 팔로우 버튼처럼 tooltip보다 많은 정보를 보여 줘요. 마우스를 카드로 옮겨도 닫히지 않아요. 누르지 않아도 열린다는 점이 popover와 달라요.',
+    ask: '수수료 옆에 ⓘ 아이콘을 넣어 줘. 마우스를 올리면 위쪽에 tooltip ‘결제 금액의 3%가 부과돼요’를 보여 줘. 프로필 사진을 누르면 아래에 popover를 열어 줘. 안에 이름과 ‘로그아웃’ 버튼을 넣어 줘. 댓글의 @이름에는 hover card를 넣어 줘. 마우스를 0.5초 올리면 프로필 사진, 이름, 소개, ‘팔로우’ 버튼을 보여 줘.',
+    rel: ['coachmark', 'dropdown-menu', 'modal', 'avatar'],
     parts: [
       ['.if', 'Trigger icon', '안내 아이콘', .5, 1],
       ['.tt2', 'Tooltip', '툴팁', 1, .5],
       ['.sh', 'Icon button with tooltip', '툴팁이 붙은 아이콘 버튼', .5, 0],
-    ],
-    anat: {
-      side: { 2: 't' },
-      html: '<div class="sp s1"><div class="tt2">결제 금액의 3%가 부과돼요</div><span class="hstack">수수료 <span class="if">' + I.info + '</span></span></div>' +
-        '<div class="sp s2"><span class="sh">' + I.share + '</span><div class="tt3">공유하기</div></div>',
-      css: '$ .s1{display:flex;flex-direction:column;align-items:flex-start}$ .tt2,$ .tt3{position:relative;padding:6px 10px;border-radius:6px;background:#1d2129;color:#fff;font-size:12px;white-space:nowrap}' +
-        '$ .tt2{margin:0 0 8px 0}$ .tt2::after{content:"";position:absolute;left:44px;bottom:-4px;width:8px;height:8px;background:#1d2129;transform:rotate(45deg)}$ .if .ic{width:16px;height:16px;color:var(--mut)}' +
-        '$ .s2{display:flex;flex-direction:column;align-items:center}$ .sh{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;background:var(--bg2)}$ .sh .ic{width:18px;height:18px}$ .tt3{margin-top:8px}$ .tt3::after{content:"";position:absolute;left:calc(50% - 4px);top:-4px;width:8px;height:8px;background:#1d2129;transform:rotate(45deg)}',
-    },
-    demo: {
-      mouse: true,
-      html: '<div class="scr" style="padding-top:44px"><div class="between"><span class="hstack">수수료 <span class="if">' + I.info + '</span></span><b>1,500원</b></div><div class="between mt8"><span>총 결제 금액</span><b>51,500원</b></div><div class="tt2">결제 금액의 3%가 부과돼요</div><div class="ed hstack mt12"><span class="ib2">' + I.edit + '</span><span class="ib2 sh">' + I.share + '</span></div><div class="tt3">공유하기</div></div>',
-      css: '$ .if{color:var(--mut);display:grid;place-items:center}$ .if .ic{width:14px;height:14px}' +
-        '$ .tt2,$ .tt3{position:absolute;background:#2b3038;color:#fff;font-size:10px;font-weight:600;padding:5px 8px;border-radius:7px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:all .15s;pointer-events:none}' +
-        '$ .tt2::after,$ .tt3::after{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top-color:#2b3038}$ .tt2.on,$ .tt3.on{opacity:1;transform:none}' +
-        '$ .ib2{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--bg2)}$ .ib2 .ic{width:14px;height:14px}',
-      play: async S => {
-        const place = (tip, el) => { const p0 = S.pt(el, .5, 0), o = S.pt('.scr', 0, 0); const p = { x: p0.x - o.x, y: p0.y - o.y }; const t = S.q(tip); t.style.left = Math.max(6, p.x - t.offsetWidth / 2) + 'px'; t.style.top = (p.y - t.offsetHeight - 8) + 'px'; };
-        place('.tt2', '.if'); place('.tt3', '.sh');
-        await S.to('.if'); S.on('.tt2'); await S.w(1300);
-        S.off('.tt2'); await S.to('.sh'); S.on('.tt3'); await S.w(1200);
-        S.off('.tt3'); await S.toXY(S._px + 30, S._py + 30, 300); S.hide();
-      },
-    },
-  });
-
-  T(N, {
-    id: 'popover', ko: '팝오버', en: 'Popover',
-    ai: 'Popover',
-    desc: '누른 요소 옆에 말풍선 모양으로 뜨는 작은 패널',
-    aka: ['팝오버 메뉴', '말풍선 팝업', '플라이아웃', 'Flyout'],
-    find: '누르면 옆에 뜨는 작은 창 꼬리 달린 박스 말풍선 패널',
-    more: '누른 요소 옆에 뜨는 작은 패널이에요. tooltip보다 크고, 버튼이나 링크를 넣을 수 있어요. 바깥을 누르면 닫혀요. 뒤 화면을 막지 않는 점이 modal과 달라요.',
-    ask: '프로필 사진을 누르면 아래에 popover를 열어 줘. 안에 이름, 이메일, ‘로그아웃’ 버튼을 넣어 줘.',
-    rel: ['tooltip', 'dropdown-menu', 'modal'],
-    parts: [
-      ['.me2', 'Trigger', '여는 버튼', .5, 0],
+      ['.me2', 'Popover trigger', '팝오버를 여는 버튼', .5, 0],
       ['.po', 'Popover', '팝오버', 0, .5],
-      ['.po .dv', 'Divider', '구분선', 1, .5],
-    ],
-    anat: {
-      html: '<div class="sp"><span class="av a5 me2">홍</span><div class="po sf"><div class="hstack"><span class="av a5">홍</span><div><b>홍길동</b><div class="cap">내 계정</div></div></div><i class="dv"></i><span class="it2">' + I.sliders + '설정</span><span class="it2 lo">로그아웃</span></div></div>',
-      css: '$ .sp{display:flex;flex-direction:column;align-items:flex-end}$ .me2{width:34px;height:34px}$ .po{position:relative;margin-top:10px;width:190px;padding:12px}$ .po::before{content:"";position:absolute;right:12px;top:-6px;width:10px;height:10px;background:#fff;border-left:1px solid #d1d6db;border-top:1px solid #d1d6db;transform:rotate(45deg)}' +
-        '$ .po .av{width:30px;height:30px}$ .dv{display:block;height:1px;background:var(--ln);margin:10px 0 6px}$ .it2{display:flex;align-items:center;gap:8px;padding:6px 0}$ .it2 .ic{width:15px;height:15px;color:var(--mut)}$ .lo{color:var(--red)}',
-    },
-    demo: {
-      mouse: true,
-      html: '<div class="scr" style="height:172px"><div class="between"><b>대시보드</b><span class="av a5 me2">홍</span></div><div class="po"><div class="hstack"><span class="av a5" style="width:26px;height:26px">홍</span><div><b>홍길동</b><div class="sm mut">내 계정</div></div></div><div class="ln2"></div><span class="it2">' + I.sliders + '설정</span><span class="it2 lo">로그아웃</span></div>' + H.lines([90, 70, 80]) + '</div>',
-      css: '$ .me2{width:28px;height:28px;transition:box-shadow .2s}$ .me2.on{box-shadow:0 0 0 3px var(--b2)}' +
-        '$ .po{position:absolute;right:10px;top:50px;width:130px;background:#fff;border-radius:11px;padding:9px;box-shadow:0 10px 26px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.05);z-index:4;opacity:0;transform:translateY(-6px);transition:all .2s;font-size:11px}' +
-        '$ .po.on{opacity:1;transform:none}$ .po::before{content:"";position:absolute;right:14px;top:-5px;width:10px;height:10px;background:#fff;transform:rotate(45deg);box-shadow:-1px -1px 0 rgba(0,0,0,.05)}' +
-        '$ .ln2{height:1px;background:var(--ln);margin:8px 0 4px}$ .it2{display:flex;gap:6px;align-items:center;padding:5px 2px;font-weight:600}$ .it2 .ic{width:13px;height:13px;color:var(--mut)}$ .lo{color:var(--red)}',
-      play: async S => {
-        await S.tap('.me2');
-        S.on('.me2'); S.on('.po');
-        await S.w(1500);
-        await S.tap('.scr', { x: .2, y: .8, nopress: true });
-        S.off('.po'); S.off('.me2');
-        await S.w(500); S.hide();
-      },
-    },
-  });
-
-  T(N, {
-    id: 'hover-card', ko: '호버 카드', en: 'Hover Card / Preview Card',
-    ai: 'Hover card',
-    desc: '이름이나 링크에 마우스를 올리면 잠시 뒤 뜨는 미리보기 카드',
-    aka: ['프로필 미리보기', '링크 미리보기', '미리보기 카드', 'Preview Card', 'Profile Card'],
-    find: '이름에 마우스 올리면 프로필 카드 뜸 링크 미리보기 사진 팔로우 버튼 작은 카드',
-    more: '@이름이나 링크에 마우스를 올리고 잠시 기다리면 떠요. 프로필 사진, 소개, 팔로우 버튼처럼 tooltip보다 많은 정보를 보여 줘요. 마우스를 카드로 옮겨도 닫히지 않아요. 누르지 않아도 열린다는 점이 popover와 달라요.',
-    ask: '댓글의 @이름에 hover card를 넣어 줘. 마우스를 0.5초 올리면 프로필 사진, 이름, 소개, ‘팔로우’ 버튼을 담은 카드를 보여 줘.',
-    rel: ['tooltip', 'popover', 'avatar'],
-    parts: [
-      ['.mt2', 'Trigger', '여는 글자', .5, 0],
-      ['.hc', 'Card', '카드', 0, .5],
+      ['.mt2', 'Hover card trigger', '호버 카드를 여는 글자', .5, 0],
+      ['.hc', 'Hover card', '호버 카드', 0, .5],
       ['.hc .btn', 'Action', '행동 버튼', 1, .5],
     ],
     anat: {
-      html: '<div class="sp"><p class="tx2"><span class="mt2">@이도윤</span> 님 시안 잘 봤어요.</p><div class="hc sf"><div class="between"><span class="av a3">이</span><span class="btn sm2">팔로우</span></div><b>이도윤</b><span class="cap">프로덕트 디자이너 · 서울</span></div></div>',
-      css: '$ .sp{width:220px}$ .tx2{margin:0 0 6px}$ .mt2{color:var(--b);font-weight:600;text-decoration:underline;text-underline-offset:2px}$ .hc{display:flex;flex-direction:column;gap:2px;padding:12px;width:200px}$ .hc .between{margin-bottom:6px}',
+      side: { 2: 't' },
+      html: '<div class="sp ta"><div class="tt2">결제 금액의 3%가 부과돼요</div><span class="hstack">수수료 <span class="if">' + I.info + '</span></span></div>' +
+        '<div class="sp tb"><span class="sh">' + I.share + '</span><div class="tt3">공유하기</div></div>' +
+        '<div class="sp pp"><span class="av a5 me2">홍</span><div class="po sf"><div class="hstack"><span class="av a5">홍</span><div><b>홍길동</b><div class="cap">내 계정</div></div></div><i class="dv"></i><span class="it2">' + I.sliders + '설정</span><span class="it2 lo">로그아웃</span></div></div>' +
+        '<div class="sp hh"><p class="tx2"><span class="mt2">@이도윤</span> 님 시안 잘 봤어요.</p><div class="hc sf"><div class="between"><span class="av a3">이</span><span class="btn sm2">팔로우</span></div><b>이도윤</b><span class="cap">프로덕트 디자이너 · 서울</span></div></div>',
+      css: '$ .ta{display:flex;flex-direction:column;align-items:flex-start}$ .tt2,$ .tt3{position:relative;padding:6px 10px;border-radius:6px;background:#1d2129;color:#fff;font-size:12px;white-space:nowrap}' +
+        '$ .tt2{margin:0 0 8px 0}$ .tt2::after{content:"";position:absolute;left:44px;bottom:-4px;width:8px;height:8px;background:#1d2129;transform:rotate(45deg)}$ .if .ic{width:16px;height:16px;color:var(--mut)}' +
+        '$ .tb{display:flex;flex-direction:column;align-items:center}$ .sh{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;background:var(--bg2)}$ .sh .ic{width:18px;height:18px}$ .tt3{margin-top:8px}$ .tt3::after{content:"";position:absolute;left:calc(50% - 4px);top:-4px;width:8px;height:8px;background:#1d2129;transform:rotate(45deg)}' +
+        '$ .pp{display:flex;flex-direction:column;align-items:flex-end}$ .me2{width:34px;height:34px}$ .po{position:relative;margin-top:10px;width:190px;padding:12px}$ .po::before{content:"";position:absolute;right:12px;top:-6px;width:10px;height:10px;background:#fff;border-left:1px solid #d1d6db;border-top:1px solid #d1d6db;transform:rotate(45deg)}' +
+        '$ .po .av{width:30px;height:30px}$ .dv{display:block;height:1px;background:var(--ln);margin:10px 0 6px}$ .it2{display:flex;align-items:center;gap:8px;padding:6px 0}$ .it2 .ic{width:15px;height:15px;color:var(--mut)}$ .lo{color:var(--red)}' +
+        '$ .hh{width:220px}$ .tx2{margin:0 0 6px}$ .mt2{color:var(--b);font-weight:600;text-decoration:underline;text-underline-offset:2px}$ .hc{display:flex;flex-direction:column;gap:2px;padding:12px;width:200px}$ .hc .between{margin-bottom:6px}',
     },
+    merged: [
+      { id: 'popover', ko: '팝오버', part: 'Popover', en: 'Popover',
+        aka: ['팝오버 메뉴', '말풍선 팝업', '플라이아웃', 'Flyout'],
+        find: '누르면 옆에 뜨는 작은 창 꼬리 달린 박스 말풍선 패널' },
+      { id: 'hover-card', ko: '호버 카드', part: 'Hover card', en: 'Hover card',
+        aka: ['프로필 미리보기', '링크 미리보기', '미리보기 카드', 'Preview Card', 'Profile Card'],
+        find: '이름에 마우스 올리면 프로필 카드 뜸 링크 미리보기 사진 팔로우 버튼 작은 카드' },
+    ],
     demo: {
       mouse: true,
-      html: '<div class="scr wide" style="height:178px"><div class="hstack"><span class="av a2" style="width:24px;height:24px;font-size:9px">김</span><b style="font-size:11px">김하늘</b></div><p class="tx2"><span class="mn">@이도윤</span> 님 시안 잘 봤어요. 색만 조금 바꾸면 좋겠어요.</p>' +
+      html: '<div class="scr wide" style="height:184px"><div class="between"><b>주문서</b><span class="av a5 me2">홍</span></div>' +
+        '<div class="between mt12"><span class="hstack">수수료 <span class="if">' + I.info + '</span></span><b>1,500원</b></div><div class="between mt4"><span>총 결제 금액</span><b>51,500원</b></div>' +
+        '<div class="cm"><span class="av a2">김</span><p class="tx2"><span class="mn">@이도윤</span> 님 주소 확인 부탁해요.</p></div>' +
+        '<div class="tt2">결제 금액의 3%가 부과돼요</div>' +
+        '<div class="po"><div class="hstack"><span class="av a5" style="width:26px;height:26px">홍</span><div><b>홍길동</b><div class="sm mut">내 계정</div></div></div><div class="ln2"></div><span class="it2">' + I.sliders + '설정</span><span class="it2 lo">로그아웃</span></div>' +
         '<div class="hc"><div class="between"><span class="av a3">이</span><span class="btn sm2">팔로우</span></div><b>이도윤</b><span>프로덕트 디자이너 · 서울</span></div></div>',
-      css: '$ .tx2{font-size:11.5px;line-height:1.7;margin:8px 0 0}$ .mn{color:var(--b);font-weight:700;border-radius:3px;transition:background .15s}$ .mn.on{background:var(--b2)}' +
-        '$ .hc{position:absolute;left:14px;top:76px;width:170px;padding:10px;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(20,30,60,.18);display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(4px);transition:all .18s;pointer-events:none}$ .hc.on{opacity:1;transform:none;pointer-events:auto}' +
+      css: '$ .if{color:var(--mut);display:grid;place-items:center}$ .if .ic{width:14px;height:14px}$ .me2{width:28px;height:28px;transition:box-shadow .2s}$ .me2.on{box-shadow:0 0 0 3px var(--b2)}' +
+        '$ .cm{display:flex;gap:8px;align-items:center;margin-top:14px;padding-top:10px;border-top:1px solid var(--ln)}$ .cm .av{width:22px;height:22px;font-size:9px;flex:none}$ .tx2{font-size:11px;margin:0}$ .mn{color:var(--b);font-weight:700;border-radius:3px;transition:background .15s}$ .mn.on{background:var(--b2)}' +
+        '$ .tt2{position:absolute;background:#2b3038;color:#fff;font-size:10px;font-weight:600;padding:5px 8px;border-radius:7px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:all .15s;pointer-events:none;z-index:4}' +
+        '$ .tt2::after{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top-color:#2b3038}$ .tt2.on{opacity:1;transform:none}' +
+        '$ .po{position:absolute;right:10px;top:50px;width:130px;background:#fff;border-radius:11px;padding:9px;box-shadow:0 10px 26px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.05);z-index:4;opacity:0;transform:translateY(-6px);transition:all .2s;font-size:11px}' +
+        '$ .po.on{opacity:1;transform:none}$ .po::before{content:"";position:absolute;right:14px;top:-5px;width:10px;height:10px;background:#fff;transform:rotate(45deg);box-shadow:-1px -1px 0 rgba(0,0,0,.05)}' +
+        '$ .ln2{height:1px;background:var(--ln);margin:8px 0 4px}$ .it2{display:flex;gap:6px;align-items:center;padding:5px 2px;font-weight:600}$ .it2 .ic{width:13px;height:13px;color:var(--mut)}$ .lo{color:var(--red)}' +
+        '$ .hc{position:absolute;left:44px;width:170px;padding:10px;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(20,30,60,.18);display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(4px);transition:all .18s;pointer-events:none;z-index:4}$ .hc.on{opacity:1;transform:none;pointer-events:auto}' +
         '$ .hc b{font-size:12px;margin-top:6px}$ .hc>span{font-size:10px;color:var(--mut)}',
+      init: S => {
+        const o = S.pt('.scr', 0, 0);
+        const p = S.pt('.if', .5, 0), t = S.q('.tt2');
+        t.style.left = Math.max(6, p.x - o.x - t.offsetWidth / 2) + 'px'; t.style.top = (p.y - o.y - t.offsetHeight - 8) + 'px';
+        const m = S.pt('.mn', 0, 0), h = S.q('.hc');
+        h.style.top = (m.y - o.y - h.offsetHeight - 6) + 'px';
+      },
       play: async S => {
+        await S.to('.if'); S.on('.tt2'); await S.w(1300);
+        S.off('.tt2');
+        await S.tap('.me2');
+        S.on('.me2'); S.on('.po');
+        await S.w(1400);
+        await S.tap('.scr', { x: .3, y: .55, nopress: true });
+        S.off('.po'); S.off('.me2');
         await S.to('.mn'); S.on('.mn');
         await S.w(550); S.on('.hc');
         await S.w(500);
         await S.to('.hc .btn', { d: 600 });
         await S.w(900);
-        await S.toXY(260, 40, 500); S.off('.hc'); S.off('.mn');
+        await S.toXY(300, 40, 500); S.off('.hc'); S.off('.mn');
         await S.w(400); S.hide();
       },
     },

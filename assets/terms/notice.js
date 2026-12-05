@@ -57,70 +57,52 @@
   });
 
   T(N, {
-    id: 'banner', ko: '배너 알림', en: 'Banner / Alert Banner',
-    ai: 'Alert banner',
-    desc: '화면 위쪽이나 콘텐츠 사이에 띠처럼 고정되는 안내 문구',
-    aka: ['공지 배너', '알림 바', '띠 배너', '상단 배너'],
-    find: '위쪽 띠 공지 노란 안내 박스 점검 안내 닫기 버튼 있는 안내',
-    more: '화면 위쪽이나 내용 사이에 띠처럼 고정되는 안내예요. 사용자가 닫을 때까지 남아요. 색으로 종류를 나눠요: 정보는 파랑, 경고는 노랑, 오류는 빨강, 성공은 초록이에요.',
-    ask: '대시보드 맨 위에 노란 경고 alert banner를 넣어 줘. 문구는 ‘12월 10일 새벽 2시~4시 점검 예정’이야. 오른쪽 X를 누르면 닫히게 해 줘.',
-    rel: ['toast', 'empty-state'],
+    id: 'banner', ko: '배너 알림·인라인 알림', en: 'Alert Banner / Inline Alert / Callout',
+    ai: 'Alert banner and inline alert',
+    desc: '닫을 때까지 남는 안내: 화면 위 띠, 내용 사이 상자',
+    aka: ['배너 알림', '공지 배너', '알림 바', '띠 배너', '상단 배너'],
+    find: '위쪽 띠 공지 노란 안내 박스 점검 안내 닫기 버튼 있는 안내 내용 중간에 색깔 박스 느낌표 아이콘 주의 팁',
+    more: '두 가지 모두 사용자가 닫거나 문제가 풀릴 때까지 남는 안내예요. 색으로 종류를 나눠요: 정보는 파랑, 경고는 노랑, 오류는 빨강, 성공은 초록이에요. 잠깐 떴다 사라지는 toast와 달라요.\n\nAlert banner는 화면 위쪽에 띠처럼 붙어요. 점검 안내처럼 화면 전체에 관한 내용을 담아요. 오른쪽 X로 닫아요.\n\nInline alert는 본문이나 폼 사이, 관련 내용 바로 옆에 놓이는 상자예요. 왼쪽 아이콘과 배경색으로 종류를 나눠요. 문서에서는 callout이라고 많이 불러요.',
+    ask: '대시보드 맨 위에 노란 경고 alert banner를 넣어 줘. 문구는 ‘12월 10일 새벽 2시~4시 점검 예정’이야. 오른쪽 X를 누르면 닫히게 해 줘. 결제 수단 입력 위에는 노란 inline alert ‘등록된 카드가 3일 뒤 만료돼요’를 넣어 줘. 오른쪽에 ‘카드 변경’ text link를 넣어 줘.',
+    rel: ['toast', 'validation', 'empty-state'],
     parts: [
-      ['.bn', 'Alert banner', '배너', .5, 1],
+      ['.bn', 'Alert banner', '배너 알림', .5, 0],
       ['.bn > .ic', 'Status icon', '상태 아이콘', 0, .5],
       ['.bn .xx', 'Dismiss button', '닫기 버튼', 1, .5],
+      ['.ia.wn', 'Inline alert', '인라인 알림', 0, .5],
+      ['.ia.wn a', 'Action link', '행동 링크', 1, .5],
     ],
     anat: {
-      html: '<div class="sp"><div class="bn">' + I.alert + '<span class="grow">12월 10일 새벽 2~4시에 서버 점검이 있어요</span><span class="xx">' + I.x + '</span></div></div>',
-      css: '$ .bn{display:flex;align-items:center;gap:8px;width:270px;padding:10px 12px;background:#fff5d6;border:1px solid #f2d27a;border-radius:8px;font-size:12px}$ .bn > .ic{width:16px;height:16px;color:#c98a00}$ .xx .ic{width:14px;height:14px}',
-    },
-    demo: {
-      html: '<div class="scr"><div class="bn">' + I.alert + '<span class="grow">12월 10일 새벽 2~4시 서버 점검이 있어요</span><span class="xx">' + I.x + '</span></div><div class="bd"><div class="t1">대시보드</div>' + H.lines([90, 70, 80]) + '</div></div>',
-      css: '$ .bn{display:flex;gap:7px;align-items:center;padding:9px 10px;border-radius:10px;background:#fff6dc;color:#8a5a00;font-size:10.5px;font-weight:600;transition:all .35s;max-height:60px;overflow:hidden}' +
-        '$ .bn .ic{width:14px;height:14px;flex:none}$ .xx{width:20px;height:20px;display:grid;place-items:center;border-radius:5px}$ .xx .ic{width:12px;height:12px}' +
-        '$ .bn.off{max-height:0;padding:0 10px;opacity:0}$ .bd{margin-top:10px;transition:margin .35s}$ .bn.off+.bd{margin-top:0}' +
-        '$ .bn.in{animation:bnIn .35s}@keyframes bnIn{from{opacity:0;transform:translateY(-8px)}}',
-      play: async S => {
-        await S.w(1200);
-        await S.tap('.xx');
-        S.on('.bn', 'off');
-        await S.w(1000);
-        S.off('.bn', 'off'); S.on('.bn', 'in');
-        S.hide();
-      },
-    },
-  });
-
-  T(N, {
-    id: 'inline-alert', ko: '인라인 알림 박스', en: 'Inline Alert / Callout',
-    ai: 'Inline alert (callout)',
-    desc: '내용 사이에 아이콘과 색 배경으로 놓이는 안내 상자',
-    aka: ['콜아웃', '안내 박스', '알림 상자', 'Callout', 'Admonition', 'Notice Box'],
-    find: '내용 중간에 색깔 박스 안내 느낌표 아이콘 주의 팁 노란 박스 파란 박스',
-    more: '본문이나 폼 사이에 놓이는 안내 상자예요. 왼쪽 아이콘과 배경색으로 종류를 나눠요: 정보, 성공, 경고, 오류. 화면 맨 위에 띠처럼 붙는 alert banner와 달리 관련 내용 바로 옆에 있어요. 문서에서는 callout이라고 많이 불러요.',
-    ask: '결제 수단 입력 위에 노란 inline alert를 넣어 줘. 왼쪽에 경고 아이콘, 문구는 ‘등록된 카드가 3일 뒤 만료돼요’야. 오른쪽에 ‘카드 변경’ text link를 넣어 줘.',
-    rel: ['banner', 'validation', 'text-field', 'toast'],
-    parts: [
-      ['.ia.wn', 'Container', '상자', 1, .5],
-      ['.ia.wn > .ic', 'Status icon', '종류 아이콘', 0, .5],
-      ['.ia.wn .msg', 'Message', '안내 문구', .3, 0],
-      ['.ia.wn a', 'Action link', '행동 링크', .5, 1],
-    ],
-    anat: {
-      side: { 2: 't' },
-      html: '<div class="sp"><div class="ia wn">' + I.alert + '<span class="msg">등록된 카드가 3일 뒤 만료돼요.</span><a>카드 변경</a></div></div><div class="sp"><div class="ia inf">' + I.info + '<span class="msg">해외 결제는 수수료가 붙어요.</span></div></div>',
-      css: '$ .ia{display:flex;align-items:center;gap:8px;width:250px;padding:10px 12px;border-radius:8px;font-size:12px}$ .ia > .ic{width:16px;height:16px}$ .msg{flex:1}' +
+      html: '<div class="sp"><div class="bn">' + I.alert + '<span class="grow">12월 10일 새벽 2~4시에 서버 점검이 있어요</span><span class="xx">' + I.x + '</span></div></div>' +
+        '<div class="sp"><div class="ia wn">' + I.alert + '<span class="msg">등록된 카드가 3일 뒤 만료돼요.</span><a>카드 변경</a></div></div><div class="sp"><div class="ia inf">' + I.info + '<span class="msg">해외 결제는 수수료가 붙어요.</span></div></div>',
+      css: '$ .bn{display:flex;align-items:center;gap:8px;width:270px;padding:10px 12px;background:#fff5d6;border:1px solid #f2d27a;border-radius:8px;font-size:12px}$ .bn > .ic{width:16px;height:16px;color:#c98a00}$ .xx .ic{width:14px;height:14px}' +
+        '$ .ia{display:flex;align-items:center;gap:8px;width:250px;padding:10px 12px;border-radius:8px;font-size:12px}$ .ia > .ic{width:16px;height:16px}$ .msg{flex:1}' +
         '$ .wn{background:#fff5d6;border:1px solid #f2d27a}$ .wn > .ic{color:#c98a00}$ .wn a{font-weight:700;text-decoration:underline;white-space:nowrap}$ .inf{background:#eef4ff;border:1px solid #c5d8fb}$ .inf > .ic{color:var(--b)}',
     },
+    merged: [
+      { id: 'inline-alert', ko: '인라인 알림 박스', part: 'Inline alert', en: 'Inline alert (callout)',
+        aka: ['인라인 알림', '콜아웃', '안내 박스', '알림 상자', 'Callout', 'Admonition', 'Notice Box'],
+        find: '내용 중간에 색깔 박스 안내 느낌표 아이콘 주의 팁 노란 박스 파란 박스' },
+    ],
     demo: {
-      html: '<div class="scr"><div class="t1">결제 수단</div><div class="ia wn mt8">' + I.alert + '<span class="msg">등록된 카드가 3일 뒤 만료돼요.</span><a>카드 변경</a></div>' +
-        '<div class="ia inf mt8">' + I.info + '<span class="msg">해외 결제는 수수료가 붙어요.</span></div><div class="row mt8"><div class="th c6"></div><div class="grow"><div class="t3">신한카드 ····1234</div><div class="sm mut">12/26 만료</div></div></div></div>',
-      css: '$ .ia{display:flex;align-items:flex-start;gap:7px;padding:9px 10px;border-radius:9px;font-size:10.5px;line-height:1.45;transition:transform .2s,box-shadow .3s}$ .ia .ic{width:14px;height:14px;margin-top:1px}$ .msg{flex:1}' +
-        '$ .wn{background:#fff8e6;color:#6b4d00}$ .wn .ic{color:#e8a200}$ .wn a{font-weight:700;color:#6b4d00;text-decoration:underline;white-space:nowrap}$ .inf{background:#eef4ff;color:#1d3f7a}$ .inf .ic{color:var(--b)}$ .ia.on{box-shadow:0 0 0 2px #f5c443}',
+      html: '<div class="scr"><div class="bn">' + I.alert + '<span class="grow">12월 10일 새벽 2~4시 서버 점검이 있어요</span><span class="xx">' + I.x + '</span></div><div class="bd"><div class="t1">결제 수단</div>' +
+        '<div class="ia wn mt8">' + I.alert + '<span class="msg">등록된 카드가 3일 뒤 만료돼요.</span><a>카드 변경</a></div><div class="row mt8"><div class="th c6"></div><div class="grow"><div class="t3">신한카드 ····1234</div><div class="sm mut">12/26 만료</div></div></div></div></div>',
+      css: '$ .bn{display:flex;gap:7px;align-items:center;padding:8px 10px;border-radius:9px;background:#fff6dc;color:#8a5a00;font-size:10px;font-weight:600;transition:all .35s;max-height:60px;overflow:hidden}' +
+        '$ .bn .ic{width:14px;height:14px;flex:none}$ .xx{width:20px;height:20px;display:grid;place-items:center;border-radius:5px}$ .xx .ic{width:12px;height:12px}' +
+        '$ .bn.off{max-height:0;padding:0 10px;opacity:0}$ .bd{margin-top:10px;transition:margin .35s}$ .bn.off+.bd{margin-top:0}' +
+        '$ .bn.in{animation:bnIn .35s}@keyframes bnIn{from{opacity:0;transform:translateY(-8px)}}' +
+        '$ .ia{display:flex;align-items:flex-start;gap:7px;padding:8px 10px;border-radius:9px;font-size:10.5px;line-height:1.45;transition:box-shadow .3s}$ .ia .ic{width:14px;height:14px;margin-top:1px}$ .msg{flex:1}' +
+        '$ .wn{background:#fff8e6;color:#6b4d00}$ .wn .ic{color:#e8a200}$ .wn a{font-weight:700;color:#6b4d00;text-decoration:underline;white-space:nowrap}$ .ia.on{box-shadow:0 0 0 2px #f5c443}$ .row{padding:4px 0}',
       play: async S => {
-        await S.w(500); S.on('.ia.wn'); await S.w(700); S.off('.ia.wn');
+        await S.w(1000);
+        await S.tap('.xx');
+        S.on('.bn', 'off');
+        await S.w(700);
+        S.on('.ia.wn'); await S.w(700); S.off('.ia.wn');
         await S.tap('.ia.wn a'); S.txt('.row .sm', '변경 화면으로 이동…');
-        await S.w(1000); S.txt('.row .sm', '12/26 만료'); S.hide();
+        await S.w(1000); S.txt('.row .sm', '12/26 만료');
+        S.off('.bn', 'off'); S.on('.bn', 'in');
+        S.hide();
       },
     },
   });
