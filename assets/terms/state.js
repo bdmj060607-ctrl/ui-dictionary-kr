@@ -3,13 +3,13 @@
   const N = 'state';
 
   T(N, {
-    id: 'press-state', ko: '인터랙션 상태', en: 'Interaction States (Hover · Pressed · Focus)',
-    ai: 'Interaction states (hover, pressed, focus)',
-    desc: '마우스·손가락·키보드 동작에 따라 바뀌는 모습',
+    id: 'press-state', ko: '인터랙션 상태', en: 'Interaction States (Hover · Pressed · Focus · Disabled)',
+    ai: 'Interaction states (hover, pressed, focus, disabled)',
+    desc: '같은 버튼이 기본·호버·눌림·비활성일 때 달라지는 모습',
     aka: ['버튼 상태', '호버 상태', '프레스 상태', '액티브 상태', 'Pressed', 'Active', '스테이트'],
     find: '마우스 올렸을 때 눌렀을 때 색 변화 버튼 상태 진해짐',
-    more: '사용자의 동작에 따라 요소의 모습이 바뀌어요: default, hover, pressed(active), focus. 요청할 때 바꿀 상태 이름을 정확히 말하면 결과가 정확해져요.\n\nHover effect는 마우스를 올렸을 때만 생기는 변화예요. 카드가 떠오르거나 이미지가 커지기도 해요. 터치 화면에는 hover가 없어서 중요한 정보를 hover에만 두면 안 돼요.\n\nFocus ring은 Tab 키로 이동할 때 선택된 요소를 감싸는 테두리예요. 접근성에 꼭 필요해서 지우지 말고 색과 두께만 바꿔요. 누를 수 없는 상태(disabled, loading)는 따로 설명해요.',
-    ask: 'primary button의 interaction states를 바꿔 줘. hover는 한 단계 진한 파랑으로 해 줘. pressed는 크기를 98%로 줄여 줘. focus ring은 2px 파란 테두리로 해 줘.',
+    more: '한 요소는 여러 상태를 가져요: default, hover, pressed(active), focus, disabled. 요청할 때 바꿀 상태 이름을 정확히 말하면 결과가 정확해져요.\n\nHover effect는 마우스를 올렸을 때만 생기는 변화예요. 카드가 떠오르거나 이미지가 커지기도 해요. 터치 화면에는 hover가 없어서 중요한 정보를 hover에만 두면 안 돼요.\n\nFocus ring은 Tab 키로 이동할 때 선택된 요소를 감싸는 테두리예요. 접근성에 꼭 필요해서 지우지 말고 색과 두께만 바꿔요.\n\nDisabled state는 지금 누를 수 없어서 흐린 상태예요. 필수 입력을 다 채우기 전까지 ‘다음’ 버튼을 disabled로 두는 경우가 흔해요. 누른 뒤 처리 중인 loading 상태는 ‘비활성·로딩 상태’에서 설명해요.',
+    ask: 'primary button의 interaction states를 바꿔 줘. hover는 한 단계 진한 파랑으로 해 줘. pressed는 크기를 98%로 줄여 줘. disabled는 회색으로 해 줘.',
     rel: ['button', 'disabled-loading', 'ripple', 'card'],
     parts: [
       ['.s0 .btn', 'Button', '버튼', .5, 0],
@@ -17,11 +17,12 @@
       ['.s1 .btn', 'Hover state', '호버 효과', .5, 0],
       ['.s2 .btn', 'Pressed state', '눌림 상태', .5, 0],
       ['.s3 .btn', 'Focus ring', '포커스 링', .5, 0],
+      ['.s4 .btn', 'Disabled state', '비활성 상태', .5, 0],
     ],
     anat: {
-      html: [['기본', ''], ['호버', 'hv'], ['눌림', 'pr'], ['포커스', 'fc']].map((s, k) => '<div class="sp s' + k + '"><span class="btn ' + s[1] + '">구매하기</span><span class="cp2">' + s[0] + '</span></div>').join(''),
+      html: [['기본', ''], ['호버', 'hv'], ['눌림', 'pr'], ['포커스', 'fc'], ['비활성', 'ds']].map((s, k) => '<div class="sp s' + k + '"><span class="btn ' + s[1] + '">구매하기</span><span class="cp2">' + s[0] + '</span></div>').join(''),
       css: '$ .sp{display:flex;flex-direction:column;align-items:center;gap:8px}$ .btn{height:38px;padding:0 18px;border-radius:8px;font-size:13px}$ .cp2{font-size:12px;color:var(--mut)}' +
-        '$ .hv{background:#1b6ee6}$ .pr{background:#1559bd;transform:scale(.96)}$ .fc{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--b)}',
+        '$ .hv{background:#1b6ee6}$ .pr{background:#1559bd;transform:scale(.96)}$ .fc{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--b)}$ .ds{background:#e5e8eb;color:#b0b8c1}',
     },
     merged: [
       { id: 'hover', ko: '호버 효과', part: 'Hover state', en: 'Hover effect',
@@ -30,11 +31,14 @@
       { id: 'focus-ring', ko: '포커스 링', part: 'Focus ring',
         aka: ['포커스 표시', '포커스 아웃라인', '포커스 상태', 'Focus Indicator'],
         find: '탭 키 누르면 테두리 이동 키보드 이동 강조 테두리 접근성 파란 테두리' },
+      { id: 'disabled', ko: '비활성 상태', part: 'Disabled state',
+        aka: ['디세이블드', '비활성화', '딤드 버튼', '회색 버튼', '잠긴 버튼'],
+        find: '회색 버튼 못 누르는 버튼 흐린 버튼 입력하면 활성화 버튼 파래짐' },
     ],
     demo: {
       mouse: true,
       html: '<div class="scr" style="text-align:center"><button class="btn bb2">구매하기</button><div class="st4">기본 (Default)</div></div>',
-      css: '$ .bb2{height:40px;padding:0 26px;transition:all .15s}$ .bb2.hv{background:#1b64da}$ .bb2.pr{background:#1957c2;transform:scale(.96)}$ .bb2.fc{outline:2.5px solid var(--b);outline-offset:3px}' +
+      css: '$ .bb2{height:40px;padding:0 26px;transition:all .15s}$ .bb2.hv{background:#1b64da}$ .bb2.pr{background:#1957c2;transform:scale(.96)}$ .bb2.fc{outline:2.5px solid var(--b);outline-offset:3px}$ .bb2.ds{background:#e5e8eb;color:#b0b8c1}' +
         '$ .st4{margin-top:12px;font-size:11px;font-weight:700;color:var(--b)}',
       play: async S => {
         await S.w(700);
@@ -42,6 +46,7 @@
         S.down(); S.on('.bb2', 'pr'); S.txt('.st4', '눌림 (Pressed)'); await S.w(900); S.down(false); S.off('.bb2', 'pr');
         await S.toXY(S._px + 50, S._py + 40, 300); S.off('.bb2', 'hv'); S.hide();
         S.on('.bb2', 'fc'); S.txt('.st4', '포커스 (Focus)'); await S.w(900); S.off('.bb2', 'fc');
+        S.on('.bb2', 'ds'); S.txt('.st4', '비활성 (Disabled)'); await S.w(900); S.off('.bb2', 'ds');
         S.txt('.st4', '기본 (Default)');
       },
     },
@@ -69,9 +74,6 @@
       css: '$ .sp{width:180px;display:flex;flex-direction:column}$ .btn{height:38px;margin-top:10px;border-radius:8px;font-size:13px}$ .ds{background:#e5e8eb;color:#b0b8c1}$ .spin{animation:none}',
     },
     merged: [
-      { id: 'disabled', ko: '비활성 상태', part: 'Disabled state', en: 'Disabled state',
-        aka: ['디세이블드', '비활성화', '딤드 버튼', '회색 버튼', '잠긴 버튼'],
-        find: '회색 버튼 못 누르는 버튼 흐린 버튼 입력하면 활성화 버튼 파래짐' },
       { id: 'loading-button', ko: '로딩 버튼', part: 'Loading button', en: 'Loading button',
         aka: ['버튼 로딩 상태', '진행 중 버튼', '스피너 버튼'],
         find: '버튼 누르면 빙글빙글 처리중 버튼 안에 로딩 결제 중 두번 클릭 방지' },
