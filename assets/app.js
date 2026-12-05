@@ -526,14 +526,70 @@
   const SVGNS = 'http://www.w3.org/2000/svg';
 
   /* 구성 요소 그림 (anat)
-   * 직접 해 보기 화면과 따로, 용어의 구성 요소만 떼어 그린 멈춘 그림이다. 모든 요소가 한꺼번에 보인다.
+   * 용어의 구성 요소만 떼어 그린 그림이다. 처음에는 모든 요소가 한꺼번에 보인다.
    * 그림은 .sp(표본) 여러 개로 나뉜다. 번호는 표본 바깥 여백에 두고, 가리킬 점(ax, ay)에서 가장 가까운 변 쪽으로 곧게 선을 긋는다.
-   * anat.side: { 번호(0부터): 'l'|'r'|'t'|'b' } 로 방향을 정할 수 있다. */
-  let figRO = null;
-  function stopFig() { if (figRO) { figRO.disconnect(); figRO = null; } }
+   * anat.side: { 번호(0부터): 'l'|'r'|'t'|'b' } 로 방향을 정할 수 있다.
+   * 보여 주는 방식 (README '구성 요소 그림 그리기'):
+   *   anat.play 만 있으면 애니메이션: Scene 으로 play(S) 를 반복한다. 번호에 마우스를 올리면 멈추고 처음 그림으로 돌아간다.
+   *   anat.live 만 있으면 직접 해 보기: live(root, api) 가 그림에 이벤트를 단다. 손을 떼면 번호 선을 다시 잇는다.
+   *   둘 다 있으면 넓은 카드: 왼쪽은 번호가 붙은 애니메이션, 오른쪽은 번호 없는 직접 해 보기(anat.tryHtml 이 있으면 그것).
+   *   둘 다 없으면 멈춘 그림. */
+  let figRO = null, figScene = null, figOff = [];
+  function stopFig() {
+    if (figRO) { figRO.disconnect(); figRO = null; }
+    if (figScene) { figScene.stop(); figScene = null; }
+    figOff.forEach(f => { try { f(); } catch (e) { console.error(e); } });
+    figOff = [];
+  }
+  const figMode = a => a.play && a.live ? 'w' : a.play ? 'a' : a.live ? 'd' : 's';
+  function figHtml(t) {
+    const a = t.anat, m = figMode(a);
+    const marks = '<svg class="pl"></svg><i class="pr"></i>' + t.parts.map((p, i) => '<span class="pm" data-i="' + i + '">' + (i + 1) + '</span>').join('');
+    // 넓은 카드: 한 상자 안에서 점선으로 나눈다. 왼쪽 애니메이션(번호), 오른쪽 직접 해 보기
+    if (m === 'w') return '<div class="fig fig-w" id="fig"><div class="fw"><div class="fc" aria-hidden="true"><p class="fig-cap">애니메이션</p><div class="fx"></div></div>' +
+      '<div class="fc fd"><p class="fig-cap">직접 해 보기</p><div class="fx"></div></div></div>' + marks + '</div>';
+    return '<div class="fig" id="fig" aria-hidden="true"><div class="fx"></div>' + marks + '</div>';
+  }
+  const figCls = t => 'dm ax ax-' + t.id + (t.anat.d ? ' d-' + t.id : '');
+  function mountFig(host, t, html) {
+    host.innerHTML = '<div class="' + figCls(t) + '">' + (html || t.anat.html) + '</div>';
+    return host.firstChild;
+  }
+  /* 직접 해 보기: live 를 달고, 손을 뗄 때마다 번호 선을 다시 잇는다 */
+  function liveFig(root, t, relayout) {
+    const api = {
+      relayout: relayout || (() => {}),
+      /* 끌기 도우미: move(dx, dy, 이벤트, 처음인가) 를 누를 때와 움직일 때마다 부른다 */
+      drag(el, move, end) {
+        el.style.touchAction = 'none';
+        el.addEventListener('pointerdown', e => {
+          if (e.button > 0) return;
+          e.preventDefault();
+          const x0 = e.clientX, y0 = e.clientY;
+          if (move(0, 0, e, true) === false) return;
+          el.setPointerCapture(e.pointerId);
+          const mv = ev => move(ev.clientX - x0, ev.clientY - y0, ev, false);
+          const up = ev => {
+            el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+            if (end) end(ev.clientX - x0, ev.clientY - y0, ev);
+          };
+          el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+        });
+      },
+      /* 0~1 사이로 자른 값 */
+      clamp: (v, a, b) => Math.min(b == null ? 1 : b, Math.max(a || 0, v)),
+    };
+    const off = t.anat.live(root, api);
+    if (typeof off === 'function') figOff.push(off);
+    if (relayout) {
+      const again = () => { relayout(); setTimeout(relayout, 380); };
+      ['pointerup', 'pointercancel', 'keyup', 'click'].forEach(ev => root.addEventListener(ev, again));
+    }
+  }
   function startFig(t) {
     stopFig();
-    const box = $('#fig');
+    const box = $('#fig'), mode = figMode(t.anat);
+    const fx = box.querySelector('.fx');
     const svg = box.querySelector(':scope > svg'), ring = box.querySelector(':scope > .pr'), marks = box.querySelectorAll(':scope > .pm');
     const lines = t.parts.map(() => {
       const g = document.createElementNS(SVGNS, 'g');
@@ -551,6 +607,7 @@
         const u = rel(sp.getBoundingClientRect());
         if (sp.classList.contains('sp') && getComputedStyle(sp).overflow !== 'visible') return u;
         sp.querySelectorAll('*').forEach(e => {
+          if (e.classList.contains('ptr')) return;
           for (let a = e.parentElement; a && a !== sp; a = a.parentElement) if (getComputedStyle(a).overflow !== 'visible') return;
           const r = rel(e.getBoundingClientRect());
           if (!r.w && !r.h) return;
@@ -559,9 +616,17 @@
         return u;
       };
       pts = t.parts.map((p, i) => {
-        const el = box.querySelector('.ax ' + p[0].split(',')[0]);
-        if (!el) return null;
-        const R = rel(el.getBoundingClientRect()), P = spBox(el.closest('.sp') || box.querySelector('.ax'));
+        const el = fx.querySelector('.ax ' + p[0].split(',')[0]);
+        if (!el || getComputedStyle(el).visibility === 'hidden') return null;
+        let R = rel(el.getBoundingClientRect());
+        // 넘친 부분을 자르는 조상(슬라이드 창 등) 밖으로 나간 부분은 빼고, 완전히 밖이면 번호를 숨긴다
+        if (R.w && R.h) for (let a = el.parentElement; a && a !== fx; a = a.parentElement) {
+          if (getComputedStyle(a).overflow === 'visible') continue;
+          const c = rel(a.getBoundingClientRect()), l = Math.max(R.l, c.l), r = Math.min(R.r, c.r), tp = Math.max(R.t, c.t), b = Math.min(R.b, c.b);
+          if (r - l < 2 || b - tp < 2) return null;
+          R = { l, t: tp, r, b, w: r - l, h: b - tp };
+        }
+        const P = spBox(el.closest('.sp') || fx.querySelector('.ax'));
         const ax = p[3] == null ? 1 : p[3], ay = p[4] == null ? .5 : p[4];
         const x = R.l + R.w * ax, y = R.t + R.h * ay;
         const d = { l: x - P.l, r: P.r - x, t: y - P.t, b: P.b - y };
@@ -601,6 +666,7 @@
         m.classList.toggle('hot', hot);
         g.classList.toggle('hot', hot);
         if (!q) { m.style.display = 'none'; g.style.display = 'none'; return; }
+        m.style.display = ''; g.style.display = '';
         const h = q.sd === 'l' || q.sd === 'r';
         const mx = h ? q.pos : q.c, my = h ? q.c : q.pos;
         m.style.transform = 'translate(' + Math.round(mx - 8) + 'px,' + Math.round(my - 8) + 'px)';
@@ -612,10 +678,34 @@
       });
       if (anatHot < 0 || !pts[anatHot]) ring.style.display = 'none';
     };
-    box.drawFig = draw;
-    figRO = new ResizeObserver(layout);
-    figRO.observe(box);
-    layout();
+
+    if (mode === 'a' || mode === 'w') {
+      // 애니메이션: 처음 그림에서 번호 자리를 잡고, 그 뒤 play 를 반복한다.
+      // 번호에 마우스를 올리면 멈추고 처음 그림으로 돌아간다.
+      const a = t.anat;
+      const sc = figScene = new Scene(fx, { id: 'ax-' + t.id, cls: figCls(t).replace(/^dm /, ''), html: a.html, play: a.play, init: a.init, mouse: a.mouse, rest: a.rest });
+      let w = 0;
+      const still = () => { sc.stop(); mountFig(fx, t); w = box.clientWidth; layout(); };
+      box.drawFig = () => {
+        if (anatHot >= 0 && sc.running) still();
+        else if (anatHot < 0 && !sc.running && figScene === sc) sc.start();
+        draw();
+      };
+      if (mode === 'w') liveFig(mountFig(box.querySelector('.fd .fx'), t, a.tryHtml), t);
+      still();
+      sc.start();
+      // 재생 중에는 화면 너비가 바뀔 때만 번호 자리를 다시 잡는다
+      figRO = new ResizeObserver(() => { if (box.clientWidth !== w) { const run = sc.running; still(); if (run) sc.start(); } });
+      figRO.observe(box);
+    } else {
+      const fresh = () => { figOff.forEach(f => f()); figOff = []; mountFig(fx, t); if (mode === 'd') liveFig(fx.firstChild, t, () => requestAnimationFrame(layout)); };
+      fresh();
+      // 직접 해 보다가 사라진 요소의 번호에 마우스를 올리면 처음 그림으로 돌아간다
+      box.drawFig = () => { if (anatHot >= 0 && !pts[anatHot]) { fresh(); layout(); } else draw(); };
+      figRO = new ResizeObserver(layout);
+      figRO.observe(box);
+      layout();
+    }
   }
   const setHot = i => { if (i === anatHot) return; anatHot = i; const f = $('#fig'); if (f && f.drawFig) f.drawFig(); };
   const hotOf = e => { const li = e.target.closest('.parts li, .fig .pm'); return li ? +li.dataset.i : -1; };
@@ -633,10 +723,7 @@
       '<div class="dt-nm"><h2 id="dt-name">' + esc(t.ko) + '</h2><span class="en">' + esc(t.ai) + '</span>' +
       copyBtn(t.ai, 'name-copy') + '</div>' +
       '<p class="dt-ds">' + esc(t.desc) + '</p>' +
-      (t.anat && t.parts
-        ? '<div class="fig" id="fig" aria-hidden="true"><div class="dm ax ax-' + t.id + (t.anat.d ? ' d-' + t.id : '') + '">' + t.anat.html + '</div><svg class="pl"></svg><i class="pr"></i>' +
-          t.parts.map((p, i) => '<span class="pm" data-i="' + i + '">' + (i + 1) + '</span>').join('') + '</div>'
-        : '<div class="stage dt-stage" id="dt-stage"></div>') +
+      (t.anat && t.parts ? figHtml(t) : '<div class="stage dt-stage" id="dt-stage"></div>') +
       (t.parts ? '<div class="dt-sec"><h4>구성 요소</h4><ol class="parts">' + t.parts.map((p, i) =>
         '<li data-i="' + i + '"><span class="pn">' + (i + 1) + '</span><code>' + esc(p[1]) + '</code>' + (p[2] ? '<span class="pk">' + esc(p[2]) + '</span>' : '') + copyBtn(p[1], 'sm') + '</li>').join('') + '</ol></div>' : '') +
       (t.more ? '<div class="dt-sec"><h4>설명</h4>' + esc(t.more).split('\n\n').map(p => '<p>' + p + '</p>').join('') + '</div>' : '') +
@@ -648,6 +735,7 @@
     if (dtScene) { dtScene.stop(); dtScene = null; }
     stopFig();
     // 구성 요소가 있으면 구성 요소 그림, 없으면 예시 자동 재생
+    document.body.classList.toggle('wide-dt', !!(t.anat && t.parts && figMode(t.anat) === 'w'));
     if (t.anat && t.parts) startFig(t);
     else {
       dtScene = new Scene($('#dt-stage'), Object.assign({ id: t.id }, t.demo));
@@ -674,6 +762,7 @@
   }
 
   function closeDetail() {
+    document.body.classList.remove('wide-dt');
     if (dtScene) { dtScene.stop(); dtScene = null; }
     stopFig();
     const wasSplit = document.body.classList.contains('split');

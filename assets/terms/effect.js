@@ -27,6 +27,19 @@
         '$ .nw{position:absolute;background:#fff;padding-top:14px}$ .nr{left:46px;top:0;bottom:0;width:110px;border-left:1px solid #9aa4b0}$ .nb{left:0;right:0;top:56px;bottom:0;border-top:1px solid #9aa4b0;border-radius:10px 10px 0 0;padding-top:12px}' +
         '$ .fo{opacity:.4}$ .nf{inset:0;opacity:.6}$ .im{display:block;height:44px;margin:0 12px 9px;border-radius:6px}' +
         '$ .gd{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:52px 12px 0}$ .gd i{height:34px;border-radius:6px}$ .to{position:absolute;left:8px;right:8px;top:8px;height:36px;border:1px dashed #9aa4b0;border-radius:6px}',
+      init: S => { S.css('.s1 .nw', { transform: 'translateX(64px)' }); S.css('.s2 .nw', { transform: 'translateY(86px)' }); S.css('.s3 .nw', { opacity: 0 }); S.css('.s3 .od', { opacity: 1 }); },
+      // 네 가지 전환이 차례로 재생된다
+      play: async S => {
+        await S.w(300);
+        await S.anim(600, t => S.css('.s1 .nw', { transform: 'translateX(' + (64 - 110 * t) + 'px)' }), 'out');
+        await S.anim(600, t => S.css('.s2 .nw', { transform: 'translateY(' + (86 - 86 * t) + 'px)' }), 'out');
+        await S.anim(600, t => { S.css('.s3 .nw', { opacity: t }); S.css('.s3 .od', { opacity: 1 - t }); });
+        const a = S.q('.s4 .src').getBoundingClientRect(), b = S.q('.s4 .to').getBoundingClientRect();
+        S.css('.s4 .src', { transformOrigin: '0 0', position: 'relative', zIndex: 1 });
+        await S.anim(600, t => S.css('.s4 .src', { transform: 'translate(' + (b.left - a.left) * t + 'px,' + (b.top - a.top) * t + 'px) scale(' + (1 + (b.width / a.width - 1) * t) + ',' + (1 + (b.height / a.height - 1) * t) + ')' }));
+        S.css('.s4 .gd i:not(.src)', { transition: 'opacity .3s', opacity: .25 });
+        await S.w(1300);
+      },
     },
     merged: [
       { id: 'shared-element', ko: '공유 요소 전환', part: 'Shared element', en: 'Shared element transition',
@@ -89,6 +102,15 @@
       html: '<div class="sp vp"><div class="bk3"><b>쉬운 기록</b>' + [90,70].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><div class="bk3 r2"><b>똑똑한 분석</b>' + [85,60].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><div class="bk3"><b>함께 쓰기</b><div class="tls"><i></i><i></i><i></i></div></div></div>',
       css: '$ .vp{width:180px;height:220px;padding-top:10px}$ .bk3{padding:4px 0 8px}$ .bk3 b{display:block;padding:0 12px 6px}$ .r2{opacity:.45;transform:translateY(12px)}' +
         '$ .tls{display:flex;gap:6px;padding:0 12px}$ .tls i{width:40px;height:40px;border-radius:8px;background:#cfe0ff}$ .tls i:nth-child(2){opacity:.55;transform:translateY(8px)}$ .tls i:nth-child(3){opacity:.2;transform:translateY(16px)}',
+      init: S => { S.css('.r2', { opacity: 0, transform: 'translateY(16px)' }); S.css('.tls i', { opacity: 0, transform: 'translateY(16px)' }); },
+      // 섹션이 아래에서 떠오르고, 항목은 차례로 나타난다
+      play: async S => {
+        await S.w(400);
+        await S.anim(600, t => S.css('.r2', { opacity: t, transform: 'translateY(' + 16 * (1 - t) + 'px)' }), 'out');
+        await S.w(200);
+        for (const k of [1, 2, 3]) S.anim(500, t => S.css('.tls i:nth-child(' + k + ')', { opacity: t, transform: 'translateY(' + 16 * (1 - t) + 'px)' }), 'out').catch(() => {}), await S.w(160);
+        await S.w(1600);
+      },
     },
     merged: [
       { id: 'stagger', ko: '스태거', part: 'Staggered items', en: 'Stagger Animation',
@@ -136,6 +158,11 @@
       html: '<div class="sp vp"><div class="sky"></div><div class="mt2"></div><div class="fg"><b>겨울 산행</b><span class="cap">지금 떠나 볼까요</span>' + [90,80,70].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div></div>',
       css: '$ .vp{width:180px;height:220px}$ .sky{position:absolute;left:0;right:0;top:0;height:120px;background:#dbe8fb}$ .mt2{position:absolute;left:0;right:0;top:60px;height:70px;background:#9fb3cf;clip-path:polygon(0 100%,0 60%,25% 15%,45% 50%,65% 5%,100% 55%,100% 100%)}' +
         '$ .fg{position:absolute;left:0;right:0;top:128px;bottom:0;background:#fff;border-top:1px solid #d1d6db;padding:10px 0 0;display:flex;flex-direction:column}$ .fg b,$ .fg .cap{padding:0 12px}$ .fg .ln2{margin-top:7px;margin-bottom:0}',
+      // 페이지를 내리면 앞 층은 빨리, 뒤 층은 천천히 움직인다
+      play: async S => {
+        const mv = k => { S.css('.sky', { transform: 'translateY(' + -10 * k + 'px)' }); S.css('.mt2', { transform: 'translateY(' + -30 * k + 'px)' }); S.css('.fg', { transform: 'translateY(' + -90 * k + 'px)' }); };
+        await S.w(400); await S.anim(1600, t => mv(t)); await S.w(700); await S.anim(1200, t => mv(1 - t));
+      },
     },
     demo: {
       html: '<div class="phone"><div class="sky"></div><div class="mt2"></div><div class="fg"><b>겨울 산행</b><span>지금 떠나 볼까요</span><div class="body">' + H.lines([90, 80, 85, 70, 92, 60]) + '</div></div></div>',
@@ -170,6 +197,13 @@
       html: '<div class="sp vp">' + [['01', '일정 공유', '#cfe0ff'], ['02', '할 일 정리', '#c3f0dc']].map(c => '<div class="sk" style="background:' + c[2] + '"><em>' + c[0] + '</em><b>' + c[1] + '</b></div>').join('') + '</div>',
       css: '$ .vp{width:180px;height:220px;background:#f8f9fb}$ .sk{position:absolute;left:12px;right:12px;height:130px;border-radius:12px;padding:12px;display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.08)}$ .sk em{font-style:normal;font-weight:800;color:rgba(0,0,0,.35)}' +
         '$ .sk:nth-child(1){top:10px;transform:scale(.92);transform-origin:top}$ .sk:nth-child(2){top:96px}',
+      init: S => { S.css('.sk:nth-child(1)', { transform: 'scale(1)' }); S.css('.sk:nth-child(2)', { transform: 'translateY(130px)' }); },
+      // 다음 카드가 올라와 앞 카드 위에 쌓이고, 앞 카드는 조금 작아진다
+      play: async S => {
+        await S.w(400);
+        await S.anim(1600, t => { S.css('.sk:nth-child(2)', { transform: 'translateY(' + (130 - 200 * t) + 'px)' }); S.css('.sk:nth-child(1)', { transform: 'scale(' + (1 - .08 * Math.min(1, t * 1.4)) + ')' }); });
+        await S.w(1200);
+      },
     },
     demo: {
       html: '<div class="phone"><div class="vp3">' + [['01', '일정 공유', 'c3'], ['02', '할 일 정리', 'c2'], ['03', '자동 알림', 'c4']].map((c, i) => '<div class="sk ' + c[2] + '" data-i="' + i + '"><em>' + c[0] + '</em><b>' + c[1] + '</b></div>').join('') + '</div></div>',
@@ -221,7 +255,14 @@
     ],
     anat: {
       html: EZ.map(([n, f], k) => '<div class="sp s' + k + '"><svg viewBox="0 0 100 80"><path class="ax0" d="M0 70 H100 M0 70 V0"/><path class="gl" d="M0 15 H100"/><path d="' + ezPath(f) + '"/></svg><span class="cap">' + n + '</span></div>').join(''),
-      css: '$ .sp{display:flex;flex-direction:column;align-items:center;gap:6px}$ svg{width:110px;height:88px;overflow:visible}$ path{fill:none;stroke:var(--ink);stroke-width:2}$ .ax0{stroke:#c4cad1;stroke-width:1}$ .gl{stroke:#c4cad1;stroke-width:1;stroke-dasharray:3 3}$ .cap{font-family:ui-monospace,monospace}',
+      css: '$ .sp{display:flex;flex-direction:column;align-items:center;gap:6px}$ svg{width:110px;height:88px;overflow:visible}$ path{fill:none;stroke:var(--ink);stroke-width:2}$ .ax0{stroke:#c4cad1;stroke-width:1}$ .gl{stroke:#c4cad1;stroke-width:1;stroke-dasharray:3 3}$ .cap{font-family:ui-monospace,monospace}$ .bd{fill:var(--b)}$ .bv{fill:#fff;stroke:var(--b);stroke-width:2}',
+      init: S => S.qa('svg').forEach(s => { s.insertAdjacentHTML('beforeend', '<circle class="bd" r="3.5" cx="0" cy="70"/><circle class="bv" r="3.5" cx="0" cy="70"/>'); }),
+      // 같은 시간 동안 곡선 위의 점(시간)과 세로축의 점(위치)이 움직인다
+      play: async S => {
+        await S.w(400);
+        await S.anim(1500, t => EZ.forEach(([n, f], k) => { const y = 70 - 55 * f(t); S.attr('.s' + k + ' .bd', 'cx', 100 * t); S.attr('.s' + k + ' .bd', 'cy', y); S.attr('.s' + k + ' .bv', 'cy', y); }), 'lin');
+        await S.w(1200);
+      },
     },
     merged: [
       { id: 'spring', ko: '스프링 애니메이션', part: 'Spring animation', en: 'Spring animation',
@@ -280,11 +321,28 @@
     parts: [
       ['.it:nth-child(1)', 'List item', '목록 항목', 1, .5],
       ['.it:nth-child(1) .ic', 'Leading icon', '앞 아이콘', 0, .5],
+      ['.it:nth-child(1) .rp', 'Ripple', '물결', .35, .45],
     ],
     anat: {
       html: '<div class="sp sf">' + [[I.bell, '알림 설정'], [I.lock, '개인정보 보호'], [I.globe, '언어']].map((r, k) => '<div class="it">' + r[0] + '<span>' + r[1] + '</span>' + (k ? '' : '<i class="rp"></i>') + '</div>').join('') + '</div>',
       css: '$ .sp{width:220px;overflow:hidden}$ .it{position:relative;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;overflow:hidden}$ .it+.it{border-top:1px solid var(--ln)}$ .it .ic{width:17px;height:17px;color:#4e5968}' +
-        '$ .rp{position:absolute;left:120px;top:-38px;width:120px;height:120px;border-radius:50%;background:rgba(49,130,246,.14)}',
+        '$ .rp{position:absolute;left:120px;top:-38px;width:120px;height:120px;border-radius:50%;background:rgba(49,130,246,.14);pointer-events:none}' +
+        '$ .rp.go{left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;background:rgba(49,130,246,.22);animation:axRp .7s ease-out forwards}@keyframes axRp{to{transform:scale(13);opacity:0}}',
+      // 누른 지점에서 물결이 퍼진다
+      init: S => S.qa('.rp').forEach(e => e.remove()),
+      play: async S => {
+        const its = S.qa('.it');
+        for (const [i, x] of [[0, .55], [1, .3], [2, .75]]) {
+          await S.to(its[i], { x });
+          const p = S.pt(its[i], x, .5), q = S.pt(its[i], 0, 0);
+          const r = document.createElement('i'); r.className = 'rp go';
+          r.style.left = (p.x - q.x) + 'px'; r.style.top = (p.y - q.y) + 'px';
+          its[i].appendChild(r);
+          await S.tap(null);
+          await S.w(500);
+        }
+        S.hide();
+      },
     },
     demo: {
       html: '<div class="scr" style="padding:6px"><div class="it">' + I.bell + '<span>알림 설정</span></div><div class="it">' + I.lock + '<span>개인정보 보호</span></div><div class="it">' + I.globe + '<span>언어</span></div></div>',
@@ -339,12 +397,28 @@
     rel: ['press-state', 'card', 'blur'],
     parts: [
       ['.gw:nth-child(1)', 'Card', '카드', 0, .5],
-      ['.gw:nth-child(2) .glow', 'Spotlight', '빛', 1, .5],
+      ['.glow', 'Spotlight', '빛', .5, .5],
     ],
     anat: {
-      html: '<div class="sp gs">' + [['빠른 검색', '입력하는 즉시 찾아요'], ['자동 백업', '매일 밤 저장해요'], ['팀 공유', '링크 하나로 함께 봐요']].map((c, k) => '<div class="gw">' + (k === 1 ? '<i class="glow"></i>' : '') + '<b>' + c[0] + '</b><span>' + c[1] + '</span></div>').join('') + '</div>',
+      html: '<div class="sp gs">' + [['빠른 검색', '입력하는 즉시 찾아요'], ['자동 백업', '매일 밤 저장해요'], ['팀 공유', '링크 하나로 함께 봐요']].map((c, k) => '<div class="gw' + (k === 1 ? ' lit"><i class="glow"></i>' : '">') + '<b>' + c[0] + '</b><span>' + c[1] + '</span></div>').join('') + '</div>',
       css: '$ .gs{width:230px;padding:10px;border-radius:12px;background:#0f1216;display:flex;flex-direction:column;gap:8px}$ .gw{position:relative;overflow:hidden;padding:10px 12px;border-radius:8px;border:1px solid #2a3039;color:#fff;display:flex;flex-direction:column;gap:2px}$ .gw span{font-size:11.5px;color:#8b95a1}' +
-        '$ .gw b,$ .gw span{position:relative}$ .glow{position:absolute;left:96px;top:-34px;width:110px;height:110px;border-radius:50%;background:radial-gradient(rgba(120,170,255,.45),rgba(120,170,255,0) 70%)}$ .gw:nth-child(2){border-color:#4b6fae}',
+        '$ .gw b,$ .gw span{position:relative}$ .glow{position:absolute;left:96px;top:-34px;width:110px;height:110px;border-radius:50%;background:radial-gradient(rgba(120,170,255,.45),rgba(120,170,255,0) 70%)}$ .gw.lit{border-color:#4b6fae}$ .gw .glow{pointer-events:none}',
+      // 마우스가 있는 카드의 그 자리가 밝아진다
+      live: (root, api) => {
+        const gs = root.querySelector('.gs'), glow = root.querySelector('.glow');
+        let raf = 0;
+        gs.addEventListener('pointermove', e => {
+          const card = e.target.closest('.gw');
+          if (!card) return;
+          if (glow.parentElement !== card) {
+            root.querySelectorAll('.gw.lit').forEach(c => c.classList.remove('lit'));
+            card.classList.add('lit'); card.prepend(glow);
+          }
+          const r = card.getBoundingClientRect();
+          glow.style.left = (e.clientX - r.left - 55) + 'px'; glow.style.top = (e.clientY - r.top - 55) + 'px';
+          if (!raf) raf = requestAnimationFrame(() => { raf = 0; api.relayout(); });
+        });
+      },
     },
     demo: {
       mouse: true,
@@ -393,6 +467,18 @@
         '$ .od{display:flex;gap:3px}$ .rl{width:26px;height:36px;overflow:hidden;border-radius:6px;background:#fff;border:1px solid #d1d6db;display:flex;flex-direction:column;align-items:center}$ .rl i{font-style:normal;font-weight:800;font-size:18px;line-height:36px;flex:none}$ .rl.mv i{transform:translateY(-14px)}' +
         '$ .fc{display:flex;align-items:center;gap:3px}$ .cd3{position:relative;width:30px;height:42px;border-radius:6px;background:#1d2129;color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}$ .cd3::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000}$ .sep{font-weight:800;font-size:18px}' +
         '$ .fl2{position:absolute;left:0;right:0;top:0;height:50%;overflow:hidden;font-style:normal;line-height:42px;text-align:center;background:#2a3039;border-radius:6px 6px 0 0;transform:perspective(80px) rotateX(-50deg);transform-origin:bottom}',
+      init: S => { S.txt('.n1', '0명'); S.css('.rl i', { transform: 'translateY(0)' }); S.css('.fl2', { transform: 'perspective(80px) rotateX(0deg)' }); S.txt('.fl2', '5'); },
+      // 숫자가 올라가고, 자릿수 띠가 돌고, 위 절반이 넘어간다
+      play: async S => {
+        await S.w(300);
+        await S.anim(1400, t => S.txt('.n1', Math.round(12480 * t).toLocaleString('en-US') + '명'), 'out');
+        for (const k of [4, 3, 2, 1]) S.anim(500, t => S.css('.rl:nth-child(' + k + ') i', { transform: 'translateY(' + -36 * t + 'px)' }), 'out').catch(() => {}), await S.w(140);
+        await S.w(500);
+        S.q('.fc .cd3:nth-child(5)').firstChild.nodeValue = '6';
+        await S.anim(500, t => S.css('.fl2', { transform: 'perspective(80px) rotateX(' + -90 * t + 'deg)' }), 'in');
+        S.css('.fl2', { visibility: 'hidden' });
+        await S.w(1300);
+      },
     },
     merged: [
       { id: 'odometer', ko: '오도미터 숫자', part: 'Odometer digit reel', en: 'Odometer / Rolling Digits',
@@ -474,6 +560,18 @@
         '$ .hl{display:flex;align-items:center;font-size:17px;font-weight:800}$ .rw{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 4px;border-radius:6px;background:var(--b2);color:var(--b)}$ .rw em{font-style:normal;font-size:11px;opacity:.4;line-height:1.2}$ .rw b{line-height:1.3}' +
         '$ .tw{display:flex;align-items:center;font-size:16px;font-weight:600}$ .cr2{width:2px;height:20px;background:var(--b);margin-left:2px}' +
         '$ .sh2{font-size:15px;font-weight:600;background:linear-gradient(90deg,#8b95a1 30%,#e5e8eb 50%,#8b95a1 70%);-webkit-background-clip:text;background-clip:text;color:transparent}',
+      init: S => { S.txt('.tt', ''); S.css('.cr2', { animation: 'blink 1s step-end infinite' }); S.css('.sh2', { backgroundSize: '200% 100%' }); },
+      // 네 가지 글자 효과가 함께 재생된다
+      play: async S => {
+        const goal = 'TEAM FLOW', mix = '#%&@*?', W = ['회의', '보고서', '배포', '정리'];
+        await Promise.all([
+          S.anim(1600, t => { const n = Math.floor(t * goal.length); S.q('.sc2').innerHTML = goal.slice(0, n) + [...goal.slice(n)].map(c => c === ' ' ? ' ' : '<i>' + mix[Math.floor(Math.random() * mix.length)] + '</i>').join(''); }, 'lin'),
+          (async () => { for (let k = 1; k < 4; k++) { await S.w(700); await S.anim(300, t => S.css('.rw', { opacity: 1 - t })); S.txt('.rw .up', W[k - 1]); S.txt('.rw b', W[k]); S.txt('.rw .dn', W[(k + 1) % 4]); await S.anim(300, t => S.css('.rw', { opacity: t })); } })(),
+          S.type('.tt', '새 기능을 소개합니다', 140),
+          S.anim(2400, t => S.css('.sh2', { backgroundPosition: (100 - 200 * t) + '% 0' }), 'lin'),
+        ]);
+        await S.w(1200);
+      },
     },
     merged: [
       { id: 'rotating-words', ko: '단어 바꾸기 효과', part: 'Rotating words', en: 'Rotating Words / Word Rotator',
@@ -563,6 +661,20 @@
         '$ .vw span{position:absolute;left:0;white-space:nowrap}$ .o{top:-2px;opacity:.35}$ .n{top:15px}' +
         '$ .mqw{width:240px;overflow:hidden;padding:6px 0}$ .mq2{display:flex;gap:18px;width:max-content;transform:translateX(-20px)}$ .lg{font-weight:800;color:#4e5968;white-space:nowrap}' +
         '$ .fe{position:absolute;top:0;bottom:0;width:40px}$ .fe.l{left:0;background:linear-gradient(90deg,#f4f6f9,rgba(244,246,249,0))}$ .fe.r{right:0;background:linear-gradient(270deg,#f4f6f9,rgba(244,246,249,0))}',
+      init: S => { S.css('.o', { top: '10px', opacity: 1 }); S.css('.n', { top: '38px', opacity: 0 }); },
+      // 띠가 옆으로 흐르고, 공지가 위로 넘어간다
+      play: async S => {
+        const N = ['겨울 시즌 무료 배송 이벤트', '12/10 새벽 서버 점검 안내', '새 결제 수단을 추가했어요'];
+        await Promise.all([
+          S.anim(4200, t => S.css('.mq2', { transform: 'translateX(' + (-20 - 160 * t) + 'px)' }), 'lin'),
+          (async () => { for (let k = 0; k < 2; k++) {
+            await S.w(1200); S.txt('.o', N[k]); S.txt('.n', N[k + 1]);
+            await S.anim(500, t => { S.css('.o', { top: 10 - 28 * t + 'px', opacity: 1 - t }); S.css('.n', { top: 38 - 28 * t + 'px', opacity: t }); });
+            S.css('.o', { top: '10px', opacity: 1 }); S.css('.n', { top: '38px', opacity: 0 }); S.txt('.o', N[k + 1]);
+          } })(),
+        ]);
+        await S.w(600);
+      },
     },
     merged: [
       { id: 'rolling-text', ko: '롤링 텍스트', part: 'Vertical news ticker', en: 'Rolling Text / News Ticker',

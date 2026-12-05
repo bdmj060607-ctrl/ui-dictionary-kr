@@ -23,7 +23,24 @@
         '<div class="sp s3 vp"><div class="hd nb"><span></span>' + I.search + '</div><div class="lt">장바구니</div><div class="ct">' + [80,60,90,70].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div></div>',
       css: '$ .hd{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;background:#fff;border-bottom:1px solid #d1d6db}$ .hd .ic{width:17px;height:17px}$ .ct{padding-top:12px}' +
         '$ .s1 .ct{opacity:.9}$ .gh{width:150px;border:1px dashed #9aa4b0;border-radius:10px 10px 0 0;color:#9aa4b0;margin-bottom:-1px;position:relative}' +
-        '$ .s3 .nb{border-bottom:0}$ .lt{font-size:22px;font-weight:800;letter-spacing:-.02em;padding:0 12px}$ .s3 .ct{padding-top:8px}',
+        '$ .s3 .nb{border-bottom:0}$ .lt{font-size:22px;font-weight:800;letter-spacing:-.02em;padding:0 12px}$ .s3 .ct{padding-top:8px}$ .hd,$ .lt{position:relative;z-index:2}$ .lt{background:#fff}$ .gh{transition:transform .25s}$ .gh.sol{border:0;border-bottom:1px solid #d1d6db;border-radius:0;color:var(--ink)}$ .s2 .vp{width:150px;height:170px}$ .nb span{font-weight:700;opacity:0;transition:opacity .2s}$ .nb.on span{opacity:1}',
+      // 스크롤하면 왼쪽 헤더는 붙어 있다. 가운데 헤더는 내릴 때 숨고 올릴 때 나온다. 오른쪽 큰 제목은 접혀서 헤더로 들어간다
+      init: S => { S.on('.gh', 'sol'); S.txt('.nb span', '장바구니'); },
+      play: async S => {
+        const ct = S.qa('.ct'), lt = S.q('.lt');
+        const scroll = (d, f) => S.anim(900, t => { ct.forEach(c => { c.style.transform = 'translateY(' + (-d * (f ? 1 - t : t)) + 'px)'; }); });
+        await S.to('.s2 .vp', { y: .7 }); S.down();
+        S.off('.gh', 'sol');
+        await S.anim(900, t => {
+          ct.forEach(c => { c.style.transform = 'translateY(' + (-60 * t) + 'px)'; });
+          lt.style.fontSize = 22 - 9 * t + 'px'; lt.style.height = 30 - 30 * t + 'px'; lt.style.opacity = 1 - t;
+          S.css('.gh', { transform: 'translateY(' + (-8 * t) + 'px)' });
+        });
+        S.on('.nb'); S.down(false); await S.w(900);
+        S.down(); S.on('.gh', 'sol'); S.css('.gh', { transform: '' });
+        await S.anim(700, t => { ct[1].style.transform = 'translateY(' + (-60 + 30 * t) + 'px)'; });
+        S.down(false); S.hide(); await S.w(900);
+      },
     },
     merged: [
       { id: 'hide-header', ko: '스크롤 시 숨는 헤더', part: 'Hide-on-scroll header',
@@ -163,7 +180,15 @@
     anat: {
       html: '<div class="sp vp"><div class="ct">' + [90,70,85,60,80,90,65,75,85,70].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><i class="fd"></i><div class="cta"><span class="ib">' + I.heart + '</span><span class="btn grow">구매하기</span></div></div>',
       css: '$ .vp{width:170px;height:200px}$ .ct{padding-top:12px}$ .fd{position:absolute;left:0;right:0;bottom:52px;height:34px;background:linear-gradient(rgba(255,255,255,0),#fff)}' +
-        '$ .cta{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px;background:#fff;border-top:1px solid var(--ln)}$ .ib{width:36px;height:36px;display:grid;place-items:center;border-radius:8px;border:1px solid #d1d6db}$ .ib .ic{width:17px;height:17px}$ .btn{height:36px;border-radius:8px}',
+        '$ .cta{z-index:2;position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px;background:#fff;border-top:1px solid var(--ln)}$ .ib{width:36px;height:36px;display:grid;place-items:center;border-radius:8px;border:1px solid #d1d6db}$ .ib .ic{width:17px;height:17px}$ .btn{height:36px;border-radius:8px}',
+      // 내용을 스크롤해도 아래 버튼 줄은 그 자리에 붙어 있다
+      play: async S => {
+        await S.to('.ct', { y: .5 }); S.down();
+        await S.anim(1400, t => S.css('.ct', { transform: 'translateY(' + (-90 * t) + 'px)' }));
+        S.down(false); await S.w(500); S.down();
+        await S.anim(900, t => S.css('.ct', { transform: 'translateY(' + (-90 + 90 * t) + 'px)' }));
+        S.down(false); S.hide(); await S.w(600);
+      },
     },
     demo: {
       html: '<div class="phone"><div class="ct"><div class="th c4" style="width:100%;height:70px"></div><div class="t3 mt8">한라봉 선물세트</div><div class="sm mut">29,900원</div>' + H.lines([90, 80, 85, 70, 90, 60, 80, 75]) + '</div><div class="cta"><span class="ib">' + I.heart + '</span><button class="btn grow">구매하기</button></div></div>',
@@ -198,7 +223,14 @@
     ],
     anat: {
       html: '<div class="sp vp"><div class="pb"><i></i></div><div class="ct"><b>겨울 여행지 5곳</b>' + [95,85,90,70,92,80,88,60].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div></div>',
-      css: '$ .pb{height:4px;background:var(--ln)}$ .pb i{display:block;width:40%;height:100%;background:var(--b)}$ .ct{padding-top:12px}$ .ct b{display:block;padding:0 12px 10px}',
+      css: '$ .pb{position:relative;z-index:2;height:4px;background:var(--ln)}$ .pb i{display:block;width:40%;height:100%;background:var(--b)}$ .ct{padding-top:12px}$ .ct b{display:block;padding:0 12px 10px}',
+      // 글을 내려 읽는 만큼 맨 위 막대가 찬다
+      init: S => S.css('.pb i', { width: '0%' }),
+      play: async S => {
+        await S.to('.ct', { y: .6 }); S.down();
+        await S.anim(2000, t => { S.css('.ct', { transform: 'translateY(' + (-80 * t) + 'px)' }); S.css('.pb i', { width: t * 100 + '%' }); }, 'lin');
+        S.down(false); S.hide(); await S.w(900);
+      },
     },
     demo: {
       html: '<div class="phone"><div class="pb"><i></i></div><div class="ct"><div class="t3">겨울 여행지 5곳</div><div class="sm mut">5분 읽기</div><div class="th c3" style="width:100%;height:50px;margin-top:6px"></div>' + H.lines([95, 85, 90, 70, 92, 80, 88, 60, 90, 85, 75, 90, 66]) + '</div></div>',

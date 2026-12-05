@@ -96,12 +96,28 @@
       ['.mr2', 'Read more toggle', '더보기 버튼', 1, .5],
     ],
     anat: {
-      html: '<div class="sp s1"><div class="ac op"><div class="q">배송은 얼마나 걸리나요?' + I.chevD + '</div><div class="a">보통 2~3일 안에 도착해요.</div></div><div class="ac"><div class="q">주문을 취소할 수 있나요?' + I.chevD + '</div></div></div>' +
+      html: '<div class="sp s1"><div class="ac op"><div class="q">배송은 얼마나 걸리나요?' + I.chevD + '</div><div class="a">보통 2~3일 안에 도착해요.</div></div><div class="ac"><div class="q">주문을 취소할 수 있나요?' + I.chevD + '</div><div class="a">결제 후 1시간 안에는 바로 취소돼요.</div></div></div>' +
         '<div class="sp"><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터</b></div>' +
         '<div class="sp s3"><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨요.</p><span class="mr2">더보기</span></div>',
       css: '$ .s1{width:250px}$ .ac{border-bottom:1px solid #d1d6db}$ .ac:first-child{border-top:1px solid #d1d6db}$ .q{display:flex;align-items:center;justify-content:space-between;height:44px;font-weight:700}$ .q .ic{width:16px;height:16px;color:var(--mut)}' +
-        '$ .op .q .ic{transform:rotate(180deg)}$ .a{padding:0 0 12px;color:#4e5968;font-size:12.5px}' +
+        '$ .op .q .ic{transform:rotate(180deg)}$ .a{padding:0 0 12px;color:#4e5968;font-size:12.5px}$ .ac:not(.op) .a{display:none}$ .q .ic{transition:transform .2s}$ .q,$ .mr2{cursor:pointer}$ .rv.ex{-webkit-line-clamp:unset}' +
         '$ .nm3{display:block;width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}$ .s3{width:220px}$ .rv{margin:0;color:#4e5968;font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}$ .mr2{display:inline-block;margin-top:4px;font-weight:700;color:var(--mut);font-size:12px}',
+      // 왼쪽: 질문을 차례로 펼치고, 더보기로 글을 펼쳤다 접는다
+      play: async S => {
+        await S.tap('.ac:nth-child(2) .q'); S.off('.ac', 'op'); S.on('.ac:nth-child(2)', 'op'); await S.w(1000);
+        await S.tap('.ac:nth-child(1) .q'); S.off('.ac', 'op'); S.on('.ac:nth-child(1)', 'op'); await S.w(700);
+        await S.tap('.mr2'); S.on('.rv', 'ex'); S.txt('.mr2', '접기'); await S.w(1100);
+        await S.tap('.mr2'); S.off('.rv', 'ex'); S.txt('.mr2', '더보기'); S.hide(); await S.w(500);
+      },
+      // 오른쪽: 질문 줄과 더보기를 직접 누른다
+      live: root => {
+        root.addEventListener('click', e => {
+          const q = e.target.closest('.q');
+          if (q) { const ac = q.parentNode, was = ac.classList.contains('op'); root.querySelectorAll('.ac').forEach(a => a.classList.remove('op')); ac.classList.toggle('op', !was); }
+          const m = e.target.closest('.mr2');
+          if (m) { const ex = root.querySelector('.rv').classList.toggle('ex'); m.textContent = ex ? '접기' : '더보기'; }
+        });
+      },
     },
     merged: [
       { id: 'read-more', ko: '더보기 (글 펼치기)', part: 'Read more toggle', en: 'Read more toggle',
@@ -150,12 +166,32 @@
     ],
     anat: {
       side: { 1: 'l', 6: 'r' },
-      html: '<div class="sp s1"><div class="vw"><div class="tr"><div class="sl2 a"><b>겨울 세일</b><span>최대 50%</span></div><div class="sl2 b"><b>신규 회원 쿠폰</b></div></div><span class="ar2 l">' + I.chevL + '</span><span class="ar2 r">' + I.chevR + '</span></div><div class="dts"><i class="on"></i><i></i><i></i></div></div>' +
-        '<div class="sp s2"><div class="hv"><div class="htr">' + [['#ffd0be', '머그컵'], ['#cfe0ff', '러그'], ['#f8e3a8', '조명'], ['#c3f0dc', '화분']].map(c => '<div class="hc"><i style="background:' + c[0] + '"></i>' + c[1] + '</div>').join('') + '</div></div></div>',
+      html: '<div class="sp s1"><div class="vw"><div class="tr"><div class="sl2 a"><b>겨울 세일</b><span>최대 50%</span></div><div class="sl2 b"><b>신규 회원 쿠폰</b></div><div class="sl2 c"><b>무료 배송 주간</b></div></div><span class="ar2 l">' + I.chevL + '</span><span class="ar2 r">' + I.chevR + '</span></div><div class="dts"><i class="on"></i><i></i><i></i></div></div>' +
+        '<div class="sp s2"><div class="hv"><div class="htr">' + [['#ffd0be', '머그컵'], ['#cfe0ff', '러그'], ['#f8e3a8', '조명'], ['#c3f0dc', '화분'], ['#e0d4ff', '쿠션'], ['#ffcdb8', '액자']].map(c => '<div class="hc"><i style="background:' + c[0] + '"></i>' + c[1] + '</div>').join('') + '</div></div></div>',
       css: '$ .vw{position:relative;width:250px;height:120px;border-radius:10px;overflow:hidden}$ .tr{display:flex;gap:8px;height:100%}$ .sl2{flex:none;width:200px;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}' +
-        '$ .sl2 b{font-size:16px}$ .a{background:#3f63d8}$ .b{background:#2fa27a}$ .ar2{position:absolute;top:calc(50% - 14px);width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #d1d6db;display:grid;place-items:center}$ .ar2 .ic{width:15px;height:15px}$ .ar2.l{left:6px}$ .ar2.r{right:6px}' +
+        '$ .sl2 b{font-size:16px}$ .a{background:#3f63d8}$ .b{background:#2fa27a}$ .c{background:#c46a2b}$ .tr{transition:transform .3s}$ .tr.dr{transition:none}$ .vw,$ .hv{cursor:grab}$ .ar2{cursor:pointer}$ .ar2.hz{visibility:hidden}$ .dts i{transition:width .2s}$ .ar2{position:absolute;top:calc(50% - 14px);width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #d1d6db;display:grid;place-items:center}$ .ar2 .ic{width:15px;height:15px}$ .ar2.l{left:6px}$ .ar2.r{right:6px}' +
         '$ .dts{display:flex;justify-content:center;gap:6px;margin-top:10px}$ .dts i{width:6px;height:6px;border-radius:50%;background:#c4cad1}$ .dts .on{background:var(--ink);width:16px;border-radius:3px}' +
         '$ .s2{margin-top:28px}$ .hv{width:250px;overflow:hidden;border-right:1px dashed #9aa4b0}$ .htr{display:flex;gap:10px}$ .hc{flex:none;width:70px;display:flex;flex-direction:column;gap:5px;font-size:12px}$ .hc i{height:70px;border-radius:8px}',
+      // 직접 해 보기: 화살표를 누르거나 슬라이드를 옆으로 끈다. 아래 목록도 옆으로 끌어 넘긴다
+      live: (root, api) => {
+        const vw = root.querySelector('.vw'), tr = root.querySelector('.tr'), n = tr.children.length, step = 208, max = n * 200 + (n - 1) * 8 - 250;
+        let i = 0, x = 0;
+        const set = k => {
+          i = Math.max(0, Math.min(n - 1, k)); x = Math.min(i * step, max);
+          tr.classList.remove('dr'); tr.style.transform = 'translateX(' + -x + 'px)';
+          root.querySelectorAll('.dts i').forEach((d, j) => d.classList.toggle('on', j === i));
+          root.querySelector('.ar2.l').classList.toggle('hz', i === 0); root.querySelector('.ar2.r').classList.toggle('hz', i === n - 1);
+        };
+        set(0);
+        root.querySelector('.ar2.l').addEventListener('click', e => { e.stopPropagation(); set(i - 1); });
+        root.querySelector('.ar2.r').addEventListener('click', e => { e.stopPropagation(); set(i + 1); });
+        api.drag(vw, (dx, dy, e, first) => {
+          if (first) return e.target.closest('.ar2') ? false : undefined;
+          tr.classList.add('dr'); tr.style.transform = 'translateX(' + (-x + dx) + 'px)';
+        }, dx => set(Math.abs(dx) > 40 ? i + (dx < 0 ? 1 : -1) : i));
+        const hv = root.querySelector('.hv'); let s0 = 0;
+        api.drag(hv, (dx, dy, e, first) => { if (first) s0 = hv.scrollLeft; else hv.scrollLeft = s0 - dx; });
+      },
     },
     merged: [
       { id: 'page-indicator', ko: '페이지 인디케이터', part: 'Page indicator dots',
@@ -215,8 +251,33 @@
     ],
     anat: {
       html: '<div class="sp kb3"><div class="co"><b>할 일</b><div class="kc mv">로고 수정</div><div class="kc">문구 검토</div></div><div class="co"><b>진행 중</b><div class="kc">홈 화면</div></div><div class="co"><b>완료</b><div class="kc">회원가입</div></div></div>',
-      css: '$ .kb3{display:flex;gap:6px}$ .co{width:84px;min-height:130px;padding:6px;border-radius:8px;background:#e5e8eb;display:flex;flex-direction:column;gap:6px}$ .co b{font-size:12px;padding:2px 2px 0}' +
-        '$ .kc{padding:8px;border-radius:6px;background:#fff;border:1px solid #d1d6db;font-size:11.5px}',
+      css: '$ .kb3{position:relative;display:flex;gap:6px}$ .co{width:84px;min-height:130px;padding:6px;border-radius:8px;background:#e5e8eb;display:flex;flex-direction:column;gap:6px}$ .co b{font-size:12px;padding:2px 2px 0}' +
+        '$ .kc{padding:8px;border-radius:6px;background:#fff;border:1px solid #d1d6db;font-size:11.5px}$ .kc{cursor:grab;touch-action:none;user-select:none}$ .kc.drag{position:absolute;z-index:3;border-color:var(--b);transform:rotate(-2deg)}$ .kc.slot{border:1px dashed #9aa4b0;background:none;padding:0}',
+      // 직접 해 보기: 카드를 다른 열로 끌어 옮긴다
+      live: (root, api) => {
+        const kb = root.querySelector('.kb3');
+        kb.addEventListener('pointerdown', e => {
+          const it = e.target.closest('.kc');
+          if (!it || it.classList.contains('slot') || e.button > 0) return;
+          e.preventDefault();
+          const slot = document.createElement('div'); slot.className = 'kc slot'; slot.style.height = it.offsetHeight + 'px';
+          const l0 = it.offsetLeft, t0 = it.offsetTop, x0 = e.clientX, y0 = e.clientY;
+          it.style.width = it.offsetWidth + 'px'; it.after(slot); it.classList.add('drag'); it.style.left = l0 + 'px'; it.style.top = t0 + 'px';
+          it.setPointerCapture(e.pointerId);
+          const move = ev => {
+            it.style.left = l0 + ev.clientX - x0 + 'px'; it.style.top = t0 + ev.clientY - y0 + 'px';
+            const co = [...kb.children].find(c => { const r = c.getBoundingClientRect(); return ev.clientX >= r.left - 3 && ev.clientX <= r.right + 3; });
+            if (!co) return;
+            const after = [...co.querySelectorAll('.kc')].filter(c => c !== it && c !== slot && c.getBoundingClientRect().top + c.offsetHeight / 2 < ev.clientY).pop();
+            if (after) after.after(slot); else co.querySelector('b').after(slot);
+          };
+          const up = () => {
+            it.removeEventListener('pointermove', move); it.removeEventListener('pointerup', up); it.removeEventListener('pointercancel', up);
+            slot.replaceWith(it); it.classList.remove('drag'); it.style.cssText = ''; api.relayout();
+          };
+          it.addEventListener('pointermove', move); it.addEventListener('pointerup', up); it.addEventListener('pointercancel', up);
+        });
+      },
     },
     demo: {
       mouse: true,

@@ -97,7 +97,18 @@
         '<div class="sp ph5"><span class="bh">' + I.heart + '</span><i class="tap"><b></b><b></b></i></div>',
       css: '$ .lk{display:flex;align-items:center;gap:5px;font-size:14px}$ .h .ic{width:26px;height:26px;color:var(--ink)}$ .on .h .ic{color:var(--red);fill:var(--red)}' +
         '$ .ph5{width:150px;height:150px;border-radius:10px;background:#f3d9cb}$ .bh{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}$ .bh .ic{width:56px;height:56px;color:#fff;fill:#fff}' +
+        '$ .h .ic{transition:transform .2s}$ .lk.pop .h .ic{transform:scale(1.25)}$ .bh{transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}$ .bh.hz{opacity:0;transform:translate(-50%,-50%) scale(.4)}$ .tap{transition:opacity .15s}$ .tap.hz{opacity:0}' +
         '$ .tap{position:absolute;left:96px;top:100px;width:30px;height:30px}$ .tap b{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(25,31,40,.55)}$ .tap b+b{inset:7px;background:rgba(25,31,40,.35);border:0}',
+      // 하트를 누르면 빨갛게 켜지고 개수가 하나 는다. 사진을 두 번 누르면 가운데에 큰 하트가 떴다 사라진다
+      init: S => { S.on('.bh', 'hz'); S.on('.tap', 'hz'); },
+      play: async S => {
+        const lk = S.qa('.lk')[0];
+        await S.tap(lk.querySelector('.h')); lk.classList.add('on', 'pop'); lk.querySelector('.n').textContent = '128';
+        await S.w(200); lk.classList.remove('pop'); await S.w(700);
+        await S.tap(lk.querySelector('.h')); lk.classList.remove('on'); lk.querySelector('.n').textContent = '127'; await S.w(600);
+        await S.to('.ph5', { x: .6, y: .7 }); S.hide(); S.off('.tap', 'hz'); await S.w(120); S.on('.tap', 'hz'); await S.w(100); S.off('.tap', 'hz'); await S.w(120); S.on('.tap', 'hz');
+        S.off('.bh', 'hz'); await S.w(800); S.on('.bh', 'hz'); await S.w(500);
+      },
     },
     merged: [
       { id: 'double-tap', ko: '더블 탭', part: 'Double tap', en: 'Double Tap',
@@ -142,7 +153,23 @@
     anat: {
       html: '<div class="sp"><div class="spb"><span class="m">' + I.check + '저장</span><span class="ar">' + I.chevD + '</span></div><div class="dd sf mn"><span>다른 이름으로 저장</span><span>PDF로 내보내기</span><span>사본 만들기</span></div></div>',
       css: '$ .spb{display:inline-flex;height:38px;border-radius:8px;background:var(--b);color:#fff;font-weight:700}$ .spb span{display:flex;align-items:center;gap:6px;padding:0 14px}$ .spb .ic{width:15px;height:15px}$ .ar{border-left:1px solid rgba(255,255,255,.35);padding:0 10px!important}' +
-        '$ .dd{margin-top:4px;width:170px}',
+        '$ .dd{margin-top:4px;width:170px;transition:opacity .18s,visibility .18s}$ .dd.hz{visibility:hidden;opacity:0}$ .spb span,$ .dd span{cursor:pointer}$ .dd span:hover{background:var(--bg2)}$ .spb .m.ok{opacity:.85}',
+      // ▾를 누르면 다른 옵션 메뉴가 열리고, 고르면 닫힌다
+      init: S => S.on('.dd', 'hz'),
+      play: async S => {
+        await S.tap('.m'); await S.w(500);
+        await S.tap('.ar'); S.off('.dd', 'hz'); await S.w(500);
+        await S.to('.dd span:nth-child(2)', { x: .4 }); S.on('.dd span:nth-child(2)', 'hv'); await S.w(500);
+        await S.tap('.dd span:nth-child(2)'); S.on('.dd', 'hz'); S.off('.dd span', 'hv'); await S.w(300); S.hide();
+      },
+      live: root => {
+        const dd = root.querySelector('.dd'), m = root.querySelector('.m');
+        root.addEventListener('click', e => {
+          if (e.target.closest('.ar')) dd.classList.toggle('hz');
+          else if (e.target.closest('.dd span')) dd.classList.add('hz');
+          else if (e.target.closest('.m')) { m.lastChild.textContent = '저장됨'; setTimeout(() => { m.lastChild.textContent = '저장'; }, 1200); }
+        });
+      },
     },
     demo: {
       mouse: true,
@@ -264,7 +291,12 @@
     anat: {
       html: '<div class="sp"><span class="cap">쿠폰 코드</span><div class="cd"><b>WINTER-2026</b><span class="cp">' + I.copy + '복사</span></div></div>',
       css: '$ .cd{display:flex;align-items:center;gap:14px;margin-top:6px;padding:8px 8px 8px 14px;border:1px solid #d1d6db;border-radius:8px;background:#fff}$ .cd b{font-family:ui-monospace,Menlo,monospace;font-size:14px;letter-spacing:.04em}' +
-        '$ .cp{display:flex;align-items:center;gap:4px;height:30px;padding:0 10px;border:1px solid #d1d6db;border-radius:6px;font-weight:600;font-size:12px}$ .cp .ic{width:14px;height:14px}',
+        '$ .cp{display:flex;align-items:center;gap:4px;height:30px;padding:0 10px;border:1px solid #d1d6db;border-radius:6px;font-weight:600;font-size:12px}$ .cp .ic{width:14px;height:14px}$ .cp.ok{color:var(--grn);border-color:var(--grn)}$ .cd b{transition:background .2s}$ .cd b.sel{background:var(--b2)}',
+      // 누르면 값이 복사되고, 버튼이 잠깐 ‘복사됨’으로 바뀌었다가 돌아온다
+      play: async S => {
+        await S.tap('.cp'); S.on('.cd b', 'sel'); S.on('.cp', 'ok'); S.q('.cp').innerHTML = I.check + '복사됨';
+        await S.w(1500); S.off('.cd b', 'sel'); S.off('.cp', 'ok'); S.q('.cp').innerHTML = I.copy + '복사'; await S.w(400); S.hide();
+      },
     },
     demo: {
       html: '<div class="scr"><div class="t2">쿠폰 코드</div><div class="cd"><b>WINTER-2026</b><span class="cp">' + I.copy + '<em>복사</em></span></div></div>',
@@ -327,7 +359,22 @@
     anat: {
       html: '<div class="sp"><div class="sl"><i class="fl2"></i><span class="lb3">밀어서 보내기 ›››</span><span class="kn">' + I.arrowR + '</span></div></div>',
       css: '$ .sl{position:relative;width:250px;height:48px;border-radius:24px;background:var(--bg2);border:1px solid #d1d6db;display:grid;place-items:center}$ .fl2{position:absolute;left:0;top:0;bottom:0;width:90px;border-radius:24px;background:var(--b2)}' +
-        '$ .lb3{position:relative;color:var(--mut);font-weight:600;padding-left:40px}$ .kn{position:absolute;left:46px;top:3px;width:40px;height:40px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center}$ .kn .ic{width:18px;height:18px}',
+        '$ .lb3{position:relative;color:var(--mut);font-weight:600;padding-left:40px}$ .kn{position:absolute;left:46px;top:3px;width:40px;height:40px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center}$ .kn .ic{width:18px;height:18px}$ .kn{cursor:grab}$ .sl.back .kn,$ .sl.back .fl2{transition:left .25s,width .25s}$ .sl.done .lb3{color:var(--b)}',
+      // 손잡이를 끝까지 밀어야 실행된다. 중간에 놓으면 처음 자리로 돌아간다
+      live: (root, api) => {
+        const sl = root.querySelector('.sl'), kn = sl.querySelector('.kn'), fl = sl.querySelector('.fl2'), lb = sl.querySelector('.lb3');
+        const max = 250 - 2 - 46;
+        let x0 = 0;
+        const put = x => { kn.style.left = 3 + x + 'px'; fl.style.width = x + 46 + 'px'; };
+        api.drag(kn, (dx, dy, e, first) => {
+          if (first) { sl.classList.remove('back', 'done'); x0 = kn.offsetLeft - 3; lb.textContent = '밀어서 보내기 ›››'; }
+          put(api.clamp(x0 + dx, 0, max));
+        }, () => {
+          sl.classList.add('back');
+          if (kn.offsetLeft - 3 >= max - 4) { put(max); sl.classList.add('done'); lb.textContent = '보냈어요'; setTimeout(() => { put(0); sl.classList.remove('done'); lb.textContent = '밀어서 보내기 ›››'; }, 1400); }
+          else put(0);
+        });
+      },
     },
     demo: {
       html: '<div class="scr"><div class="t2">김하늘님에게</div><div class="big">50,000원</div><div class="sl mt12"><i class="fl"></i><span class="lb3">밀어서 보내기 ›››</span><span class="kn">' + I.arrowR + '</span></div></div>',

@@ -23,6 +23,16 @@
         '<div class="sp s2"><span class="cap">불러오는 중</span><div class="pb"><i style="width:35%;margin-left:30%"></i></div></div>' +
         '<div class="sp"><svg class="rg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="#e5e8eb" stroke-width="8"/><circle cx="40" cy="40" r="32" fill="none" stroke="#3182f6" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="70" transform="rotate(-90 40 40)"/><text x="40" y="45" text-anchor="middle" font-size="15" font-weight="700" fill="#191f28">65%</text></svg></div>',
       css: '$ .s1,$ .s2{width:200px;display:flex;flex-direction:column;gap:6px}$ .pb{height:6px;border-radius:3px;background:#e5e8eb;overflow:hidden}$ .pb i{display:block;height:100%;border-radius:3px;background:var(--b)}$ .rg{display:block;width:84px;height:84px}',
+      init: S => { S.css('.s1 .pb i', { width: '0%' }); S.txt('.pc', '0%'); S.txt('.s1 .cap', '24장 중 0장'); S.attr('.rg circle + circle', 'stroke-dashoffset', 201); S.txt('.rg text', '0%'); },
+      play: async S => {
+        const ind = S.q('.s2 .pb i');
+        await Promise.all([
+          S.anim(2600, t => { S.css('.s1 .pb i', { width: t * 100 + '%' }); S.txt('.pc', Math.round(t * 100) + '%'); S.txt('.s1 .cap', '24장 중 ' + Math.round(t * 24) + '장'); }, 'lin'),
+          (async () => { for (let k = 0; k < 2; k++) await S.anim(1300, t => { ind.style.marginLeft = (-35 + 135 * t) + '%'; }, 'lin'); })(),
+          S.anim(2600, t => { S.attr('.rg circle + circle', 'stroke-dashoffset', 201 * (1 - t)); S.txt('.rg text', Math.round(t * 100) + '%'); }, 'io'),
+        ]);
+        await S.w(1000);
+      },
     },
     merged: [
       { id: 'progress-ring', ko: '원형 프로그레스', part: 'Circular progress indicator', en: 'Progress ring',

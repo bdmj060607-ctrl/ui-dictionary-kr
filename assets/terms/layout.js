@@ -80,7 +80,18 @@
     anat: {
       html: '<div class="sp fr sf"><div class="lp2">' + ['받은 편지함', '보낸 편지함', '임시 보관함'].map((m, k) => '<span' + (k ? '' : ' class="on"') + '>' + m + '</span>').join('') + '</div><div class="hn"><i></i></div><div class="rp2"><b>받은 편지함</b>' + [90,70,85].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div></div>',
       css: '$ .fr{display:flex;width:270px;height:150px;overflow:hidden}$ .lp2{width:100px;padding:6px;display:flex;flex-direction:column;gap:2px}$ .lp2 span{padding:7px 8px;border-radius:6px;font-size:12px}$ .lp2 .on{background:var(--b2);color:var(--b);font-weight:700}' +
-        '$ .hn{width:9px;border-left:1px solid #d1d6db;border-right:1px solid #d1d6db;background:#f8f9fb;display:grid;place-items:center}$ .hn i{width:3px;height:24px;border-radius:2px;background:#9aa4b0}$ .rp2{flex:1;padding:12px 0}$ .rp2 b{display:block;padding:0 12px 10px}',
+        '$ .hn{width:9px;border-left:1px solid #d1d6db;border-right:1px solid #d1d6db;background:#f8f9fb;display:grid;place-items:center}$ .hn i{width:3px;height:24px;border-radius:2px;background:#9aa4b0}$ .rp2{flex:1;padding:12px 0}$ .rp2 b{display:block;padding:0 12px 10px}$ .lp2{flex:none;overflow:hidden}$ .lp2 span{white-space:nowrap;cursor:pointer}$ .hn{flex:none;cursor:col-resize}$ .hn.dr{background:var(--b2)}$ .hn.dr i{background:var(--b)}',
+      // 직접 해 보기: 손잡이를 옆으로 끌어 칸 너비를 바꾸고, 목록을 누르면 상세가 바뀐다
+      live: (root, api) => {
+        const lp = root.querySelector('.lp2'), hn = root.querySelector('.hn');
+        let w0 = 100;
+        api.drag(hn, (dx, dy, e, first) => { if (first) { w0 = lp.offsetWidth; hn.classList.add('dr'); } lp.style.width = api.clamp(w0 + dx, 56, 190) + 'px'; }, () => hn.classList.remove('dr'));
+        lp.addEventListener('click', e => {
+          const s = e.target.closest('span'); if (!s) return;
+          lp.querySelectorAll('span').forEach(x => x.classList.toggle('on', x === s));
+          root.querySelector('.rp2 b').textContent = s.textContent;
+        });
+      },
     },
     merged: [
       { id: 'resize-handle', ko: '크기 조절 손잡이', part: 'Resize handle', en: 'Resize Handle / Size Grip',
@@ -129,7 +140,17 @@
       css: '$ .cmp{width:260px;height:150px;border-radius:10px;overflow:hidden;border:1px solid #d1d6db;background:#fff}$ .ly{position:absolute;top:0;bottom:0;overflow:hidden}$ .bf{left:0;width:50%;background:#f2f4f6}$ .af{left:50%;right:0}' +
         '$ .bs{position:absolute;left:14px;bottom:14px;width:232px;height:90px;display:flex;align-items:flex-end;gap:12px}$ .af .bs{left:-116px}$ .bs i{flex:1;border-radius:3px 3px 0 0;background:#b0b8c1}$ .af .bs i{background:var(--b)}' +
         '$ .ln{position:absolute;left:calc(50% - 1px);top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12)}$ .kn{position:absolute;left:calc(50% - 16px);top:calc(50% - 16px);width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #d1d6db;display:flex;align-items:center;justify-content:center}$ .kn .ic{width:11px;height:11px}' +
-        '$ .lb{position:absolute;top:8px;font-style:normal;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:4px;background:rgba(25,31,40,.7);color:#fff}$ .l1{left:8px}$ .l2{right:8px}',
+        '$ .lb{position:absolute;top:8px;font-style:normal;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:4px;background:rgba(25,31,40,.7);color:#fff}$ .l1{left:8px}$ .l2{right:8px}$ .cmp{cursor:ew-resize;user-select:none}',
+      // 직접 해 보기: 그림 위를 옆으로 끌어 경계선을 옮긴다
+      live: (root, api) => {
+        const cmp = root.querySelector('.cmp'), q = s => cmp.querySelector(s);
+        const set = e => {
+          const r = cmp.getBoundingClientRect(), W = cmp.clientWidth, p = api.clamp((e.clientX - r.left - 1) / W, .04, .96);
+          q('.bf').style.width = p * 100 + '%'; q('.af').style.left = p * 100 + '%'; q('.af .bs').style.left = 14 - W * p + 'px';
+          q('.ln').style.left = 'calc(' + p * 100 + '% - 1px)'; q('.kn').style.left = 'calc(' + p * 100 + '% - 16px)';
+        };
+        api.drag(cmp, (dx, dy, e) => set(e));
+      },
     },
     demo: {
       mouse: true,
@@ -275,9 +296,17 @@
       ['.fd', 'Bottom fade', '아래쪽 흐림', .5, 1],
     ],
     anat: {
-      html: '<div class="sp sc"><div class="sci">' + ['다크 모드', '빠른 검색', '공유 폴더', '오프라인 저장', '새 편집기'].map(x => '<div class="li2"><i></i>' + x + '</div>').join('') + '</div><i class="fd"></i></div>',
+      html: '<div class="sp sc"><div class="sci">' + ['다크 모드', '빠른 검색', '공유 폴더', '오프라인 저장', '새 편집기', '버전 기록', '단축키'].map(x => '<div class="li2"><i></i>' + x + '</div>').join('') + '</div><i class="fd"></i></div>',
       css: '$ .sc{width:200px;height:150px;overflow:hidden;border:1px solid #d1d6db;border-radius:10px;background:#fff}$ .sci{padding:6px 10px}$ .li2{display:flex;align-items:center;gap:8px;height:32px;font-size:12px}$ .li2 i{width:20px;height:20px;border-radius:6px;background:#e5e8eb}' +
         '$ .fd{position:absolute;left:0;right:0;bottom:0;height:50px;background:linear-gradient(rgba(255,255,255,0),#fff)}',
+      // 목록을 끝까지 내리면 아래쪽 흐림이 사라진다
+      play: async S => {
+        const max = () => S.q('.sci').offsetHeight - S.q('.sc').clientHeight;
+        await S.w(700);
+        await S.anim(1600, t => { S.css('.sci', { transform: 'translateY(' + -max() * t + 'px)' }); S.css('.fd', { opacity: Math.min(1, (1 - t) * 5) }); });
+        await S.w(1000);
+        await S.anim(900, t => { S.css('.sci', { transform: 'translateY(' + -max() * (1 - t) + 'px)' }); S.css('.fd', { opacity: Math.min(1, t * 5) }); });
+      },
     },
     demo: {
       html: '<div class="scr"><div class="t1">새 기능</div><div class="sf mt8 bot"><div class="sfi">' + ['다크 모드', '빠른 검색', '공유 폴더', '오프라인 저장', '새 편집기', '단축키 설정', '팀 초대', '알림 묶기'].map((x, i) => '<div class="li2"><i class="th c' + (i % 6 + 1) + '"></i>' + x + '</div>').join('') + '</div></div></div>',
