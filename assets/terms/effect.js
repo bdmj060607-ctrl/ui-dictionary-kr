@@ -280,11 +280,28 @@
     parts: [
       ['.it:nth-child(1)', 'List item', '목록 항목', 1, .5],
       ['.it:nth-child(1) .ic', 'Leading icon', '앞 아이콘', 0, .5],
+      ['.it:nth-child(1) .rp', 'Ripple', '물결', .35, .45],
     ],
     anat: {
       html: '<div class="sp sf">' + [[I.bell, '알림 설정'], [I.lock, '개인정보 보호'], [I.globe, '언어']].map((r, k) => '<div class="it">' + r[0] + '<span>' + r[1] + '</span>' + (k ? '' : '<i class="rp"></i>') + '</div>').join('') + '</div>',
       css: '$ .sp{width:220px;overflow:hidden}$ .it{position:relative;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;overflow:hidden}$ .it+.it{border-top:1px solid var(--ln)}$ .it .ic{width:17px;height:17px;color:#4e5968}' +
-        '$ .rp{position:absolute;left:120px;top:-38px;width:120px;height:120px;border-radius:50%;background:rgba(49,130,246,.14)}',
+        '$ .rp{position:absolute;left:120px;top:-38px;width:120px;height:120px;border-radius:50%;background:rgba(49,130,246,.14);pointer-events:none}' +
+        '$ .rp.go{left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;background:rgba(49,130,246,.22);animation:axRp .7s ease-out forwards}@keyframes axRp{to{transform:scale(13);opacity:0}}',
+      // 누른 지점에서 물결이 퍼진다
+      init: S => S.qa('.rp').forEach(e => e.remove()),
+      play: async S => {
+        const its = S.qa('.it');
+        for (const [i, x] of [[0, .55], [1, .3], [2, .75]]) {
+          await S.to(its[i], { x });
+          const p = S.pt(its[i], x, .5), q = S.pt(its[i], 0, 0);
+          const r = document.createElement('i'); r.className = 'rp go';
+          r.style.left = (p.x - q.x) + 'px'; r.style.top = (p.y - q.y) + 'px';
+          its[i].appendChild(r);
+          await S.tap(null);
+          await S.w(500);
+        }
+        S.hide();
+      },
     },
     demo: {
       html: '<div class="scr" style="padding:6px"><div class="it">' + I.bell + '<span>알림 설정</span></div><div class="it">' + I.lock + '<span>개인정보 보호</span></div><div class="it">' + I.globe + '<span>언어</span></div></div>',
@@ -339,12 +356,28 @@
     rel: ['press-state', 'card', 'blur'],
     parts: [
       ['.gw:nth-child(1)', 'Card', '카드', 0, .5],
-      ['.gw:nth-child(2) .glow', 'Spotlight', '빛', 1, .5],
+      ['.glow', 'Spotlight', '빛', .5, .5],
     ],
     anat: {
-      html: '<div class="sp gs">' + [['빠른 검색', '입력하는 즉시 찾아요'], ['자동 백업', '매일 밤 저장해요'], ['팀 공유', '링크 하나로 함께 봐요']].map((c, k) => '<div class="gw">' + (k === 1 ? '<i class="glow"></i>' : '') + '<b>' + c[0] + '</b><span>' + c[1] + '</span></div>').join('') + '</div>',
+      html: '<div class="sp gs">' + [['빠른 검색', '입력하는 즉시 찾아요'], ['자동 백업', '매일 밤 저장해요'], ['팀 공유', '링크 하나로 함께 봐요']].map((c, k) => '<div class="gw' + (k === 1 ? ' lit"><i class="glow"></i>' : '">') + '<b>' + c[0] + '</b><span>' + c[1] + '</span></div>').join('') + '</div>',
       css: '$ .gs{width:230px;padding:10px;border-radius:12px;background:#0f1216;display:flex;flex-direction:column;gap:8px}$ .gw{position:relative;overflow:hidden;padding:10px 12px;border-radius:8px;border:1px solid #2a3039;color:#fff;display:flex;flex-direction:column;gap:2px}$ .gw span{font-size:11.5px;color:#8b95a1}' +
-        '$ .gw b,$ .gw span{position:relative}$ .glow{position:absolute;left:96px;top:-34px;width:110px;height:110px;border-radius:50%;background:radial-gradient(rgba(120,170,255,.45),rgba(120,170,255,0) 70%)}$ .gw:nth-child(2){border-color:#4b6fae}',
+        '$ .gw b,$ .gw span{position:relative}$ .glow{position:absolute;left:96px;top:-34px;width:110px;height:110px;border-radius:50%;background:radial-gradient(rgba(120,170,255,.45),rgba(120,170,255,0) 70%)}$ .gw.lit{border-color:#4b6fae}$ .gw .glow{pointer-events:none}',
+      // 마우스가 있는 카드의 그 자리가 밝아진다
+      live: (root, api) => {
+        const gs = root.querySelector('.gs'), glow = root.querySelector('.glow');
+        let raf = 0;
+        gs.addEventListener('pointermove', e => {
+          const card = e.target.closest('.gw');
+          if (!card) return;
+          if (glow.parentElement !== card) {
+            root.querySelectorAll('.gw.lit').forEach(c => c.classList.remove('lit'));
+            card.classList.add('lit'); card.prepend(glow);
+          }
+          const r = card.getBoundingClientRect();
+          glow.style.left = (e.clientX - r.left - 55) + 'px'; glow.style.top = (e.clientY - r.top - 55) + 'px';
+          if (!raf) raf = requestAnimationFrame(() => { raf = 0; api.relayout(); });
+        });
+      },
     },
     demo: {
       mouse: true,

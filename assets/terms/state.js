@@ -22,7 +22,23 @@
     anat: {
       html: [['기본', ''], ['호버', 'hv'], ['눌림', 'pr'], ['포커스', 'fc'], ['비활성', 'ds']].map((s, k) => '<div class="sp s' + k + '"><span class="btn ' + s[1] + '">구매하기</span><span class="cp2">' + s[0] + '</span></div>').join(''),
       css: '$ .sp{display:flex;flex-direction:column;align-items:center;gap:8px}$ .btn{height:38px;padding:0 18px;border-radius:8px;font-size:13px}$ .cp2{font-size:12px;color:var(--mut)}' +
-        '$ .hv{background:#1b6ee6}$ .pr{background:#1559bd;transform:scale(.96)}$ .fc{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--b)}$ .ds{background:#e5e8eb;color:#b0b8c1}',
+        '$ .hv{background:#1b6ee6}$ .pr{background:#1559bd;transform:scale(.96)}$ .fc{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--b)}$ .ds{background:#e5e8eb;color:#b0b8c1}' +
+        '$ .btn{transition:background .2s,color .2s,transform .15s,box-shadow .2s}' +
+        '$ .tr{flex-direction:row;gap:14px}$ button.btn{border:0;font:inherit;font-size:13px;font-weight:700;cursor:pointer}$ button.btn:hover{background:#1b6ee6}$ button.btn:active{background:#1559bd;transform:scale(.96)}' +
+        '$ button.btn:focus{outline:none}$ button.btn:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--b)}$ button.btn:disabled{background:#e5e8eb;color:#b0b8c1;cursor:not-allowed;transform:none}',
+      // 왼쪽: 기본 모습에서 각 상태로 바뀌는 모습을 되풀이한다
+      play: async S => {
+        const st = ['', 'hv', 'pr', 'fc', 'ds'], b = S.qa('.btn');
+        b.forEach((e, k) => st[k] && e.classList.remove(st[k]));
+        await S.w(900);
+        for (let k = 1; k < 5; k++) { b[k].classList.add(st[k]); await S.w(450); }
+        await S.w(1500);
+      },
+      rest: 200,
+      side: { 1: 'l' },
+      // 오른쪽: 마우스를 올리고, 누르고, Tab 키로 옮겨 본다. 오른쪽 버튼은 비활성
+      tryHtml: '<div class="sp tr"><button type="button" class="btn">구매하기</button><button type="button" class="btn" disabled>구매하기</button></div>',
+      live: () => {},
     },
     merged: [
       { id: 'hover', ko: '호버 효과', part: 'Hover state', en: 'Hover effect',

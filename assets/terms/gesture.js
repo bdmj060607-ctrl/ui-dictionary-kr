@@ -85,13 +85,48 @@
     ask: '즐겨찾기 목록에 drag-and-drop reordering을 넣어 줘. 항목 오른쪽에 drag handle을 둬. 끄는 항목은 살짝 떠오르게 해 줘.',
     rel: ['kanban', 'file-upload', 'list'],
     parts: [
-      ['.di.lift span', 'Drag handle', '끌기 손잡이', 1, .5],
-      ['.di.lift', 'Draggable item', '옮길 항목', 0, .5],
+      ['.di.cur span', 'Drag handle', '끌기 손잡이', 1, .5],
+      ['.di.cur', 'Draggable item', '옮길 항목', 0, .5],
+      ['.slot', 'Drop indicator', '놓을 자리', 0, .5],
     ],
     anat: {
-      html: '<div class="sp">' + [['#ffd0be', '출근 루틴', ''], ['#cfe0ff', '운동 기록', ' lift'], ['', '', ' slot'], ['#c3f0dc', '장보기', ''], ['#f8e3a8', '독서 메모', '']].map(d => '<div class="di' + d[2] + '">' + (d[1] ? '<i style="background:' + d[0] + '"></i>' + d[1] + '<span>' + I.grip + '</span>' : '') + '</div>').join('') + '</div>',
+      html: '<div class="sp">' + [['#ffd0be', '출근 루틴', ''], ['#cfe0ff', '운동 기록', ' lift cur'], ['', '', ' slot'], ['#c3f0dc', '장보기', ''], ['#f8e3a8', '독서 메모', '']].map(d => '<div class="di' + d[2] + '">' + (d[1] ? '<i style="background:' + d[0] + '"></i>' + d[1] + '<span>' + I.grip + '</span>' : '') + '</div>').join('') + '</div>',
       css: '$ .sp{width:210px;display:flex;flex-direction:column;gap:6px}$ .di{display:flex;align-items:center;gap:8px;height:38px;padding:0 10px;border-radius:8px;background:#fff;border:1px solid #d1d6db;font-size:12.5px}$ .di i{width:20px;height:20px;border-radius:5px}' +
-        '$ .di span{margin-left:auto;color:#9aa4b0}$ .di span .ic{width:16px;height:16px}$ .lift{border:1.5px solid var(--b);transform:translateX(12px) rotate(-2deg)}$ .slot{border:1.5px dashed #9aa4b0;background:none}',
+        '$ .di span{margin-left:auto;color:#9aa4b0}$ .di span .ic{width:16px;height:16px}$ .lift{border:1.5px solid var(--b);transform:translateX(12px) rotate(-2deg)}$ .slot{border:1.5px dashed #9aa4b0;background:none}' +
+        '$ .di:not(.slot){cursor:grab;touch-action:none}$ .di.drag{cursor:grabbing;position:relative;z-index:2;transition:none}$ .di.lift.drag{transform:none}',
+      // 항목을 잡고 위아래로 끌면 순서가 바뀐다. 끄는 동안 원래 자리에 놓을 자리가 보인다
+      live: (root, api) => {
+        const sp = root.querySelector('.sp');
+        sp.addEventListener('pointerdown', e => {
+          const it = e.target.closest('.di');
+          if (!it || it.classList.contains('slot')) return;
+          e.preventDefault();
+          sp.querySelectorAll('.lift,.cur').forEach(d => d.classList.remove('lift', 'cur'));
+          let slot = sp.querySelector('.slot');
+          if (!slot) { slot = document.createElement('div'); slot.className = 'di slot'; }
+          it.after(slot);
+          it.classList.add('lift', 'cur', 'drag');
+          const top0 = it.offsetTop, y0 = e.clientY;
+          it.style.position = 'absolute'; it.style.width = it.offsetWidth + 'px'; it.style.top = top0 + 'px';
+          it.setPointerCapture(e.pointerId);
+          const move = ev => {
+            const y = top0 + ev.clientY - y0;
+            it.style.transform = 'translate(12px,' + (ev.clientY - y0) + 'px) rotate(-2deg)';
+            const mid = y + it.offsetHeight / 2;
+            const rows = [...sp.children].filter(d => d !== it && d !== slot);
+            const after = rows.filter(d => d.offsetTop + d.offsetHeight / 2 < mid).pop();
+            if (after) after.after(slot); else sp.prepend(slot);
+            api.relayout();
+          };
+          const up = () => {
+            it.removeEventListener('pointermove', move); it.removeEventListener('pointerup', up); it.removeEventListener('pointercancel', up);
+            slot.replaceWith(it);
+            it.classList.remove('lift', 'drag'); it.style.cssText = '';
+            api.relayout();
+          };
+          it.addEventListener('pointermove', move); it.addEventListener('pointerup', up); it.addEventListener('pointercancel', up);
+        });
+      },
     },
     demo: {
       html: '<div class="scr" style="padding:10px"><div class="dl2"><div class="di" data-i="0"><i class="c1"></i>출근 루틴<span>' + I.grip + '</span></div><div class="di" data-i="1"><i class="c3"></i>운동 기록<span>' + I.grip + '</span></div><div class="di" data-i="2"><i class="c2"></i>장보기<span>' + I.grip + '</span></div><div class="di" data-i="3"><i class="c4"></i>독서 메모<span>' + I.grip + '</span></div></div></div>',
