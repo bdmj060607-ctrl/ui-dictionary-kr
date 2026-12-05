@@ -64,15 +64,6 @@
         await S.tap('.mn span:nth-child(4)');
         S.hide();
       },
-      live: S => {
-        S.onTap('.mn span', s => { S.off('.mn span'); s.classList.add('on'); S.place('.ind', s); });
-        const ct = S.q('.mn span:nth-child(2)'), mm = S.q('.mm');
-        let t;
-        const open = () => { clearTimeout(t); mm.classList.add('on'); };
-        const close = () => { t = setTimeout(() => mm.classList.remove('on'), 200); };
-        [ct, mm].forEach(e => { e.addEventListener('pointerenter', open); e.addEventListener('pointerleave', close); });
-        S.qa('.mm span').forEach(s => { s.style.cursor = 'pointer'; s.addEventListener('pointerenter', () => s.style.color = 'var(--b)'); s.addEventListener('pointerleave', () => s.style.color = ''); });
-      },
     },
   });
 
@@ -111,9 +102,6 @@
           await S.w(650);
         }
         S.hide();
-      },
-      live: S => {
-        S.onTap('.tb span', s => { S.off('.tb span'); s.classList.add('on'); S.txt('.tt', s.textContent); });
       },
     },
   });
@@ -178,12 +166,6 @@
         await S.drag(0, 40, 800, t => S.col(1 - t), 'out');
         S.hide();
       },
-      live: S => {
-        let y = 0;
-        S.wheel('.v1', e => { y = Math.max(0, Math.min(60, y + e.deltaY * .4)); S.col(Math.min(1, y / 40)); });
-        S.onTap('.v1 .row', () => { S.on('.v1'); S.on('.v2'); });
-        S.onTap('.bk', () => { S.off('.v1'); S.off('.v2'); });
-      },
     },
   });
 
@@ -231,14 +213,6 @@
         await S.drag(0, 60, 900, t => ct.style.transform = 'translateY(' + (-180 + 180 * t) + 'px)', 'out');
         S.off('.hd');
         S.hide();
-      },
-      live: S => {
-        let y = 0;
-        S.scrollable('.phone', dy => {
-          y = Math.max(-170, Math.min(0, y - dy)); S.q('.ct').style.transform = 'translateY(' + y + 'px)';
-          const hd = S.q('.hd'); hd.classList.toggle('on', y < -4);
-          if (dy > 0 && y < -60) hd.classList.add('hid'); if (dy < 0) hd.classList.remove('hid');
-        });
       },
     },
   });
@@ -311,14 +285,6 @@
         S.off('.bm span', 'hov'); S.off('.bm'); S.off('.sel2');
         await S.w(700); S.off('.sel2', 'bd'); S.hide();
       },
-      live: S => {
-        S.qa('.tl').forEach(n => { n.style.cursor = 'pointer'; n.addEventListener('click', () => { S.off('.tl'); n.classList.add('on'); }); });
-        const bm = S.q('.bm'), sel = S.q('.sel2');
-        sel.style.cursor = 'text';
-        sel.addEventListener('click', e => { e.stopPropagation(); sel.classList.add('on'); bm.classList.add('on'); });
-        S.qa('.bm span').forEach((b, i) => { b.style.cursor = 'pointer'; b.addEventListener('click', e => { e.stopPropagation(); if (i === 0) sel.classList.toggle('bd'); if (i === 1) sel.style.fontStyle = sel.style.fontStyle ? '' : 'italic'; }); });
-        S.root.addEventListener('click', () => { sel.classList.remove('on'); bm.classList.remove('on'); });
-      },
     },
   });
 
@@ -356,11 +322,6 @@
         await S.drag(0, 50, 800, t => ct.style.transform = 'translateY(' + (-70 + 70 * t) + 'px)', 'out');
         S.hide();
       },
-      live: S => {
-        let y = 0;
-        S.scrollable('.phone', dy => { y = Math.max(-90, Math.min(0, y - dy)); S.q('.ct').style.transform = 'translateY(' + y + 'px)'; });
-        S.pressable('.cta .btn, .cta .ib');
-      },
     },
   });
 
@@ -393,10 +354,6 @@
           if (a === 0) await S.to('.phone', { y: .6, d: 300 });
         }
         S.hide();
-      },
-      live: S => {
-        let p = 0;
-        S.scrollable('.phone', dy => { p = Math.max(0, Math.min(1, p + dy / 300)); S.q('.ct').style.transform = 'translateY(' + (-150 * p) + 'px)'; S.css('.pb i', { width: p * 100 + '%' }); });
       },
     },
   });

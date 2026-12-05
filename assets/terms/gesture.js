@@ -36,30 +36,6 @@
         await S.w(500); S.hide();
         await S.w(300);
       },
-      live: S => {
-        const T = [['북한산 둘레길', '난이도 쉬움 · 2시간', 'c2'], ['서울숲 산책', '난이도 쉬움 · 1시간', 'c3'], ['관악산 정상', '난이도 보통 · 3시간', 'c4'], ['남산 야경 코스', '난이도 쉬움 · 1시간', 'c5']];
-        let k = 0;
-        const c = S.q('.top');
-        c.style.touchAction = 'none'; c.style.cursor = 'grab';
-        let x0 = 0, y0 = 0;
-        S.grab(c, (x, y, ph) => {
-          if (ph === 'down') { x0 = x; y0 = y; c.style.transition = 'none'; return; }
-          const dx = x - x0;
-          c.style.transform = 'translate(' + dx + 'px,' + (y - y0) * .3 + 'px) rotate(' + dx / 10 + 'deg)';
-          S.css('.lk3', { opacity: Math.max(0, dx / 80) }); S.css('.no2', { opacity: Math.max(0, -dx / 80) });
-          if (ph === 'up') {
-            c.style.transition = 'transform .3s, opacity .3s';
-            if (Math.abs(dx) > 80) {
-              c.style.transform = 'translateX(' + Math.sign(dx) * 260 + 'px) rotate(' + Math.sign(dx) * 25 + 'deg)'; c.style.opacity = 0;
-              setTimeout(() => {
-                k = (k + 1) % T.length;
-                c.style.transition = 'none'; c.style.transform = ''; c.style.opacity = 1; S.css('.lk3,.no2', { opacity: 0 });
-                c.querySelector('.ph3').className = 'ph3 ' + T[k][2]; c.querySelector('b').textContent = T[k][0]; c.querySelector('span').textContent = T[k][1];
-              }, 320);
-            } else { c.style.transform = ''; S.css('.lk3,.no2', { opacity: 0 }); }
-          }
-        });
-      },
     },
   });
 
@@ -95,21 +71,6 @@
         await S.tap('.dl');
         S.css('.sw3:first-child', { transition: 'max-height .3s, opacity .3s', maxHeight: '0px', opacity: 0 });
         await S.w(900); S.hide();
-      },
-      live: S => {
-        S.qa('.sw3').forEach(sw => {
-          const fr = sw.querySelector('.fr2');
-          if (!sw.querySelector('.bk2')) sw.insertAdjacentHTML('afterbegin', '<div class="bk2"><span class="ar3">' + I.box + '보관</span><span class="dl">' + I.trash + '삭제</span></div>');
-          let x0 = 0, open = 0;
-          fr.style.touchAction = 'pan-y'; fr.style.cursor = 'grab';
-          S.grab(fr, (x, y, ph) => {
-            if (ph === 'down') { x0 = x; fr.style.transition = 'none'; return; }
-            const v = Math.max(-140, Math.min(0, open + x - x0));
-            fr.style.transform = 'translateX(' + v + 'px)';
-            if (ph === 'up') { open = v < -56 ? -112 : 0; fr.style.transition = 'transform .25s'; fr.style.transform = 'translateX(' + open + 'px)'; }
-          });
-          sw.querySelectorAll('.bk2 span').forEach(b => { b.style.cursor = 'pointer'; b.addEventListener('click', () => { sw.style.transition = 'max-height .3s, opacity .3s'; sw.style.maxHeight = sw.offsetHeight + 'px'; requestAnimationFrame(() => { sw.style.maxHeight = '0px'; sw.style.opacity = 0; }); }); });
-        });
       },
     },
   });
@@ -153,24 +114,6 @@
         d.style.transform = 'translateY(76px)'; d.classList.remove('up');
         await S.w(1000); S.hide();
       },
-      live: S => {
-        const ds = S.qa('.di');
-        let order = ds.slice();
-        const lay = skip => order.forEach((d, k) => { if (d !== skip) d.style.transform = 'translateY(' + k * 38 + 'px)'; });
-        ds.forEach(d => {
-          const h = d.querySelector('span'); h.style.cursor = 'grab'; h.style.touchAction = 'none';
-          let y0 = 0, start = 0;
-          S.grab(h, (x, y, ph) => {
-            if (ph === 'down') { y0 = y; start = order.indexOf(d) * 38; d.classList.add('up'); return; }
-            const ny = Math.max(0, Math.min(38 * (order.length - 1), start + y - y0));
-            d.style.transform = 'translateY(' + ny + 'px) scale(1.03)';
-            const k = Math.round(ny / 38);
-            order = order.filter(e => e !== d); order.splice(k, 0, d);
-            lay(d);
-            if (ph === 'up') { d.classList.remove('up'); lay(); }
-          });
-        });
-      },
     },
   });
 
@@ -209,18 +152,6 @@
         await S.anim(900, t => set(40 - 30 * t, 2.6 - 1.6 * t));
         S.css('.f1x,.f2x', { opacity: 0 });
         await S.w(400);
-      },
-      live: S => {
-        const m = S.q('.map'), zm = S.q('.zm');
-        let s = 1;
-        const set = v => { s = Math.max(1, Math.min(3, v)); m.style.transition = 'transform .1s'; m.style.transform = 'scale(' + s + ')'; };
-        zm.style.touchAction = 'none';
-        S.wheel(zm, e => { set(s * (e.deltaY < 0 ? 1.1 : .9)); });
-        const pts = new Map(); let d0 = 0, s0 = 1;
-        zm.addEventListener('pointerdown', e => { zm.setPointerCapture(e.pointerId); pts.set(e.pointerId, e); if (pts.size === 2) { const [a, b] = [...pts.values()]; d0 = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); s0 = s; } });
-        zm.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, e); if (pts.size === 2) { const [a, b] = [...pts.values()]; set(s0 * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / d0); } });
-        ['pointerup', 'pointercancel'].forEach(t => zm.addEventListener(t, e => pts.delete(e.pointerId)));
-        zm.addEventListener('dblclick', () => set(s > 1.5 ? 1 : 2.5));
       },
     },
   });
@@ -265,30 +196,6 @@
         S.q('.ls').insertBefore(r, S.q('.ls').firstChild);
         await S.anim(350, t => { ct.style.transform = 'translateY(' + 44 * (1 - t) + 'px)'; sp.style.opacity = 1 - t; });
         await S.w(900);
-      },
-      live: S => {
-        const ct = S.q('.ct'), sp = S.q('.sp2'), si = sp.querySelector('.spin'), ph = S.q('.phone');
-        let y0 = 0, busy = false;
-        ph.style.touchAction = 'none'; ph.style.cursor = 'grab';
-        const NEW = [['새 댓글이 달렸어요', '방금', 'c2'], ['친구가 사진을 올렸어요', '방금', 'c5'], ['배송이 완료됐어요', '방금', 'c3']];
-        let k = 0;
-        S.grab(ph, (x, y, phs) => {
-          if (busy) return;
-          if (phs === 'down') { y0 = y; ct.style.transition = sp.style.transition = 'none'; return; }
-          const d = Math.max(0, Math.min(60, (y - y0) * .6));
-          ct.style.transform = 'translateY(' + d + 'px)'; sp.style.opacity = d / 44; si.style.transform = 'rotate(' + d * 7 + 'deg)';
-          if (phs === 'up') {
-            ct.style.transition = 'transform .3s'; sp.style.transition = 'opacity .3s';
-            if (d >= 40) {
-              busy = true; sp.classList.add('go'); ct.style.transform = 'translateY(44px)';
-              setTimeout(() => {
-                const tmp = document.createElement('div'); tmp.innerHTML = H.rows([NEW[k++ % 3]]);
-                const r = tmp.firstChild; r.classList.add('nw'); S.q('.ls').insertBefore(r, S.q('.ls').firstChild);
-                sp.classList.remove('go'); ct.style.transform = ''; sp.style.opacity = 0; busy = false;
-              }, 900);
-            } else { ct.style.transform = ''; sp.style.opacity = 0; }
-          }
-        });
       },
     },
   });

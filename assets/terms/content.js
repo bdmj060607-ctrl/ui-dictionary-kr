@@ -33,10 +33,6 @@
         await S.tap('.cd:nth-child(2)', { nopress: true });
         S.off('.cd'); await S.toXY(S._px, S._py + 60, 300); S.hide();
       },
-      live: S => {
-        S.hoverable('.cd');
-        S.pressable('.cd');
-      },
     },
   });
 
@@ -79,10 +75,6 @@
         await S.tap(li, { nopress: true }); li.classList.add('hl'); await S.w(300); li.classList.remove('hl');
         S.hide();
       },
-      live: S => {
-        S.q('.ann').style.display = 'none';
-        S.onTap('.li', li => { li.classList.add('hl'); setTimeout(() => li.classList.remove('hl'), 250); });
-      },
     },
   });
 
@@ -114,9 +106,6 @@
         await S.tap('.ac:nth-child(3) .q'); S.off('.ac'); S.on('.ac:nth-child(3)'); await S.w(1200);
         await S.tap('.ac:nth-child(3) .q'); S.off('.ac'); await S.w(500);
         S.hide();
-      },
-      live: S => {
-        S.onTap('.ac .q', q => { const ac = q.parentNode, on = !ac.classList.contains('on'); S.off('.ac'); ac.classList.toggle('on', on); });
       },
     },
   });
@@ -167,16 +156,6 @@
         await S.w(500);
       },
       rest: 300,
-      live: S => {
-        let i = 0;
-        const go = n => { i = (n + 3) % 3; S.css('.tr', { transform: 'translateX(' + (-100 * i) + '%)' }); S.qa('.dts i').forEach((d, k) => d.classList.toggle('on', k === i)); };
-        S.pressable('.ar2');
-        S.onTap('.ar2.r', () => go(i + 1)); S.onTap('.ar2.l', () => go(i - 1));
-        S.onTap('.dts i', (d, k) => go(k));
-        const vw = S.q('.vw'); vw.style.touchAction = 'pan-y';
-        let x0 = 0;
-        S.grab(vw, (x, y, ph) => { if (ph === 'down') x0 = x; if (ph === 'up' && Math.abs(x - x0) > 30) go(i + (x < x0 ? 1 : -1)); });
-      },
     },
   });
 
@@ -215,19 +194,6 @@
         }
         await S.anim(600, t => tr.style.transform = 'translateX(' + (x * (1 - t)) + 'px)');
         S.hide();
-      },
-      live: S => {
-        const tr = S.q('.tr'), vw = S.q('.vw');
-        const max = tr.scrollWidth - vw.offsetWidth + 12;
-        let x = 0, x0 = 0, s0 = 0;
-        vw.style.touchAction = 'pan-y'; vw.style.cursor = 'grab';
-        const set = v => { x = Math.max(-max, Math.min(0, v)); tr.style.transform = 'translateX(' + x + 'px)'; };
-        S.wheel(vw, e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) { set(x - (e.deltaX || e.deltaY)); } });
-        S.grab(vw, (px, py, ph) => {
-          if (ph === 'down') { x0 = px; s0 = x; tr.style.transition = 'none'; return; }
-          set(s0 + px - x0);
-          if (ph === 'up') { tr.style.transition = 'transform .3s cubic-bezier(.3,.8,.3,1)'; set(Math.round(x / 90) * 90); }
-        });
       },
     },
   });
@@ -268,23 +234,6 @@
         ph.remove(); c.style.transform = ''; c.classList.remove('up');
         co2.appendChild(c);
         await S.w(1200); S.hide();
-      },
-      live: S => {
-        const cols = S.qa('.co');
-        S.qa('.kc').forEach(c => {
-          c.style.cursor = 'grab'; c.style.touchAction = 'none';
-          let x0, y0;
-          S.grab(c, (x, y, ph) => {
-            if (ph === 'down') { x0 = x; y0 = y; c.classList.add('up'); return; }
-            c.style.transform = 'translate(' + (x - x0) + 'px,' + (y - y0) + 'px) rotate(2deg)';
-            if (ph === 'up') {
-              c.classList.remove('up'); c.style.transform = '';
-              const R = S.root.getBoundingClientRect();
-              const tgt = cols.find(co => { const r = co.getBoundingClientRect(); return x + R.left >= r.left && x + R.left <= r.right; });
-              if (tgt && tgt !== c.parentNode) tgt.appendChild(c);
-            }
-          });
-        });
       },
     },
   });
@@ -338,11 +287,6 @@
         S.on('.ag', 'sp'); await S.w(1200); S.off('.ag', 'sp'); await S.w(600);
       },
       rest: 300,
-      live: S => {
-        S.hoverable('.ag', 'sp');
-        const st = ['on', 'aw2', '', 'off'];
-        S.onTap('.aw', el => { const d = el.querySelector('.sd2'); if (!d) return; const k = (st.indexOf(d.className.replace('sd2', '').trim()) + 1) % 3; d.className = 'sd2 ' + st[k]; });
-      },
     },
   });
 
@@ -427,9 +371,6 @@
         await S.tap('.mr2'); S.on('.rv'); S.txt('.mr2', '접기'); await S.w(1600);
         await S.tap('.mr2'); S.off('.rv'); S.txt('.mr2', '더보기'); await S.w(400);
         S.hide();
-      },
-      live: S => {
-        S.onTap('.mr2', () => { const on = !S.q('.rv').classList.contains('on'); S.q('.rv').classList.toggle('on', on); S.txt('.mr2', on ? '접기' : '더보기'); });
       },
     },
   });

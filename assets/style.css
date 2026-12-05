@@ -222,6 +222,7 @@ mark { background: color-mix(in srgb, var(--blue) 22%, transparent); color: inhe
 .dt-nm .en { font-size: 14px; color: var(--ink2); }
 .dt-ds { margin: 8px 0 0; font-size: 16px; color: var(--ink2); }
 .dt-stage { height: 280px; margin: 20px 0 4px; border: 1px solid var(--line); border-radius: 10px; }
+.dm.no-tr, .dm.no-tr * { transition: none !important; }
 
 .parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .parts li { display: flex; align-items: center; gap: 10px; padding: 5px 6px; margin: 0 -6px; border-radius: 6px; cursor: default; }
@@ -318,18 +319,19 @@ body.locked { overflow: hidden; }
   .sec-hd h2 { font-size: 19px; }
 }
 
-/* 구성 요소 그림: 용어의 구성 요소만 떼어 그린 멈춘 그림. 번호는 표본(.sp) 바깥 여백에 둔다 */
-.fig { position: relative; margin: 20px 0 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--stage); overflow: hidden; }
+/* 구성 요소 그림: 용어의 구성 요소만 떼어 그린 멈춘 그림. 번호는 표본(.sp) 바깥 여백에 둔다.
+ * 예시처럼 사이트 다크 모드와 상관없이 늘 밝게 둔다. */
+.fig { position: relative; margin: 20px 0 4px; border: 1px solid #e5e8eb; border-radius: 10px; background: #f4f6f9; overflow: hidden; }
 .fig .dm.ax { position: relative; inset: auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 56px 64px; padding: 48px 44px; overflow: visible; }
 .fig .ax .sp { position: relative; flex: none; }
 .fig > .pl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.fig > .pl line { stroke: var(--ink2); stroke-opacity: .5; stroke-width: 1; }
-.fig > .pl circle { fill: var(--ink2); fill-opacity: .7; }
+.fig > .pl line { stroke: #4e5968; stroke-opacity: .5; stroke-width: 1; }
+.fig > .pl circle { fill: #4e5968; fill-opacity: .7; }
 .fig > .pl .hot line { stroke: var(--blue); stroke-opacity: 1; }
 .fig > .pl .hot circle { fill: var(--blue); fill-opacity: 1; }
 .fig > .pm {
   position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; cursor: default;
-  display: grid; place-items: center; background: var(--card); border: 1px solid var(--line2); color: var(--ink2);
+  display: grid; place-items: center; background: #fff; border: 1px solid #d1d6db; color: #4e5968;
   font: 600 9.5px/1 var(--mono); z-index: 2;
 }
 .fig > .pm.hot { background: var(--blue); border-color: var(--blue); color: #fff; }

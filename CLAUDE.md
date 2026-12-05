@@ -35,19 +35,19 @@ console.log(TERMS.length,"terms; dup:",dup,"; broken rel:",bad,"; no pose:",noPo
 
 모든 파일은 `index.html`의 `<script>` 순서대로 전역 변수를 공유한다. 모듈 시스템이 없으므로 순서가 중요하다.
 
-1. `assets/engine.js` → `window.Scene`: 예시 한 개의 재생기. `demo.play(S)`를 무한 반복한다. `S.live()`는 반복을 멈추고 같은 화면에 `demo.live(S)`로 직접 조작 이벤트를 단다(끌기는 `S.grab(el, fn)`). `S.tap/to/drag/type`(손가락·마우스 포인터), `S.on/off/tg`(클래스 토글, 기본 `on`), `S.w(ms)`, `S.anim`, `S.place`(밑줄·하이라이트 이동). 멈추면 `tok`가 바뀌어 진행 중인 `await`가 `STOP`으로 끊긴다. `S.pose(at, focus)`는 `play`를 시간 없이 빨리 돌려(`S.w`/`S.anim`이 시간만 더함) at ms 순간의 화면에서 멈추고, focus 바깥 요소를 거의 지운다(opacity × .05).
+1. `assets/engine.js` → `window.Scene`: 예시 한 개의 재생기. `demo.play(S)`를 무한 반복한다. `S.tap/to/drag/type`(손가락·마우스 포인터), `S.on/off/tg`(클래스 토글, 기본 `on`), `S.w(ms)`, `S.anim`, `S.place`(밑줄·하이라이트 이동). 멈추면 `tok`가 바뀌어 진행 중인 `await`가 `STOP`으로 끊긴다. `S.pose(at, focus)`는 `play`를 시간 없이 빨리 돌려(`S.w`/`S.anim`이 시간만 더함) at ms 순간의 화면에서 멈추고, focus 바깥 요소를 거의 지운다(opacity × .05).
 2. `assets/icons.js` → `window.I`: 예시 HTML에 넣는 선 아이콘 문자열 (`I.search` 등).
 3. `assets/terms/_base.js` → `window.CATS`(범주 목록·순서), `window.TERMS`, 등록 함수 `T(범주, {...})`, HTML 도우미 `H.rows/H.lines`.
 4. `assets/terms/<범주>.js`: 범주별 용어 정의. 필드 설명은 README의 '용어 추가하기'를 따른다.
 5. `assets/poses.js` → `window.POSES`(id: `[at, focus]`), `window.POSE_CSS`(id: 대표 장면에서만 쓰는 CSS). 목록 카드의 대표 장면. 처음 값은 구성 요소가 가장 많이 보이는 순간을 골라 자동으로 만든 뒤 눈으로 고쳤다. 새 용어를 넣으면 한 줄 더한다(README '대표 장면 정하기'). 범주 파일과 따로 두어 용어를 다른 범주 파일로 옮겨도 그대로 쓴다.
 6. `assets/app.js`: 목록·검색·상세 보기 전체.
-   - 시작할 때 각 용어의 `demo.css`에서 `$`를 `.d-<id>`로 바꿔 한 `<style>`로 모은다. 예시 CSS는 반드시 `$`로 시작해 범위를 한정한다.
+   - 시작할 때 각 용어의 `demo.css`에서 `$`를 `.d-<id>`로, `anat.css`에서 `$`를 `.ax-<id>`로 바꿔 한 `<style>`로 모은다. 예시 CSS는 반드시 `$`로 시작해 범위를 한정한다.
    - `merged: [{ id, ko, part, aka, find }]`: 다른 카드의 구성 요소로 합쳐진 용어. 검색·자동완성·옛 주소(`#/<id>`)는 부모 카드로 이어지고, 옛 주소는 `part`(부모 `parts`의 영어 이름) 구성 요소를 잠깐 가리킨다. 구성 요소로 충분히 설명되는 용어와, 일반적인 웹 서비스에서 한 번에 함께 경험하는 용어(체크박스·라디오·토글 등)는 새 카드 대신 여기에 둔다. 단, 한 카드에 너무 많이 넣지 않는다(예: 텍스트 필드는 한 줄·여러 줄·플레이스홀더만, 라벨·플로팅 라벨, 유효성 검사·입력 마스크, 로그인 폼·비밀번호 보기 토글로 나눔). `more`의 `\n\n`은 문단 나눔.
    - `ai`가 없으면 `en`을 쓰고, `en`의 `/`로 나뉜 다른 이름은 '다른 이름'에 자동으로 더한다.
    - 카드는 그림 위, 이름·영어 이름·한 줄 설명 아래. 예시는 화면 근처에 들어온 카드만 `Scene`을 만들어 대표 장면(`S.pose`)을 그린다. 마우스를 올리거나 키보드 포커스가 간 카드 하나만 처음부터 재생하고, 떠나면 대표 장면으로 돌아간다. 마우스가 없는 기기(`hover: hover`가 아님)는 화면 세로 가운데에 가장 가까운 카드 하나만 재생한다.
    - 대표 장면에서는 CSS 애니메이션을 끝난 모습으로 멈춘다(`style.css`의 `.dm.posed`).
    - 검색: 이름·다른 이름·`find`(생김새 설명)·초성·영어 이름. 한/영 전환을 잊고 친 검색어는 `toKeys`/`toHangul`로 바꿔 다시 찾는다.
-   - 상세: `demo.live`가 있으면 늘 직접 해 보기, 없으면 자동 재생. `parts: [[선택자, 'English name', '한국어', ax, ay, show]]`가 있으면 '구성 요소' 목록과 번호를 보여 준다. 번호는 예시 화면(`.scr`/`.phone`) 바깥 양옆에 세로로 놓고 선으로 잇는다. ax, ay는 선이 가리킬 점(요소 크기에 대한 비율). 화면에 없는 요소는 번호에 마우스를 올리면 보이게 바꾼다: 기본은 그 요소와 조상에 `on` 클래스를 붙여 보고, 안 되면 `show(S, el)` 함수를 준다(되돌리는 함수를 돌려줄 수 있음). 마우스를 떼면 class·style을 되돌린다.
+   - 상세: `parts`가 있으면 예시 대신 구성 요소 그림(`anat: { html, css, side }`)을 보여 준다. 직접 해 보기는 없다(사용자 결정). `parts`가 없으면 예시를 자동 재생한다. 그림은 실제 화면이 아니라 구성 요소만 떼어 그린 멈춘 그림이고, 모든 구성 요소가 한꺼번에 보인다. 표본(`.sp`)으로 나눈다. `parts: [[선택자, 'English name', '한국어', ax, ay]]`의 선택자는 `anat` 안을 가리킨다. 번호는 표본 바깥, 가리킬 점(ax, ay)에서 가장 가까운 변 쪽에 두고 곧은 선으로 잇는다(`anat.side`로 방향 지정). 같은 변·이웃 표본의 번호는 겹치지 않게 비켜 놓는다. 번호나 목록에 마우스를 올리면 그 요소에 파란 점선 테두리. 그리는 규칙은 README '구성 요소 그림 그리기'.
    - 라우팅은 `#/<id>` 해시. 1100px 이상은 상세가 오른쪽 분할 보기, 그보다 좁으면 시트.
    - localStorage: `recent`(최근 본 용어 8개). try/catch로 감싼다.
 7. `assets/style.css`(사이트), `assets/demos.css`(예시 공통 부품: `.scr`, `.btn`, `.row`, `.t1` 등. 사이트 다크 모드와 상관없이 늘 밝게 유지). `style.css`의 사이트 규칙은 `.search-box .ac`, `header.top`처럼 범위를 좁힌다. 맨 클래스 이름(`.ac`, `.top`, `.sec` 등)만 쓰면 같은 이름을 쓰는 예시까지 깨진다.

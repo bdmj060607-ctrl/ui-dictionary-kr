@@ -37,9 +37,6 @@
         }
         S.hide();
       },
-      live: S => {
-        S.onTap('.vt', () => { S.tg('.gv'); S.q('.vt').innerHTML = S.q('.gv').classList.contains('on') ? I.list : I.grid; });
-      },
     },
   });
 
@@ -129,15 +126,6 @@
         await mv(.4);
         S.off('.hn'); await S.w(300); S.hide();
       },
-      live: S => {
-        const lp = S.q('.lp2'), scr = S.q('.scr'), hn = S.q('.hn');
-        hn.style.touchAction = 'none';
-        S.grab(hn, (x, y, ph) => {
-          hn.classList.toggle('on', ph !== 'up');
-          const w = Math.max(.2, Math.min(.75, (x - scr.offsetLeft) / scr.offsetWidth));
-          lp.style.width = w * 100 + '%';
-        });
-      },
     },
   });
 
@@ -182,8 +170,7 @@
         '$ .ln{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12)}' +
         '$ .kn{position:absolute;top:50%;left:var(--x);width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;color:#4e5968;cursor:ew-resize;outline:none}' +
         '$ .kn .ic{width:11px;height:11px;margin:0 -2px}$ .kn:focus-visible{box-shadow:0 0 0 3px var(--b)}' +
-        '$ .lb{position:absolute;top:8px;font:600 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;font-style:normal;padding:4px 6px;border-radius:4px;background:rgba(25,31,40,.72);color:#fff}$ .l1{left:8px}$ .l2{right:8px}' +
-        '$.live .cmp{cursor:ew-resize}',
+        '$ .lb{position:absolute;top:8px;font:600 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;font-style:normal;padding:4px 6px;border-radius:4px;background:rgba(25,31,40,.72);color:#fff}$ .l1{left:8px}$ .l2{right:8px}',
       play: async S => {
         const c = S.q('.cmp'), W = c.offsetWidth;
         let x = .5;
@@ -195,20 +182,6 @@
           await S.w(350);
         }
         S.hide();
-      },
-      live: S => {
-        const c = S.q('.cmp'), kn = S.q('.kn');
-        const set = v => {
-          v = Math.max(0, Math.min(1, v));
-          c.style.setProperty('--x', v * 100 + '%');
-          kn.setAttribute('aria-valuenow', Math.round(v * 100));
-        };
-        S.grab(c, x => set((x - c.offsetLeft) / c.offsetWidth));
-        kn.addEventListener('keydown', e => {
-          const v = +kn.getAttribute('aria-valuenow') / 100;
-          if (e.key === 'ArrowLeft') { set(v - .05); e.preventDefault(); }
-          if (e.key === 'ArrowRight') { set(v + .05); e.preventDefault(); }
-        });
       },
     },
   });
@@ -343,13 +316,6 @@
         await S.w(800);
         await S.drag(0, 50, 1000, t => set(max * (1 - t)), 'out');
         S.hide();
-      },
-      live: S => {
-        const sf = S.q('.sf'), inn = S.q('.sfi'), max = inn.offsetHeight - sf.offsetHeight;
-        let y = 0, last = 0;
-        const set = v => { y = Math.max(0, Math.min(max, v)); inn.style.transform = 'translateY(' + -y + 'px)'; sf.classList.toggle('top', y > 2); sf.classList.toggle('bot', y < max - 2); };
-        S.wheel(sf, e => { set(y + e.deltaY * .4); });
-        S.grab(sf, (x, yy, ph) => { if (ph !== 'down') set(y - (yy - last)); last = yy; });
       },
     },
   });

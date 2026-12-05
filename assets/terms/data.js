@@ -64,18 +64,6 @@
         S.rows.forEach(r => r[3] = 0); S.draw();
         await S.w(700); S.hide();
       },
-      live: S => {
-        let dir = 0;
-        S.hoverable('.sh2', 'hv');
-        S.onTap('.sh2', () => {
-          dir = dir === -1 ? 1 : -1;
-          S.on('.sh2'); S.txt('.ar4', dir < 0 ? '▼' : '▲');
-          S.rows.sort((a, b) => dir * (a[2] - b[2])); S.draw();
-        });
-        S.q('tbody').addEventListener('click', e => { const tr = e.target.closest('tr'); if (!tr) return; const r = S.rows[[...tr.parentNode.children].indexOf(tr)]; r[3] = r[3] ? 0 : 1; S.draw(); });
-        S.q('tbody').style.cursor = 'pointer';
-        S.qa('.ba .btn').forEach(b => { b.style.cursor = 'pointer'; b.addEventListener('click', () => { S.rows.forEach(r => r[3] = 0); S.draw(); }); });
-      },
     },
   });
 
@@ -109,10 +97,6 @@
         await S.tap('.f2 em'); S.on('.f2', 'open'); S.on('.c2x'); await S.w(1100);
         await S.tap('.f1 em'); S.off('.f1', 'open'); S.off('.c1x'); S.off('.f2', 'open'); S.off('.c2x');
         await S.w(500); S.hide();
-      },
-      live: S => {
-        S.onTap('.f1', () => { const on = !S.q('.f1').classList.contains('open'); S.q('.f1').classList.toggle('open', on); S.q('.c1x').classList.toggle('on', on); });
-        S.onTap('.f2', () => { S.tg('.f2', 'open'); S.tg('.c2x'); });
       },
     },
   });
@@ -231,12 +215,6 @@
         await S.tap('.sg span:nth-child(2)'); S._draw(34); await S.w(500);
         for (const i of [1, 0]) { await S.to('.pc path[data-i="' + i + '"]'); S._pie(i); await S.w(900); }
         S._pie(-1); await S.toXY(300, 40, 500); S.hide();
-      },
-      live: S => {
-        const svg = S.q('.pc svg');
-        svg.addEventListener('pointerover', e => { const p = e.target.closest('path'); S._pie(p ? +p.dataset.i : -1); });
-        svg.addEventListener('pointerleave', () => S._pie(-1));
-        S.onTap('.sg span', (e, i) => { S._pie(-1); S._draw(i ? 34 : 0); });
       },
     },
   });

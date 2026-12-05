@@ -49,12 +49,6 @@
         await S.tap('.tb', { hold: 220 });
         await S.w(400); S.hide();
       },
-      live: S => {
-        S.hoverable('.ob');
-        S.pressable('.btn, .tb');
-        let busy = false;
-        S.onTap('.b1', b => { if (busy) return; busy = true; b.innerHTML = '<div class="spin"></div>'; setTimeout(() => { b.textContent = '시작하기'; busy = false; }, 1500); });
-      },
     },
   });
 
@@ -83,9 +77,6 @@
         for (const n of [1, 2, 3]) { await S.tap('.hstack .ib:nth-child(' + n + ')', { hold: 230 }); await S.w(250); }
         await S.tap('.between > .ib', { hold: 230 });
         await S.w(300); S.hide();
-      },
-      live: S => {
-        S.pressable('.ib');
       },
     },
   });
@@ -136,12 +127,6 @@
         S.on('.bh'); S.on('.lk'); S.txt('.n', '129');
         await S.w(1300); S.off('.bh'); S.off('.lk'); S.txt('.n', '128'); S.hide();
       },
-      live: S => {
-        const set = on => { S.q('.lk').classList.toggle('on', on); S.txt('.n', on ? '129' : '128'); };
-        S.onTap('.h', () => set(!S.q('.lk').classList.contains('on')));
-        const ph = S.q('.ph5'); ph.style.cursor = 'pointer';
-        ph.addEventListener('dblclick', () => { S.off('.bh'); void S.q('.bh').offsetWidth; S.on('.bh'); set(true); });
-      },
     },
   });
 
@@ -179,13 +164,6 @@
         await S.w(500);
         await S.tap('.dd span:nth-child(2)'); S.off('.dd');
         await S.w(400); S.hide();
-      },
-      live: S => {
-        S.pressable('.spb span');
-        S.onTap('.ar', () => S.tg('.dd'));
-        S.hoverable('.dd span', 'hv');
-        S.onTap('.dd span', () => S.off('.dd'));
-        S.root.addEventListener('click', () => S.off('.dd'));
       },
     },
   });
@@ -271,18 +249,6 @@
         await S.tap('.lc'); S.off('.lc'); S.off('.cw'); S.on('.lc', 'rd');
         await S.w(600); S.off('.lc', 'rd'); S.hide();
       },
-      live: S => {
-        S.onTap('.fb', () => { S.tg('.fb'); S.tg('.sd'); S.tg('.dim'); });
-        S.onTap('.s', () => { S.off('.fb'); S.off('.sd'); S.off('.dim'); });
-        const ct = S.q('.ct2');
-        ct.style.cursor = 'grab'; ct.style.touchAction = 'none';
-        S.wheel('.site', e => { ct.style.transition = ''; S.sy(S.y - e.deltaY * .4); });
-        let last = 0;
-        S.grab(ct, (x, y, ph) => { if (ph !== 'down') { ct.style.transition = ''; S.sy(S.y + y - last); } last = y; });
-        S.onTap('.tp', () => { ct.style.transition = 'transform .6s cubic-bezier(.3,.7,.2,1)'; S.sy(0); });
-        S.pressable('.tp');
-        S.onTap('.lc', lc => { lc.classList.toggle('on'); S.q('.cw').classList.toggle('on'); lc.classList.add('rd'); S.sy(S.y); });
-      },
     },
   });
 
@@ -316,13 +282,6 @@
         S.off('.cp'); S.q('.cp').innerHTML = I.copy + '<em>복사</em>';
         await S.w(300); S.hide();
       },
-      live: S => {
-        let t;
-        S.onTap('.cp', b => {
-          b.classList.add('on'); b.innerHTML = I.check + '<em>복사됨</em>';
-          clearTimeout(t); t = setTimeout(() => { b.classList.remove('on'); b.innerHTML = I.copy + '<em>복사</em>'; }, 2000);
-        });
-      },
     },
   });
 
@@ -352,10 +311,6 @@
         await S.to('.a3', { y: .7 }); S.on('.a3'); await S.w(300);
         await S.tap('.a3', { nopress: true }); S.on('.a3', 'vis');
         await S.w(600); S.hide();
-      },
-      live: S => {
-        S.hoverable('a');
-        S.onTap('a', a => a.classList.add('vis'));
       },
     },
   });
@@ -397,28 +352,6 @@
         kn.innerHTML = I.check; S.txt('.lb3', ''); S.css('.lb3', { opacity: 1 });
         S.q('.lb3').innerHTML = '<span style="color:#fff">보냈어요</span>';
         await S.w(1000); S.hide();
-      },
-      live: S => {
-        const kn = S.q('.kn'), fl = S.q('.fl'), sl = S.q('.sl'), W = sl.offsetWidth - 44;
-        let x0 = 0, done = false;
-        const set = x => { kn.style.transform = 'translateX(' + x + 'px)'; fl.style.width = (44 + x) + 'px'; S.css('.lb3', { opacity: 1 - x / W }); };
-        kn.style.touchAction = 'none'; kn.style.cursor = 'grab';
-        S.grab(kn, (x, y, ph) => {
-          if (done) return;
-          if (ph === 'down') { x0 = x; return; }
-          const v = Math.max(0, Math.min(W, x - x0));
-          set(v);
-          if (ph === 'up') {
-            if (v >= W - 2) {
-              done = true; kn.innerHTML = I.check; S.css('.lb3', { opacity: 1 });
-              S.q('.lb3').innerHTML = '<span style="color:#fff">보냈어요</span>';
-              setTimeout(() => { done = false; kn.innerHTML = I.arrowR; S.q('.lb3').textContent = '밀어서 보내기 ›››'; set(0); }, 2000);
-            } else {
-              kn.style.transition = fl.style.transition = 'all .25s'; set(0);
-              setTimeout(() => { kn.style.transition = fl.style.transition = ''; }, 260);
-            }
-          }
-        });
       },
     },
   });

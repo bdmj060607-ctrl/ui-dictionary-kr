@@ -40,18 +40,6 @@
         }
         S.hide();
       },
-      live: S => {
-        const sets = { 2: [['동네 빵집', '320m', 'c1'], ['한강 산책로', '1.2km', 'c3']], 1: [['모노 커피', '인기 장소', 'c4'], ['포레스트 스튜디오', '새로 오픈', 'c2']] };
-        S.qa('.tbs span').forEach((b, i) => {
-          b.style.cursor = 'pointer';
-          b.addEventListener('click', () => {
-            if (b.classList.contains('on')) return;
-            const s = '.tbs span:nth-child(' + (i + 1) + ')';
-            S.off('.tbs span'); S.on(s); S.place('.ind', s);
-            S.q('.ls').innerHTML = H.rows(sets[i + 1]);
-          });
-        });
-      },
     },
   });
 
@@ -90,10 +78,6 @@
           await S.w(750);
         }
         S.hide();
-      },
-      live: S => {
-        const V = ['42,500원', '780,000원', '3,120,000원'];
-        S.onTap('.sg span', (s, i) => { S.off('.sg span'); s.classList.add('on'); S.place('.pill', s); S.txt('.amt', V[i]); });
       },
     },
   });
@@ -143,14 +127,6 @@
         S.txt('.tt', '패션');
         await S.w(600);
         S.hide();
-      },
-      live: S => {
-        const sp = S.qa('.bc span');
-        sp.forEach(e => e.classList.add('on'));
-        const cur = i => { sp.forEach((e, j) => { e.classList.toggle('on', j <= i); e.classList.toggle('cur', j === i); }); S.txt('.tt', sp[i].textContent); };
-        cur(3);
-        S.hoverable('.bc span', 'hov');
-        S.onTap('.bc span', (e, i) => { if (i < 3) cur(i); setTimeout(() => cur(3), 1500); });
       },
     },
   });
@@ -233,24 +209,6 @@
         await S.w(700);
         S.hide();
       },
-      live: S => {
-        let cur = 0;
-        S.onTap('.pn span', (e, i) => { cur = Math.max(0, Math.min(2, i === 0 ? cur - 1 : i === 4 ? cur + 1 : i - 1)); S.page(cur); });
-        let busy = false;
-        S.onTap('.lm', b => {
-          if (busy || S.n2 >= 12) return;
-          busy = true; b.innerHTML = '<div class="spin"></div>';
-          setTimeout(() => { S.add('.p2 .ls', S.n2, S.n2 + 3); S.n2 += 3; busy = false; b.textContent = S.n2 >= 12 ? '모두 봤어요' : '더 보기'; S.fit('.p2'); }, 600);
-        });
-        let busy3 = false;
-        S.q('.p3 .vp').style.cursor = 'grab';
-        S.scrollable('.p3 .vp', dy => {
-          if (S.scroll3(dy) && !busy3 && S.n3 < 30) {
-            busy3 = true;
-            setTimeout(() => { S.add('.p3 .ls', S.n3, S.n3 + 3); S.n3 += 3; busy3 = false; }, 700);
-          }
-        });
-      },
     },
   });
 
@@ -294,21 +252,6 @@
           await S.w(700);
         }
         S.hide();
-      },
-      live: S => {
-        const st = S.qa('.st'), ln = S.qa('.ln');
-        let i = 0;
-        S.onTap('.nx', () => {
-          if (i >= 2) {
-            i = 0;
-            st.forEach((s, j) => { s.className = 'st' + (j === 0 ? ' on' : ''); s.querySelector('i').textContent = j + 1; });
-            ln.forEach(l => l.classList.remove('on')); S.txt('.nx', '다음'); return;
-          }
-          st[i].classList.remove('on'); st[i].classList.add('ok'); st[i].querySelector('i').innerHTML = I.check;
-          ln[i].classList.add('on'); i++;
-          st[i].classList.add('on');
-          S.txt('.nx', i === 2 ? '처음으로' : '다음');
-        });
       },
     },
   });

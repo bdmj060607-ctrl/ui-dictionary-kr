@@ -108,10 +108,6 @@
         await S.drag(0, -50, 1400, t => S.go(t * S.max()), 'lin');
         await S.w(1300); S.hide();
       },
-      live: S => {
-        S.q('.phone').style.cursor = 'grab';
-        S.scrollable('.phone', dy => S.go(S.y + dy));
-      },
     },
   });
 
@@ -146,10 +142,6 @@
         await S.to('.phone', { y: .35, d: 300 });
         await go(80, 0);
         S.hide();
-      },
-      live: S => {
-        let y = 0;
-        S.scrollable('.phone', dy => { y = Math.max(0, Math.min(90, y + dy)); S.css('.fg', { transform: 'translateY(' + -y + 'px)' }); S.css('.mt2', { transform: 'translateY(' + -y * .4 + 'px)' }); S.css('.sky', { transform: 'translateY(' + -y * .15 + 'px)' }); });
       },
     },
   });
@@ -198,13 +190,6 @@
         await S.to('.phone', { y: .3 });
         await S.drag(0, 60, 1200, t => S._stack(270 * (1 - t)), 'io');
         S.hide();
-      },
-      live: S => {
-        const vp = S.q('.vp3');
-        let y = 0, last = 0;
-        const set = v => { y = Math.max(0, Math.min(270, v)); S._stack(y); };
-        S.wheel(vp, e => { set(y + e.deltaY * .5); });
-        S.grab(vp, (x, yy, ph) => { if (ph !== 'down') set(y - (yy - last)); last = yy; });
       },
     },
   });
@@ -282,16 +267,6 @@
           await S.w(500);
         }
       },
-      live: S => {
-        const el = S.q('.bx2');
-        let ox, oy, dx = 0, dy = 0;
-        S.grab(el, (x, y, ph) => {
-          if (ph === 'down') { ox = x; oy = y; return; }
-          dx = x - ox; dy = y - oy;
-          el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
-          if (ph === 'up') S._spring(dx, dy);
-        });
-      },
     },
   });
 
@@ -353,16 +328,6 @@
           await S.w(450);
         }
         S.hide();
-      },
-      live: S => {
-        S.qa('.it').forEach(it => {
-          it.style.cursor = 'pointer';
-          it.addEventListener('pointerdown', e => {
-            const r = it.getBoundingClientRect(), d = document.createElement('i');
-            d.className = 'rp'; d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px';
-            it.appendChild(d); setTimeout(() => d.remove(), 700);
-          });
-        });
       },
     },
   });
@@ -460,11 +425,6 @@
         await S.anim(900, t => { const x = b.x + (a.x - b.x) * t * .5, y = b.y; S._setPtr(x, y); S._glow(x, y); });
         S.hide(); S._glow(-500, -500); await S.w(300);
       },
-      live: S => {
-        const gs = S.q('.gs');
-        gs.addEventListener('pointermove', e => { const R = S.root.getBoundingClientRect(); S._glow(e.clientX - R.left, e.clientY - R.top); });
-        gs.addEventListener('pointerleave', () => S._glow(-500, -500));
-      },
     },
   });
 
@@ -542,13 +502,6 @@
         S.txt('.n1', '0명'); S._odo(1248); S.sec = 303; const c = S.qa('.cd3'); ['0', '5', '0', '3'].forEach((d, i) => S._flipSet(c[i], d));
       },
       rest: 300,
-      live: S => {
-        S.txt('.n1', '1,250,000명');
-        S.onTap('.n1', () => S.anim(1400, t => S.txt('.n1', Math.round(1250000 * t).toLocaleString() + '명'), 'out').catch(() => {}));
-        let v = 1248;
-        S.onTap('.od', () => { v += 1 + Math.floor(Math.random() * 60); S._odo(v); });
-        S.onTap('.fc', () => { if (S.sec > 0) S._tick(); });
-      },
     },
   });
 
@@ -642,13 +595,6 @@
         await S.w(600);
       },
       rest: 0,
-      live: S => {
-        const sc = S.q('.sc2'); let busy = false;
-        sc.addEventListener('pointerenter', async () => { if (busy) return; busy = true; try { await S._scr(sc, 'TEAM FLOW'); } catch (e) {} busy = false; });
-        S.onTap('.hl', () => S._rot());
-        const W = ['디자이너를 위한', '개발자를 위한', '팀을 위한']; let k = 0, typing = false;
-        S.onTap('.tw', async () => { if (typing) return; typing = true; try { await S._type(W[++k % 3]); } catch (e) {} typing = false; });
-      },
     },
   });
 
@@ -698,13 +644,6 @@
         await S.w(600); await S.to('.mqw'); S.on('.mqw', 'ps'); await S.w(1300); S.off('.mqw', 'ps');
         await S.toXY(30, 10, 500); S.hide(); await S.tick();
         await S.w(1000); await S.tick(); await S.w(300);
-      },
-      live: S => {
-        const w = S.q('.mqw');
-        w.addEventListener('pointerenter', () => w.classList.add('ps'));
-        w.addEventListener('pointerleave', () => w.classList.remove('ps'));
-        const id = setInterval(() => S.tick().catch(() => {}), 2500);
-        return () => clearInterval(id);
       },
     },
   });

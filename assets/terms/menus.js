@@ -53,19 +53,6 @@
         S.off('.p2'); S.off('.mb');
         await S.w(400); S.hide();
       },
-      live: S => {
-        const close = () => { S.off('.pm'); S.off('.kb'); S.off('.mb'); };
-        const open = (btn, pm, top) => { const on = !pm.classList.contains('on'); close(); if (top != null) pm.style.top = top + 'px'; pm.classList.toggle('on', on); btn.classList.toggle('on', on); };
-        S.onTap('.kb', k => {
-          const pm = S.q('.p1'), h = pm.offsetHeight;
-          let top = k.offsetTop + 30;
-          if (top + h > k.offsetParent.clientHeight - 4) top = k.offsetTop - h - 4;
-          open(k, pm, top);
-        });
-        S.onTap('.mb', m => open(m, S.q('.p2')));
-        S.onTap('.pm span', close);
-        S.root.addEventListener('click', close);
-      },
     },
   });
 
@@ -104,17 +91,6 @@
         await S.tap('.ap:nth-child(2)'); S.off('.ap', 'hov'); S.off('.lp3'); S.off('.wf'); S.txt('.hdr b', '캘린더');
         await S.w(900); S.txt('.hdr b', '메일'); S.hide();
       },
-      live: S => {
-        const wf = S.q('.wf'), lp = S.q('.lp3');
-        wf.style.cursor = 'pointer';
-        wf.addEventListener('click', e => { e.stopPropagation(); lp.classList.toggle('on'); wf.classList.toggle('on'); });
-        S.qa('.ap').forEach(a => {
-          a.style.cursor = 'pointer';
-          a.addEventListener('pointerenter', () => a.classList.add('hov'));
-          a.addEventListener('pointerleave', () => a.classList.remove('hov'));
-          a.addEventListener('click', () => { S.txt('.hdr b', a.textContent); lp.classList.remove('on'); wf.classList.remove('on'); a.classList.remove('hov'); });
-        });
-      },
     },
   });
 
@@ -152,13 +128,6 @@
         await S.to('.mi:nth-child(3)'); S.on('.mi:nth-child(3)', 'hov'); await S.w(800); S.off('.mi', 'hov');
         await S.tap('.bd2'); S.off('.am'); S.off('.hdr .av');
         await S.w(400); S.hide();
-      },
-      live: S => {
-        const av = S.q('.hdr .av'), am = S.q('.am');
-        av.style.cursor = 'pointer';
-        av.addEventListener('click', e => { e.stopPropagation(); am.classList.toggle('on'); av.classList.toggle('on'); });
-        S.root.addEventListener('click', e => { if (!am.contains(e.target)) { am.classList.remove('on'); av.classList.remove('on'); } });
-        S.qa('.mi').forEach(m => { m.style.cursor = 'pointer'; m.addEventListener('pointerenter', () => m.classList.add('hov')); m.addEventListener('pointerleave', () => m.classList.remove('hov')); });
       },
     },
   });
@@ -217,19 +186,6 @@
         await S.tap('.sbm span:nth-child(1)');
         S.off('.sbm'); S.off('.dd'); S.off('.bt'); S.off('span', 'hv');
         await S.w(500); S.hide();
-      },
-      live: S => {
-        const close = () => { S.off('.dd'); S.off('.bt'); S.off('.sbm'); S.off('span', 'hv'); };
-        S.onTap('.bt', () => { const on = !S.q('.dd').classList.contains('on'); close(); if (on) { S.on('.bt'); S.on('.dd'); } });
-        let t;
-        const par = S.q('.par'), sbm = S.q('.sbm');
-        const open = () => { clearTimeout(t); par.classList.add('hv'); sbm.classList.add('on'); };
-        const shut = () => { t = setTimeout(() => { par.classList.remove('hv'); sbm.classList.remove('on'); }, 250); };
-        par.addEventListener('pointerenter', open); par.addEventListener('pointerleave', shut);
-        sbm.addEventListener('pointerenter', open); sbm.addEventListener('pointerleave', shut);
-        S.hoverable('.dd span:not(.par), .sbm span', 'hv');
-        S.onTap('.dd span:not(.par), .sbm span', close);
-        S.root.addEventListener('click', close);
       },
     },
   });
@@ -291,26 +247,6 @@
         S.off('.cx'); f.classList.remove('on');
         await S.w(400); S.hide();
       },
-      live: S => {
-        const cx = S.q('.cx');
-        const openAt = (f, e) => {
-          const R = S.q('.scr').getBoundingClientRect();
-          S.off('.f'); f.classList.add('on');
-          cx.style.left = Math.min(e.clientX - R.left, R.width - 118) + 'px'; cx.style.top = Math.min(e.clientY - R.top, R.height - 110) + 'px';
-          cx.classList.add('on');
-        };
-        S.qa('.f').forEach(f => {
-          f.addEventListener('contextmenu', e => { e.preventDefault(); openAt(f, e); });
-          let lp;
-          f.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; lp = setTimeout(() => openAt(f, e), 550); });
-          ['pointerup', 'pointerleave', 'pointercancel', 'pointermove'].forEach(ev => f.addEventListener(ev, () => clearTimeout(lp)));
-        });
-        S.hoverable('.cx span', 'hv');
-        const close = () => { cx.classList.remove('on'); S.off('.f'); };
-        S.onTap('.cx span', close);
-        S.root.addEventListener('click', close);
-        S.txt('.rc', '오른쪽 클릭 · 길게 누르기'); S.on('.rc'); S.css('.rc', { left: '14px', top: 'auto', bottom: '10px' });
-      },
     },
   });
 
@@ -354,25 +290,6 @@
         S.off('.cc'); S.off('.fld'); S.txt('.fld .v', '서울 / 강남구 / 역삼동'); S.off('.fld .v', 'ph');
         await S.w(1200); S.hide();
       },
-      live: S => {
-        const cc = S.q('.cc'), fld = S.q('.fld'), v = S.q('.fld .v');
-        const path = [];
-        fld.style.cursor = 'pointer';
-        fld.addEventListener('click', e => { e.stopPropagation(); cc.classList.toggle('on'); fld.classList.toggle('on'); });
-        S.qa('.col').forEach((col, ci) => col.querySelectorAll('span').forEach(sp => {
-          sp.style.cursor = 'pointer';
-          sp.addEventListener('click', e => {
-            e.stopPropagation();
-            col.querySelectorAll('span').forEach(x => x.classList.remove('on')); sp.classList.add('on');
-            path[ci] = sp.textContent; path.length = ci + 1;
-            S.qa('.col').forEach((c, j) => { if (j > ci + 1) { c.style.display = 'none'; c.querySelectorAll('span').forEach(x => x.classList.remove('on')); } });
-            const next = S.qa('.col')[ci + 1];
-            if (next) next.style.display = 'flex';
-            else { v.textContent = path.join(' / '); v.classList.remove('ph'); cc.classList.remove('on'); fld.classList.remove('on'); }
-          });
-        }));
-        S.root.addEventListener('click', () => { cc.classList.remove('on'); fld.classList.remove('on'); });
-      },
     },
   });
 
@@ -407,10 +324,6 @@
         await S.w(1300);
         await S.tap('.bk'); S.off('.vp2', 'dn');
         await S.w(800); S.hide();
-      },
-      live: S => {
-        S.qa('.lv1 .it').forEach(it => { it.style.cursor = 'pointer'; it.addEventListener('click', () => { S.txt('.bk', '‹ ' + it.firstChild.textContent); S.on('.vp2', 'dn'); }); });
-        const bk = S.q('.bk'); bk.style.cursor = 'pointer'; bk.addEventListener('click', () => S.off('.vp2', 'dn'));
       },
     },
   });
@@ -464,27 +377,6 @@
         await S.w(700);
         S.off('.cp'); S.off('.dim');
       },
-      live: S => {
-        const open = () => { S.on('.dim'); S.on('.cp'); S.off('.kk'); setTimeout(() => inp.focus(), 50); };
-        const filter = v => {
-          S.qa('.ls span').forEach(e => e.classList.toggle('hide', !e.dataset.k.includes(v)));
-          S.off('.ls span', 'sel');
-          const f = S.qa('.ls span').find(e => !e.classList.contains('hide')); if (f) f.classList.add('sel');
-        };
-        const inp = S.input('.ip', '.tx', { keep: true, on: filter });
-        inp.addEventListener('keydown', e => {
-          const vis = S.qa('.ls span').filter(x => !x.classList.contains('hide'));
-          let i = vis.findIndex(x => x.classList.contains('sel'));
-          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); i = (i + (e.key === 'ArrowDown' ? 1 : -1) + vis.length) % vis.length; S.off('.ls span', 'sel'); vis[i].classList.add('sel'); }
-          if (e.key === 'Escape') { S.off('.cp'); S.off('.dim'); S.on('.kk'); }
-          if (e.key === 'Enter') { S.off('.cp'); S.off('.dim'); S.on('.kk'); }
-        });
-        S.onTap('.ls span', () => { S.off('.cp'); S.off('.dim'); S.on('.kk'); });
-        S.on('.kk'); S.onTap('.kk', open);
-        S.root.tabIndex = -1;
-        S.root.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); } });
-        filter('');
-      },
     },
   });
 
@@ -528,12 +420,6 @@
           await S.w(800);
         }
         S.hide();
-      },
-      live: S => {
-        S.onTap('.as span', s => {
-          S.off('.as span'); s.classList.add('on'); S.place('.hl', s, { v: true });
-          S.txt('.tt', s.textContent);
-        });
       },
     },
   });

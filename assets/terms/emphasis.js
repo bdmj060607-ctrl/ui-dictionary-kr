@@ -58,9 +58,6 @@
         }
         S.txt('.tx', ''); S.hide();
       },
-      live: S => {
-        S.onTap('.chip', c => { S.off('.chip'); c.classList.add('on'); S.txt('.tx', c.textContent); S.on('.fld'); setTimeout(() => { c.classList.remove('on'); S.off('.fld'); }, 900); });
-      },
     },
   });
 

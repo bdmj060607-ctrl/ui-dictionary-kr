@@ -53,17 +53,6 @@
         S.off('.sb');
         await S.w(600); S.hide();
       },
-      live: S => {
-        let gone = null, t, t2;
-        S.onTap('.ra', () => { S.off('.sb'); S.off('.ts'); void S.q('.ts').offsetWidth; S.on('.ts'); clearTimeout(t2); t2 = setTimeout(() => S.off('.ts'), 1800); });
-        S.onTap('.row', r => {
-          if (gone) { gone.remove(); }
-          S.off('.ts');
-          r.style.transition = 'transform .25s'; r.style.transform = 'translateX(-120px)'; r.classList.add('gone'); gone = r;
-          S.on('.sb'); clearTimeout(t); t = setTimeout(() => { S.off('.sb'); }, 4000);
-        });
-        S.onTap('.ud', () => { if (gone) { gone.classList.remove('gone'); gone.style.transform = ''; gone = null; } S.off('.sb'); });
-      },
     },
   });
 
@@ -98,9 +87,6 @@
         await S.w(1000);
         S.off('.bn', 'off'); S.on('.bn', 'in');
         S.hide();
-      },
-      live: S => {
-        S.onTap('.xx', () => { S.on('.bn', 'off'); setTimeout(() => { S.off('.bn', 'off'); S.on('.bn', 'in'); }, 1500); });
       },
     },
   });

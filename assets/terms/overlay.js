@@ -83,14 +83,6 @@
         S.off('.al'); S.off('.dim');
         await S.w(500); S.hide();
       },
-      live: S => {
-        S.q('.dim').style.pointerEvents = 'auto';
-        const close = () => { S.off('.md'); S.off('.al'); S.off('.lp'); S.off('.dim'); };
-        S.onTap('.cp2', () => { S.on('.dim'); S.on('.md'); });
-        S.onTap('.del', () => { S.on('.dim'); S.on('.al'); });
-        S.onTap('.xx, .ok, .dim, .bt span, .ft span', close);
-        S.on('.dim'); S.on('.lp');
-      },
     },
   });
 
@@ -152,24 +144,6 @@
         S.off('.as2'); S.off('.dim');
         await S.w(500); S.hide();
       },
-      live: S => {
-        const bs = S.q('.bs'), dim = S.q('.dim');
-        dim.style.pointerEvents = 'auto';
-        const close = () => { bs.style.transform = ''; S.off('.bs'); S.off('.dim'); S.off('.as2'); };
-        S.onTap('.op2', () => { S.on('.dim'); S.on('.bs'); });
-        S.onTap('.mo2', () => { S.on('.dim'); S.on('.as2'); });
-        S.onTap('.as2 span', close);
-        S.onTap('.dim', close);
-        S.onTap('.bs .chip', c => { c.parentNode.querySelectorAll('.chip').forEach(x => x.classList.remove('on')); c.classList.add('on'); });
-        S.onTap('.bs .btn', close);
-        let y0 = 0, dy = 0;
-        S.q('.hd2').style.cursor = 'grab'; bs.style.touchAction = 'none';
-        S.grab('.hd2', (x, y, ph) => {
-          if (ph === 'down') { y0 = y; bs.classList.add('drag'); return; }
-          dy = Math.max(0, y - y0); bs.style.transform = 'translateY(' + dy + 'px)';
-          if (ph === 'up') { bs.classList.remove('drag'); if (dy > 40) close(); else bs.style.transform = ''; }
-        });
-      },
     },
   });
 
@@ -206,10 +180,6 @@
         await S.tap('.xx');
         S.off('.ss'); S.off('.sel');
         await S.w(500); S.hide();
-      },
-      live: S => {
-        S.onTap('.tr2', r => { S.off('.tr2'); r.classList.add('on'); S.q('.ss b').textContent = '주문 ' + r.children[0].textContent; S.q('.ss .sm').textContent = r.children[1].textContent + ' · ' + r.children[2].textContent; S.on('.ss'); });
-        S.onTap('.xx', () => { S.off('.ss'); S.off('.tr2'); });
       },
     },
   });
@@ -258,12 +228,6 @@
         await S.w(400);
         S.hide();
       },
-      live: S => {
-        S.onTap('.mb', () => { S.on('.dr'); S.on('.dim'); });
-        S.q('.dim').style.pointerEvents = 'auto';
-        S.onTap('.dim', () => { S.off('.dr'); S.off('.dim'); });
-        S.onTap('.dr span', () => { S.off('.dr'); S.off('.dim'); });
-      },
     },
   });
 
@@ -305,20 +269,6 @@
         await S.tap('.xx');
         S.off('.lbx');
         await S.w(500); S.hide();
-      },
-      live: S => {
-        const C = ['c1', 'c3', 'c2'];
-        let i = 0;
-        const show = n => { i = (n + 3) % 3; S.q('.im2').className = 'im2 ' + C[i]; S.txt('.cn2', (i + 1) + ' / 3'); };
-        S.onTap('.hstack .th', (t, n) => { show(n); S.on('.lbx'); });
-        S.onTap('.lbx .xx', () => S.off('.lbx'));
-        let x0 = 0;
-        const im = S.q('.im2'); im.style.touchAction = 'none';
-        S.grab(im, (x, y, ph) => {
-          if (ph === 'down') { x0 = x; return; }
-          im.style.transform = 'translateX(' + (x - x0) + 'px)';
-          if (ph === 'up') { im.style.transform = ''; if (Math.abs(x - x0) > 30) show(i + (x < x0 ? 1 : -1)); }
-        });
       },
     },
   });
@@ -395,17 +345,6 @@
         S.off('.spot'); S.off('.cm2');
         await S.w(500); S.hide();
       },
-      live: S => {
-        const spotTo = (sel, d) => { const p = S.pt(sel), o = S.pt('.phone', 0, 0), ph = S.q('.phone'); p.x -= o.x + ph.clientLeft; p.y -= o.y + ph.clientTop; S.css('.spot', { left: p.x - (d / 2) + 'px', top: p.y - (d / 2) + 'px', width: d + 'px', height: d + 'px' }); };
-        let step = 0;
-        const draw = () => {
-          if (step === 0) { spotTo('.ad', 46); S.css('.cm2', { top: '86px' }); S.txt('.cmt', '여기서 기록을 추가해요'); S.txt('.cmn', '1/2'); S.txt('.nx2', '다음'); S.on('.spot'); S.on('.cm2'); }
-          else if (step === 1) { spotTo('.sr', 36); S.css('.cm2', { top: '52px' }); S.txt('.cmt', '지출 내역을 검색할 수 있어요'); S.txt('.cmn', '2/2'); S.txt('.nx2', '완료'); }
-          else { S.off('.spot'); S.off('.cm2'); setTimeout(() => { step = 0; draw(); }, 1500); }
-        };
-        draw();
-        S.onTap('.nx2', () => { step++; draw(); });
-      },
     },
   });
 
@@ -445,16 +384,6 @@
         S.off('.tt2'); await S.to('.sh'); S.on('.tt3'); await S.w(1200);
         S.off('.tt3'); await S.toXY(S._px + 30, S._py + 30, 300); S.hide();
       },
-      live: S => {
-        const place = (tip, el) => { const p0 = S.pt(el, .5, 0), o = S.pt('.scr', 0, 0); const p = { x: p0.x - o.x, y: p0.y - o.y }; const t = S.q(tip); t.style.left = Math.max(6, p.x - t.offsetWidth / 2) + 'px'; t.style.top = (p.y - t.offsetHeight - 8) + 'px'; };
-        place('.tt2', '.if'); place('.tt3', '.sh');
-        let t;
-        [['.if', '.tt2'], ['.sh', '.tt3']].forEach(([a, b]) => {
-          const e = S.q(a);
-          e.addEventListener('pointerenter', () => { clearTimeout(t); t = setTimeout(() => S.on(b), 300); });
-          e.addEventListener('pointerleave', () => { clearTimeout(t); S.off(b); });
-        });
-      },
     },
   });
 
@@ -492,11 +421,6 @@
         S.off('.po'); S.off('.me2');
         await S.w(500); S.hide();
       },
-      live: S => {
-        S.onTap('.me2', () => { S.tg('.me2'); S.tg('.po'); });
-        S.q('.po').addEventListener('click', e => e.stopPropagation());
-        S.root.addEventListener('click', () => { S.off('.po'); S.off('.me2'); });
-      },
     },
   });
 
@@ -533,16 +457,6 @@
         await S.w(900);
         await S.toXY(260, 40, 500); S.off('.hc'); S.off('.mn');
         await S.w(400); S.hide();
-      },
-      live: S => {
-        const mn = S.q('.mn'), hc = S.q('.hc');
-        let t;
-        const open = () => { clearTimeout(t); mn.classList.add('on'); t = setTimeout(() => hc.classList.add('on'), 450); };
-        const close = () => { clearTimeout(t); t = setTimeout(() => { hc.classList.remove('on'); mn.classList.remove('on'); }, 200); };
-        mn.addEventListener('pointerenter', open); mn.addEventListener('pointerleave', close);
-        hc.addEventListener('pointerenter', () => clearTimeout(t)); hc.addEventListener('pointerleave', close);
-        const b = S.q('.hc .btn'); b.style.cursor = 'pointer';
-        b.addEventListener('click', () => { b.textContent = b.textContent === '팔로우' ? '팔로잉' : '팔로우'; b.classList.toggle('gr'); });
       },
     },
   });

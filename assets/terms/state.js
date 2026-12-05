@@ -49,16 +49,6 @@
         S.on('.bb2', 'ds'); S.txt('.st4', '비활성 (Disabled)'); await S.w(900); S.off('.bb2', 'ds');
         S.txt('.st4', '기본 (Default)');
       },
-      live: S => {
-        const b = S.q('.bb2'), st = s => S.txt('.st4', s);
-        b.style.cursor = 'pointer';
-        b.addEventListener('pointerenter', () => { b.classList.add('hv'); st('호버 (Hover)'); });
-        b.addEventListener('pointerleave', () => { b.classList.remove('hv', 'pr'); st('기본 (Default)'); });
-        b.addEventListener('pointerdown', () => { b.classList.add('pr'); st('눌림 (Pressed)'); });
-        b.addEventListener('pointerup', () => { b.classList.remove('pr'); st('호버 (Hover)'); });
-        b.addEventListener('focus', () => { b.classList.add('fc'); st('포커스 (Focus)'); });
-        b.addEventListener('blur', () => { b.classList.remove('fc'); st('기본 (Default)'); });
-      },
     },
   });
 
@@ -127,13 +117,6 @@
         await S.w(900);
         S.on('.er', 'off'); S.on('.ok3');
         await S.w(1200);
-      },
-      live: S => {
-        S.onTap('.rt', b => {
-          b.innerHTML = '<div class="spin"></div>';
-          setTimeout(() => { S.on('.er', 'off'); S.on('.ok3'); }, 900);
-          setTimeout(() => { S.off('.er', 'off'); S.off('.ok3'); b.innerHTML = I.refresh + '다시 시도'; }, 3000);
-        });
       },
     },
   });

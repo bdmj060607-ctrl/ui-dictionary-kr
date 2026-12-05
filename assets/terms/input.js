@@ -61,12 +61,6 @@
         S.off('.ta'); S.off('.tt', 'caret');
         S.hide();
       },
-      live: S => {
-        S.input('.f1', '.t1v');
-        S.input('.f2', '.t2v', { type: 'email' });
-        S.input('.ta', '.tt', { area: true, on: v => S.cnt(v.length) }).rows = 3;
-        S.cnt(0);
-      },
     },
   });
 
@@ -114,11 +108,6 @@
         S.txt('.tp', ''); S.txt('.te', '');
         S.off('.fb');
         await S.w(400); S.hide();
-      },
-      live: S => {
-        S.input('.f1', '.te', { type: 'email' });
-        const fb = S.q('.fb');
-        S.input(fb, '.tp', { keep: true, blur: v => { if (!v) fb.classList.remove('on'); } });
       },
     },
   });
@@ -188,27 +177,6 @@
         await S.w(600);
         S.off('.sb'); S.off('.tx', 'caret'); S.hide();
       },
-      live: S => {
-        const L = ['아이폰 케이스', '아이패드 거치대', '아이스크림 메이커', '아이섀도 팔레트', '아이스박스', '아기 물티슈', '겨울 코트', '러닝화', '운동화'];
-        const sg = S.q('.sg');
-        const show = v => {
-          const r = v ? L.filter(x => x.includes(v)).slice(0, 4) : [];
-          sg.innerHTML = r.map(x => '<span>' + x.replace(v, '<b>' + v + '</b>') + '</span>').join('');
-          sg.classList.toggle('on', r.length > 0);
-          S.q('.cl').classList.toggle('on', !!v);
-          sg.querySelectorAll('span').forEach(sp => {
-            sp.style.cursor = 'pointer';
-            sp.addEventListener('pointerenter', () => sp.classList.add('sel'));
-            sp.addEventListener('pointerleave', () => sp.classList.remove('sel'));
-            sp.addEventListener('pointerdown', e => { e.preventDefault(); pick(sp.textContent); });
-          });
-        };
-        const pick = v => { inp.value = v; sg.classList.remove('on'); S.on('.cl'); S.res(v); S.on('.scr', 'res'); setTimeout(() => S.on('.rs'), 50); };
-        const inp = S.input('.sb', '.tx', { on: show, blur: () => sg.classList.remove('on') });
-        S.onTap('.cl', () => { inp.value = ''; S.off('.cl'); sg.classList.remove('on'); S.off('.rs'); S.off('.scr', 'res'); inp.focus(); });
-        S.onTap('.rc .chip', c => pick(c.textContent));
-        inp.addEventListener('keydown', e => { if (e.key === 'Enter' && inp.value.trim()) pick(inp.value.trim()); });
-      },
     },
   });
 
@@ -252,20 +220,6 @@
         bx.forEach(b => b.classList.add('ok')); S.on('.ok2');
         await S.w(900);
       },
-      live: S => {
-        const bx = S.qa('.ot i'), ot = S.q('.ot');
-        let code = '';
-        const draw = () => { bx.forEach((b, i) => { b.textContent = code[i] || ''; b.classList.toggle('cur', i === code.length); b.classList.toggle('ok', code.length === 6); }); S.q('.ok2').classList.toggle('on', code.length === 6); };
-        ot.tabIndex = 0; ot.style.outline = 'none'; ot.style.cursor = 'text';
-        ot.addEventListener('click', () => ot.focus());
-        ot.addEventListener('keydown', e => {
-          if (/^\d$/.test(e.key) && code.length < 6) code += e.key;
-          else if (e.key === 'Backspace') code = code.slice(0, -1);
-          else return;
-          e.preventDefault(); draw();
-        });
-        draw(); ot.focus({ preventScroll: true });
-      },
     },
   });
 
@@ -304,7 +258,7 @@
         '<div class="lb l2">송금액</div><div class="fld m2"><span class="tx ta2"></span><span class="ph">0</span><span class="mut wn">원</span></div></div></div>',
       css: BASE + '$ .vm{display:flex;gap:12px}$ .ca,$ .cb{flex:1;min-width:0}$ .l2{margin-top:8px}$ .fld{height:30px;font-size:11px}$ .tx:not(:empty)+.ph{display:none}' +
         '$ .msg:empty{display:none}$ .msg:not(:empty)+.hp{display:none}$ .msg.e{color:var(--red)}$ .msg.g{color:var(--grn)}$ .hp{margin-top:5px;font-size:10px;color:var(--mut)}' +
-        '$ .tm,$ .ta2{font-weight:600;font-variant-numeric:tabular-nums}$ .wn{margin-left:auto}$ .m2 .lv-in{text-align:right;margin-right:4px}',
+        '$ .tm,$ .ta2{font-weight:600;font-variant-numeric:tabular-nums}$ .wn{margin-left:auto}',
       init: S => {
         S.fmt = s => s.length < 4 ? s : s.length < 8 ? s.slice(0, 3) + '-' + s.slice(3) : s.slice(0, 3) + '-' + s.slice(3, 7) + '-' + s.slice(7);
       },
@@ -332,17 +286,6 @@
         await S.w(1000);
         S.off('.m2'); S.off('.ta2', 'caret');
         S.hide();
-      },
-      live: S => {
-        const check = v => {
-          const ok = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v);
-          S.q('.v1').classList.toggle('err', !!v && !ok);
-          S.q('.msg').className = 'msg ' + (!v ? '' : ok ? 'g' : 'e');
-          S.txt('.msg', !v ? '' : ok ? '✓ 사용할 수 있는 이메일이에요' : '올바른 이메일 형식이 아니에요');
-        };
-        S.input('.v1', '.te', { type: 'email', on: check });
-        S.input('.m1', '.tm', { on: (v, inp) => { inp.value = S.fmt(v.replace(/\D/g, '').slice(0, 11)); } }).inputMode = 'numeric';
-        S.input('.m2', '.ta2', { on: (v, inp) => { const d = v.replace(/\D/g, '').slice(0, 10); inp.value = d ? Number(d).toLocaleString() : ''; } }).inputMode = 'numeric';
       },
     },
   });
@@ -387,19 +330,6 @@
         S.on('.c:nth-child(2)', 'rm');
         await S.w(250); S.q('.c:nth-child(2)').remove();
         await S.w(600); S.hide();
-      },
-      live: S => {
-        const ti = S.q('.ti');
-        const bind = c => c.querySelector('i').addEventListener('click', e => { e.stopPropagation(); c.remove(); });
-        S.qa('.c').forEach(bind);
-        S.input('.ti', '.tx', { ph: '입력 후 Enter', enter: (v, inp) => {
-          v = v.trim(); if (!v) return;
-          const c = document.createElement('span');
-          c.className = 'chip c'; c.innerHTML = v + '<i>' + I.x + '</i>';
-          ti.insertBefore(c, inp); bind(c); inp.value = '';
-          S.on('kbd', 'p'); setTimeout(() => S.off('kbd', 'p'), 150);
-        } });
-        S.q('.lv-in').style.minWidth = '60px';
       },
     },
   });
@@ -461,21 +391,6 @@
         await S.w(1000);
         S.q('.go').textContent = '로그인'; S.txt('.v1', '이메일'); S.on('.v1', 'ph'); S.txt('.v2', '비밀번호'); S.on('.v2', 'ph');
         S.hide();
-      },
-      live: S => {
-        const mk = (sel, ph, type) => {
-          const f = S.q(sel), v = f.querySelector('span');
-          const inp = document.createElement('input');
-          inp.type = type; inp.placeholder = ph;
-          inp.style.cssText = 'border:0;background:none;outline:none;font:inherit;flex:1;min-width:0;color:var(--ink)';
-          v.replaceWith(inp);
-          inp.addEventListener('focus', () => f.classList.add('on'));
-          inp.addEventListener('blur', () => f.classList.remove('on'));
-          return inp;
-        };
-        mk('.f1', '이메일', 'email');
-        const pw = mk('.f2', '비밀번호', 'password');
-        S.onTap('.ey', e => { const show = pw.type === 'password'; pw.type = show ? 'text' : 'password'; e.innerHTML = show ? I.eyeOff : I.eye; });
       },
     },
   });
@@ -546,22 +461,6 @@
         await S.w(500);
         await S.tap('.lb'); S.off('.ms'); S.off('.mf');
         await S.w(800); S.hide();
-      },
-      live: S => {
-        const close = () => { S.off('.op'); S.off('.ms'); S.off('.fld'); };
-        S.onTap('.se', () => { const on = !S.q('.op').classList.contains('on'); close(); if (on) { S.on('.se'); S.on('.op'); } });
-        S.onTap('.op span', sp => {
-          S.off('.op span', 'sel'); sp.classList.add('sel');
-          S.txt('.vl', sp.textContent); S.on('.vl', 'v'); S.off('.vl', 'ph');
-          close();
-        });
-        S.onTap('.mf', (f, i, e) => {
-          const x = e.target.dataset && e.target.dataset.x;
-          if (x) { S.qa('.mo').forEach(o => { if (o.textContent === x) o.classList.remove('on'); }); S.sync(); return; }
-          const on = !S.q('.ms').classList.contains('on'); close(); if (on) { S.on('.mf'); S.on('.ms'); }
-        });
-        S.onTap('.mo', o => { o.classList.toggle('on'); S.sync(); });
-        S.root.addEventListener('click', close);
       },
     },
   });
@@ -644,18 +543,6 @@
         await S.tap('.all i'); its.forEach(e => e.classList.remove('on')); S.sync();
         await S.w(500); S.hide();
       },
-      live: S => {
-        const its = S.qa('.it');
-        S.onTap('.it', e => { e.classList.toggle('on'); S.sync(); });
-        S.onTap('.all', () => { const all = its.every(e => e.classList.contains('on')); its.forEach(e => e.classList.toggle('on', !all)); S.sync(); });
-        S.onTap('.rd', r => { S.off('.rd'); r.classList.add('on'); });
-        const r = S.q('.sw'), tg = r.querySelector('.tg');
-        r.setAttribute('role', 'switch'); r.tabIndex = 0;
-        const sync = () => r.setAttribute('aria-checked', String(tg.classList.contains('on')));
-        sync(); r.style.cursor = 'pointer';
-        r.addEventListener('click', () => { tg.classList.toggle('on'); sync(); });
-        r.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); r.click(); } });
-      },
     },
   });
 
@@ -718,27 +605,6 @@
         await S.to('.b'); await mr(1, 55, 800); await S.w(500);
         S.hide();
       },
-      live: S => {
-        S.q('.scr').style.touchAction = 'none';
-        const R = () => S.root.getBoundingClientRect();
-        const at = (trk, x) => { const r = trk.getBoundingClientRect(); return Math.max(0, Math.min(100, (x - (r.left - R().left)) / r.width * 100)); };
-        let mode = null, k = 0;
-        S.grab('.scr', (x, y, ph) => {
-          if (ph === 'down') {
-            const t1 = S.q('.tk1').getBoundingClientRect(), t2 = S.q('.tk2').getBoundingClientRect(), yy = y + R().top;
-            mode = Math.abs(yy - (t1.top + 3)) < Math.abs(yy - (t2.top + 3)) ? 1 : 2;
-          }
-          if (mode === 1) {
-            S.set(at(S.q('.tk1'), x));
-            S.q('.k').classList.toggle('on', ph !== 'up');
-          } else {
-            const v = at(S.q('.tk2'), x);
-            if (ph === 'down') k = Math.abs(v - S.r[0]) <= Math.abs(v - S.r[1]) ? 0 : 1;
-            S.r[k] = k === 0 ? Math.min(v, S.r[1] - 5) : Math.max(v, S.r[0] + 5);
-            S.setR();
-          }
-        });
-      },
     },
   });
 
@@ -772,13 +638,6 @@
         await S.w(500);
         for (let i = 0; i < 2; i++) { await S.tap('.mi'); n--; upd(); await S.w(200); }
         await S.w(500); S.hide();
-      },
-      live: S => {
-        let n = 1;
-        const upd = () => { S.txt('.n', n); S.txt('.pr', (15900 * n).toLocaleString() + '원'); S.q('.mi').classList.toggle('off', n === 1); S.off('.n', 'bump'); void S.q('.n').offsetWidth; S.on('.n', 'bump'); };
-        S.pressable('.pl, .mi');
-        S.onTap('.pl', () => { if (n < 9) { n++; upd(); } });
-        S.onTap('.mi', () => { if (n > 1) { n--; upd(); } });
       },
     },
   });
@@ -901,73 +760,6 @@
         await S.w(500);
         S.t = { ap: 0, h: 9, m: 6 }; S.draw(); S.off('.g span', 'sel'); S.txt('.vl', '날짜 선택'); S.on('.vl', 'ph'); S.off('.vl', 'v'); S.hide();
       },
-      live: S => {
-        const W = ['일', '월', '화', '수', '목', '금', '토'];
-        const close = () => { S.off('.pop'); S.off('.dp'); S.off('.tf'); S.off('.sg'); };
-        S.qa('.pop').forEach(p => p.addEventListener('click', e => e.stopPropagation()));
-        S.onTap('.dp', () => { const on = !S.q('.cal').classList.contains('on'); close(); if (on) { S.on('.dp'); S.on('.cal'); } });
-        S.onTap('.g [data-d]', d => {
-          if (d.classList.contains('ps')) return;
-          S.off('.g span', 'sel'); d.classList.add('sel');
-          const n = +d.dataset.d;
-          S.txt('.vl', '12. ' + String(n).padStart(2, '0') + ' (' + W[(n + 1) % 7] + ')'); S.off('.vl', 'ph'); S.on('.vl', 'v');
-          setTimeout(close, 200);
-        });
-        S.onTap('.tf .ck', () => { const on = !S.q('.tp').classList.contains('on'); close(); if (on) { S.dm = 'h'; S.draw(); S.on('.tp'); } });
-        /* 시간 칸: 누르고 화살표 키나 숫자로 바꾸기 */
-        const segs = S.qa('.sg'), tf = S.q('.tf');
-        let cur = -1, typed = '';
-        const pick = i => { cur = i; typed = ''; segs.forEach((s, j) => s.classList.toggle('on', j === i)); tf.classList.toggle('on', i >= 0); if (i >= 0) segs[i].focus(); };
-        const step = d => {
-          const t = S.t;
-          if (cur === 2) t.ap = 1 - t.ap; else if (cur === 0) t.h = (t.h + d + 11) % 12 + 1; else t.m = (t.m + d + 12) % 12;
-          S.draw();
-        };
-        segs.forEach((s, i) => {
-          s.tabIndex = 0; s.style.cursor = 'pointer'; s.style.outline = 'none';
-          s.addEventListener('click', e => { e.stopPropagation(); S.off('.pop'); S.off('.dp'); pick(i); });
-          s.addEventListener('keydown', e => {
-            if (e.key === 'ArrowUp') { step(1); e.preventDefault(); }
-            else if (e.key === 'ArrowDown') { step(-1); e.preventDefault(); }
-            else if (e.key === 'ArrowRight' || e.key === 'Tab') { if (i < 2) { pick(i + 1); e.preventDefault(); } }
-            else if (e.key === 'ArrowLeft') { if (i > 0) pick(i - 1); e.preventDefault(); }
-            else if (/^\d$/.test(e.key) && i < 2) {
-              typed = (typed + e.key).slice(-2); const v = +typed;
-              if (i === 0 && v >= 1 && v <= 12) S.t.h = v; if (i === 1 && v <= 55) S.t.m = Math.round(v / 5);
-              S.draw();
-            }
-          });
-        });
-        /* 휠: 열마다 끌거나 휠로 굴리기 */
-        const max = [1, 11, 11];
-        S.qa('.wc').forEach((cl, i) => {
-          let p0 = 0, y0 = 0;
-          const pos = () => [S.t.ap, S.t.h - 1, S.t.m][i];
-          const set = p => { if (i === 0) S.t.ap = p; else if (i === 1) S.t.h = p + 1; else S.t.m = p; S.draw(); };
-          S.grab(cl, (x, y, ph) => {
-            if (ph === 'down') { p0 = pos(); y0 = y; return; }
-            const p = Math.max(0, Math.min(max[i], p0 - (y - y0) / 22));
-            S.wheelAt(i, p);
-            if (ph === 'up') set(Math.round(p));
-          });
-          S.wheel(cl, e => set(Math.max(0, Math.min(max[i], pos() + Math.sign(e.deltaY)))));
-        });
-        /* 시계 다이얼: 시를 고르면 분으로 넘어감 */
-        const d = S.q('.dial');
-        const at = (x, y) => {
-          const R = d.getBoundingClientRect(), RR = S.root.getBoundingClientRect();
-          const cx = R.left - RR.left + R.width / 2, cy = R.top - RR.top + R.height / 2;
-          let v = Math.round(Math.atan2(x - cx, cy - y) / (Math.PI * 2) * 12); if (v <= 0) v += 12;
-          return v;
-        };
-        S.grab(d, (x, y, ph) => {
-          const v = at(x, y);
-          if (S.dm === 'h') S.t.h = v; else S.t.m = v % 12;
-          if (ph === 'up') S.dm = S.dm === 'h' ? 'm' : 'h';
-          S.draw();
-        });
-        S.root.addEventListener('click', () => { close(); pick(-1); });
-      },
     },
   });
 
@@ -1006,13 +798,6 @@
           await S.w(550);
         }
         S.hide();
-      },
-      live: S => {
-        S.onTap('.sw2 i', s => {
-          S.off('.sw2 i'); s.classList.add('on');
-          S.q('.cup').style.setProperty('--c', s.style.getPropertyValue('--c'));
-          S.txt('.nm2', s.dataset.n);
-        });
       },
     },
   });
@@ -1055,18 +840,6 @@
         await S.toXY(S._px + 20, S._py + 40, 400);
         await S.w(700); S.hide();
       },
-      live: S => {
-        const stars = S.qa('.st .ic');
-        const words = ['별로예요', '그저 그래요', '괜찮아요', '좋아요', '최고예요'];
-        let val = 0;
-        const fill = n => { stars.forEach((s, i) => s.classList.toggle('on', i < n)); S.txt('.lb2', n ? words[n - 1] : '별점을 선택해 주세요'); };
-        stars.forEach((s, i) => {
-          s.style.cursor = 'pointer';
-          s.addEventListener('pointerenter', () => fill(i + 1));
-          s.addEventListener('click', () => { val = i + 1; fill(val); stars.slice(0, val).forEach(x => x.classList.add('pop')); setTimeout(() => stars.forEach(x => x.classList.remove('pop')), 180); });
-        });
-        S.q('.st').addEventListener('pointerleave', () => fill(val));
-      },
     },
   });
 
@@ -1096,14 +869,6 @@
         await S.tap('[data-f=b]'); S.on('[data-f=b]'); S.txt('.cn', '상품 21개'); await S.w(800);
         await S.tap('[data-f=a]'); S.off('[data-f=a]'); S.txt('.cn', '상품 47개'); await S.w(600);
         S.hide();
-      },
-      live: S => {
-        const N = { a: 40, b: 25, c: 30 };
-        S.onTap('.chip', c => {
-          c.classList.toggle('on');
-          const on = S.qa('.chip.on').map(x => x.dataset.f).filter(f => N[f]);
-          S.txt('.cn', '상품 ' + on.reduce((n, f) => Math.round(n * N[f] / 100), 128) + '개');
-        });
       },
     },
   });
@@ -1154,20 +919,6 @@
         await S.anim(1100, t => S.css('.pb i', { width: t * 100 + '%' }), 'lin');
         S.q('.fic').innerHTML = I.check; S.css('.fic', { color: 'var(--grn)' });
         await S.w(700); S.hide();
-      },
-      live: S => {
-        const dz = S.q('.dz');
-        const up = () => {
-          S.on('.fi'); S.css('.pb i', { width: '0%', transition: 'none' });
-          S.q('.fic').innerHTML = I.file; S.css('.fic', { color: '' });
-          requestAnimationFrame(() => { S.css('.pb i', { transition: 'width 1.1s linear', width: '100%' }); });
-          setTimeout(() => { S.q('.fic').innerHTML = I.check; S.css('.fic', { color: 'var(--grn)' }); }, 1150);
-        };
-        dz.style.cursor = 'pointer';
-        dz.addEventListener('click', up);
-        dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('on'); });
-        dz.addEventListener('dragleave', () => dz.classList.remove('on'));
-        dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('on'); const f = e.dataTransfer.files[0]; if (f) S.q('.fi .t3').textContent = f.name; up(); });
       },
     },
   });
