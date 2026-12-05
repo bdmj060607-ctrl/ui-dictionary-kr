@@ -14,15 +14,14 @@
     ask: '회원가입 화면의 이름 칸은 text input으로 해 줘. placeholder text는 ‘예: 홍길동’으로 해 줘. 자기소개 칸은 auto-resizing textarea로 하고 오른쪽 아래에 character counter(‘현재/80’)를 넣어 줘.',
     rel: ['floating-label', 'validation', 'sign-in-form', 'otp'],
     parts: [
-      ['.s1 .fl', 'Text input', '한 줄 입력칸', 1, .5],
+      ['.s2 .fl', 'Text input', '한 줄 입력칸', 0, .5],
       ['.s2 .ph', 'Placeholder', '플레이스홀더', 1, .5],
       ['.ta', 'Textarea', '여러 줄 입력칸', 1, .3],
       ['.cc', 'Character counter', '글자 수 카운터', .5, 1],
     ],
     anat: {
-      side: { 1: 'r' },
-      html: '<div class="sp s1"><span class="lb">이름</span><div class="fl"><span>홍길동</span></div></div>' +
-        '<div class="sp s2"><span class="lb">이메일</span><div class="fl"><span class="ph">이메일 주소 입력</span></div></div>' +
+      side: { 0: 'l', 1: 'r' },
+      html: '<div class="sp s2"><span class="lb">이메일</span><div class="fl"><span class="ph">이메일 주소 입력</span></div></div>' +
         '<div class="sp s3"><span class="lb">자기소개</span><div class="ta">주말마다 산에 가요. 맛있는 음식을 나누는 걸 좋아해요.</div><span class="cc"><b>31</b>/80</span></div>',
       css: '$ .sp{width:180px}$ .ta{height:70px;padding:9px 12px;background:#fff;border:1px solid #d1d6db;border-radius:8px}$ .cc{display:block;width:max-content;margin:6px 0 0 auto;font-size:11.5px;color:var(--mut)}$ .cc b{color:var(--ink)}',
     },
@@ -65,10 +64,10 @@
   });
 
   T(N, {
-    id: 'floating-label', ko: '라벨·플로팅 라벨', en: 'Label / Floating Label',
+    id: 'floating-label', ko: '입력칸 라벨', en: 'Label / Floating Label',
     ai: 'Form label',
     desc: '입력칸의 이름. 칸 위에 두거나, 칸 안에서 위로 떠오름',
-    aka: ['라벨', '레이블', '입력칸 이름', '필드 이름', '떠오르는 라벨', '움직이는 라벨', '플로팅 플레이스홀더'],
+    aka: ['라벨·플로팅 라벨', '라벨', '레이블', '입력칸 이름', '필드 이름', '떠오르는 라벨', '움직이는 라벨', '플로팅 플레이스홀더'],
     find: '칸 위 이름 글자 입력하면 글자가 위로 올라감 라벨 위로 이동 작아지는 라벨',
     more: 'label은 입력칸의 이름이에요. 보통 칸 바로 위에 둬요. 입력 중에도 늘 보여요.\n\nfloating label은 처음에 칸 안에 있어요. 칸에 focus가 가면 라벨이 작아지며 칸 위쪽으로 올라가요. 자리를 덜 차지하고, 입력 중에도 칸 이름이 보여요.',
     ask: '회원가입 폼의 입력칸마다 위에 label을 둬. 로그인 화면의 입력칸은 floating label 스타일로 바꿔 줘. focus가 가면 라벨이 작아지며 칸 위쪽으로 올라가게 해 줘.',
@@ -80,8 +79,8 @@
     ],
     anat: {
       side: { 2: 'r' },
+      cols: [['라벨', 'Form label', ['.s1']], ['플로팅 라벨', 'Floating label', ['.s3']]],
       html: '<div class="sp s1"><span class="lb">이메일</span><div class="fl"><span class="ph">이메일 주소 입력</span></div></div>' +
-        '<div class="sp s2"><div class="fb"><label>휴대폰 번호</label></div></div>' +
         '<div class="sp s3"><div class="fb on"><label>휴대폰 번호</label><span>010-1234-5678</span></div></div>',
       css: '$ .sp{width:180px}$ .fb{position:relative;height:48px;border:1px solid #d1d6db;border-radius:8px;background:#fff;padding:22px 12px 0}$ .fb label{position:absolute;left:12px;top:14px;color:var(--mut);transition:top .2s,font-size .2s,color .2s}' +
         '$ .fb.on{border:1.5px solid var(--b)}$ .fb.on label{top:6px;font-size:10.5px;font-weight:700;color:var(--b)}',
@@ -246,10 +245,10 @@
   });
 
   T(N, {
-    id: 'validation', ko: '유효성 검사·입력 마스크', en: 'Inline Validation / Error Message / Input Mask',
-    ai: 'Inline validation',
+    id: 'validation', ko: '입력값 검사', en: 'Inline Validation / Error Message / Input Mask',
+    ai: 'Input validation',
     desc: '입력값의 형식을 맞추고, 틀리면 칸 아래에 빨간 안내를 보여 줌',
-    aka: ['유효성 검사 메시지', '에러 메시지', '인라인 에러', '밸리데이션', '경고 문구', '오류 표시', '형식 검사'],
+    aka: ['유효성 검사·입력 마스크', '유효성 검사', '유효성 검사 메시지', '에러 메시지', '인라인 에러', '밸리데이션', '경고 문구', '오류 표시', '형식 검사'],
     find: '빨간 글씨 빨간 테두리 잘못 입력 형식 오류 입력 에러 표시',
     more: '입력값이 규칙에 맞지 않으면 칸 테두리가 빨갛게 바뀌어요. 칸 아래에 무엇이 틀렸는지 보여 줘요(inline validation error). 맞으면 초록 체크로 바꾸기도 해요.\n\nhelper text는 칸 아래의 작은 도움말이에요. 입력 규칙을 미리 알려 줘요. 오류가 나면 그 자리에 오류 문구가 대신 떠요.\n\ninput mask는 입력하는 동안 형식을 자동으로 맞춰요. 예: 전화번호 010-1234-5678, 금액 1,000,000. 사용자는 숫자만 치면 돼요. 그래서 형식 오류가 덜 나요. 비밀번호를 ●로 가리는 것과는 다른 뜻이에요.',
     ask: '이메일 칸 아래에 helper text로 ‘로그인할 때 쓰는 주소예요’를 보여 줘. 칸에서 focus가 빠질 때 형식을 검사해 줘. 틀리면 테두리를 빨갛게 하고 그 자리에 inline validation error ‘올바른 이메일 형식이 아니에요’를 보여 줘. 휴대폰 번호 칸에는 input mask를 넣어 010-1234-5678 형식으로 맞춰 줘.',
@@ -261,10 +260,11 @@
       ['.mk', 'Input mask', '입력 마스크', .5, 1],
     ],
     anat: {
-      html: '<div class="sp s1"><span class="lb">이메일</span><div class="fl"><span class="ph">이메일 입력</span></div><span class="hp">로그인할 때 쓰는 주소예요</span></div>' +
-        '<div class="sp s2"><span class="lb">이메일</span><div class="fl er"><span>hong@example</span></div><span class="msg">올바른 이메일 형식이 아니에요</span></div>' +
+      cols: [['유효성 검사', 'Inline validation', ['.s1']], ['입력 마스크', 'Input mask', ['.s3']]],
+      html: '<div class="sp s1"><span class="lb">비밀번호</span><div class="fl"><span class="ph">비밀번호 입력</span></div><span class="hp">영문과 숫자를 섞어 8자 이상</span>' +
+        '<div class="s2"><span class="lb">이메일</span><div class="fl er"><span>hong@example</span></div><span class="msg">올바른 이메일 형식이 아니에요</span></div></div>' +
         '<div class="sp s3"><span class="lb">휴대폰 번호</span><div class="fl"><span>010<b class="mk">-</b>1234-5678</span></div></div>',
-      css: '$ .sp{width:180px}$ .er{border:1.5px solid var(--red)}$ .msg{display:block;margin-top:6px;font-size:11.5px;color:var(--red)}$ .mk{font-weight:400}$ .msg{transition:opacity .2s}$ .ok3{border:1.5px solid var(--grn)}',
+      css: '$ .sp{width:180px}$ .s2{margin-top:18px}$ .er{border:1.5px solid var(--red)}$ .msg{display:block;margin-top:6px;font-size:11.5px;color:var(--red)}$ .mk{font-weight:400}$ .msg{transition:opacity .2s}$ .ok3{border:1.5px solid var(--grn)}',
       // 틀린 형식을 치면 빨간 오류 문구가 뜨고, 고치면 사라진다. 휴대폰 번호는 숫자만 쳐도 줄표가 저절로 들어간다
       init: S => { S.off('.s2 .fl', 'er'); S.txt('.s2 .fl span', ''); S.css('.s2 .msg', { opacity: 0 }); S.txt('.s3 .fl span', ''); },
       play: async S => {
@@ -537,10 +537,10 @@
   });
 
   T(N, {
-    id: 'checkbox', ko: '체크박스·라디오·토글', en: 'Checkbox / Radio Button / Toggle Switch',
+    id: 'checkbox', ko: '선택 컨트롤', en: 'Checkbox / Radio Button / Toggle Switch',
     ai: 'Selection controls',
     desc: '여러 개 고르기, 하나만 고르기, 켜고 끄기를 하는 선택 칸',
-    aka: ['체크박스', '체크 박스', '선택 상자', '전체 동의(체크박스)', '선택 컨트롤'],
+    aka: ['체크박스·라디오·토글', '체크박스', '체크 박스', '선택 상자', '전체 동의(체크박스)', '선택 컨트롤'],
     find: '네모 체크 여러개 선택 약관 동의 전체 동의 v 표시',
     more: 'Checkbox는 여러 항목을 각각 켜고 꺼요. 여러 개를 동시에 고를 수 있어요. ‘전체 동의’처럼 하위 항목을 한 번에 켜는 상위 checkbox도 흔해요. 일부만 켜지면 ‘–’ 모양(indeterminate)으로 보여 줘요.\n\nRadio button은 여러 보기 중 하나만 골라요. 하나를 누르면 나머지는 꺼져요. 보기가 적을 때 써요. 보기가 많으면 select dropdown을 써요. 보기마다 설명이 길면 줄 전체를 테두리 있는 카드로 만들어요. 이것을 radio cards(choice cards)라고 해요.\n\nToggle switch는 켜짐과 꺼짐을 바꾸는 스위치예요. 누르는 즉시 설정이 적용될 때 써요. ‘저장’을 눌러야 적용되는 항목에는 checkbox가 더 맞아요.',
     ask: '약관 동의 화면에 ‘전체 동의’ checkbox를 넣어 줘. 하위 항목이 모두 켜지면 ‘전체 동의’도 자동으로 켜 줘. 배송 방법은 radio buttons로 바꿔 줘. 푸시 알림 항목은 toggle switch로 바꿔 줘.',
@@ -555,6 +555,7 @@
       ['.tg b', 'Thumb', '손잡이', .5, 1],
     ],
     anat: {
+      cols: [['체크박스', 'Checkbox', ['.g1']], ['라디오 버튼', 'Radio button', ['.g2']], ['선택 카드', 'Choice cards', ['.g3']], ['토글 스위치', 'Toggle switch', ['.g4']]],
       html: '<div class="sp g1"><div class="cb all mid"><i></i><b>전체 동의</b></div><div class="sep"></div><div class="cb on i1"><i></i><span>이용약관 (필수)</span></div><div class="cb"><i></i><span>마케팅 (선택)</span></div></div>' +
         '<div class="sp g2"><div class="rb on"><i></i>일반 배송</div><div class="rb"><i></i>빠른 배송</div></div>' +
         '<div class="sp g3"><div class="rc on"><i></i><b>월간</b><span>9,900원</span></div><div class="rc"><i></i><b>연간</b><span>99,000원</span></div></div>' +
@@ -777,6 +778,7 @@
       ['.hand', 'Clock hand', '바늘', .7, .5],
     ],
     anat: {
+      cols: [['날짜 선택', 'Date picker', ['.sp:nth-child(1)']], ['시간 입력', 'Time field', ['.sp:nth-child(2)']], ['휠 피커', 'Wheel picker', ['.wp']], ['시계 다이얼', 'Clock dial time picker', ['.dial']]],
       side: { 8: 'b' },
       html: '<div class="sp"><div class="fl dp on">' + I.cal + '<span>2026. 12. 24</span></div>' +
         '<div class="cal sf"><div class="mh">' + I.chevL + '<b>2026년 12월</b>' + I.chevR + '</div><div class="g">' +
@@ -1071,9 +1073,9 @@
       ['.pb', 'Progress bar', '진행 막대', .5, 1],
     ],
     anat: {
-      html: '<div class="sp dz">' + I.upload + '<span>파일을 끌어다 놓으세요</span><span class="cap">또는 눌러서 고르기</span></div>' +
-        '<div class="sp fi sf"><span class="fic">' + I.file + '</span><div class="grow"><div class="between"><b>기획안.pdf</b><span class="cap">60%</span></div><div class="pb"><i></i></div></div></div>',
-      css: '$ .dz{width:210px;height:110px;border:1.5px dashed #b0b8c1;border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}$ .dz .ic{width:22px;height:22px;color:var(--mut)}' +
+      html: '<div class="sp up"><div class="dz">' + I.upload + '<span>파일을 끌어다 놓으세요</span><span class="cap">또는 눌러서 고르기</span></div>' +
+        '<div class="fi sf"><span class="fic">' + I.file + '</span><div class="grow"><div class="between"><b>기획안.pdf</b><span class="cap">60%</span></div><div class="pb"><i></i></div></div></div></div>',
+      css: '$ .up{display:flex;flex-direction:column;gap:8px}$ .dz{width:210px;height:110px;border:1.5px dashed #b0b8c1;border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}$ .dz .ic{width:22px;height:22px;color:var(--mut)}' +
         '$ .fi{width:210px;display:flex;gap:10px;align-items:center;padding:10px 12px}$ .fic{width:32px;height:32px;border-radius:8px;background:var(--bg2);display:grid;place-items:center}$ .fic .ic{color:var(--mut)}' +
         '$ .dz{transition:border-color .2s,background .2s}$ .dz.ov{border-color:var(--b);background:var(--b2)}$ .fi{transition:opacity .2s}$ .pb{height:5px;border-radius:3px;background:var(--ln);margin-top:6px;overflow:hidden}$ .pb i{display:block;width:60%;height:100%;background:var(--b)}',
       // 파일을 끌어다 놓으면 영역이 파랗게 바뀌고, 올린 파일의 진행 막대가 찬다

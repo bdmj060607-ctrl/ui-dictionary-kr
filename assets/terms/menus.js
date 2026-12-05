@@ -20,6 +20,7 @@
       ['.hb', 'Hamburger button', '햄버거 버튼', .5, 0],
     ],
     anat: {
+      cols: [['케밥 메뉴', 'Kebab menu', ['.sk']], ['미트볼 메뉴', 'Meatball menu', ['.sk2']], ['와플 메뉴', 'App launcher (waffle menu)', ['.sw']], ['햄버거 메뉴', 'Hamburger menu', ['.sh']]],
       html: '<div class="sp sk"><span class="kb ib">' + I.moreV + '</span><div class="mn sf"><span>' + I.edit + '수정</span><span class="rd">' + I.trash + '삭제</span></div></div>' +
         '<div class="sp sk2"><span class="mb ib">' + I.moreH + '</span><div class="mn sf hz"><span>' + I.edit + '수정</span><span class="rd">' + I.trash + '삭제</span></div></div>' +
         '<div class="sp sw"><span class="wf ib">' + '<i></i>'.repeat(9) + '</span><div class="lp3 sf">' + [['메일', '#3182f6'], ['캘린더', '#12b886'], ['드라이브', '#f5b83d'], ['문서', '#4e5968'], ['사진', '#f04452'], ['지도', '#8d6cf0']].map(a => '<span class="ap"><i style="background:' + a[1] + '"></i>' + a[0] + '</span>').join('') + '</div></div>' +
@@ -221,12 +222,12 @@
       ['.lp', 'Long press', '길게 누르기', 1, .5],
     ],
     anat: {
+      side: { 3: 'r' },
       html: '<div class="sp sc"><div class="fs"><div class="f"><span>' + I.folder + '</span>사진</div><div class="f on"><span>' + I.file + '</span>기획서</div><div class="f"><span>' + I.image + '</span>로고</div></div>' +
-        '<div class="cx sf mn"><span>열기</span><span>이름 바꾸기</span><i></i><span class="rd">삭제</span></div></div>' +
-        '<div class="sp lp"><div class="f on"><span>' + I.file + '</span>기획서</div><i class="tap"><b></b><b></b></i></div>',
+        '<div class="cx sf mn"><span>열기</span><span>이름 바꾸기</span><i></i><span class="rd">삭제</span></div><i class="tap lp"><b></b><b></b></i></div>',
       css: '$ .sc{width:200px;height:190px}$ .fs{display:flex;gap:10px}$ .f{width:54px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border-radius:8px;font-size:11.5px;cursor:context-menu}$ .f span .ic{width:26px;height:26px;color:#4e5968}$ .f.on{background:var(--b2)}' +
         '$ .cx{position:absolute;left:50px;top:74px;width:150px}$ .cx i{display:block;height:1px;margin:4px 2px;background:var(--ln)}$ .rd{color:var(--red)}$ .cx span{cursor:pointer}$ .cx span:hover{background:var(--bg2)}' +
-        '$ .lp .f{width:70px}$ .tap{position:absolute;left:38px;top:22px;width:30px;height:30px}$ .tap b{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(25,31,40,.55)}$ .tap b+b{inset:7px;background:rgba(25,31,40,.35);border:0}$ .hz{visibility:hidden}',
+        '$ .tap{position:absolute;left:92px;top:34px;width:26px;height:30px;pointer-events:none}$ .tap b{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(25,31,40,.55)}$ .tap b+b{inset:7px;background:rgba(25,31,40,.35);border:0}$ .hz{visibility:hidden}',
       // 파일을 오른쪽 클릭하거나 길게 누르면 그 자리에 메뉴가 뜬다. 다른 곳을 누르면 닫힌다
       live: root => {
         const sc = root.querySelector('.sc'), cx = root.querySelector('.cx');
@@ -373,16 +374,14 @@
         '<div class="sp lv lv2 sf"><div class="hh bk">‹ 신발</div><div class="it">운동화</div><div class="it">구두</div><div class="it">샌들</div></div>',
       css: '$ .lv{width:160px;overflow:hidden}$ .hh{padding:10px 12px;font-weight:700;border-bottom:1px solid var(--ln)}$ .it{display:flex;align-items:center;height:36px;padding:0 12px}$ .it+.it{border-top:1px solid var(--ln)}' +
         '$ .it em{margin-left:auto;font-style:normal;color:var(--mut);font-size:15px}$ .it.hv{background:var(--bg2)}',
-      // 항목을 누르면 메뉴 전체가 옆으로 밀려 다음 단계 목록으로 바뀐다. ‘‹’를 누르면 돌아온다
+      // 왼쪽(1단계)의 항목을 누르면 오른쪽에 다음 단계 목록이 밀려 들어온다. 왼쪽은 1단계 그대로 둔다
       play: async S => {
-        const l1 = S.q('.lv1'), l2 = S.q('.lv2'), a = l1.innerHTML, b = l2.innerHTML;
-        const slide = async (html, dir) => {
-          await S.anim(260, t => l1.querySelectorAll(':scope > *').forEach(e => { e.style.transform = 'translateX(' + (-dir * t * 100) + '%)'; }), 'in');
-          l1.innerHTML = html;
-          await S.anim(300, t => l1.querySelectorAll(':scope > *').forEach(e => { e.style.transform = 'translateX(' + (dir * (1 - t) * 100) + '%)'; }), 'out');
-        };
-        await S.tap('.lv1 .it:nth-child(3)'); await slide(b, 1); await S.w(900);
-        await S.tap('.lv1 .bk'); await slide(a, -1); await S.w(700); S.hide();
+        const kids = () => S.qa('.lv2 > *');
+        const slide = (dir, out) => S.anim(out ? 240 : 300, t => kids().forEach(e => { e.style.transform = 'translateX(' + (out ? dir * t : dir * (1 - t)) * 100 + '%)'; }), out ? 'in' : 'out');
+        S.off('.lv1 .it:nth-child(3)', 'hv'); await S.w(500);
+        await S.tap('.lv1 .it:nth-child(3)'); S.on('.lv1 .it:nth-child(3)', 'hv');
+        await slide(-1, true); await slide(1, false); await S.w(1200);
+        S.hide(); await S.w(400);
       },
     },
     demo: {

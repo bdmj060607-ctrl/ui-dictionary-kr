@@ -3,10 +3,10 @@
   const N = 'bars';
 
   T(N, {
-    id: 'sticky-header', ko: '스티키 헤더', en: 'Sticky Header / Hide-on-scroll Header / Collapsing Header',
-    ai: 'Sticky header',
+    id: 'sticky-header', ko: '스크롤 헤더', en: 'Sticky Header / Hide-on-scroll Header / Collapsing Header',
+    ai: 'Scroll-aware header',
     desc: '스크롤할 때 헤더가 위에 붙거나, 숨거나, 작아지는 방식',
-    aka: ['고정 헤더', '플로팅 헤더', 'Fixed Header', '스크롤 헤더'],
+    aka: ['스티키 헤더', '고정 헤더', '플로팅 헤더', 'Fixed Header', '스크롤 헤더'],
     find: '스크롤해도 위에 고정 따라오는 상단 바 붙어있는 헤더 스크롤하면 헤더 사라짐 제목 작아짐',
     more: 'Sticky header는 스크롤해도 화면 맨 위에 남아요. 스크롤이 시작되면 아래에 선이나 배경을 더하는 경우가 많아요.\n\nHide-on-scroll header는 아래로 스크롤하면 숨어요. 위로 조금만 올려도 다시 보여요. 읽는 동안 화면을 넓게 쓸 수 있어요.\n\nCollapsing header는 처음에 제목을 크게 보여 줘요. 스크롤하면 큰 제목이 작아져 바 가운데로 들어가요. iOS에서는 large title, Android에서는 collapsing toolbar라고 해요.',
     ask: '헤더를 sticky header로 만들어 줘. 스크롤이 시작되면 헤더 아래에 1px 선을 넣어 줘. 모바일에서는 hide-on-scroll header로 바꿔서 아래로 스크롤하면 숨겨 줘. 목록 화면 제목은 collapsing header로 만들어 줘.',
@@ -18,6 +18,7 @@
       ['.s3 .lt', 'Collapsing header', '접히는 헤더 (큰 제목)', 0, .5],
     ],
     anat: {
+      cols: [['스티키 헤더', 'Sticky header', ['.s1']], ['숨는 헤더', 'Hide-on-scroll header', ['.s2']], ['접히는 헤더', 'Collapsing header', ['.s3']]],
       html: '<div class="sp s1 vp"><div class="hd"><b>피드</b>' + I.bell + '</div><div class="ct">' + [80,60,90,70,85,55,75].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div></div>' +
         '<div class="sp s2"><div class="hd gh"><b>피드</b>' + I.bell + '</div><div class="vp"><div class="ct">' + [80,60,90,70,85,55,75,65].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div></div></div>' +
         '<div class="sp s3 vp"><div class="hd nb"><span></span>' + I.search + '</div><div class="lt">장바구니</div><div class="ct">' + [80,60,90,70].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div></div>',

@@ -36,6 +36,18 @@
   }));
   const catOf = id => CATS.find(c => c.id === id);
 
+  /* 열 나누기: anat.cols = [[한국어, 'English name', [표본 선택자...]], ...]
+   * 한 카드에 묶인 용어를 점선으로 나눈 열에 두고, 열 아래 가운데에 이름을 단다. 이름을 누르면 영어 이름이 복사된다 */
+  ordered.forEach(t => {
+    const a = t.anat;
+    if (!a || !a.cols) return;
+    const d = document.createElement('div');
+    d.innerHTML = a.html;
+    a.html = a.cols.map(([ko, en, sels]) => '<div class="col">' +
+      sels.map(s => { const e = d.querySelector(':scope > ' + s); return e ? e.outerHTML : ''; }).join('') +
+      '<button type="button" class="cname" data-copy="' + en.replace(/"/g, '&quot;') + '">' + I.copy + '<b>' + ko + '</b><code>' + en + '</code></button></div>').join('');
+  });
+
   /* 데모 CSS 모으기 */
   const css = ordered.filter(t => t.demo && t.demo.css)
     .map(t => t.demo.css.replace(/\$/g, '.d-' + t.id)).join('\n') +
@@ -553,6 +565,20 @@
   const figCls = t => 'dm ax ax-' + t.id + (t.anat.d ? ' d-' + t.id : '');
   /* 넓은 화면에서 표본을 한 줄에 최대 3개 둔다. 들어가지 않으면 열 수를 줄인다 */
   function fitCols(ax) {
+    // 열 나누기: 한 줄에 들어가는 만큼 열을 두고, 남는 열은 다음 줄로 보낸다. 열 사이는 점선
+    const cols = ax.querySelectorAll(':scope > .col');
+    if (cols.length) {
+      // 줄 수를 늘려 가며 고른다 (4개면 4 → 2×2 → 1). 한 열만 따로 남는 줄을 줄인다
+      let c = cols.length;
+      for (let r = 1; c > 1; r++) {
+        c = Math.ceil(cols.length / r);
+        ax.style.gridTemplateColumns = 'repeat(' + c + ', minmax(max-content, 1fr))';
+        if (ax.scrollWidth <= ax.parentElement.clientWidth + 1) break;
+      }
+      ax.style.gridTemplateColumns = 'repeat(' + c + ', minmax(max-content, 1fr))';
+      cols.forEach((e, i) => { e.classList.toggle('cl', i % c > 0); e.classList.toggle('ct', i >= c); });
+      return;
+    }
     const sps = ax.querySelectorAll(':scope > .sp');
     for (let c = Math.min(3, sps.length || 1); c >= 1; c--) {
       ax.style.setProperty('--c', c);
@@ -796,7 +822,13 @@
     if (!b) return;
     e.preventDefault();
     const text = b.dataset.copy;
-    const done = () => {
+    const done = b.classList.contains('cname') ? () => {
+      // 열 이름: 아이콘만 체크로 바꾼다
+      const ic = b.querySelector('svg'), keep = ic.outerHTML;
+      ic.outerHTML = I.check; b.classList.add('on');
+      clearTimeout(b._t);
+      b._t = setTimeout(() => { b.querySelector('svg').outerHTML = keep; b.classList.remove('on'); }, 2000);
+    } : () => {
       b.innerHTML = COPY_DONE;
       b.classList.add('on');
       clearTimeout(b._t);

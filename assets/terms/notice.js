@@ -18,6 +18,7 @@
       ['.ud', 'Action button', '실행 취소 버튼', 1, .5],
     ],
     anat: {
+      cols: [['토스트', 'Toast', ['.sp:nth-child(1)']], ['스낵바', 'Snackbar', ['.sp:nth-child(2)']]],
       html: '<div class="sp"><div class="ts">' + I.check + '모두 읽음으로 표시했어요</div></div><div class="sp"><div class="sb"><span>삭제했어요</span><b class="ud">실행 취소</b></div></div>',
       css: '$ .ts,$ .sb{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;background:#1d2129;color:#fff;font-size:12.5px}$ .ts .ic{width:16px;height:16px;color:#4ad395}' +
         '$ .sb{width:230px;justify-content:space-between}$ .ud{color:#8cb8ff}$ .ts,$ .sb{transition:opacity .25s,transform .25s}$ .hz{opacity:0;transform:translateY(12px)}',
@@ -64,10 +65,10 @@
   });
 
   T(N, {
-    id: 'banner', ko: '배너 알림·인라인 알림', en: 'Alert Banner / Inline Alert / Callout',
-    ai: 'Alert banner and inline alert',
+    id: 'banner', ko: '알림 배너', en: 'Alert Banner / Inline Alert / Callout',
+    ai: 'Alert banner',
     desc: '닫을 때까지 남는 안내: 화면 위 띠, 내용 사이 상자',
-    aka: ['배너 알림', '공지 배너', '알림 바', '띠 배너', '상단 배너'],
+    aka: ['배너 알림·인라인 알림', '배너 알림', '공지 배너', '알림 바', '띠 배너', '상단 배너'],
     find: '위쪽 띠 공지 노란 안내 박스 점검 안내 닫기 버튼 있는 안내 내용 중간에 색깔 박스 느낌표 아이콘 주의 팁',
     more: '두 가지 모두 사용자가 닫거나 문제가 풀릴 때까지 남는 안내예요. 색으로 종류를 나눠요: 정보는 파랑, 경고는 노랑, 오류는 빨강, 성공은 초록이에요. 잠깐 떴다 사라지는 toast와 달라요.\n\nAlert banner는 화면 위쪽에 띠처럼 붙어요. 점검 안내처럼 화면 전체에 관한 내용을 담아요. 오른쪽 X로 닫아요.\n\nInline alert는 본문이나 폼 사이, 관련 내용 바로 옆에 놓이는 상자예요. 왼쪽 아이콘과 배경색으로 종류를 나눠요. 문서에서는 callout이라고 많이 불러요.',
     ask: '대시보드 맨 위에 노란 경고 alert banner를 넣어 줘. 문구는 ‘12월 10일 새벽 2시~4시 점검 예정’이야. 오른쪽 X를 누르면 닫히게 해 줘. 결제 수단 입력 위에는 노란 inline alert ‘등록된 카드가 3일 뒤 만료돼요’를 넣어 줘. 오른쪽에 ‘카드 변경’ text link를 넣어 줘.',
@@ -80,8 +81,9 @@
       ['.ia.wn a', 'Action link', '행동 링크', 1, .5],
     ],
     anat: {
+      cols: [['배너 알림', 'Alert banner', ['.sp:nth-child(1)']], ['인라인 알림', 'Inline alert', ['.sp:nth-child(2)']]],
       html: '<div class="sp"><div class="bn">' + I.alert + '<span class="grow">12월 10일 새벽 2~4시에 서버 점검이 있어요</span><span class="xx">' + I.x + '</span></div></div>' +
-        '<div class="sp"><div class="ia wn">' + I.alert + '<span class="msg">등록된 카드가 3일 뒤 만료돼요.</span><a>카드 변경</a></div></div><div class="sp"><div class="ia inf">' + I.info + '<span class="msg">해외 결제는 수수료가 붙어요.</span></div></div>',
+        '<div class="sp"><div class="ia wn">' + I.alert + '<span class="msg">등록된 카드가 3일 뒤 만료돼요.</span><a>카드 변경</a></div></div>',
       css: '$ .bn{display:flex;align-items:center;gap:8px;width:270px;padding:10px 12px;background:#fff5d6;border:1px solid #f2d27a;border-radius:8px;font-size:12px}$ .bn > .ic{width:16px;height:16px;color:#c98a00}$ .xx .ic{width:14px;height:14px}' +
         '$ .ia{display:flex;align-items:center;gap:8px;width:250px;padding:10px 12px;border-radius:8px;font-size:12px}$ .ia > .ic{width:16px;height:16px}$ .msg{flex:1}' +
         '$ .wn{background:#fff5d6;border:1px solid #f2d27a}$ .wn > .ic{color:#c98a00}$ .wn a{font-weight:700;text-decoration:underline;white-space:nowrap}$ .inf{background:#eef4ff;border:1px solid #c5d8fb}$ .inf > .ic{color:var(--b)}',

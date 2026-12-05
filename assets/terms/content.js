@@ -79,10 +79,10 @@
   });
 
   T(N, {
-    id: 'accordion', ko: '아코디언·더보기', en: 'Accordion / Read More',
-    ai: 'Accordion and read more toggle',
+    id: 'accordion', ko: '접고 펼치기', en: 'Accordion / Read More',
+    ai: 'Expand and collapse',
     desc: '접어 둔 내용을 눌러서 펼치고 다시 접는 UI',
-    aka: ['아코디언', '접이식 메뉴', '펼침 메뉴', '익스팬더', 'Collapse', '토글 목록', 'FAQ 목록'],
+    aka: ['아코디언·더보기', '아코디언', '접이식 메뉴', '펼침 메뉴', '익스팬더', 'Collapse', '토글 목록', 'FAQ 목록'],
     find: '누르면 펼쳐짐 접었다 폈다 자주 묻는 질문 FAQ 화살표 눌러서 내용 보기 글 더보기 긴 글 접힘',
     more: 'Accordion은 제목을 누르면 아래 내용이 펼쳐지고, 다시 누르면 접혀요. FAQ처럼 항목이 많을 때 써요. 하나만 펼치는 방식과 여러 개를 함께 펼치는 방식이 있어요.\n\nRead more toggle은 긴 글을 몇 줄만 보여 주고 끝에 ‘더보기’를 붙여요. 누르면 전체가 펼쳐지고 ‘접기’로 바뀌어요. 목록에 항목을 더 불러오는 load more button과 달라요.\n\n칸보다 긴 글자를 잘라 끝에 ‘…’을 붙이는 처리는 text truncation이에요. 한 줄만 남기거나 몇 줄까지 보여 주고 자를 수 있어요(line clamp).',
     ask: 'FAQ를 accordion으로 만들어 줘. 질문을 누르면 답을 부드럽게 펼치고 화살표를 위로 돌려 줘. 리뷰 본문에는 read more toggle을 넣어 줘. 처음에는 2줄만 보여 주고 ‘더보기’를 누르면 전체를 펼쳐 줘. 상품명이 길면 한 줄로 자르고 ellipsis(…)를 붙여 줘.',
@@ -96,20 +96,13 @@
       ['.mr2', 'Read more toggle', '더보기 버튼', 1, .5],
     ],
     anat: {
+      cols: [['아코디언', 'Accordion', ['.s1']], ['말줄임표', 'Text truncation', ['.sp:nth-child(2)']], ['더보기', 'Read more toggle', ['.s3']]],
       html: '<div class="sp s1"><div class="ac op"><div class="q">배송은 얼마나 걸리나요?' + I.chevD + '</div><div class="a">보통 2~3일 안에 도착해요.</div></div><div class="ac"><div class="q">주문을 취소할 수 있나요?' + I.chevD + '</div><div class="a">결제 후 1시간 안에는 바로 취소돼요.</div></div></div>' +
         '<div class="sp"><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터</b></div>' +
         '<div class="sp s3"><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨요.</p><span class="mr2">더보기</span></div>',
       css: '$ .s1{width:250px}$ .ac{border-bottom:1px solid #d1d6db}$ .ac:first-child{border-top:1px solid #d1d6db}$ .q{display:flex;align-items:center;justify-content:space-between;height:44px;font-weight:700}$ .q .ic{width:16px;height:16px;color:var(--mut)}' +
         '$ .op .q .ic{transform:rotate(180deg)}$ .a{padding:0 0 12px;color:#4e5968;font-size:12.5px}$ .ac:not(.op) .a{display:none}$ .q .ic{transition:transform .2s}$ .q,$ .mr2{cursor:pointer}$ .rv.ex{-webkit-line-clamp:unset}' +
         '$ .nm3{display:block;width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}$ .s3{width:220px}$ .rv{margin:0;color:#4e5968;font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}$ .mr2{display:inline-block;margin-top:4px;font-weight:700;color:var(--mut);font-size:12px}',
-      // 왼쪽: 질문을 차례로 펼치고, 더보기로 글을 펼쳤다 접는다
-      play: async S => {
-        await S.tap('.ac:nth-child(2) .q'); S.off('.ac', 'op'); S.on('.ac:nth-child(2)', 'op'); await S.w(1000);
-        await S.tap('.ac:nth-child(1) .q'); S.off('.ac', 'op'); S.on('.ac:nth-child(1)', 'op'); await S.w(700);
-        await S.tap('.mr2'); S.on('.rv', 'ex'); S.txt('.mr2', '접기'); await S.w(1100);
-        await S.tap('.mr2'); S.off('.rv', 'ex'); S.txt('.mr2', '더보기'); S.hide(); await S.w(500);
-      },
-      // 오른쪽: 질문 줄과 더보기를 직접 누른다
       live: root => {
         root.addEventListener('click', e => {
           const q = e.target.closest('.q');
@@ -147,10 +140,10 @@
   });
 
   T(N, {
-    id: 'carousel', ko: '캐러셀·가로 스크롤', en: 'Carousel / Horizontal Scroll List',
+    id: 'carousel', ko: '가로 넘김 목록', en: 'Carousel / Horizontal Scroll List',
     ai: 'Carousel',
     desc: '옆으로 넘겨 보는 영역: 한 장씩, 또는 자유롭게',
-    aka: ['캐러셀', '슬라이더', '롤링 배너', '슬라이드 배너', '배너 슬라이드', '이미지 슬라이더', '스와이퍼'],
+    aka: ['캐러셀·가로 스크롤', '캐러셀', '슬라이더', '롤링 배너', '슬라이드 배너', '배너 슬라이드', '이미지 슬라이더', '스와이퍼'],
     find: '옆으로 넘기는 배너 자동으로 넘어가는 이미지 메인 배너 좌우 화살표 넘기기 옆으로 밀어서 보는 목록 오른쪽이 잘려 보임',
     more: 'Carousel은 여러 장의 내용을 한 자리에서 한 장씩 옆으로 넘겨 보여 줘요. 자동으로 넘어가거나 스와이프로 넘겨요. 아래 점(page indicator)으로 지금 몇 번째인지 알려요. 현재 점을 길쭉하게 늘리거나 ‘1/5’처럼 숫자로 보여 주기도 해요. 한국에서는 ‘롤링 배너’라고도 불러요.\n\nHorizontal scroll list는 옆으로 밀어서 보는 한 줄 목록이에요. 한 번에 여러 항목이 보여요. 다음 항목이 오른쪽에서 일부 보여서 더 있다는 걸 알려 줘요. 손을 떼면 항목이 정해진 위치에 맞춰 멈추는 효과를 scroll snap이라고 해요.',
     ask: '메인 상단에 이벤트 배너 carousel을 넣어 줘. 3초마다 자동으로 넘겨 줘. 아래에 page indicator dots를 넣어 줘. ‘최근 본 상품’은 horizontal scroll list로 만들어 줘. 다음 카드가 살짝 보이게 해 줘. 손을 떼면 카드 단위로 scroll snap되게 해 줘.',
@@ -165,6 +158,7 @@
       ['.hc:nth-child(4)', 'Peeking item', '살짝 보이는 다음 항목', .08, .4],
     ],
     anat: {
+      cols: [['캐러셀', 'Carousel', ['.s1']], ['가로 스크롤 목록', 'Horizontal scroll list', ['.s2']]],
       side: { 1: 'l', 6: 'r' },
       html: '<div class="sp s1"><div class="vw"><div class="tr"><div class="sl2 a"><b>겨울 세일</b><span>최대 50%</span></div><div class="sl2 b"><b>신규 회원 쿠폰</b></div><div class="sl2 c"><b>무료 배송 주간</b></div></div><span class="ar2 l">' + I.chevL + '</span><span class="ar2 r">' + I.chevR + '</span></div><div class="dts"><i class="on"></i><i></i><i></i></div></div>' +
         '<div class="sp s2"><div class="hv"><div class="htr">' + [['#ffd0be', '머그컵'], ['#cfe0ff', '러그'], ['#f8e3a8', '조명'], ['#c3f0dc', '화분'], ['#e0d4ff', '쿠션'], ['#ffcdb8', '액자']].map(c => '<div class="hc"><i style="background:' + c[0] + '"></i>' + c[1] + '</div>').join('') + '</div></div></div>',
@@ -318,9 +312,9 @@
       ['.ag .mr', 'Overflow count', '나머지 인원', 1, .5],
     ],
     anat: {
-      html: '<div class="sp s1"><span class="av im3"><i></i></span></div><div class="sp s2"><span class="av a2">하</span><i class="sd2"></i></div><div class="sp s4"><span class="av df">' + I.user + '</span></div>' +
+      html: '<div class="sp r3"><span class="s1"><span class="av im3"><i></i></span></span><span class="s2"><span class="av a2">하</span><i class="sd2"></i></span><span class="s4"><span class="av df">' + I.user + '</span></span></div>' +
         '<div class="sp ag"><span class="av">민</span><span class="av a2">하</span><span class="av a3">준</span><span class="av a4">홍</span><span class="av mr">+5</span></div>',
-      css: '$ .av{width:44px;height:44px;font-size:15px;box-shadow:0 0 0 2px #fff}$ .im3{background:#cfdcff;overflow:hidden;display:block;position:relative}$ .im3 i{position:absolute;left:12px;top:9px;width:20px;height:20px;border-radius:50%;background:#7d93c9}$ .im3::after{content:"";position:absolute;left:5px;top:31px;width:34px;height:30px;border-radius:50%;background:#7d93c9}' +
+      css: '$ .r3{display:flex;gap:24px}$ .r3 > span{position:relative;display:block}$ .av{width:44px;height:44px;font-size:15px;box-shadow:0 0 0 2px #fff}$ .im3{background:#cfdcff;overflow:hidden;display:block;position:relative}$ .im3 i{position:absolute;left:12px;top:9px;width:20px;height:20px;border-radius:50%;background:#7d93c9}$ .im3::after{content:"";position:absolute;left:5px;top:31px;width:34px;height:30px;border-radius:50%;background:#7d93c9}' +
         '$ .sd2{position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:var(--grn);border:2px solid #fff}$ .df{background:#e5e8eb;color:#9aa4b0}$ .df .ic{width:24px;height:24px}' +
         '$ .ag{display:flex}$ .ag .av{width:34px;height:34px;font-size:12px}$ .ag .av+.av{margin-left:-8px}$ .mr{background:#e5e8eb;color:#4e5968}',
     },
