@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로젝트
 
-한국어 UI 용어 사전. 웹·앱 UI 용어(현재 108개, 15개 범주)마다 JS로 반복 재생되는 예시가 붙어 있다. 게임 UI는 범위 밖이다.
+한국어 UI 용어 사전. 웹·앱 UI 용어(현재 108개, 16개 범주)마다 JS로 반복 재생되는 예시가 붙어 있다. 게임 UI는 범위 밖이다.
 사이트는 GitHub Pages(`main` 브랜치 루트)로 배포된다: https://bdmj060607-ctrl.github.io/ui-dictionary-kr/
 
 ## 명령
@@ -20,7 +20,7 @@ python3 -m http.server 8000        # http://localhost:8000 에서 확인
 ```sh
 node -e '
 global.window=global; const fs=require("fs");
-for (const f of ["icons.js","terms/_base.js","terms/input.js","terms/buttons.js","terms/menus.js","terms/tabs.js","terms/bars.js","terms/overlay.js","terms/notice.js","terms/state.js","terms/loading.js","terms/emphasis.js","terms/content.js","terms/data.js","terms/layout.js","terms/gesture.js","terms/effect.js"]) eval(fs.readFileSync("assets/"+f,"utf8"));
+for (const f of ["icons.js","terms/_base.js","terms/input.js","terms/buttons.js","terms/menus.js","terms/nav.js","terms/tabs.js","terms/bars.js","terms/overlay.js","terms/notice.js","terms/state.js","terms/loading.js","terms/emphasis.js","terms/content.js","terms/data.js","terms/layout.js","terms/gesture.js","terms/effect.js"]) eval(fs.readFileSync("assets/"+f,"utf8"));
 const ids=new Set(), dup=[]; TERMS.forEach(t=>{ if(ids.has(t.id)) dup.push(t.id); ids.add(t.id); });
 const bad=TERMS.flatMap(t=>(t.rel||[]).filter(r=>!ids.has(r)).map(r=>t.id+"->"+r));
 eval(fs.readFileSync("assets/poses.js","utf8"));
