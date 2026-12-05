@@ -7,21 +7,17 @@
   T(N, {
     id: 'text-field', ko: '텍스트 필드', en: 'Text Field / Input',
     ai: 'Text input',
-    desc: '글자를 입력받는 칸 (한 줄·여러 줄)',
+    desc: '한 줄 글자를 입력받는 칸',
     aka: ['입력창', '인풋', '입력 필드', '텍스트 박스', '텍스트 인풋', '입력칸'],
     find: '글자 입력 칸 네모 칸 입력 박스 이름 적는 곳',
-    more: '글자를 입력하는 칸이에요. 칸을 누르면(focus) 테두리 색이 바뀌어요. 한 줄 입력칸은 text input, 여러 줄 입력칸은 textarea라고 해요. textarea는 내용이 늘면 높이가 따라 커지게 만들 수 있어요. placeholder는 입력 전에 칸 안에 흐리게 보이는 예시 문구예요. 입력을 시작하면 사라져요. helper text는 칸 아래의 작은 도움말이에요. 입력 중에도 사라지지 않아요. 그래서 꼭 필요한 설명은 placeholder가 아니라 라벨이나 helper text에 둬요. 비밀번호 칸은 글자를 ●로 가려요. 오른쪽 눈 아이콘(password visibility toggle)을 누르면 글자가 보여요. input mask는 입력하는 동안 형식을 자동으로 맞춰요. 예: 전화번호 010-1234-5678, 금액 1,000,000. character counter는 ‘12/80’처럼 지금 글자 수와 최대 글자 수를 보여 줘요. 최대를 넘으면 빨간색으로 바꿔요.',
-    ask: '회원가입 화면의 이름 text input 위에 라벨을 둬. 비밀번호 칸 오른쪽에 password visibility toggle을 넣어 줘. 휴대폰 번호 칸에는 input mask를 넣어 010-1234-5678 형식으로 맞춰 줘. 자기소개는 textarea로 하고 오른쪽 아래에 character counter를 넣어 줘.',
-    rel: ['floating-label', 'validation', 'sign-in-form', 'otp'],
+    more: '한 줄 글자를 입력하는 칸이에요. 칸을 누르면(focus) 테두리 색이 바뀌어요.\n\nplaceholder는 입력 전에 칸 안에 흐리게 보이는 예시 문구예요. 입력을 시작하면 사라져요.\n\nhelper text는 칸 아래의 작은 도움말이에요. 입력 중에도 사라지지 않아요. 그래서 꼭 필요한 설명은 placeholder가 아니라 라벨이나 helper text에 둬요.',
+    ask: '회원가입 화면의 이름 text input 위에 라벨을 둬. placeholder text는 ‘예: 홍길동’으로 해 줘. 이메일 칸 아래에는 helper text로 ‘주문 내역을 이 주소로 보내요’를 보여 줘.',
+    rel: ['floating-label', 'password-field', 'textarea', 'input-mask', 'validation'],
     parts: [
-      ['.ca .lb', 'Label', '라벨', 1, .5],
+      ['.l1', 'Label', '라벨', 1, .5],
       ['.f1', 'Input field', '입력칸', 1, .5],
-      ['.f1 .ph, .f1 .lv-in', 'Placeholder', '플레이스홀더', .5, 1],
+      ['.f2 .ph, .f2 .lv-in', 'Placeholder', '플레이스홀더', .5, 1],
       ['.hp', 'Helper text', '헬퍼 텍스트', 1, .5],
-      ['.ey', 'Password visibility toggle', '비밀번호 보기 토글', 1, .5],
-      ['.mk', 'Input mask', '입력 마스크', 1, .5],
-      ['.ta', 'Textarea', '텍스트 영역', 1, .2],
-      ['.cc', 'Character counter', '글자 수 카운터', 1, .5],
     ],
     merged: [
       { id: 'placeholder', ko: '플레이스홀더', part: 'Placeholder', en: 'Placeholder text',
@@ -29,68 +25,163 @@
         find: '칸 안에 회색 글씨 입력하면 사라지는 글자 예시 문구 흐린 글자' },
       { id: 'helper-text', ko: '헬퍼 텍스트', part: 'Helper text',
         aka: ['도움말 문구', '보조 텍스트', '가이드 문구', '안내 문구', '힌트 텍스트'],
-        find: '칸 아래 작은 회색 글씨 입력 규칙 설명 비밀번호 조건' },
+        find: '칸 아래 작은 회색 글씨 입력 규칙 설명' },
+    ],
+    demo: {
+      html: '<div class="scr"><div class="lb l1">이름</div><div class="fld f1"><span class="tx t1n"></span><span class="ph">예: 홍길동</span></div>' +
+        '<div class="lb l2">이메일</div><div class="fld f2"><span class="tx t2n"></span><span class="ph">이메일 주소 입력</span></div><div class="hp">주문 내역을 이 주소로 보내요</div></div>',
+      css: BASE + '$ .l2{margin-top:10px}$ .tx:not(:empty)+.ph{display:none}$ .hp{margin-top:5px;font-size:10.5px;color:var(--mut)}',
+      play: async S => {
+        await S.tap('.f1');
+        S.on('.f1'); S.on('.t1n', 'caret');
+        await S.w(300);
+        await S.type('.t1n', '홍길동', 160);
+        await S.w(600);
+        S.off('.f1'); S.off('.t1n', 'caret');
+        await S.tap('.f2');
+        S.on('.f2'); S.on('.t2n', 'caret');
+        await S.w(300);
+        await S.type('.t2n', 'hong@example.com', 70);
+        await S.w(800);
+        S.off('.f2'); S.off('.t2n', 'caret');
+        S.hide();
+      },
+      live: S => {
+        S.input('.f1', '.t1n');
+        S.input('.f2', '.t2n', { type: 'email' });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'password-field', ko: '비밀번호 입력칸', en: 'Password Field',
+    ai: 'Password field',
+    desc: '글자를 ●로 가리고, 눈 아이콘으로 보였다 숨기는 칸',
+    aka: ['비밀번호 칸', '비밀번호 입력창', '패스워드 입력', 'Password Input'],
+    find: '비밀번호 점 동그라미로 가려진 글자 눈 아이콘 비밀번호 조건',
+    more: '친 글자를 ●로 가리는 입력칸이에요. 옆 사람이 화면을 봐도 비밀번호를 읽을 수 없어요.\n\n오른쪽 눈 아이콘이 password visibility toggle이에요. 누르면 글자가 보여요. 다시 누르면 다시 가려져요. 휴대폰에서는 오타가 나기 쉬워요. 그래서 친 글자를 확인할 때 써요.\n\n칸 아래에는 helper text로 비밀번호 조건을 보여 줘요.',
+    ask: '비밀번호 입력칸 오른쪽에 password visibility toggle(눈 아이콘)을 넣어 줘. 칸 아래에는 helper text로 ‘영문, 숫자 포함 8자 이상’을 보여 줘.',
+    rel: ['text-field', 'sign-in-form', 'validation'],
+    parts: [
+      ['.fld', 'Password field', '비밀번호 칸', 0, .5],
+      ['.ey', 'Password visibility toggle', '비밀번호 보기 토글', 1, .5],
+      ['.hp', 'Helper text', '헬퍼 텍스트', 1, .5],
+    ],
+    merged: [
       { id: 'password-toggle', ko: '비밀번호 보기 토글', part: 'Password visibility toggle',
         aka: ['비밀번호 표시', '눈 아이콘', '마스킹 해제', 'Show Password'],
         find: '눈 모양 아이콘 비밀번호 보이기 점으로 가려진 글자 마스킹' },
-      { id: 'input-mask', ko: '입력 마스크', part: 'Input mask',
-        aka: ['자동 하이픈', '자동 포맷', '포맷팅 입력', '마스킹 입력'],
-        find: '전화번호 하이픈 자동 숫자 쉼표 자동 카드번호 띄어쓰기 형식 자동' },
-      { id: 'textarea', ko: '텍스트 영역', part: 'Textarea', en: 'Auto-resizing textarea',
-        aka: ['텍스트에어리어', '멀티라인 입력', '본문 입력창', '자동 높이 입력창', '여러 줄 입력칸'],
-        find: '여러 줄 입력 긴 글 쓰는 칸 리뷰 작성 칸 늘어나는 입력칸' },
+    ],
+    demo: {
+      html: '<div class="scr">' + lab('비밀번호') + '<div class="fld"><span class="tx"></span><span class="ph">비밀번호 입력</span><span class="ey">' + I.eye + '</span></div><div class="hp">영문, 숫자 포함 8자 이상</div></div>',
+      css: BASE + '$ .tx:not(:empty)+.ph{display:none}$ .tx{letter-spacing:.08em;font-weight:600}$ .ph,$ .lv-in{flex:1}' +
+        '$ .ey{margin-left:auto;color:var(--mut);display:grid;place-items:center;width:26px;height:26px;border-radius:7px;transition:transform .12s}$ .hp{margin-top:5px;font-size:10.5px;color:var(--mut)}',
+      play: async S => {
+        await S.tap('.fld');
+        S.on('.fld'); S.on('.tx', 'caret');
+        await S.type('.tx', '●●●●●●●●', 90);
+        await S.w(400);
+        S.off('.tx', 'caret');
+        await S.tap('.ey');
+        S.txt('.tx', 'sky2026!'); S.q('.ey').innerHTML = I.eyeOff;
+        await S.w(1300);
+        await S.tap('.ey');
+        S.txt('.tx', '●●●●●●●●'); S.q('.ey').innerHTML = I.eye;
+        await S.w(500);
+        S.off('.fld');
+        S.hide();
+      },
+      live: S => {
+        const inp = S.input('.fld', '.tx', { type: 'password' });
+        inp.value = 'sky2026!';
+        S.onTap('.ey', e => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; e.innerHTML = show ? I.eyeOff : I.eye; });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'textarea', ko: '텍스트 영역', en: 'Textarea / Auto-resizing textarea',
+    ai: 'Textarea',
+    desc: '여러 줄 글을 쓰는 큰 입력칸',
+    aka: ['텍스트에어리어', '멀티라인 입력', '본문 입력창', '자동 높이 입력창', '여러 줄 입력칸'],
+    find: '여러 줄 입력 긴 글 쓰는 칸 리뷰 작성 칸 늘어나는 입력칸',
+    more: '여러 줄 글을 쓰는 큰 입력칸이에요. 리뷰, 문의, 메모에 써요. 내용이 늘면 칸 높이도 따라 커지게 만들 수 있어요(auto-resizing).\n\n칸 오른쪽 아래의 character counter는 ‘12/80’처럼 지금 글자 수와 최대 글자 수를 보여 줘요. 최대를 넘으면 빨간색으로 바뀌어요.',
+    ask: '리뷰 작성 칸을 auto-resizing textarea로 바꿔 줘. 내용이 길어지면 높이를 최대 5줄까지 늘려 줘. 오른쪽 아래에 character counter(‘현재/80’)를 넣어 줘.',
+    rel: ['text-field', 'validation'],
+    parts: [
+      ['.lb', 'Label', '라벨', 1, .5],
+      ['.ta', 'Textarea', '여러 줄 입력칸', 1, .5],
+      ['.cc', 'Character counter', '글자 수 카운터', 1, .5],
+    ],
+    merged: [
       { id: 'char-counter', ko: '글자 수 카운터', part: 'Character counter',
         aka: ['글자 수 제한 표시', '카운터', '문자 수 표시', '0/100'],
         find: '글자수 0/50 숫자 세기 남은 글자 최대 글자 제한' },
     ],
     demo: {
-      html: '<div class="scr wide tf"><div class="ca">' + lab('이메일') + '<div class="fld f1"><span class="tx te"></span><span class="ph">이메일 주소 입력</span></div>' +
-        '<div class="lb l2">비밀번호</div><div class="fld pw"><span class="tx tp">●●●●●●●●</span><span class="ey">' + I.eye + '</span></div><div class="hp">영문, 숫자 포함 8자 이상</div>' +
-        '<div class="lb l2">휴대폰 번호</div><div class="fld mk"><span class="tx tm"></span><span class="ph">010-0000-0000</span></div></div>' +
-        '<div class="cb">' + lab('자기소개') + '<div class="ta"><span class="tx tt"></span><span class="ph">자유롭게 적어 주세요</span></div><div class="cc"><b class="n">0</b>/80</div></div></div>',
-      css: BASE + '$ .tf{display:flex;gap:12px}$ .ca,$ .cb{flex:1;min-width:0}$ .cb{display:flex;flex-direction:column}' +
-        '$ .lb{font-size:10px;margin-bottom:3px}$ .l2{margin-top:7px}$ .fld{height:28px;font-size:11px;padding:0 8px}$ .tx:not(:empty)+.ph{display:none}' +
-        '$ .tp{flex:1;letter-spacing:.08em;font-weight:600}$ .ey{color:var(--mut);display:grid;place-items:center;width:22px;height:22px;border-radius:6px;transition:transform .12s}$ .ey .ic{width:15px;height:15px}' +
-        '$ .tm{font-weight:600;font-variant-numeric:tabular-nums}$ .hp{margin-top:3px;font-size:9.5px;color:var(--mut)}' +
-        '$ .ta{flex:1;border-radius:10px;background:var(--bg2);padding:8px 9px;line-height:1.5;font-size:11px;transition:box-shadow .2s,background .2s}$ .ta.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--b)}$ .ta.on.err{box-shadow:inset 0 0 0 1.5px var(--red)}$ .ta .lv-in{height:100%}' +
-        '$ .cc{text-align:right;font-size:10px;color:var(--mut);margin-top:3px}$ .cc b{color:var(--ink)}$ .cc.err b{color:var(--red)}',
+      html: '<div class="scr">' + lab('리뷰 작성') + '<div class="ta"><span class="tx"></span><span class="ph">상품은 어떠셨나요?</span></div><div class="cc"><b class="n">0</b>/80</div></div>',
+      css: BASE + '$ .ta{min-height:40px;border-radius:10px;background:var(--bg2);padding:9px 10px;line-height:1.5;transition:box-shadow .2s,background .2s}$ .ta.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--b)}$ .ta.on.err{box-shadow:inset 0 0 0 1.5px var(--red)}$ .tx:not(:empty)+.ph{display:none}' +
+        '$ .cc{text-align:right;font-size:10.5px;color:var(--mut);margin-top:4px}$ .cc b{color:var(--ink)}$ .cc.err b{color:var(--red)}',
       init: S => {
-        S.fmt = s => s.length < 4 ? s : s.length < 8 ? s.slice(0, 3) + '-' + s.slice(3) : s.slice(0, 3) + '-' + s.slice(3, 7) + '-' + s.slice(7);
         S.cnt = n => { S.txt('.n', n); S.q('.cc').classList.toggle('err', n > 80); S.q('.ta').classList.toggle('err', n > 80); };
       },
       play: async S => {
-        await S.tap('.mk');
-        S.on('.mk'); S.on('.tm', 'caret');
-        let v = '';
-        for (const c of '01012345678') { v += c; S.txt('.tm', S.fmt(v)); await S.w(110); }
-        await S.w(300);
-        S.off('.mk'); S.off('.tm', 'caret');
         await S.tap('.ta');
-        S.on('.ta'); S.on('.tt', 'caret');
-        for (const ch of '주말마다 산에 가요. 좋은 사람들과 맛있는 음식을 나누는 걸 좋아해요.') { S.q('.tt').textContent += ch; S.cnt(S.q('.tt').textContent.length); await S.w(45); }
+        S.on('.ta'); S.on('.tx', 'caret');
+        const s = '사이즈가 딱 맞고 색감도 사진이랑 똑같아요. 배송도 빨라서 좋았고 다음에 또 구매할게요! 친구한테도 추천했어요.';
+        for (const ch of s) {
+          S.q('.tx').textContent += ch;
+          S.cnt(S.q('.tx').textContent.length);
+          await S.w(55);
+        }
+        await S.w(1200);
+        S.off('.ta'); S.off('.tx', 'caret'); S.hide();
+      },
+      live: S => {
+        const ta = S.input('.ta', '.tx', { area: true, on: v => S.cnt(v.length) });
+        ta.rows = 3;
+        S.cnt(0);
+      },
+    },
+  });
+
+  T(N, {
+    id: 'input-mask', ko: '입력 마스크', en: 'Input Mask',
+    ai: 'Input mask',
+    desc: '숫자만 쳐도 하이픈·쉼표 같은 형식이 자동으로 붙음',
+    aka: ['자동 하이픈', '자동 포맷', '포맷팅 입력', '마스킹 입력', '형식 입력'],
+    find: '전화번호 하이픈 자동 숫자 쉼표 자동 카드번호 띄어쓰기 형식 자동',
+    more: '입력하는 동안 형식을 자동으로 맞춰요. 예: 전화번호 010-1234-5678, 금액 1,000,000. 사용자는 숫자만 치면 돼요.\n\n비밀번호를 ●로 가리는 것과는 다른 뜻이에요.',
+    ask: '휴대폰 번호 칸에 input mask를 넣어 줘. 숫자만 입력해도 010-1234-5678 형식으로 하이픈을 넣어 줘. 송금액 칸에는 천 단위 쉼표를 넣어 줘.',
+    rel: ['text-field', 'otp', 'password-field'],
+    parts: [
+      ['.m1', 'Masked input', '형식이 정해진 입력칸', 1, .5],
+      ['.m2', 'Number input with separator', '천 단위 쉼표 입력칸', 1, .5],
+    ],
+    demo: {
+      html: '<div class="scr">' + lab('휴대폰 번호') + '<div class="fld m1"><span class="tx"></span><span class="ph">010-0000-0000</span></div><div class="lb l2">송금액</div><div class="fld m2"><span class="tx2"></span><span class="ph">0</span><span class="mut wn">원</span></div></div>',
+      css: BASE + '$ .l2{margin-top:10px}$ .tx,$ .tx2{font-weight:600;font-variant-numeric:tabular-nums}$ .tx:not(:empty)+.ph,$ .tx2:not(:empty)+.ph{display:none}$ .wn{margin-left:auto}$ .m2 .lv-in{text-align:right;margin-right:4px}',
+      init: S => {
+        S.fmt = s => s.length < 4 ? s : s.length < 8 ? s.slice(0, 3) + '-' + s.slice(3) : s.slice(0, 3) + '-' + s.slice(3, 7) + '-' + s.slice(7);
+      },
+      play: async S => {
+        await S.tap('.m1');
+        S.on('.m1'); S.on('.tx', 'caret');
+        let v = '';
+        for (const c of '01012345678') { v += c; S.txt('.tx', S.fmt(v)); await S.w(140); }
         await S.w(500);
-        S.off('.ta'); S.off('.tt', 'caret');
-        await S.tap('.ey');
-        S.txt('.tp', 'sky2026!'); S.q('.ey').innerHTML = I.eyeOff;
-        await S.w(1100);
-        await S.tap('.ey');
-        S.txt('.tp', '●●●●●●●●'); S.q('.ey').innerHTML = I.eye;
-        await S.w(400);
-        await S.tap('.f1');
-        S.on('.f1'); S.on('.te', 'caret');
-        await S.type('.te', 'hello@example.com', 60);
-        await S.w(700);
-        S.off('.f1'); S.off('.te', 'caret');
+        S.off('.m1'); S.off('.tx', 'caret');
+        await S.tap('.m2');
+        S.on('.m2'); S.on('.tx2', 'caret');
+        v = '';
+        for (const c of '1500000') { v += c; S.txt('.tx2', Number(v).toLocaleString()); await S.w(150); }
+        await S.w(1000);
+        S.off('.m2'); S.off('.tx2', 'caret');
         S.hide();
       },
       live: S => {
-        S.input('.f1', '.te', { type: 'email' });
-        const pw = S.input('.pw', '.tp', { type: 'password' });
-        pw.value = 'sky2026!';
-        S.onTap('.ey', e => { const show = pw.type === 'password'; pw.type = show ? 'text' : 'password'; e.innerHTML = show ? I.eyeOff : I.eye; });
-        S.input('.mk', '.tm', { on: (v, inp) => { inp.value = S.fmt(v.replace(/\D/g, '').slice(0, 11)); } }).inputMode = 'numeric';
-        S.input('.ta', '.tt', { area: true, on: v => S.cnt(v.length) });
-        S.cnt(0);
+        S.input('.m1', '.tx', { on: (v, inp) => { inp.value = S.fmt(v.replace(/\D/g, '').slice(0, 11)); } }).inputMode = 'numeric';
+        S.input('.m2', '.tx2', { on: (v, inp) => { const d = v.replace(/\D/g, '').slice(0, 10); inp.value = d ? Number(d).toLocaleString() : ''; } }).inputMode = 'numeric';
       },
     },
   });
