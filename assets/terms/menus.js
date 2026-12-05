@@ -317,48 +317,4 @@
       },
     },
   });
-
-  T(N, {
-    id: 'lnb', ko: 'LNB (로컬 내비게이션)', en: 'Local Navigation Bar',
-    ai: 'Sidebar navigation',
-    desc: '한 섹션 안에서만 쓰는 하위 메뉴',
-    aka: ['사이드 메뉴', '서브 메뉴', '좌측 메뉴', 'SNB'],
-    find: '왼쪽 메뉴 옆 메뉴 마이페이지 메뉴 하위 메뉴',
-    more: '한 섹션 안의 세부 페이지를 오가는 메뉴예요. 보통 왼쪽에 세로 목록으로 있어요. 한국 웹 업계에서는 LNB라고 불러요.',
-    ask: '마이페이지 왼쪽에 sidebar navigation을 넣어 줘. 항목은 주문 내역, 쿠폰, 포인트, 회원 정보야. 현재 페이지 항목은 배경색으로 강조해 줘.',
-    rel: ['gnb', 'tabs', 'drawer'],
-    parts: [
-      ['.as', 'Sidebar', '옆 메뉴', 0, .6],
-      ['.hl', 'Active item', '고른 항목', .5, 0],
-      ['.mc', 'Content area', '내용 영역', 1, .5],
-    ],
-    anat: {
-      html: '<div class="sp bx sf"><div class="as"><span class="hl">주문 내역</span><span>쿠폰</span><span>포인트</span><span>회원 정보</span></div><div class="mc"><b>주문 내역</b>' + H.lines([90, 75, 85, 60]) + '</div></div>',
-      css: '$ .bx{display:flex;width:260px;height:160px;overflow:hidden}$ .as{width:96px;padding:6px;border-right:1px solid var(--ln);display:flex;flex-direction:column}' +
-        '$ .as span{height:30px;display:flex;align-items:center;padding:0 8px;border-radius:6px}$ .as .hl{background:var(--b2);color:var(--b);font-weight:700}$ .mc{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px}',
-    },
-    demo: {
-      mouse: true,
-      html: '<div class="scr wide" style="padding:0"><div class="tp"><div class="lg"></div><span>마이페이지</span></div><div class="bx"><div class="as"><i class="hl"></i><span>주문 내역</span><span>쿠폰</span><span>포인트</span><span>회원 정보</span></div><div class="mc"><div class="t1 tt">주문 내역</div>' + H.lines([90, 75, 85, 60]) + '</div></div></div>',
-      css: '$ .tp{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ln);font-weight:700;font-size:11px;color:var(--mut)}' +
-        '$ .lg{width:14px;height:14px;border-radius:5px;background:var(--b)}' +
-        '$ .bx{display:flex}$ .as{width:92px;padding:8px;border-right:1px solid var(--ln);position:relative;display:flex;flex-direction:column;gap:2px}' +
-        '$ .as span{position:relative;padding:6px 8px;font-size:11px;font-weight:600;color:#4e5968;border-radius:7px;transition:color .2s}' +
-        '$ .as span.on{color:var(--b)}' +
-        '$ .hl{position:absolute;left:8px;right:8px;border-radius:7px;background:var(--b2);transition:top .3s,height .3s}' +
-        '$ .mc{flex:1;padding:12px}$ .tt{transition:opacity .2s}',
-      init: S => { S.on('.as span:nth-of-type(1)'); S.place('.hl', '.as span:nth-of-type(1)', { v: true, instant: true }); },
-      play: async S => {
-        for (const n of [2, 3, 1]) {
-          const s = '.as span:nth-of-type(' + n + ')';
-          await S.tap(s);
-          S.off('.as span'); S.on(s); S.place('.hl', s, { v: true });
-          S.css('.tt', { opacity: 0 }); await S.w(180);
-          S.txt('.tt', S.q(s).textContent); S.css('.tt', { opacity: 1 });
-          await S.w(800);
-        }
-        S.hide();
-      },
-    },
-  });
 })();
