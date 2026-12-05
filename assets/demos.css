@@ -155,7 +155,8 @@
 .dm.ax { font-size: 13px; line-height: 1.4; }
 .ax .sf { background: #fff; border: 1px solid #d1d6db; border-radius: 10px; }
 .ax .fl { display: flex; align-items: center; height: 38px; padding: 0 12px; gap: 8px; background: #fff; border: 1px solid #d1d6db; border-radius: 8px; }
-.ax .fl .ic { width: 16px; height: 16px; color: var(--mut); margin-left: auto; }
+.ax .fl .ic { width: 16px; height: 16px; color: var(--mut); }
+.ax .fl > .ic:last-child { margin-left: auto; }
 .ax .lb { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
 .ax .ph { color: #b0b8c1; }
 .ax .hp { display: block; font-size: 11.5px; color: var(--mut); margin-top: 6px; }
