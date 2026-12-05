@@ -3,10 +3,10 @@
   const N = 'layout';
 
   T(N, {
-    id: 'grid-view', ko: '그리드·메이슨리·벤토', en: 'Grid View / Masonry Layout / Bento Grid',
+    id: 'grid-view', ko: '그리드 레이아웃', en: 'Grid View / Masonry Layout / Bento Grid',
     ai: 'Grid layout',
     desc: '항목을 여러 열로 놓는 세 가지 격자 배치',
-    aka: ['그리드 뷰', '격자형', '갤러리 뷰', '바둑판 배열', '타일 뷰', '그리드 레이아웃'],
+    aka: ['그리드·메이슨리·벤토', '그리드 뷰', '격자형', '갤러리 뷰', '바둑판 배열', '타일 뷰', '그리드 레이아웃'],
     find: '바둑판 모양 격자 2열 3열 사진 여러개 나란히 리스트 그리드 전환 높이 다른 사진 크기 다른 칸',
     more: 'Grid view는 같은 크기의 항목을 여러 열로 나란히 놓아요. 사진 중심 내용에는 grid view가, 글 중심 내용에는 list view가 잘 맞아요. 두 보기를 아이콘으로 바꾸는 기능도 흔해요.\n\nMasonry grid는 높이가 다른 카드를 빈틈없이 쌓아요. 열마다 카드 높이가 달라요. Pinterest가 대표적이에요.\n\nBento grid는 크고 작은 칸을 격자 위에 맞춰 넣어요. 핵심 기능은 큰 칸에, 부가 정보는 작은 칸에 둬요. 제품 소개 페이지에서 많이 써요.',
     ask: '상품 목록 오른쪽 위에 보기 전환 아이콘을 넣어 줘. 누르면 list view와 2열 grid view를 바꿔 줘. 사진 갤러리는 2열 masonry grid로 바꿔 줘. 기능 소개 섹션은 bento grid로 만들어 줘. 대표 기능은 2×2 큰 칸, 나머지는 1×1 작은 칸으로 해 줘.',
@@ -18,6 +18,7 @@
       ['.s3 .bt', 'Bento grid', '벤토 그리드', .5, 1],
     ],
     anat: {
+      cols: [['그리드 뷰', 'Grid view', ['.s1']], ['메이슨리', 'Masonry layout', ['.s2']], ['벤토 그리드', 'Bento grid', ['.s3']]],
       side: { 3: 'b' },
       html: '<div class="sp s1"><div class="between"><b>전체 상품</b><span class="vt"><i class="on">' + I.grid + '</i><i>' + I.list + '</i></span></div><div class="gv">' + [['#ffd0be', '베레모'], ['#cfe0ff', '머플러'], ['#f8e3a8', '니트 장갑'], ['#c3f0dc', '털모자']].map(g => '<div class="gi"><i style="background:' + g[0] + '"></i>' + g[1] + '</div>').join('') + '</div></div>' +
         '<div class="sp s2"><div class="mc"><div><i style="height:50px;background:#ffd0be"></i><i style="height:80px;background:#cfe0ff"></i><i style="height:40px;background:#c3f0dc"></i></div><div><i style="height:76px;background:#f8e3a8"></i><i style="height:46px;background:#e5dbff"></i><i style="height:48px;background:#ffd0be"></i></div></div></div>' +

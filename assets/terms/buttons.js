@@ -18,6 +18,7 @@
       ['.tb', 'Text button', '텍스트 버튼', .5, 0],
     ],
     anat: {
+      cols: [['주요 버튼', 'Primary button', ['.sp:nth-child(1)']], ['보조 버튼', 'Secondary button', ['.sp:nth-child(2)']], ['아웃라인 버튼', 'Outline button', ['.sp:nth-child(3)']], ['텍스트 버튼', 'Text button', ['.sp:nth-child(4)']]],
       html: '<div class="sp"><span class="btn b1">시작하기</span></div><div class="sp"><span class="btn gr b2">나중에</span></div>' +
         '<div class="sp"><span class="btn out ob">요금제 비교하기</span></div><div class="sp"><span class="btn txt tb">건너뛰기</span></div>',
       css: '$ .btn{height:38px;padding:0 18px;font-size:13px;border-radius:8px}$ .btn.gr{background:#e5e8eb}$ .btn.out{box-shadow:none;border:1px solid #d1d6db}',
@@ -57,13 +58,13 @@
     ask: '상단 바 오른쪽에 공유와 북마크 icon button을 넣어 줘. 누르면 회색 원 배경을 잠깐 보여 줘.',
     rel: ['toggle-button', 'tooltip', 'app-bar'],
     parts: [
-      ['.g .ib:nth-child(1)', 'Icon button', '아이콘 버튼', .5, 0],
+      ['.i1', 'Icon button', '아이콘 버튼', .5, 0],
       ['.bk', 'Back button', '뒤로 버튼', .5, 0],
-      ['.g .ib:nth-child(3)', 'Touch target', '누르는 영역 (44px 안팎)', .5, 1],
+      ['.tt', 'Touch target', '누르는 영역 (44px 안팎)', .5, 1],
     ],
     anat: {
-      html: '<div class="sp"><span class="ib bk">' + I.chevL + '</span></div><div class="sp g"><span class="ib">' + I.search + '</span><span class="ib">' + I.share + '</span><span class="ib tt">' + I.moreV + '</span></div>',
-      css: '$ .g{display:flex;gap:4px}$ .ib{width:44px;height:44px;display:grid;place-items:center;border-radius:8px;color:var(--ink)}$ .ib .ic{width:22px;height:22px}$ .tt{outline:1.5px dashed #9aa4b0;outline-offset:-1px}',
+      html: '<div class="sp g"><span class="ib bk">' + I.chevL + '</span><span class="ib i1">' + I.search + '</span><span class="ib">' + I.share + '</span><span class="ib tt">' + I.moreV + '</span></div>',
+      css: '$ .g{display:flex;gap:4px;width:280px}$ .bk{margin-right:auto}$ .ib{width:44px;height:44px;display:grid;place-items:center;border-radius:8px;color:var(--ink)}$ .ib .ic{width:22px;height:22px}$ .tt{outline:1.5px dashed #9aa4b0;outline-offset:-1px}',
     },
     demo: {
       html: '<div class="scr"><div class="between"><span class="ib">' + I.chevL + '</span><span class="hstack"><span class="ib">' + I.search + '</span><span class="ib">' + I.share + '</span><span class="ib">' + I.moreV + '</span></span></div><div class="th c2 mt8" style="width:100%;height:80px"></div></div>',
@@ -92,8 +93,7 @@
       ['.bh', 'Heart burst', '가운데 큰 하트', 1, .3],
     ],
     anat: {
-      html: '<div class="sp"><span class="lk"><span class="h">' + I.heart + '</span><b class="n">127</b></span></div>' +
-        '<div class="sp"><span class="lk on"><span class="h">' + I.heart + '</span><b class="n">128</b></span></div>' +
+      html: '<div class="sp"><span class="lk on"><span class="h">' + I.heart + '</span><b class="n">128</b></span></div>' +
         '<div class="sp ph5"><span class="bh">' + I.heart + '</span><i class="tap"><b></b><b></b></i></div>',
       css: '$ .lk{display:flex;align-items:center;gap:5px;font-size:14px}$ .h .ic{width:26px;height:26px;color:var(--ink)}$ .on .h .ic{color:var(--red);fill:var(--red)}' +
         '$ .ph5{width:150px;height:150px;border-radius:10px;background:#f3d9cb}$ .bh{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}$ .bh .ic{width:56px;height:56px;color:#fff;fill:#fff}' +
@@ -103,9 +103,9 @@
       init: S => { S.on('.bh', 'hz'); S.on('.tap', 'hz'); },
       play: async S => {
         const lk = S.qa('.lk')[0];
+        await S.tap(lk.querySelector('.h')); lk.classList.remove('on'); lk.querySelector('.n').textContent = '127'; await S.w(700);
         await S.tap(lk.querySelector('.h')); lk.classList.add('on', 'pop'); lk.querySelector('.n').textContent = '128';
-        await S.w(200); lk.classList.remove('pop'); await S.w(700);
-        await S.tap(lk.querySelector('.h')); lk.classList.remove('on'); lk.querySelector('.n').textContent = '127'; await S.w(600);
+        await S.w(200); lk.classList.remove('pop'); await S.w(600);
         await S.to('.ph5', { x: .6, y: .7 }); S.hide(); S.off('.tap', 'hz'); await S.w(120); S.on('.tap', 'hz'); await S.w(100); S.off('.tap', 'hz'); await S.w(120); S.on('.tap', 'hz');
         S.off('.bh', 'hz'); await S.w(800); S.on('.bh', 'hz'); await S.w(500);
       },
@@ -209,6 +209,7 @@
       ['.lc .bdg', 'Unread badge', '새 메시지 표시', .5, 0],
     ],
     anat: {
+      cols: [['플로팅 버튼', 'Floating action button', ['.sd']], ['맨 위로 버튼', 'Back to top button', ['.sp:nth-child(2)']], ['채팅 상담 버튼', 'Chat launcher', ['.ch']]],
       side: { 6: 'r' },
       html: '<div class="sp sd"><span class="s s2"><em>글쓰기</em><i>' + I.edit + '</i></span><span class="s s1"><em>사진</em><i>' + I.image + '</i></span><span class="fb">' + I.x + '</span></div>' +
         '<div class="sp"><span class="tp">' + I.arrowUp + '</span></div>' +

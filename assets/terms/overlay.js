@@ -22,6 +22,7 @@
       ['.td2', 'Don\'t show today', '오늘 하루 보지 않기', .5, 1],
     ],
     anat: {
+      cols: [['모달', 'Modal dialog', ['.m1']], ['얼럿', 'Alert dialog', ['.al']], ['레이어 팝업', 'Promotional popup', ['.lp']]],
       html: '<div class="sp m1"><div class="md"><span class="xx">' + I.x + '</span><div class="cpn">10%</div><b>첫 구매 쿠폰</b><span class="sm">3만 원 이상 구매 시</span><span class="ok">받기</span></div></div>' +
         '<div class="sp al sf"><b>게시물을 삭제할까요?</b><p>삭제하면 되돌릴 수 없어요.</p><div class="bt"><span class="c">취소</span><span class="d">삭제</span></div></div>' +
         '<div class="sp lp"><div class="ev"><b>WINTER SALE</b><span>최대 50% 할인</span></div><div class="ft"><span class="td2">오늘 하루 보지 않기</span><span>닫기</span></div></div>',
@@ -107,10 +108,10 @@
   });
 
   T(N, {
-    id: 'bottom-sheet', ko: '바텀 시트·사이드 시트', en: 'Bottom Sheet / Side Sheet',
-    ai: 'Bottom sheet and side sheet',
+    id: 'bottom-sheet', ko: '시트', en: 'Bottom Sheet / Side Sheet',
+    ai: 'Sheet',
     desc: '화면 아래나 옆에서 밀려 나오는 패널',
-    aka: ['바텀 시트', '하단 시트', '바텀 팝업', '하단 팝업', '드로어(하단)', '슬라이드 업 패널'],
+    aka: ['바텀 시트·사이드 시트', '바텀 시트', '하단 시트', '바텀 팝업', '하단 팝업', '드로어(하단)', '슬라이드 업 패널'],
     find: '아래에서 올라오는 창 밑에서 올라오는 팝업 하단에서 슬라이드 위로 올라오는 패널 손잡이 오른쪽에서 나오는 창 옆에서 슬라이드',
     more: '화면 아래에서 올라오는 패널이에요. 위쪽 가운데의 짧은 막대(grab handle)를 끌어 더 펼치거나 닫아요. 모바일에서 옵션 선택과 필터에 많이 써요. 행동 목록만 담고 맨 아래에 따로 떨어진 ‘취소’ 버튼이 있으면 action sheet라고 해요. iOS에서 자주 보여요.\n\nSide sheet는 화면 옆(주로 오른쪽)에서 나오는 패널이에요. 목록을 그대로 둔 채 상세 정보나 필터를 보여 줘요. 데스크톱 관리 도구에서 많이 써요. side panel이라고도 해요. 메뉴를 담아 왼쪽에서 나오는 패널은 navigation drawer예요.',
     ask: '‘옵션 선택’을 누르면 화면 아래에서 bottom sheet를 올려 줘. 위쪽에 grab handle을 넣어 줘. 아래로 끌어내리면 닫히게 해 줘. 주문 목록에서 행을 클릭하면 오른쪽에서 side sheet를 열어 주문 상세를 보여 줘.',
@@ -126,6 +127,7 @@
       ['.tr2.sel', 'Selected row', '고른 행', 0, .5],
     ],
     anat: {
+      cols: [['바텀 시트', 'Bottom sheet', ['.s1']], ['액션 시트', 'Action sheet', ['.s2']], ['사이드 시트', 'Side sheet', ['.fr']]],
       side: { 0: 't' },
       html: '<div class="sp s1 vp"><div class="pg">' + [90,70,85,60].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><i class="dm2"></i><div class="bs"><i class="hd2"></i><b>사이즈</b><div class="hstack mt4"><span class="chip">S</span><span class="chip on">M</span><span class="chip">L</span></div><span class="btn full mt8">담기</span></div></div>' +
         '<div class="sp s2 vp"><div class="pg">' + [90,70,85,60].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><i class="dm2"></i><div class="as2"><div class="gp"><span>공유하기</span><span>찜하기</span><span class="rd">신고하기</span></div><div class="gp cn"><span>취소</span></div></div></div>' +
@@ -396,10 +398,10 @@
   });
 
   T(N, {
-    id: 'tooltip', ko: '툴팁·팝오버·호버 카드', en: 'Tooltip / Popover / Hover Card',
-    ai: 'Tooltip, popover, and hover card',
+    id: 'tooltip', ko: '툴팁', en: 'Tooltip / Popover / Hover Card',
+    ai: 'Tooltip',
     desc: '요소 옆에 뜨는 작은 설명, 패널, 미리보기 카드',
-    aka: ['툴팁', '툴팁 말풍선', '도움말 말풍선', '힌트', '마우스오버 설명'],
+    aka: ['툴팁·팝오버·호버 카드', '툴팁', '툴팁 말풍선', '도움말 말풍선', '힌트', '마우스오버 설명'],
     find: '마우스 올리면 설명 말풍선 물음표 아이콘 설명 작은 검은 말풍선 누르면 옆에 뜨는 작은 창 꼬리 달린 박스 이름에 마우스 올리면 프로필 카드',
     more: 'Tooltip은 마우스를 올리면 뜨는 짧은 설명이에요. 마우스가 벗어나면 사라져요. 글자만 담고, 누를 것은 넣지 않아요.\n\nPopover는 누른 요소 옆에 뜨는 작은 패널이에요. tooltip보다 크고, 버튼이나 링크를 넣을 수 있어요. 바깥을 누르면 닫혀요. 뒤 화면을 막지 않는 점이 modal과 달라요.\n\nHover card는 @이름이나 링크에 마우스를 올리고 잠시 기다리면 떠요. 프로필 사진, 소개, 팔로우 버튼처럼 tooltip보다 많은 정보를 보여 줘요. 마우스를 카드로 옮겨도 닫히지 않아요. 누르지 않아도 열린다는 점이 popover와 달라요.',
     ask: '수수료 옆에 ⓘ 아이콘을 넣어 줘. 마우스를 올리면 위쪽에 tooltip ‘결제 금액의 3%가 부과돼요’를 보여 줘. 프로필 사진을 누르면 아래에 popover를 열어 줘. 안에 이름과 ‘로그아웃’ 버튼을 넣어 줘. 댓글의 @이름에는 hover card를 넣어 줘. 마우스를 0.5초 올리면 프로필 사진, 이름, 소개, ‘팔로우’ 버튼을 보여 줘.',
@@ -415,16 +417,17 @@
       ['.hc .btn', 'Action', '행동 버튼', 1, .5],
     ],
     anat: {
+      cols: [['툴팁', 'Tooltip', ['.ta', '.tb']], ['팝오버', 'Popover', ['.pp']], ['호버 카드', 'Hover card', ['.hh']]],
       side: { 2: 't' },
       html: '<div class="sp ta"><div class="tt2">결제 금액의 3%가 부과돼요</div><span class="hstack">수수료 <span class="if">' + I.info + '</span></span></div>' +
         '<div class="sp tb"><span class="sh">' + I.share + '</span><div class="tt3">공유하기</div></div>' +
-        '<div class="sp pp"><span class="av a5 me2">홍</span><div class="po sf"><div class="hstack"><span class="av a5">홍</span><div><b>홍길동</b><div class="cap">내 계정</div></div></div><i class="dv"></i><span class="it2">' + I.sliders + '설정</span><span class="it2 lo">로그아웃</span></div></div>' +
+        '<div class="sp pp"><span class="me2">' + I.sliders + '</span><div class="po sf"><b>정렬</b><i class="dv"></i><span class="it2">' + I.check + '최신순</span><span class="it2 nc">인기순</span><span class="it2 nc">가격 낮은 순</span></div></div>' +
         '<div class="sp hh"><p class="tx2"><span class="mt2">@이도윤</span> 님 시안 잘 봤어요.</p><div class="hc sf"><div class="between"><span class="av a3">이</span><span class="btn sm2">팔로우</span></div><b>이도윤</b><span class="cap">프로덕트 디자이너 · 서울</span></div></div>',
       css: '$ .ta{display:flex;flex-direction:column;align-items:flex-start}$ .tt2,$ .tt3{position:relative;padding:6px 10px;border-radius:6px;background:#1d2129;color:#fff;font-size:12px;white-space:nowrap}' +
         '$ .tt2{margin:0 0 8px 0}$ .tt2::after{content:"";position:absolute;left:44px;bottom:-4px;width:8px;height:8px;background:#1d2129;transform:rotate(45deg)}$ .if .ic{width:16px;height:16px;color:var(--mut)}' +
         '$ .tb{display:flex;flex-direction:column;align-items:center}$ .sh{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;background:var(--bg2)}$ .sh .ic{width:18px;height:18px}$ .tt3{margin-top:8px}$ .tt3::after{content:"";position:absolute;left:calc(50% - 4px);top:-4px;width:8px;height:8px;background:#1d2129;transform:rotate(45deg)}' +
-        '$ .pp{display:flex;flex-direction:column;align-items:flex-end}$ .me2{width:34px;height:34px}$ .po{position:relative;margin-top:10px;width:190px;padding:12px}$ .po::before{content:"";position:absolute;right:12px;top:-6px;width:10px;height:10px;background:#fff;border-left:1px solid #d1d6db;border-top:1px solid #d1d6db;transform:rotate(45deg)}' +
-        '$ .po .av{width:30px;height:30px}$ .dv{display:block;height:1px;background:var(--ln);margin:10px 0 6px}$ .it2{display:flex;align-items:center;gap:8px;padding:6px 0}$ .it2 .ic{width:15px;height:15px;color:var(--mut)}$ .lo{color:var(--red)}' +
+        '$ .pp{display:flex;flex-direction:column;align-items:flex-end}$ .me2{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;background:var(--bg2)}$ .me2 .ic{width:18px;height:18px}$ .po b{font-size:12.5px}$ .nc{padding-left:23px!important}$ .it2 .ic{color:var(--b)!important}$ .po{position:relative;margin-top:10px;width:190px;padding:12px}$ .po::before{content:"";position:absolute;right:12px;top:-6px;width:10px;height:10px;background:#fff;border-left:1px solid #d1d6db;border-top:1px solid #d1d6db;transform:rotate(45deg)}' +
+        '$ .po .av{width:30px;height:30px}$ .dv{display:block;height:1px;background:var(--ln);margin:8px 0 4px}$ .it2{display:flex;align-items:center;gap:8px;padding:6px 0}$ .it2 .ic{width:15px;height:15px;color:var(--mut)}$ .lo{color:var(--red)}' +
         '$ .hh{width:220px}$ .tx2{margin:0 0 6px}$ .mt2{color:var(--b);font-weight:600;text-decoration:underline;text-underline-offset:2px}$ .hc{display:flex;flex-direction:column;gap:2px;padding:12px;width:200px}$ .hc .between{margin-bottom:6px}$ .tt2,$ .tt3,$ .po,$ .hc{transition:opacity .18s}$ .hz{opacity:0}',
       // 마우스를 올리면 툴팁과 호버 카드가 뜨고, 누르면 팝오버가 열린다. 떠나면 사라진다
       mouse: true,

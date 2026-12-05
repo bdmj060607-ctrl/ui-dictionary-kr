@@ -18,11 +18,12 @@
       ['.s4 .src', 'Shared element', '공유 요소', 1, .5],
     ],
     anat: {
+      cols: [['푸시', 'Push transition', ['.s1']], ['모달 전환', 'Modal transition', ['.s2']], ['페이드', 'Fade transition', ['.s3']], ['공유 요소 전환', 'Shared element transition', ['.s4']]],
       side: { 0: 't' },
-      html: '<div class="sp s1"><div class="vp"><div class="od">' + '<i class="ln2"></i><i class="ln2"></i><i class="ln2"></i>' + '</div><div class="nw nr"><i class="im c3"></i><i class="ln2"></i></div></div><span class="cap">푸시</span></div>' +
-        '<div class="sp s2"><div class="vp"><div class="od"><i class="ln2"></i><i class="ln2"></i><i class="ln2"></i></div><div class="nw nb"><i class="ln2"></i><i class="ln2"></i></div></div><span class="cap">모달 전환</span></div>' +
-        '<div class="sp s3"><div class="vp"><div class="od fo"><i class="ln2"></i><i class="ln2"></i><i class="ln2"></i></div><div class="nw nf"><i class="im c3"></i><i class="ln2"></i></div></div><span class="cap">페이드</span></div>' +
-        '<div class="sp s4"><div class="vp"><div class="gd"><i class="c1"></i><i class="c3 src"></i><i class="c2"></i><i class="c4"></i></div><div class="to"></div></div><span class="cap">공유 요소 전환</span></div>',
+      html: '<div class="sp s1"><div class="vp"><div class="od">' + '<i class="ln2"></i><i class="ln2"></i><i class="ln2"></i>' + '</div><div class="nw nr"><i class="im c3"></i><i class="ln2"></i></div></div></div>' +
+        '<div class="sp s2"><div class="vp"><div class="od"><i class="ln2"></i><i class="ln2"></i><i class="ln2"></i></div><div class="nw nb"><i class="ln2"></i><i class="ln2"></i></div></div></div>' +
+        '<div class="sp s3"><div class="vp"><div class="od fo"><i class="ln2"></i><i class="ln2"></i><i class="ln2"></i></div><div class="nw nf"><i class="im c3"></i><i class="ln2"></i></div></div></div>' +
+        '<div class="sp s4"><div class="vp"><div class="gd"><i class="c1"></i><i class="c3 src"></i><i class="c2"></i><i class="c4"></i></div><div class="to"></div></div></div>',
       css: '$ .sp{display:flex;flex-direction:column;align-items:center;gap:8px}$ .vp{width:110px;height:140px}$ .od{padding-top:14px}' +
         '$ .nw{position:absolute;background:#fff;padding-top:14px}$ .nr{left:46px;top:0;bottom:0;width:110px;border-left:1px solid #9aa4b0}$ .nb{left:0;right:0;top:56px;bottom:0;border-top:1px solid #9aa4b0;border-radius:10px 10px 0 0;padding-top:12px}' +
         '$ .fo{opacity:.4}$ .nf{inset:0;opacity:.6}$ .im{display:block;height:44px;margin:0 12px 9px;border-radius:6px}' +
@@ -239,10 +240,10 @@
   const ezPath = f => 'M' + Array.from({ length: 41 }, (_, i) => (100 * i / 40).toFixed(1) + ' ' + (70 - 55 * f(i / 40)).toFixed(1)).join(' L');
 
   T(N, {
-    id: 'easing', ko: '이징·스프링', en: 'Easing / Spring Animation',
+    id: 'easing', ko: '이징 곡선', en: 'Easing / Spring Animation',
     ai: 'Easing curve',
     desc: '움직임이 빨라지고 느려지고 튕기는 속도 곡선',
-    aka: ['이징', '이징 커브', '가속 감속', 'ease-in', 'ease-out', '베지어 곡선', '바운스'],
+    aka: ['이징·스프링', '이징', '이징 커브', '가속 감속', 'ease-in', 'ease-out', '베지어 곡선', '바운스'],
     find: '움직임 부드럽게 천천히 멈춤 가속 감속 튕기며 멈춤 애니메이션 속도',
     more: '움직임의 속도 변화 곡선이에요. linear는 기계적이에요. 처음에 느린 ease-in은 화면 밖으로 나갈 때 맞아요. 끝에서 느려지는 ease-out은 자연스러워요. “더 부드럽게”보다 곡선 이름을 말하면 정확해요.\n\nSpring animation은 목표를 살짝 지나쳤다가 흔들리며 멈춰요. 시간과 곡선 대신 stiffness(단단함)와 damping(멈추는 힘)으로 정해요. 끌던 요소를 놓을 때 자연스러워요.',
     ask: 'bottom sheet가 올라오는 easing curve를 linear에서 ease-out으로 바꿔 줘. 시간은 0.3초로 해 줘. 카드를 끌다가 놓으면 spring animation으로 제자리에 돌아가게 해 줘. stiffness 300, damping 20 정도로 살짝만 튕기게 해 줘.',
@@ -254,7 +255,8 @@
       ['.s3 svg', 'Spring animation', '스프링', .5, 0],
     ],
     anat: {
-      html: EZ.map(([n, f], k) => '<div class="sp s' + k + '"><svg viewBox="0 0 100 80"><path class="ax0" d="M0 70 H100 M0 70 V0"/><path class="gl" d="M0 15 H100"/><path d="' + ezPath(f) + '"/></svg><span class="cap">' + n + '</span></div>').join(''),
+      cols: [['일정한 속도', 'Linear', ['.s0']], ['점점 빠르게', 'Ease-in', ['.s1']], ['점점 느리게', 'Ease-out', ['.s2']], ['스프링', 'Spring', ['.s3']]],
+      html: EZ.map(([n, f], k) => '<div class="sp s' + k + '"><svg viewBox="0 0 100 80"><path class="ax0" d="M0 70 H100 M0 70 V0"/><path class="gl" d="M0 15 H100"/><path d="' + ezPath(f) + '"/></svg></div>').join(''),
       css: '$ .sp{display:flex;flex-direction:column;align-items:center;gap:6px}$ svg{width:110px;height:88px;overflow:visible}$ path{fill:none;stroke:var(--ink);stroke-width:2}$ .ax0{stroke:#c4cad1;stroke-width:1}$ .gl{stroke:#c4cad1;stroke-width:1;stroke-dasharray:3 3}$ .cap{font-family:ui-monospace,monospace}$ .bd{fill:var(--b)}$ .bv{fill:#fff;stroke:var(--b);stroke-width:2}',
       init: S => S.qa('svg').forEach(s => { s.insertAdjacentHTML('beforeend', '<circle class="bd" r="3.5" cx="0" cy="70"/><circle class="bv" r="3.5" cx="0" cy="70"/>'); }),
       // 같은 시간 동안 곡선 위의 점(시간)과 세로축의 점(위치)이 움직인다
@@ -460,6 +462,7 @@
       ['.fc .cd3:nth-child(5) .fl2', 'Top flap', '넘어가는 위 절반', 1, .5],
     ],
     anat: {
+      cols: [['카운트업', 'Count-up animation', ['.sp:nth-child(1)']], ['오도미터', 'Odometer', ['.sp:nth-child(2)']], ['플립 시계', 'Flip clock', ['.sp:nth-child(3)']]],
       html: '<div class="sp"><span class="cap">누적 가입자</span><div class="n1">12,480명</div></div>' +
         '<div class="sp"><div class="od">' + [['1', '2'], ['2', '3'], ['4', '5'], ['7', '8']].map((d, k) => '<span class="rl' + (k === 3 ? ' mv' : '') + '"><i>' + d[0] + '</i><i>' + d[1] + '</i></span>').join('') + '</div></div>' +
         '<div class="sp"><div class="fc"><span class="cd3">1</span><span class="cd3">2</span><span class="sep">:</span><span class="cd3">4</span><span class="cd3">5<i class="fl2">6</i></span></div></div>',
@@ -551,6 +554,7 @@
       ['.sh2', 'Text shimmer', '글자 반짝임', .5, 1],
     ],
     anat: {
+      cols: [['글자 뒤섞기', 'Text scramble', ['.sp:nth-child(1)']], ['단어 바꾸기', 'Rotating words', ['.sp:nth-child(2)']], ['타자기 효과', 'Typewriter effect', ['.sp:nth-child(3)']], ['글자 반짝임', 'Text shimmer', ['.sp:nth-child(4)']]],
       side: { 5: 'b' },
       html: '<div class="sp"><div class="sc2">TEAM F<i>#</i>O<i>%</i></div></div>' +
         '<div class="sp"><div class="hl"><span class="rw"><em class="up">회의</em><b>보고서</b><em class="dn">배포</em></span><span class="st">를 더 빠르게</span></div></div>' +
@@ -654,6 +658,7 @@
       ['.rl2', 'Vertical news ticker', '롤링 공지', 1, .5],
     ],
     anat: {
+      cols: [['롤링 텍스트', 'News ticker', ['.sp:nth-child(1)']], ['마키', 'Marquee', ['.mqw']]],
       side: { 0: 'b', 1: 't' },
       html: '<div class="sp"><div class="rl2"><b>공지</b><div class="vw"><span class="o">겨울 시즌 무료 배송 이벤트</span><span class="n">12/10 새벽 서버 점검 안내</span></div></div></div>' +
         '<div class="sp mqw"><div class="mq2">' + ['▲ Vertex', '● Orbit', '■ Quadra', '✦ Nova', '◆ Prism'].map(x => '<span class="lg">' + x + '</span>').join('') + '</div><i class="fe l"></i><i class="fe r"></i></div>',

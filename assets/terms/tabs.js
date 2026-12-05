@@ -3,10 +3,10 @@
   const N = 'tabs';
 
   T(N, {
-    id: 'tabs', ko: '탭·세그먼트 컨트롤', en: 'Tabs / Segmented Control',
-    ai: 'Tabs and segmented control',
+    id: 'tabs', ko: '탭', en: 'Tabs / Segmented Control',
+    ai: 'Tabs',
     desc: '나란한 선택지 하나로 내용이나 보기를 바꾸는 UI',
-    aka: ['탭', '탭 메뉴', '상단 탭', '탭 바(콘텐츠)'],
+    aka: ['탭·세그먼트 컨트롤', '탭', '탭 메뉴', '상단 탭', '탭 바(콘텐츠)'],
     find: '메뉴 위에 밑줄 이동 카테고리 전환 상단 탭 글자 아래 줄 알약 모양 선택 일간 주간 월간 붙어있는 버튼 보기 전환',
     more: 'Tabs는 나란히 있는 제목을 누르면 아래 내용이 바뀌어요. 선택된 탭 아래에서 밑줄이 따라 움직이는 형태가 흔해요. 화면 맨 아래 고정 메뉴는 bottom tab bar라고 해요.\n\nSegmented control은 붙어 있는 버튼 중 하나를 골라요. 선택 표시가 고른 칸으로 미끄러져요. 같은 데이터를 다른 방식으로 볼 때 써요. 예: 일간·주간·월간. 완전히 다른 내용을 오갈 때는 tabs를 써요.',
     ask: '가계부 화면 위에 ‘소비 / 수입’ tabs를 넣어 줘. 선택된 탭 아래의 밑줄이 미끄러지며 이동하게 해 줘. 그 아래에 ‘일간 / 주간 / 월간’ segmented control을 넣어 줘. 선택하면 흰 배경이 그 칸으로 미끄러지게 해 줘.',
@@ -19,6 +19,7 @@
       ['.sg .on', 'Selected segment', '고른 칸', .5, 1],
     ],
     anat: {
+      cols: [['탭', 'Tabs', ['.st']], ['세그먼트 컨트롤', 'Segmented control', ['.sp:not(.st)']]],
       html: '<div class="sp st"><div class="tbs"><span class="on">추천</span><span>내 주변</span><i class="ind"></i></div><div class="ls">' + H.rows([['모노 커피', '인기 장소', 'c4'], ['포레스트 스튜디오', '새로 오픈', 'c2']]) + '</div></div>' +
         '<div class="sp"><div class="sg"><span>일간</span><span class="on">주간</span><span>월간</span></div></div>',
       css: '$ .st{width:240px}$ .tbs{position:relative;display:flex;border-bottom:1px solid #d1d6db}$ .tbs span{flex:1;text-align:center;padding:10px 0;color:var(--mut);font-weight:600}$ .tbs .on{color:var(--ink)}' +
@@ -80,10 +81,10 @@
   });
 
   T(N, {
-    id: 'pagination', ko: '페이지네이션', en: 'Pagination / Load More / Infinite Scroll',
-    ai: 'Pagination',
+    id: 'pagination', ko: '목록 나눠 보기', en: 'Pagination / Load More / Infinite Scroll',
+    ai: 'Pagination patterns',
     desc: '긴 목록을 번호로 넘기거나, 버튼이나 스크롤로 이어서 불러오는 방식',
-    aka: ['페이징', '쪽 번호', '페이지 번호', '목록 더 불러오기'],
+    aka: ['페이지네이션', '페이징', '쪽 번호', '페이지 번호', '목록 더 불러오기'],
     find: '페이지 넘기기 쪽 넘기기 1 2 3 4 5 번호 다음 페이지 이전 페이지 숫자 버튼 게시판 아래',
     more: '긴 목록을 다 보여 주지 않고 나눠서 보여 주는 방법은 세 가지예요.\n\nPagination은 목록을 쪽으로 나눠요. 번호를 눌러 쪽을 넘겨요. 게시판과 검색 결과에서 많이 써요.\n\nLoad more button은 누를 때마다 다음 내용을 목록 아래에 붙여요. 사용자가 원할 때만 불러와요. 남은 개수를 함께 보여 주기도 해요.\n\nInfinite scroll은 목록 끝에 닿으면 다음 내용을 자동으로 불러와 붙여요. 불러오는 동안 목록 끝에 spinner를 보여 줘요. SNS 피드에서 흔해요.',
     ask: '게시판 목록 아래에 pagination을 넣어 줘. 번호는 한 번에 5개를 보여 줘. 양옆에 이전/다음 화살표를 둬. 리뷰 목록은 load more button으로 3개씩 더 불러와 줘. 피드는 infinite scroll로 바꿔 줘.',
@@ -97,6 +98,7 @@
       ['.ld', 'Loading indicator', '불러오는 중 표시', .5, 1],
     ],
     anat: {
+      cols: [['페이지네이션', 'Pagination', ['.sp:nth-child(1)']], ['더 보기 버튼', 'Load more button', ['.p2']], ['무한 스크롤', 'Infinite scroll', ['.p3']]],
       html: '<div class="sp"><div class="pn"><span>' + I.chevL + '</span><span class="on">1</span><span>2</span><span>3</span><span>' + I.chevR + '</span></div></div>' +
         '<div class="sp p2 sf">' + '<i class="it"></i>'.repeat(3) + '<div class="lm">더 보기</div></div>' +
         '<div class="sp p3 sf">' + '<i class="it"></i>'.repeat(3) + '<div class="ld"><i class="spin"></i></div></div>',

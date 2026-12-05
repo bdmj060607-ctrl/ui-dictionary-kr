@@ -8,7 +8,7 @@
     desc: '같은 버튼이 기본·호버·눌림·비활성일 때 달라지는 모습',
     aka: ['버튼 상태', '호버 상태', '프레스 상태', '액티브 상태', 'Pressed', 'Active', '스테이트'],
     find: '마우스 올렸을 때 눌렀을 때 색 변화 버튼 상태 진해짐',
-    more: '한 요소는 여러 상태를 가져요: default, hover, pressed(active), focus, disabled. 요청할 때 바꿀 상태 이름을 정확히 말하면 결과가 정확해져요.\n\nHover effect는 마우스를 올렸을 때만 생기는 변화예요. 카드가 떠오르거나 이미지가 커지기도 해요. 터치 화면에는 hover가 없어서 중요한 정보를 hover에만 두면 안 돼요.\n\nFocus ring은 Tab 키로 이동할 때 선택된 요소를 감싸는 테두리예요. 접근성에 꼭 필요해서 지우지 말고 색과 두께만 바꿔요.\n\nDisabled state는 지금 누를 수 없어서 흐린 상태예요. 필수 입력을 다 채우기 전까지 ‘다음’ 버튼을 disabled로 두는 경우가 흔해요. 누른 뒤 처리 중인 loading 상태는 ‘비활성·로딩 상태’에서 설명해요.',
+    more: '한 요소는 여러 상태를 가져요: default, hover, pressed(active), focus, disabled. 요청할 때 바꿀 상태 이름을 정확히 말하면 결과가 정확해져요.\n\nHover effect는 마우스를 올렸을 때만 생기는 변화예요. 카드가 떠오르거나 이미지가 커지기도 해요. 터치 화면에는 hover가 없어서 중요한 정보를 hover에만 두면 안 돼요.\n\nFocus ring은 Tab 키로 이동할 때 선택된 요소를 감싸는 테두리예요. 접근성에 꼭 필요해서 지우지 말고 색과 두께만 바꿔요.\n\nDisabled state는 지금 누를 수 없어서 흐린 상태예요. 필수 입력을 다 채우기 전까지 ‘다음’ 버튼을 disabled로 두는 경우가 흔해요. 누른 뒤 처리 중인 loading 상태는 ‘로딩 버튼’에서 설명해요.',
     ask: 'primary button의 interaction states를 바꿔 줘. hover는 한 단계 진한 파랑으로 해 줘. pressed는 크기를 98%로 줄여 줘. disabled는 회색으로 해 줘.',
     rel: ['button', 'disabled-loading', 'ripple', 'card'],
     parts: [
@@ -20,8 +20,8 @@
       ['.s4 .btn', 'Disabled state', '비활성 상태', .5, 0],
     ],
     anat: {
-      html: [['기본', ''], ['호버', 'hv'], ['눌림', 'pr'], ['포커스', 'fc'], ['비활성', 'ds']].map((s, k) => '<div class="sp s' + k + '"><span class="btn ' + s[1] + '">구매하기</span><span class="cp2">' + s[0] + '</span></div>').join(''),
-      css: '$ .sp{display:flex;flex-direction:column;align-items:center;gap:8px}$ .btn{height:38px;padding:0 18px;border-radius:8px;font-size:13px}$ .cp2{font-size:12px;color:var(--mut)}' +
+      html: '<div class="sp r5">' + [['기본', ''], ['호버', 'hv'], ['눌림', 'pr'], ['포커스', 'fc'], ['비활성', 'ds']].map((s, k) => '<div class="st s' + k + '"><span class="btn ' + s[1] + '">구매하기</span><span class="cp2">' + s[0] + '</span></div>').join('') + '</div>',
+      css: '$ .r5{display:flex;gap:12px}$ .st{display:flex;flex-direction:column;align-items:center;gap:8px}$ .btn{padding:0 14px!important}$ .btn{height:38px;padding:0 18px;border-radius:8px;font-size:13px}$ .cp2{font-size:12px;color:var(--mut)}' +
         '$ .hv{background:#1b6ee6}$ .pr{background:#1559bd;transform:scale(.96)}$ .fc{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--b)}$ .ds{background:#e5e8eb;color:#b0b8c1}' +
         '$ .btn{transition:background .2s,color .2s,transform .15s,box-shadow .2s}' +
         '$ .tr{flex-direction:row;gap:14px}$ button.btn{border:0;font:inherit;font-size:13px;font-weight:700;cursor:pointer}$ button.btn:hover{background:#1b6ee6}$ button.btn:active{background:#1559bd;transform:scale(.96)}' +
@@ -69,29 +69,25 @@
   });
 
   T(N, {
-    id: 'disabled-loading', ko: '비활성·로딩 상태', en: 'Disabled State / Loading Button',
-    ai: 'Disabled and loading states',
-    desc: '조건이 안 맞거나 처리 중이라 누를 수 없는 버튼',
-    aka: ['누를 수 없는 상태', '버튼 비활성', '처리 중 상태', 'Busy State'],
-    find: '회색 버튼 못 누르는 버튼 처리 중 버튼 빙글빙글',
-    more: 'Disabled state는 지금 누를 수 없어서 흐린 상태예요. 필수 입력을 다 채우기 전까지 ‘다음’ 버튼을 disabled로 두는 경우가 흔해요. 조건이 맞으면 원래 색으로 돌아와요. 왜 누를 수 없는지 helper text로 알려 주면 좋아요.\n\nLoading button은 누른 뒤 처리 중인 버튼이에요. 버튼 글자 대신 spinner를 보여 줘요. 처리 중에는 다시 누를 수 없어요. 결제처럼 두 번 누르면 안 되는 버튼에 꼭 써요.',
-    ask: '가입 화면의 ‘다음’ 버튼을 필수 입력을 다 채우기 전까지 disabled state로 둬. 누르면 loading button으로 바꿔서 글자 대신 spinner를 보여 줘. 처리 중에는 다시 누를 수 없게 해 줘.',
+    id: 'disabled-loading', ko: '로딩 버튼', en: 'Loading Button / Busy Button',
+    ai: 'Loading button',
+    desc: '누른 뒤 처리 중이라 글자 대신 스피너가 도는 버튼',
+    aka: ['비활성·로딩 상태', '처리 중 상태', '처리 중 버튼', 'Busy State'],
+    find: '처리 중 버튼 빙글빙글 버튼 안에 로딩 두번 클릭 방지',
+    more: 'Loading button은 누른 뒤 처리 중인 버튼이에요. 버튼 글자 대신 spinner를 보여 줘요. 처리 중에는 다시 누를 수 없어요. 결제처럼 두 번 누르면 안 되는 버튼에 꼭 써요.\n\n조건이 안 맞아 흐리게 둔 버튼은 disabled state예요. ‘인터랙션 상태’ 카드에 있어요.',
+    ask: '결제 화면의 ‘결제하기’ 버튼을 누르면 loading button으로 바꿔서 글자 대신 spinner를 보여 줘. 처리 중에는 다시 누를 수 없게 해 줘.',
     rel: ['press-state', 'button', 'spinner', 'validation'],
     parts: [
-      ['.s1 .fl', 'Required field', '필수 입력칸', 1, .5],
-      ['.s1 .btn', 'Disabled state', '비활성 상태', 1, .5],
       ['.s2 .btn', 'Loading button', '로딩 버튼', 1, .5],
       ['.s2 .spin', 'Spinner', '스피너', .5, 1],
     ],
     anat: {
-      side: { 3: 'b' },
-      html: '<div class="sp s1"><span class="lb">이름</span><div class="fl"><span class="ph">이름 입력</span></div><span class="btn ds">다음</span></div>' +
-        '<div class="sp s2"><span class="lb">이름</span><div class="fl"><span>홍길동</span></div><span class="btn"><i class="spin"></i><span class="bl">다음</span></span></div>',
-      css: '$ .sp{width:180px;display:flex;flex-direction:column}$ .btn{height:38px;margin-top:10px;border-radius:8px;font-size:13px}$ .ds{background:#e5e8eb;color:#b0b8c1}$ .spin{animation:none}$ .bl{display:none}$ .idle .bl{display:inline}$ .idle .spin{display:none}$ .spin.go{animation:spin .8s linear infinite}$ .fl.on{border-color:var(--b)}',
+      side: { 1: 'b' },
+      html: '<div class="sp s2"><span class="btn"><i class="spin"></i><span class="bl">결제하기</span></span></div>',
+      css: '$ .sp{width:180px;display:flex;flex-direction:column}$ .btn{height:38px;border-radius:8px;font-size:13px}$ .ds{background:#e5e8eb;color:#b0b8c1}$ .spin{animation:none}$ .bl{display:none}$ .idle .bl{display:inline}$ .idle .spin{display:none}$ .spin.go{animation:spin .8s linear infinite}$ .fl.on{border-color:var(--b)}',
       init: S => { S.on('.s2 .btn', 'idle'); },
       play: async S => {
-        await S.tap('.s1 .fl'); S.on('.s1 .fl'); const e = S.q('.s1 .fl span'); e.className = ''; e.textContent = '';
-        await S.type('.s1 .fl span', '홍길동', 180); await S.w(200); S.off('.s1 .btn', 'ds'); S.off('.s1 .fl'); await S.w(700);
+        await S.w(600);
         await S.tap('.s2 .btn'); S.off('.s2 .btn', 'idle'); S.on('.s2 .spin', 'go'); S.hide(); await S.w(1800);
       },
     },
@@ -124,10 +120,10 @@
   });
 
   T(N, {
-    id: 'success-check', ko: '완료 애니메이션·컨페티', en: 'Success Checkmark / Confetti',
-    ai: 'Success checkmark animation and confetti',
+    id: 'success-check', ko: '완료 표시', en: 'Success Checkmark / Confetti',
+    ai: 'Success feedback',
     desc: '끝났을 때 체크 표시가 그려지거나 색종이가 터짐',
-    aka: ['완료 애니메이션', '성공 화면', '완료 화면', '체크 애니메이션', '컨펌 화면'],
+    aka: ['완료 애니메이션·컨페티', '완료 애니메이션', '성공 화면', '완료 화면', '체크 애니메이션', '컨펌 화면'],
     find: '체크 표시 그려짐 완료 화면 성공 초록 체크 결제 완료 동그라미 체크 색종이 터짐 축하 폭죽',
     more: 'Success checkmark animation은 작업이 끝나면 체크 표시가 그려지며 성공을 알려요. 주문과 송금 완료 화면에 써요. 아래에 다음 행동 버튼을 함께 둬요.\n\nConfetti animation은 축하할 때 색종이 조각이 터져 흩날리는 효과예요. 목표 달성이나 첫 구매처럼 특별한 순간에만 써요. 자주 쓰면 의미가 약해져요.',
     ask: '송금이 끝나면 success checkmark animation을 보여 줘. 초록 원 안에 체크 표시를 그려 줘. 첫 주문을 완료하면 화면 위에서 confetti animation을 터뜨려 줘. ‘첫 주문 축하해요!’ 문구도 보여 줘.',
@@ -138,6 +134,7 @@
       ['.s2 .pc:nth-child(3)', 'Confetti', '컨페티', .5, 0],
     ],
     anat: {
+      cols: [['체크 애니메이션', 'Success checkmark', ['.s1']], ['컨페티', 'Confetti', ['.s2']]],
       side: { 0: 'r', 2: 't' },
       html: '<div class="sp s1"><svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg><b>송금을 완료했어요</b><span class="cap">홍길동님에게 50,000원</span><span class="btn">확인</span></div>' +
         '<div class="sp s2">' + [[12, 8, 20, '#3182f6'], [40, 30, -30, '#f04452'], [78, 4, 45, '#ffc23d'], [120, 22, 10, '#12b886'], [160, 6, -50, '#ae3ec9'], [190, 34, 30, '#ff922b'], [20, 120, 60, '#ffc23d'], [70, 132, -20, '#12b886'], [150, 128, 15, '#3182f6'], [196, 112, -35, '#f04452']].map(p => '<i class="pc" style="left:' + p[0] + 'px;top:' + p[1] + 'px;transform:rotate(' + p[2] + 'deg);background:' + p[3] + '"></i>').join('') + '<b>첫 주문 축하해요!</b><span class="cap">1,000 포인트를 드렸어요</span></div>',
