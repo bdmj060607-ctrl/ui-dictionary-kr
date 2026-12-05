@@ -12,9 +12,14 @@
     ask: '상품 목록 오른쪽 위에 보기 전환 아이콘을 넣어 줘. 누르면 list view와 2열 grid view를 바꿔 줘.',
     rel: ['list', 'card', 'masonry', 'bento'],
     parts: [
-      ['.vt', 'View toggle', '보기 전환 버튼', 1, 0],
-      ['.gi:nth-child(1)', 'Grid item', '격자 항목', 0, 0],
+      ['.vt', 'View toggle', '보기 전환 버튼', .5, 0],
+      ['.gi:nth-child(1)', 'Grid item', '격자 항목', 0, .5],
     ],
+    anat: {
+      html: '<div class="sp"><div class="between"><b>전체 상품</b><span class="vt"><i class="on">' + I.grid + '</i><i>' + I.list + '</i></span></div><div class="gv">' + [['#ffd0be', '베레모'], ['#cfe0ff', '머플러'], ['#f8e3a8', '니트 장갑'], ['#c3f0dc', '털모자']].map(g => '<div class="gi"><i style="background:' + g[0] + '"></i>' + g[1] + '</div>').join('') + '</div></div>',
+      css: '$ .sp{width:220px}$ .vt{display:flex;border:1px solid #d1d6db;border-radius:7px;overflow:hidden;background:#fff}$ .vt i{width:28px;height:26px;display:grid;place-items:center;color:var(--mut)}$ .vt i.on{background:var(--b2);color:var(--b)}$ .vt .ic{width:15px;height:15px}' +
+        '$ .gv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}$ .gi{display:flex;flex-direction:column;gap:4px;font-size:12px}$ .gi i{height:62px;border-radius:8px}',
+    },
     demo: {
       html: '<div class="scr" style="height:180px"><div class="between"><b>전체 상품</b><span class="vt">' + I.grid + '</span></div><div class="gv"><div class="gi"><i class="c1"></i><b>베레모</b></div><div class="gi"><i class="c3"></i><b>머플러</b></div><div class="gi"><i class="c4"></i><b>니트 장갑</b></div><div class="gi"><i class="c2"></i><b>털모자</b></div></div></div>',
       css: '$ .vt{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--bg2)}$ .vt .ic{width:14px;height:14px}' +
@@ -95,10 +100,15 @@
     ask: '메일 화면을 resizable split view로 만들어 줘. 왼쪽은 목록, 오른쪽은 본문이야. 가운데 경계선을 끌면 목록 너비를 바꿔 줘.',
     rel: ['side-sheet', 'lnb', 'responsive', 'comparison-slider'],
     parts: [
-      ['.lp2', 'Master pane', '목록 칸', .9, 0],
-      ['.hn', 'Resize handle', '경계선 손잡이', .5, .2],
-      ['.rp2', 'Detail pane', '상세 칸', .95, 0],
+      ['.lp2', 'Master pane', '목록 칸', 0, .5],
+      ['.hn', 'Resize handle', '경계선 손잡이', .5, 0],
+      ['.rp2', 'Detail pane', '상세 칸', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp fr sf"><div class="lp2">' + ['받은 편지함', '보낸 편지함', '임시 보관함'].map((m, k) => '<span' + (k ? '' : ' class="on"') + '>' + m + '</span>').join('') + '</div><div class="hn"><i></i></div><div class="rp2"><b>받은 편지함</b>' + [90,70,85].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div></div>',
+      css: '$ .fr{display:flex;width:270px;height:150px;overflow:hidden}$ .lp2{width:100px;padding:6px;display:flex;flex-direction:column;gap:2px}$ .lp2 span{padding:7px 8px;border-radius:6px;font-size:12px}$ .lp2 .on{background:var(--b2);color:var(--b);font-weight:700}' +
+        '$ .hn{width:9px;border-left:1px solid #d1d6db;border-right:1px solid #d1d6db;background:#f8f9fb;display:grid;place-items:center}$ .hn i{width:3px;height:24px;border-radius:2px;background:#9aa4b0}$ .rp2{flex:1;padding:12px 0}$ .rp2 b{display:block;padding:0 12px 10px}',
+    },
     merged: [
       { id: 'resize-handle', ko: '크기 조절 손잡이', part: 'Resize handle', en: 'Resize Handle / Size Grip',
         aka: ['리사이즈 핸들', '사이즈 그립', '크기 조절 모서리', 'Size Grip', 'Resizer'],
@@ -141,12 +151,22 @@
     ask: '보정 전후 사진에 before-and-after comparison slider를 넣어 줘. 가운데 handle을 끌면 경계선을 옮겨 줘. 위쪽 모서리에 ‘Before’와 ‘After’ 라벨을 넣어 줘. 키보드 화살표로도 움직이게 해 줘.',
     rel: ['split-view', 'slider', 'lightbox'],
     parts: [
-      ['.bf', 'Before image', '전 이미지', .06, .9],
-      ['.af', 'After image', '후 이미지', .94, .9],
-      ['.ln', 'Divider line', '경계선', .5, .2],
-      ['.kn', 'Handle', '손잡이', 1, 0],
-      ['.l1', 'Label', '라벨', 1.15, .5],
+      ['.bf', 'Before image', '전 이미지', 0, .6],
+      ['.af', 'After image', '후 이미지', 1, .6],
+      ['.ln', 'Divider line', '경계선', .5, 1],
+      ['.kn', 'Handle', '손잡이', .5, 0],
+      ['.l1', 'Label', '라벨', .5, 0],
     ],
+    anat: {
+      side: { 3: 't', 4: 't' },
+      html: '<div class="sp cmp"><div class="ly bf"><div class="bs">' + [40, 52, 47, 63, 70, 86].map(h => '<i style="height:' + h * .6 + '%"></i>').join('') + '</div></div>' +
+        '<div class="ly af"><div class="bs">' + [40, 52, 47, 63, 70, 86].map(h => '<i style="height:' + h + '%"></i>').join('') + '</div></div>' +
+        '<i class="ln"></i><span class="kn">' + I.chevL + I.chevR + '</span><em class="lb l1">Before</em><em class="lb l2">After</em></div>',
+      css: '$ .cmp{width:260px;height:150px;border-radius:10px;overflow:hidden;border:1px solid #d1d6db;background:#fff}$ .ly{position:absolute;top:0;bottom:0;overflow:hidden}$ .bf{left:0;width:50%;background:#f2f4f6}$ .af{left:50%;right:0}' +
+        '$ .bs{position:absolute;left:14px;bottom:14px;width:232px;height:90px;display:flex;align-items:flex-end;gap:12px}$ .af .bs{left:-116px}$ .bs i{flex:1;border-radius:3px 3px 0 0;background:#b0b8c1}$ .af .bs i{background:var(--b)}' +
+        '$ .ln{position:absolute;left:calc(50% - 1px);top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12)}$ .kn{position:absolute;left:calc(50% - 16px);top:calc(50% - 16px);width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #d1d6db;display:flex;align-items:center;justify-content:center}$ .kn .ic{width:11px;height:11px}' +
+        '$ .lb{position:absolute;top:8px;font-style:normal;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:4px;background:rgba(25,31,40,.7);color:#fff}$ .l1{left:8px}$ .l2{right:8px}',
+    },
     demo: {
       mouse: true,
       html: '<div class="scr wide cmp" style="--x:50%">' +
@@ -302,9 +322,14 @@
     ask: '설정 목록에 scroll-edge fade를 넣어 줘. 아래에 더 내용이 있으면 아래 24px를 흐리게 해 줘. 맨 아래에 닿으면 흐림을 없애 줘. 위로 스크롤할 내용이 있으면 위쪽도 흐리게 해 줘.',
     rel: ['horizontal-scroll', 'list', 'scroll-progress'],
     parts: [
-      ['.sf', 'Scroll container', '스크롤 영역', 1, 0],
-      ['.sf', 'Bottom fade', '아래쪽 흐림', .5, .92],
+      ['.sc', 'Scroll container', '스크롤 영역', 1, .4],
+      ['.fd', 'Bottom fade', '아래쪽 흐림', .5, 1],
     ],
+    anat: {
+      html: '<div class="sp sc"><div class="sci">' + ['다크 모드', '빠른 검색', '공유 폴더', '오프라인 저장', '새 편집기'].map(x => '<div class="li2"><i></i>' + x + '</div>').join('') + '</div><i class="fd"></i></div>',
+      css: '$ .sc{width:200px;height:150px;overflow:hidden;border:1px solid #d1d6db;border-radius:10px;background:#fff}$ .sci{padding:6px 10px}$ .li2{display:flex;align-items:center;gap:8px;height:32px;font-size:12px}$ .li2 i{width:20px;height:20px;border-radius:6px;background:#e5e8eb}' +
+        '$ .fd{position:absolute;left:0;right:0;bottom:0;height:50px;background:linear-gradient(rgba(255,255,255,0),#fff)}',
+    },
     demo: {
       html: '<div class="scr"><div class="t1">새 기능</div><div class="sf mt8 bot"><div class="sfi">' + ['다크 모드', '빠른 검색', '공유 폴더', '오프라인 저장', '새 편집기', '단축키 설정', '팀 초대', '알림 묶기'].map((x, i) => '<div class="li2"><i class="th c' + (i % 6 + 1) + '"></i>' + x + '</div>').join('') + '</div></div></div>',
       css: '$ .sf{height:120px;overflow:hidden;position:relative;touch-action:none}$ .sfi{transition:transform .1s linear}$ .li2{display:flex;align-items:center;gap:8px;padding:6px 2px;font-size:11.5px;font-weight:600;border-bottom:1px solid var(--ln)}$ .li2 .th{width:18px;height:18px;border-radius:5px}' +

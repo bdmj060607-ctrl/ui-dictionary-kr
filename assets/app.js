@@ -521,119 +521,9 @@
     $('#q').focus({ preventScroll: true });
   });
 
-  /* 상세 예시: 직접 해 보기가 있으면 늘 직접 해 보기, 없으면 자동 재생 */
-  function startStage(t) {
-    if (t.demo.live) dtScene.live(); else dtScene.start();
-  }
 
-  /* 구성 요소(Anatomy)
-   * 번호는 예시 화면 바깥 양옆에 겹치지 않게 세로로 늘어놓고, 가는 선으로 그 부분을 가리킨다.
-   * 번호나 목록에 마우스를 올리면 그 부분이 보이는 상태로 바꾸고 테두리로 보여 준다. */
-  let anatRaf = 0, anatHot = -1, anatShown = -1, anatUndo = null;
-  const GAP = 20, SVGNS = 'http://www.w3.org/2000/svg';
-
-  // el 이 지금 보이는지: 크기가 있고, 투명·숨김이 아니고, 넘침 숨김 조상 밖으로 밀려나지 않았는지
-  function isSeen(el, stop) {
-    const r = el.getBoundingClientRect();
-    if (!r.width && !r.height) return false;
-    if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
-    for (let a = el.parentElement; a && a !== stop; a = a.parentElement) {
-      if (getComputedStyle(a).overflow === 'visible') continue;
-      const c = a.getBoundingClientRect(), cl = c.left + a.clientLeft, ct = c.top + a.clientTop;
-      if (r.right <= cl + 1 || r.bottom <= ct + 1 || r.left >= cl + a.clientWidth - 1 || r.top >= ct + a.clientHeight - 1) return false;
-    }
-    return true;
-  }
-  function unreveal() {
-    const root = dtScene && dtScene.root;
-    if (anatUndo && root) { root.classList.add('no-tr'); anatUndo(); void root.offsetWidth; root.classList.remove('no-tr'); }
-    anatUndo = null; anatShown = -1;
-  }
-  function reveal(t, i) {
-    unreveal();
-    anatShown = i;
-    const root = dtScene && dtScene.root, p = t.parts[i];
-    if (!root || !t.demo.live) return;
-    const el = root.querySelector(p[0]);
-    if (!p[5] && (!el || isSeen(el, root.parentNode))) return;
-    const saved = [...root.querySelectorAll('*')].map(e => [e, e.getAttribute('class'), e.getAttribute('style')]);
-    let undoShow = null;
-    anatUndo = () => {
-      if (typeof undoShow === 'function') undoShow();
-      saved.forEach(([e, c, st]) => {
-        if (c == null) e.removeAttribute('class'); else e.setAttribute('class', c);
-        if (st == null) e.removeAttribute('style'); else e.setAttribute('style', st);
-      });
-    };
-    root.classList.add('no-tr');
-    // parts 의 6번째 값: 그 부분을 보이게 하는 함수 (되돌리는 함수를 돌려줄 수 있음). 없으면 'on' 클래스를 붙여 본다
-    if (p[5]) undoShow = p[5](dtScene, el);
-    else for (let a = el; a && a !== root && !isSeen(el, root.parentNode); a = a.parentElement) a.classList.add('on');
-    void root.offsetWidth;
-    root.classList.remove('no-tr');
-  }
-  function stopAnat() { cancelAnimationFrame(anatRaf); anatRaf = 0; anatUndo = null; anatShown = -1; }
-  function startAnat(t) {
-    stopAnat();
-    anatHot = -1;
-    const box = $('#anat');
-    if (!t.parts) { box.innerHTML = ''; return; }
-    box.innerHTML = '<svg class="pl"></svg><i class="pr"></i>' + t.parts.map((p, i) => '<span class="pm" data-i="' + i + '">' + (i + 1) + '</span>').join('');
-    const marks = box.querySelectorAll('.pm'), ring = box.querySelector('.pr'), svg = box.querySelector('svg');
-    const lines = t.parts.map(() => {
-      const g = document.createElementNS(SVGNS, 'g');
-      g.innerHTML = '<line/><circle r="2"/>';
-      svg.appendChild(g);
-      return g;
-    });
-    const side = [];
-    const tick = () => {
-      anatRaf = requestAnimationFrame(tick);
-      const root = dtScene && dtScene.root;
-      if (!root) return;
-      if (anatHot !== anatShown) { if (anatHot < 0) unreveal(); else reveal(t, anatHot); }
-      const B = box.getBoundingClientRect();
-      const frame = root.querySelector('.scr, .phone') || root.firstElementChild || root;
-      const F = frame.getBoundingClientRect();
-      const fl = F.left - B.left, fr = F.right - B.left, fc = (fl + fr) / 2;
-      // 각 부분이 가리킬 점
-      const pts = t.parts.map((p, i) => {
-        const el = root.querySelector(p[0]);
-        if (!el) return null;
-        const r = el.getBoundingClientRect();
-        const ax = p[3] == null ? 1 : p[3], ay = p[4] == null ? 0 : p[4];
-        return { el, r, seen: isSeen(el, box.parentNode), x: r.left - B.left + r.width * ax, y: r.top - B.top + r.height * ay };
-      });
-      // 왼쪽/오른쪽은 처음 정한 대로 둔다 (번호가 좌우로 튀지 않게)
-      pts.forEach((q, i) => { if (side[i] == null && q && q.seen) side[i] = q.x < fc ? 0 : 1; });
-      const col = [Math.max(12, fl - 22), Math.min(B.width - 12, fr + 22)];
-      [0, 1].forEach(sd => {
-        const idx = t.parts.map((_, i) => i).filter(i => (side[i] == null ? i % 2 : side[i]) === sd);
-        const want = i => pts[i] && pts[i].seen ? pts[i].y : (pts[i] && pts[i].r.height ? pts[i].r.top - B.top : 30 + i * GAP);
-        idx.sort((a, b) => want(a) - want(b));
-        const ys = idx.map(want);
-        for (let k = 0; k < ys.length; k++) ys[k] = Math.max(ys[k], 12, k ? ys[k - 1] + GAP : 0);
-        for (let k = ys.length - 1; k >= 0; k--) ys[k] = Math.min(ys[k], B.height - 12 - (ys.length - 1 - k) * GAP);
-        idx.forEach((i, k) => {
-          const m = marks[i], q = pts[i], hot = i === anatHot, x = col[sd], y = ys[k];
-          m.style.transform = 'translate(' + Math.round(x - 8) + 'px,' + Math.round(y - 8) + 'px)';
-          m.classList.toggle('hot', hot);
-          m.classList.toggle('off', !(q && q.seen));
-          const g = lines[i], ln = g.firstChild, dot = g.lastChild;
-          g.style.display = q && q.seen ? '' : 'none';
-          g.classList.toggle('hot', hot);
-          if (q && q.seen) {
-            ln.setAttribute('x1', x + (sd ? -8 : 8)); ln.setAttribute('y1', y);
-            ln.setAttribute('x2', q.x); ln.setAttribute('y2', q.y);
-            dot.setAttribute('cx', q.x); dot.setAttribute('cy', q.y);
-          }
-          if (hot) ring.style.cssText = q && q.seen ? 'display:block;left:' + (q.r.left - B.left - 3) + 'px;top:' + (q.r.top - B.top - 3) + 'px;width:' + (q.r.width + 6) + 'px;height:' + (q.r.height + 6) + 'px' : 'display:none';
-        });
-      });
-      if (anatHot < 0) ring.style.display = 'none';
-    };
-    tick();
-  }
+  let anatHot = -1;
+  const SVGNS = 'http://www.w3.org/2000/svg';
 
   /* 구성 요소 그림 (anat)
    * 직접 해 보기 화면과 따로, 용어의 구성 요소만 떼어 그린 멈춘 그림이다. 모든 요소가 한꺼번에 보인다.
@@ -659,7 +549,9 @@
       // 표본의 영역: 표본 상자와, 그 밖으로 삐져나온 자식까지 합친 범위
       const spBox = sp => {
         const u = rel(sp.getBoundingClientRect());
+        if (sp.classList.contains('sp') && getComputedStyle(sp).overflow !== 'visible') return u;
         sp.querySelectorAll('*').forEach(e => {
+          for (let a = e.parentElement; a && a !== sp; a = a.parentElement) if (getComputedStyle(a).overflow !== 'visible') return;
           const r = rel(e.getBoundingClientRect());
           if (!r.w && !r.h) return;
           u.l = Math.min(u.l, r.l); u.t = Math.min(u.t, r.t); u.r = Math.max(u.r, r.r); u.b = Math.max(u.b, r.b);
@@ -674,8 +566,14 @@
         const x = R.l + R.w * ax, y = R.t + R.h * ay;
         const d = { l: x - P.l, r: P.r - x, t: y - P.t, b: P.b - y };
         const sd = side[i] || Object.keys(d).reduce((a, k) => d[k] < d[a] ? k : a, 'r');
+        // 점이 요소 가장자리에 있으면 바깥으로 조금 빼서 글자에 닿지 않게 한다
+        let x2 = x, y2 = y;
+        if (sd === 'l' && x <= R.l + 1) x2 = R.l - 3;
+        if (sd === 'r' && x >= R.r - 1) x2 = R.r + 3;
+        if (sd === 't' && y <= R.t + 1) y2 = R.t - 3;
+        if (sd === 'b' && y >= R.b - 1) y2 = R.b + 3;
         const pos = sd === 'l' ? P.l - OFF : sd === 'r' ? P.r + OFF : sd === 't' ? P.t - OFF : P.b + OFF;
-        return { i, R, P, x, y, sd, pos, c: sd === 'l' || sd === 'r' ? y : x };
+        return { i, R, P, x: x2, y: y2, sd, pos, c: sd === 'l' || sd === 'r' ? y2 : x2 };
       });
       // 같은 표본·같은 변에 놓인 번호끼리 겹치지 않게 민다
       const groups = {};
@@ -688,6 +586,13 @@
         const have = g.reduce((a, q) => a + q.c, 0) / g.length;
         g.forEach(q => { q.c -= (have - want); });
       });
+      // 이웃 표본의 번호와 겹치면 변을 따라 비켜 놓는다
+      const at = q => (q.sd === 'l' || q.sd === 'r') ? [q.pos, q.c] : [q.c, q.pos];
+      const live = pts.filter(Boolean);
+      for (let n = 0; n < 4; n++) live.forEach((a, k) => live.slice(k + 1).forEach(q => {
+        const [ax1, ay1] = at(a), [bx, by] = at(q);
+        if (Math.abs(ax1 - bx) < MIN && Math.abs(ay1 - by) < MIN) q.c += (q.c >= a.c ? 1 : -1) * (MIN - Math.abs(q.c - a.c));
+      }));
       draw();
     };
     const draw = () => {
@@ -713,7 +618,7 @@
     layout();
   }
   const setHot = i => { if (i === anatHot) return; anatHot = i; const f = $('#fig'); if (f && f.drawFig) f.drawFig(); };
-  const hotOf = e => { const li = e.target.closest('.parts li, .anat .pm, .fig .pm'); return li ? +li.dataset.i : -1; };
+  const hotOf = e => { const li = e.target.closest('.parts li, .fig .pm'); return li ? +li.dataset.i : -1; };
   $('#dt').addEventListener('pointerover', e => setHot(hotOf(e)));
   $('#dt').addEventListener('pointerleave', () => setHot(-1));
 
@@ -729,9 +634,9 @@
       copyBtn(t.ai, 'name-copy') + '</div>' +
       '<p class="dt-ds">' + esc(t.desc) + '</p>' +
       (t.anat && t.parts
-        ? '<div class="fig" id="fig" aria-hidden="true"><div class="dm ax ax-' + t.id + '">' + t.anat.html + '</div><svg class="pl"></svg><i class="pr"></i>' +
+        ? '<div class="fig" id="fig" aria-hidden="true"><div class="dm ax ax-' + t.id + (t.anat.d ? ' d-' + t.id : '') + '">' + t.anat.html + '</div><svg class="pl"></svg><i class="pr"></i>' +
           t.parts.map((p, i) => '<span class="pm" data-i="' + i + '">' + (i + 1) + '</span>').join('') + '</div>'
-        : '<div class="dt-wrap"><div class="stage dt-stage" id="dt-stage"></div><div class="anat" id="anat" aria-hidden="true"></div></div>') +
+        : '<div class="stage dt-stage" id="dt-stage"></div>') +
       (t.parts ? '<div class="dt-sec"><h4>구성 요소</h4><ol class="parts">' + t.parts.map((p, i) =>
         '<li data-i="' + i + '"><span class="pn">' + (i + 1) + '</span><code>' + esc(p[1]) + '</code>' + (p[2] ? '<span class="pk">' + esc(p[2]) + '</span>' : '') + copyBtn(p[1], 'sm') + '</li>').join('') + '</ol></div>' : '') +
       (t.more ? '<div class="dt-sec"><h4>설명</h4>' + esc(t.more).split('\n\n').map(p => '<p>' + p + '</p>').join('') + '</div>' : '') +
@@ -741,12 +646,12 @@
       '<div class="dt-nav">' + (prev ? '<a href="#/' + prev.id + '">‹ ' + esc(prev.ko) + '</a>' : '<span></span>') +
       (next ? '<a href="#/' + next.id + '">' + esc(next.ko) + ' ›</a>' : '') + '</div>';
     if (dtScene) { dtScene.stop(); dtScene = null; }
-    stopAnat(); stopFig();
+    stopFig();
+    // 구성 요소가 있으면 구성 요소 그림, 없으면 예시 자동 재생
     if (t.anat && t.parts) startFig(t);
     else {
       dtScene = new Scene($('#dt-stage'), Object.assign({ id: t.id }, t.demo));
-      startStage(t);
-      startAnat(t);
+      dtScene.start();
     }
     if ($('#detail').hidden) {
       lastScroll = window.scrollY;
@@ -770,7 +675,7 @@
 
   function closeDetail() {
     if (dtScene) { dtScene.stop(); dtScene = null; }
-    stopAnat(); stopFig();
+    stopFig();
     const wasSplit = document.body.classList.contains('split');
     $('#detail').hidden = true;
     curId = null;

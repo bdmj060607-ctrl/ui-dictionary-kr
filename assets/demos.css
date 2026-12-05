@@ -159,3 +159,13 @@
 .ax .lb { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
 .ax .ph { color: #b0b8c1; }
 .ax .hp { display: block; font-size: 11.5px; color: var(--mut); margin-top: 6px; }
+.ax .mn { padding: 5px; }
+.ax .mn > span { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; border-radius: 6px; white-space: nowrap; }
+.ax .mn > span.hv { background: var(--bg2); }
+.ax .mn .ic { width: 15px; height: 15px; color: var(--mut); }
+.ax .cap { font-size: 11.5px; color: var(--mut); }
+.ax .fl.on { border: 1.5px solid var(--b); }
+.ax .vp { position: relative; width: 150px; height: 190px; border: 1px solid #d1d6db; border-radius: 10px; background: #fff; overflow: hidden; }
+.ax .ln2 { max-width: calc(100% - 24px); display: block; height: 7px; border-radius: 4px; background: var(--ln); margin: 0 12px 9px; }
+.ax .dm2 { position: absolute; inset: 0; background: rgba(25, 31, 40, .5); }
+.ax .chip:not(.on) { background: #e5e8eb; }

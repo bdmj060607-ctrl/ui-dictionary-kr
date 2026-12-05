@@ -12,12 +12,18 @@
     ask: '팝업 하단에 버튼 두 개를 나란히 둬. ‘취소’는 회색 secondary button, ‘삭제’는 빨간 primary button으로 해 줘. ‘자세히 보기’는 회색 outline button으로 바꿔 줘.',
     rel: ['icon-button', 'link', 'sticky-cta', 'press-state'],
     parts: [
-      ['.b1', 'Primary button', '주요 버튼', 1, 0],
-      ['.b2', 'Secondary button', '보조 버튼', 0, 0],
-      ['.ob', 'Outline button', '아웃라인 버튼', 1, .5],
-      ['.tb', 'Text button', '텍스트 버튼', 1, .5],
-      ['.b1 .spin', 'Loading button', '로딩 버튼', 1, 0, S => { const b = S.q('.b1'), h = b.innerHTML; b.innerHTML = '<div class="spin"></div>'; return () => { b.innerHTML = h; }; }],
+      ['.b1', 'Primary button', '주요 버튼', .5, 0],
+      ['.b2', 'Secondary button', '보조 버튼', .5, 0],
+      ['.ob', 'Outline button', '아웃라인 버튼', .5, 0],
+      ['.tb', 'Text button', '텍스트 버튼', .5, 0],
+      ['.b5', 'Loading button', '로딩 버튼', .5, 0],
     ],
+    anat: {
+      html: '<div class="sp"><span class="btn b1">시작하기</span></div><div class="sp"><span class="btn gr b2">나중에</span></div>' +
+        '<div class="sp"><span class="btn out ob">요금제 비교하기</span></div><div class="sp"><span class="btn txt tb">건너뛰기</span></div>' +
+        '<div class="sp"><span class="btn b5"><i class="spin"></i>저장 중</span></div>',
+      css: '$ .btn{height:38px;padding:0 18px;font-size:13px;border-radius:8px}$ .btn.gr{background:#e5e8eb}$ .btn.out{box-shadow:none;border:1px solid #d1d6db}$ .spin{animation:none;border-top-color:#fff}',
+    },
     merged: [
       { id: 'outline-button', ko: '아웃라인 버튼', part: 'Outline button', en: 'Ghost button',
         aka: ['고스트 버튼', '라인 버튼', '외곽선 버튼', '테두리 버튼', 'Stroke Button'],
@@ -62,10 +68,14 @@
     ask: '상단 바 오른쪽에 공유와 북마크 icon button을 넣어 줘. 누르면 회색 원 배경을 잠깐 보여 줘.',
     rel: ['toggle-button', 'tooltip', 'app-bar'],
     parts: [
-      ['.hstack .ib:nth-child(2)', 'Icon button', '아이콘 버튼', .5, 0],
-      ['.between > .ib', 'Back button', '뒤로 버튼', 0, 0],
-      ['.hstack .ib:nth-child(3)', 'Touch target', '누르는 영역 (44px 안팎)', 1, 1],
+      ['.g .ib:nth-child(1)', 'Icon button', '아이콘 버튼', .5, 0],
+      ['.bk', 'Back button', '뒤로 버튼', .5, 0],
+      ['.g .ib:nth-child(3)', 'Touch target', '누르는 영역 (44px 안팎)', .5, 1],
     ],
+    anat: {
+      html: '<div class="sp"><span class="ib bk">' + I.chevL + '</span></div><div class="sp g"><span class="ib">' + I.search + '</span><span class="ib">' + I.share + '</span><span class="ib tt">' + I.moreV + '</span></div>',
+      css: '$ .g{display:flex;gap:4px}$ .ib{width:44px;height:44px;display:grid;place-items:center;border-radius:8px;color:var(--ink)}$ .ib .ic{width:22px;height:22px}$ .tt{outline:1.5px dashed #9aa4b0;outline-offset:-1px}',
+    },
     demo: {
       html: '<div class="scr"><div class="between"><span class="ib">' + I.chevL + '</span><span class="hstack"><span class="ib">' + I.search + '</span><span class="ib">' + I.share + '</span><span class="ib">' + I.moreV + '</span></span></div><div class="th c2 mt8" style="width:100%;height:80px"></div></div>',
       css: '$ .ib{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#333;transition:background .15s,transform .12s}$ .ib .ic{width:18px;height:18px}$ .ib.pressed{background:var(--bg2)}',
@@ -90,11 +100,19 @@
     ask: '상품 카드에 하트 like button을 넣어 줘. 누르면 빨갛게 채우고 살짝 튀는 애니메이션을 보여 줘. 옆의 숫자는 1 올려 줘. 사진을 double tap해도 좋아요를 켜고, 가운데에 큰 하트를 보여 줘.',
     rel: ['icon-button', 'checkbox', 'pinch-zoom'],
     parts: [
-      ['.h', 'Icon toggle', '켜고 끄는 아이콘', 0, 0],
-      ['.n', 'Count', '개수', 1, 1],
-      ['.ph5', 'Double tap', '더블 탭', 0, .5],
-      ['.bh', 'Heart burst', '가운데 큰 하트', 1, 0, S => { S.q('.bh').style.cssText = 'opacity:1;transform:none'; }],
+      ['.on .h', 'Icon toggle', '켜고 끄는 아이콘', .5, 0],
+      ['.on .n', 'Count', '개수', 1, .5],
+      ['.tap', 'Double tap', '더블 탭', 0, .5],
+      ['.bh', 'Heart burst', '가운데 큰 하트', 1, .3],
     ],
+    anat: {
+      html: '<div class="sp"><span class="lk"><span class="h">' + I.heart + '</span><b class="n">127</b></span></div>' +
+        '<div class="sp"><span class="lk on"><span class="h">' + I.heart + '</span><b class="n">128</b></span></div>' +
+        '<div class="sp ph5"><span class="bh">' + I.heart + '</span><i class="tap"><b></b><b></b></i></div>',
+      css: '$ .lk{display:flex;align-items:center;gap:5px;font-size:14px}$ .h .ic{width:26px;height:26px;color:var(--ink)}$ .on .h .ic{color:var(--red);fill:var(--red)}' +
+        '$ .ph5{width:150px;height:150px;border-radius:10px;background:#f3d9cb}$ .bh{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}$ .bh .ic{width:56px;height:56px;color:#fff;fill:#fff}' +
+        '$ .tap{position:absolute;left:96px;top:100px;width:30px;height:30px}$ .tap b{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(25,31,40,.55)}$ .tap b+b{inset:7px;background:rgba(25,31,40,.35);border:0}',
+    },
     merged: [
       { id: 'double-tap', ko: '더블 탭', part: 'Double tap', en: 'Double Tap',
         aka: ['두 번 탭', '더블 클릭', '톡톡', '더블탭 좋아요'],
@@ -137,10 +155,15 @@
     ask: '‘저장’ 버튼을 split button으로 바꿔 줘. 오른쪽 ▾를 누르면 ‘다른 이름으로 저장’과 ‘PDF로 내보내기’ 메뉴를 보여 줘.',
     rel: ['dropdown-menu', 'button'],
     parts: [
-      ['.m', 'Primary action', '기본 동작', 0, 0],
-      ['.ar', 'Dropdown trigger', '펼치기 버튼', 1, 0],
-      ['.dd', 'Menu', '메뉴', 1, 0],
+      ['.m', 'Primary action', '기본 동작', 0, .5],
+      ['.ar', 'Dropdown trigger', '펼치기 버튼', .5, 0],
+      ['.dd', 'Menu', '메뉴', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp"><div class="spb"><span class="m">' + I.check + '저장</span><span class="ar">' + I.chevD + '</span></div><div class="dd sf mn"><span>다른 이름으로 저장</span><span>PDF로 내보내기</span><span>사본 만들기</span></div></div>',
+      css: '$ .spb{display:inline-flex;height:38px;border-radius:8px;background:var(--b);color:#fff;font-weight:700}$ .spb span{display:flex;align-items:center;gap:6px;padding:0 14px}$ .spb .ic{width:15px;height:15px}$ .ar{border-left:1px solid rgba(255,255,255,.35);padding:0 10px!important}' +
+        '$ .dd{margin-top:4px;width:170px}',
+    },
     demo: {
       mouse: true,
       html: '<div class="scr" style="height:160px"><div class="spb"><span class="m">' + I.check + '저장</span><span class="ar">' + I.chevD + '</span></div><div class="dd"><span>다른 이름으로 저장</span><span>PDF로 내보내기</span><span>사본 만들기</span></div></div>',
@@ -177,14 +200,28 @@
     ask: '게시판 목록 오른쪽 아래에 글쓰기 floating action button을 넣어 줘. 누르면 + 아이콘을 X로 돌리고 위로 ‘사진’, ‘글’ 작은 버튼을 펼쳐 줘(speed dial). 사이트에는 chat launcher를 넣고, 한 화면 이상 내리면 그 위에 back-to-top button을 보여 줘.',
     rel: ['sticky-cta', 'icon-button', 'chat-bubble', 'badge', 'scroll-progress'],
     parts: [
-      ['.fb', 'Floating action button', '떠 있는 버튼', 0, .5],
-      ['.sd .s1 i', 'Speed dial action', '펼쳐진 작은 버튼', 0, .5],
-      ['.sd .s1 em', 'Action label', '라벨', 0, .5],
+      ['.fb', 'Floating action button', '떠 있는 버튼', 1, .5],
+      ['.s1 i', 'Speed dial action', '펼쳐진 작은 버튼', 1, .5],
+      ['.s1 em', 'Action label', '라벨', 0, .5],
       ['.tp', 'Back-to-top button', '맨 위로 버튼', 1, .5],
-      ['.cw', 'Chat window', '채팅 창', 1, .2],
+      ['.cw', 'Chat window', '채팅 창', 0, .4],
       ['.lc', 'Chat launcher', '채팅 상담 버튼', 1, .5],
-      ['.lc .bdg', 'Unread badge', '새 메시지 표시', 1, 0],
+      ['.lc .bdg', 'Unread badge', '새 메시지 표시', .5, 0],
     ],
+    anat: {
+      side: { 6: 'r' },
+      html: '<div class="sp sd"><span class="s s2"><em>글쓰기</em><i>' + I.edit + '</i></span><span class="s s1"><em>사진</em><i>' + I.image + '</i></span><span class="fb">' + I.x + '</span></div>' +
+        '<div class="sp"><span class="tp">' + I.arrowUp + '</span></div>' +
+        '<div class="sp ch"><div class="cw sf"><div class="hd"><b>상담</b><span class="cap">보통 5분 안에 답해요</span></div><div class="bb">무엇을 도와드릴까요?</div><div class="in2">메시지 입력…</div></div>' +
+        '<div class="lc"><span>' + I.msg + '</span><span class="bdg">1</span></div></div>',
+      css: '$ .sd{display:flex;flex-direction:column;align-items:flex-end;gap:10px}$ .s{display:flex;align-items:center;gap:8px}$ .s em{font-style:normal;font-weight:600;padding:3px 8px;border-radius:6px;background:#fff;border:1px solid #d1d6db}' +
+        '$ .s i{width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #d1d6db;display:grid;place-items:center;margin-right:5px}$ .s .ic{width:17px;height:17px}' +
+        '$ .fb{width:48px;height:48px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center}$ .fb .ic{width:22px;height:22px}' +
+        '$ .tp{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #d1d6db;display:grid;place-items:center}$ .tp .ic{width:18px;height:18px}' +
+        '$ .ch{display:flex;flex-direction:column;align-items:flex-end;gap:10px}$ .cw{width:190px;overflow:hidden}$ .cw .hd{padding:9px 12px;border-bottom:1px solid var(--ln);display:flex;flex-direction:column}' +
+        '$ .bb{margin:10px 12px;padding:7px 10px;border-radius:10px;background:var(--bg2);font-size:12px;width:max-content}$ .in2{margin:0 8px 8px;padding:7px 10px;border:1px solid var(--ln);border-radius:8px;color:#b0b8c1;font-size:12px}' +
+        '$ .lc{position:relative;width:48px;height:48px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center}$ .lc .ic{width:22px;height:22px}$ .lc .bdg{position:absolute;right:-2px;top:-2px}',
+    },
     merged: [
       { id: 'chat-launcher', ko: '채팅 상담 버튼', part: 'Chat launcher', en: 'Chat Launcher / Chat Widget',
         aka: ['채팅 위젯', '상담 버튼', '1:1 문의 버튼', 'Live Chat Widget', 'Messenger Launcher'],
@@ -259,10 +296,15 @@
     ask: '쿠폰 코드 옆에 copy button을 넣어 줘. 누르면 아이콘을 2초 동안 체크 표시와 ‘복사됨’으로 바꿔 줘.',
     rel: ['toast', 'icon-button'],
     parts: [
-      ['.cp', 'Copy button', '복사 버튼', 1, 0],
-      ['.cd b', 'Value to copy', '복사할 값', 0, 0],
-      ['.cd', 'Code box', '코드 상자', 0, 1],
+      ['.cp', 'Copy button', '복사 버튼', 1, .5],
+      ['.cd b', 'Value to copy', '복사할 값', .5, 1],
+      ['.cd', 'Code box', '코드 상자', 0, .5],
     ],
+    anat: {
+      html: '<div class="sp"><span class="cap">쿠폰 코드</span><div class="cd"><b>WINTER-2026</b><span class="cp">' + I.copy + '복사</span></div></div>',
+      css: '$ .cd{display:flex;align-items:center;gap:14px;margin-top:6px;padding:8px 8px 8px 14px;border:1px solid #d1d6db;border-radius:8px;background:#fff}$ .cd b{font-family:ui-monospace,Menlo,monospace;font-size:14px;letter-spacing:.04em}' +
+        '$ .cp{display:flex;align-items:center;gap:4px;height:30px;padding:0 10px;border:1px solid #d1d6db;border-radius:6px;font-weight:600;font-size:12px}$ .cp .ic{width:14px;height:14px}',
+    },
     demo: {
       html: '<div class="scr"><div class="t2">쿠폰 코드</div><div class="cd"><b>WINTER-2026</b><span class="cp">' + I.copy + '<em>복사</em></span></div></div>',
       css: '$ .cd{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding:10px 10px 10px 12px;border-radius:10px;background:var(--bg2);border:1.5px dashed #c4cad1}$ .cd b{font-size:14px;letter-spacing:.04em}' +
@@ -294,9 +336,13 @@
     ask: '약관 안내 문장의 ‘이용약관’과 ‘개인정보 처리방침’을 text link로 만들어 줘. 마우스를 올리면 밑줄을 보여 줘.',
     rel: ['button', 'breadcrumb'],
     parts: [
-      ['.a1', 'Text link', '글자 링크', 1, 0],
-      ['.tx', 'Body text', '본문', 0, 0],
+      ['.a1', 'Text link', '글자 링크', .5, 0],
+      ['.tx', 'Body text', '본문', 0, .5],
     ],
+    anat: {
+      html: '<div class="sp"><p class="tx">가입하면 <a class="a1">이용약관</a>과 <a>개인정보 처리방침</a>에 동의하는 것으로 봐요. 자세한 내용은 <a>고객센터</a>에서 확인하세요.</p></div>',
+      css: '$ .sp{width:250px}$ .tx{margin:0;line-height:1.6;color:#4e5968}$ .tx a{color:var(--b);text-decoration:underline;text-underline-offset:2px}',
+    },
     demo: {
       mouse: true,
       html: '<div class="scr"><p class="tx">가입하면 <a class="a1">이용약관</a>과 <a class="a2">개인정보 처리방침</a>에 동의하는 것으로 간주돼요. 자세한 내용은 <a class="a3">고객센터</a>에서 확인하세요.</p></div>',
@@ -324,10 +370,15 @@
     ask: '송금 확인 버튼을 slide to confirm으로 바꿔 줘. 끝까지 밀었을 때만 송금해 줘. 중간에 놓으면 손잡이를 처음 자리로 돌려 줘.',
     rel: ['swipe-action', 'slider', 'modal'],
     parts: [
-      ['.kn', 'Handle', '손잡이', 1, 0],
-      ['.sl', 'Track', '트랙', 1, 1],
-      ['.lb3', 'Label', '안내 문구', .5, 0],
+      ['.kn', 'Handle', '손잡이', .5, 0],
+      ['.sl', 'Track', '트랙', 1, .5],
+      ['.lb3', 'Label', '안내 문구', .5, 1],
     ],
+    anat: {
+      html: '<div class="sp"><div class="sl"><i class="fl2"></i><span class="lb3">밀어서 보내기 ›››</span><span class="kn">' + I.arrowR + '</span></div></div>',
+      css: '$ .sl{position:relative;width:250px;height:48px;border-radius:24px;background:var(--bg2);border:1px solid #d1d6db;display:grid;place-items:center}$ .fl2{position:absolute;left:0;top:0;bottom:0;width:90px;border-radius:24px;background:var(--b2)}' +
+        '$ .lb3{position:relative;color:var(--mut);font-weight:600;padding-left:40px}$ .kn{position:absolute;left:46px;top:3px;width:40px;height:40px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center}$ .kn .ic{width:18px;height:18px}',
+    },
     demo: {
       html: '<div class="scr"><div class="t2">김하늘님에게</div><div class="big">50,000원</div><div class="sl mt12"><i class="fl"></i><span class="lb3">밀어서 보내기 ›››</span><span class="kn">' + I.arrowR + '</span></div></div>',
       css: '$ .sl{position:relative;height:44px;border-radius:22px;background:var(--b2);overflow:hidden}$ .fl{position:absolute;left:0;top:0;bottom:0;border-radius:22px;background:var(--b);width:44px}' +

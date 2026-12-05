@@ -151,14 +151,22 @@
     ask: '상단에 둥근 search bar를 넣어 줘. 글자를 입력하면 오른쪽에 지우기(X) 버튼을 보여 줘. 두 글자 이상 입력하면 autocomplete 목록을 최대 5개 보여 줘. 입력한 부분은 굵게 표시해 줘. 검색 결과에서는 검색어를 연노랑 배경으로 칠해 줘(search term highlighting).',
     rel: ['command-palette', 'filter-chip'],
     parts: [
-      ['.sb > .ic', 'Search icon', '돋보기 아이콘', 0, 0],
+      ['.sb > .ic', 'Search icon', '돋보기 아이콘', 0, .5],
       ['.sb', 'Search input', '검색 입력칸', .5, 0],
-      ['.cl', 'Clear button', '지우기 버튼', 1, 0],
-      ['.rc', 'Recent searches', '최근 검색어', 1, 0],
-      ['.sg', 'Autocomplete suggestions', '자동완성', 1, .2],
-      ['.sg span:nth-child(1) b', 'Matched text', '일치한 글자', .5, 1],
-      ['.rs p:nth-child(1) .k', 'Search term highlighting', '검색어 하이라이트', 1, .5, S => { S.on('.scr', 'res'); S.on('.rs'); S.txt('.tx', '아이패드 거치대'); return () => S.txt('.tx', ''); }],
+      ['.cl', 'Clear button', '지우기 버튼', 1, .5],
+      ['.rc', 'Recent searches', '최근 검색어', 1, .5],
+      ['.sg', 'Autocomplete suggestions', '자동완성', 1, .5],
+      ['.sg span:nth-child(2) b', 'Matched text', '일치한 글자', 0, .5],
+      ['.rs p:nth-child(1) .k', 'Search term highlighting', '검색어 하이라이트', .5, 0],
     ],
+    anat: {
+      html: '<div class="sp s1"><div class="fl sb">' + I.search + '<span>아이</span><span class="cl">' + I.x + '</span></div>' +
+        '<div class="sg sf mn"><span><b>아이</b>폰 케이스</span><span><b>아이</b>패드 거치대</span><span><b>아이</b>스크림 메이커</span></div></div>' +
+        '<div class="sp rc"><span class="cap">최근 검색</span><div class="hstack mt4"><span class="chip">겨울 코트</span><span class="chip">러닝화</span></div></div>' +
+        '<div class="sp rs sf"><p><span class="k">아이패드 거치대</span> 알루미늄</p><p>접이식 <span class="k">아이패드 거치대</span></p></div>',
+      css: '$ .sp{width:230px}$ .sb{border-radius:19px}$ .sb > .ic{margin:0}$ .cl{margin-left:auto;width:18px;height:18px;border-radius:50%;background:#c4cad1;display:grid;place-items:center}$ .cl .ic{width:11px;height:11px;color:#fff;margin:0}' +
+        '$ .sg{margin-top:4px}$ .sg b{font-weight:800}$ .mn.sg span{display:block;line-height:30px}$ .rc{width:auto}$ .rs p{margin:0;padding:9px 12px}$ .rs p+p{border-top:1px solid var(--ln)}$ .k{background:#fff1a8;font-weight:700}',
+    },
     merged: [
       { id: 'autocomplete', ko: '자동완성', part: 'Autocomplete suggestions', en: 'Autocomplete',
         aka: ['오토컴플리트', '추천 검색어', '검색어 제안', '타입어헤드', 'Typeahead', '콤보박스'],
@@ -232,10 +240,17 @@
     ask: '문자 인증 화면에 6칸 OTP input을 만들어 줘. 한 자리를 입력하면 다음 칸으로 이동해 줘. 6칸을 다 채우면 자동으로 확인해 줘.',
     rel: ['text-field', 'validation'],
     parts: [
-      ['.ot i:nth-child(1)', 'Digit box', '숫자 칸', 0, 0],
-      ['.ot i.cur', 'Active box', '지금 입력할 칸', 1, 0],
+      ['.s1 i:nth-child(1)', 'Digit box', '숫자 칸', .5, 0],
+      ['.s1 i.cur', 'Active box', '지금 입력할 칸', .5, 1],
       ['.ok2', 'Success message', '완료 문구', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp s1"><div class="ot"><i>4</i><i>8</i><i>2</i><i class="cur"></i><i></i><i></i></div></div>' +
+        '<div class="sp"><div class="ot"><i>4</i><i>8</i><i>2</i><i>9</i><i>1</i><i>7</i></div><div class="ok2">' + I.check + '인증되었어요</div></div>',
+      css: '$ .ot{display:flex;gap:6px}$ .ot i{width:30px;height:40px;border:1px solid #d1d6db;border-radius:8px;background:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:17px}' +
+        '$ .ot i.cur{border:1.5px solid var(--b)}$ .ot i.cur::after{content:"";width:1.5px;height:17px;background:var(--b)}' +
+        '$ .ok2{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:10px;color:var(--grn);font-weight:700}$ .ok2 .ic{width:15px;height:15px}',
+    },
     demo: {
       html: '<div class="scr" style="text-align:center"><div class="t3">인증번호를 입력해 주세요</div><div class="t2">010-****-5678로 보냈어요</div><div class="ot"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ok2">' + I.check + '인증되었어요</div></div>',
       css: '$ .ot{display:flex;justify-content:center;gap:6px;margin:12px 0 8px}$ .ot i{width:30px;height:38px;border-radius:8px;background:var(--bg2);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px;transition:all .15s}' +
@@ -322,10 +337,16 @@
     ask: '게시글 태그 입력칸을 tag input으로 바꿔 줘. 단어를 입력하고 Enter를 누르면 칩으로 바꿔 줘. 칩의 X를 누르면 지워 줘.',
     rel: ['chip', 'text-field', 'search-bar'],
     parts: [
-      ['.ti', 'Tag input', '태그 입력칸', 1, 0],
-      ['.c', 'Tag chip', '태그', 0, 0],
-      ['.c i', 'Remove button', '지우기 버튼', 1, 0],
+      ['.ti', 'Tag input', '태그 입력칸', 1, .5],
+      ['.ti .chip:nth-child(1)', 'Tag chip', '태그', .5, 1],
+      ['.ti .chip:nth-child(2) i', 'Remove button', '지우기 버튼', .5, 0],
     ],
+    anat: {
+      side: { 2: 't' },
+      html: '<div class="sp"><span class="lb">태그</span><div class="ti"><span class="chip">여행<i>' + I.x + '</i></span><span class="chip">제주<i>' + I.x + '</i></span><span class="caret">맛집</span></div></div>',
+      css: '$ .sp{width:240px}$ .ti{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:42px;padding:7px;border:1.5px solid var(--b);border-radius:8px;background:#fff}' +
+        '$ .chip i{display:grid;place-items:center}$ .chip .ic{width:11px;height:11px}',
+    },
     demo: {
       html: '<div class="scr">' + lab('태그') + '<div class="ti"><span class="chip c">여행<i>' + I.x + '</i></span><span class="tx caret"></span></div><div class="kb2"><kbd>Enter ↵</kbd></div></div>',
       css: BASE + '$ .ti{min-height:38px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--b);padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}' +
@@ -428,13 +449,22 @@
     ask: '배송 메모 입력을 select dropdown으로 바꿔 줘. 보기는 ‘문 앞에 놓아 주세요’, ‘경비실에 맡겨 주세요’, ‘직접 입력’이야.',
     rel: ['dropdown-menu', 'checkbox', 'tag-input', 'date-picker'],
     parts: [
-      ['.se', 'Select trigger', '여는 칸', 1, .5],
-      ['.se .ic', 'Chevron', '펼침 화살표', .5, 1],
-      ['.op', 'Option list', '선택 목록', 1, 0],
-      ['.op span:nth-child(1)', 'Option', '선택지', 0, .5],
-      ['.mf', 'Multi-select dropdown', '다중 선택 드롭다운', 1, .5],
-      ['.mf .chip', 'Selected chip', '고른 값', .5, 0, S => { const vs = S.q('.vs'), h = vs.innerHTML; vs.innerHTML = '<span class="chip">디자인<i>×</i></span><span class="chip">개발<i>×</i></span>'; return () => { vs.innerHTML = h; }; }],
+      ['.s1 .fl', 'Select trigger', '여는 칸', 1, .5],
+      ['.s1 .fl .ic', 'Chevron', '펼침 화살표', .5, 0],
+      ['.s1 .mn', 'Option list', '선택 목록', 1, .5],
+      ['.s1 .mn span:nth-child(1)', 'Option', '선택지', 0, .5],
+      ['.s2 .fl', 'Multi-select dropdown', '다중 선택 드롭다운', 1, .5],
+      ['.s2 .fl .chip:nth-child(2)', 'Selected chip', '고른 값', .5, 0],
     ],
+    anat: {
+      side: { 1: 't', 5: 't' },
+      html: '<div class="sp s1"><span class="lb">배송 메모</span><div class="fl on"><span class="ph">선택해 주세요</span>' + I.chevD + '</div>' +
+        '<div class="mn sf"><span class="hv">문 앞에 놓아 주세요</span><span>경비실에 맡겨 주세요</span><span>배송 전 연락 주세요</span></div></div>' +
+        '<div class="sp s2"><span class="lb">관심 분야</span><div class="fl on"><span class="chip">디자인<i>×</i></span><span class="chip">개발<i>×</i></span>' + I.chevD + '</div>' +
+        '<div class="mn sf"><span><i class="ck on">' + I.check + '</i>디자인</span><span><i class="ck on">' + I.check + '</i>개발</span><span><i class="ck"></i>마케팅</span></div></div>',
+      css: '$ .sp{width:210px}$ .mn{margin-top:4px}$ .s2 .fl{padding-left:6px;gap:4px}$ .s2 .chip{height:24px;padding:0 8px}$ .chip i{font-style:normal}' +
+        '$ .ck{width:16px;height:16px;border-radius:4px;border:1.5px solid #c4cad1;display:grid;place-items:center}$ .ck.on{background:var(--b);border-color:var(--b)}$ .mn .ck .ic{width:11px;height:11px;color:#fff}',
+    },
     merged: [
       { id: 'multi-select', ko: '다중 선택 드롭다운', part: 'Multi-select dropdown',
         aka: ['멀티 셀렉트', '다중 선택', '체크박스 드롭다운', 'Multiselect', 'Multi-select Combobox'],
@@ -598,12 +628,19 @@
     ask: '밝기 설정에 0~100 slider를 넣어 줘. 손잡이를 끄는 동안 현재 값을 손잡이 위에 말풍선으로 보여 줘.',
     rel: ['quantity-stepper', 'progress-bar', 'filter-chip'],
     parts: [
-      ['.tk1', 'Track', '트랙', 0, 0],
-      ['.fl1', 'Filled track', '채워진 부분', .5, 1],
-      ['.k', 'Thumb', '손잡이', 1, 0],
+      ['.s1 .trk', 'Track', '트랙', 1, .5],
+      ['.s1 .fill', 'Filled track', '채워진 부분', .5, 1],
+      ['.s1 .k', 'Thumb', '손잡이', .5, 1],
       ['.vv', 'Value label', '값', 1, .5],
-      ['.tk2', 'Range slider', '범위 슬라이더', 1, .5],
+      ['.s2 .trk', 'Range slider', '범위 슬라이더', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp s1"><div class="hd"><span>밝기</span><b class="vv">30</b></div><div class="trk"><i class="fill" style="left:0;width:30%"></i><i class="k" style="left:30%"></i></div></div>' +
+        '<div class="sp s2"><div class="hd"><span>가격</span><b>2만 원 ~ 14만 원</b></div><div class="trk"><i class="fill" style="left:10%;width:60%"></i><i class="k" style="left:10%"></i><i class="k" style="left:70%"></i></div></div>',
+      css: '$ .sp{width:220px;padding-bottom:10px}$ .hd{display:flex;justify-content:space-between;font-weight:600;margin-bottom:14px}' +
+        '$ .trk{position:relative;height:6px;border-radius:3px;background:#dfe3e8}$ .fill{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--b)}' +
+        '$ .k{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;border:1.5px solid var(--b)}',
+    },
     merged: [
       { id: 'range-slider', ko: '범위 슬라이더', part: 'Range slider',
         aka: ['듀얼 슬라이더', '양방향 슬라이더', '가격 범위 슬라이더', '투 썸 슬라이더'],
@@ -674,10 +711,15 @@
     ask: '장바구니 상품마다 quantity stepper(− 숫자 +)를 넣어 줘. 수량이 1이면 − 버튼을 비활성으로 해 줘.',
     rel: ['slider', 'step-indicator', 'press-state'],
     parts: [
-      ['.mi', 'Decrement button', '빼기 버튼', 0, 0],
+      ['.mi', 'Decrement button', '빼기 버튼', 0, .5],
       ['.n', 'Value', '수량', .5, 0],
-      ['.pl', 'Increment button', '더하기 버튼', 1, 0],
+      ['.pl', 'Increment button', '더하기 버튼', 1, .5],
     ],
+    anat: {
+      html: '<div class="sp"><div class="qs"><span class="mi">' + I.minus + '</span><b class="n">2</b><span class="pl">' + I.plus + '</span></div></div>',
+      css: '$ .qs{display:flex;align-items:center;border:1px solid #d1d6db;border-radius:8px;background:#fff}$ .qs span{width:38px;height:38px;display:grid;place-items:center}' +
+        '$ .n{width:44px;text-align:center;font-size:15px;line-height:38px;border-left:1px solid var(--ln);border-right:1px solid var(--ln)}',
+    },
     demo: {
       html: '<div class="scr"><div class="hstack"><div class="th c4" style="width:40px;height:40px"></div><div class="grow"><div class="t3">유기농 귤 3kg</div><div class="t2 pr">15,900원</div></div></div><div class="between mt12"><span class="t2">수량</span><div class="qs"><span class="mi off">' + I.minus + '</span><b class="n">1</b><span class="pl">' + I.plus + '</span></div></div></div>',
       css: '$ .qs{display:flex;align-items:center;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--ln)}$ .qs span{width:30px;height:30px;display:grid;place-items:center;transition:opacity .2s,transform .12s}$ .qs .ic{width:14px;height:14px}' +
@@ -711,15 +753,33 @@
     rel: ['select', 'popover', 'bottom-sheet', 'text-field'],
     parts: [
       ['.dp', 'Date input', '날짜 입력칸', 0, .5],
-      ['.cal .t3', 'Month navigation', '월 이동', 0, .5],
-      ['.cal', 'Calendar', '달력', 0, .6],
-      ['.td', 'Today', '오늘', 0, .5],
+      ['.cal .mh', 'Month navigation', '월 이동', 0, .5],
+      ['.cal', 'Calendar', '달력', 0, .75],
+      ['.td', 'Today', '오늘', 1, .5],
       ['.tf', 'Segmented time input', '시간 입력 필드', 1, .5],
-      ['.tf .sg:nth-child(1)', 'Hour segment', '시 칸', .5, 0],
-      ['.wp', 'Wheel picker', '휠 피커', 0, .5],
-      ['.dial', 'Clock dial', '시계 다이얼', 1, .5],
-      ['.hand', 'Clock hand', '바늘', 1, .5],
+      ['.tf .hh', 'Hour segment', '시 칸', .5, 0],
+      ['.wp', 'Wheel picker', '휠 피커', 1, .5],
+      ['.dial', 'Clock dial', '시계 다이얼', 0, .5],
+      ['.hand', 'Clock hand', '바늘', .7, .5],
     ],
+    anat: {
+      side: { 8: 'b' },
+      html: '<div class="sp"><div class="fl dp on">' + I.cal + '<span>2026. 12. 24</span></div>' +
+        '<div class="cal sf"><div class="mh">' + I.chevL + '<b>2026년 12월</b>' + I.chevR + '</div><div class="g">' +
+        ['일', '월', '화', '수', '목', '금', '토'].map(d => '<i class="wd">' + d + '</i>').join('') + '<i></i><i></i>' +
+        Array.from({ length: 31 }, (_, k) => '<i' + (k === 4 ? ' class="td"' : k === 23 ? ' class="sel"' : '') + '>' + (k + 1) + '</i>').join('') + '</div></div></div>' +
+        '<div class="sp"><div class="tf"><span>오후</span><span class="hh">03</span><em>:</em><span>30</span></div></div>' +
+        '<div class="sp wp"><i class="band"></i>' + [['오전', '오후', '&nbsp;'], ['02', '03', '04'], ['25', '30', '35']].map(c => '<div>' + c.map(v => '<span>' + v + '</span>').join('') + '</div>').join('') + '</div>' +
+        '<div class="sp dial">' + ['12', '3', '6', '9'].map((n, k) => '<span class="n' + k + '">' + n + '</span>').join('') + '<i class="hand"></i><i class="ctr"></i></div>',
+      css: '$ .dp .ic{margin:0;color:var(--b)}$ .cal{margin-top:4px;width:224px;padding:8px}$ .mh{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 6px}$ .mh .ic{width:15px;height:15px;color:var(--mut)}' +
+        '$ .g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11.5px}$ .g i{font-style:normal;line-height:26px;border-radius:50%}$ .g .wd{color:var(--mut);font-size:10.5px}$ .g .td{box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}$ .g .sel{background:var(--b);color:#fff;font-weight:700}' +
+        '$ .tf{display:flex;align-items:center;gap:2px;height:38px;padding:0 8px;border:1.5px solid var(--b);border-radius:8px;background:#fff;font-size:14px}$ .tf span{padding:2px 4px;border-radius:4px}$ .tf .hh{background:var(--b2);color:var(--b);font-weight:700}$ .tf em{font-style:normal}' +
+        '$ .wp{display:flex;width:170px;height:114px;padding:0 6px;border:1px solid #d1d6db;border-radius:10px;background:#fff;overflow:hidden}$ .wp div{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center}$ .wp span{line-height:34px;color:#b0b8c1}$ .wp span:nth-child(2){color:var(--ink);font-weight:700}' +
+        '$ .band{position:absolute;left:6px;right:6px;top:40px;height:34px;border-radius:7px;background:var(--bg2)}$ .wp div{position:relative}' +
+        '$ .dial{width:124px;height:124px;border-radius:50%;background:#fff;border:1px solid #d1d6db}$ .dial span{position:absolute;font-weight:600;font-size:12px;transform:translate(-50%,-50%)}' +
+        '$ .n0{left:50%;top:14px}$ .n1{left:calc(100% - 14px);top:50%}$ .n2{left:50%;top:calc(100% - 14px)}$ .n3{left:14px;top:50%}' +
+        '$ .hand{position:absolute;left:50%;top:calc(50% - 1px);width:40px;height:2px;background:var(--b)}$ .ctr{position:absolute;left:calc(50% - 4px);top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--b)}',
+    },
     merged: [
       { id: 'time-field', ko: '시간 입력 필드', part: 'Segmented time input', en: 'Time Field / Segmented Time Input',
         aka: ['시간 입력', '타임 필드', 'Time Input', 'Time Field'],
@@ -880,11 +940,17 @@
     ask: '상품 색상 선택을 동그란 color swatch picker로 바꿔 줘. 선택된 색은 바깥 링으로 표시해 줘.',
     rel: ['checkbox', 'chip'],
     parts: [
-      ['.sw2 i:nth-child(2)', 'Color swatch', '색 견본', .5, 0],
-      ['.sw2 i.on', 'Selected swatch', '고른 색', 0, 0],
-      ['.pv', 'Preview', '미리보기', 1, 0],
-      ['.nm2', 'Color name', '색 이름', 1, 0],
+      ['.sw2 i:nth-child(2)', 'Color swatch', '색 견본', .5, 1],
+      ['.sw2 i.on', 'Selected swatch', '고른 색', 0, .5],
+      ['.pv', 'Preview', '미리보기', 1, .5],
+      ['.nm2', 'Color name', '색 이름', .5, 0],
     ],
+    anat: {
+      html: '<div class="sp"><div class="hd">색상: <b class="nm2">크림</b></div><div class="pv"></div><div class="sw2">' +
+        ['#efe3c8', '#2f3a56', '#c8553d', '#7c9c76', '#1d1d1f'].map((c, k) => '<i style="--c:' + c + '"' + (k ? '' : ' class="on"') + '></i>').join('') + '</div></div>',
+      css: '$ .sp{width:200px}$ .pv{height:90px;border-radius:10px;background:#efe3c8;border:1px solid #d1d6db}$ .hd{margin-bottom:8px}$ .pv{margin-bottom:10px}$ .nm2{font-weight:700}' +
+        '$ .sw2{display:flex;gap:10px}$ .sw2 i{width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}$ .sw2 i.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}',
+    },
     demo: {
       html: '<div class="scr"><div class="pv"><div class="cup"></div></div><div class="between mt8"><span class="t3">색상: <span class="nm2">크림</span></span></div><div class="sw2"><i style="--c:#efe3c8" data-n="크림" class="on"></i><i style="--c:#2f3a56" data-n="네이비"></i><i style="--c:#c8553d" data-n="테라코타"></i><i style="--c:#7c9c76" data-n="세이지"></i><i style="--c:#1d1d1f" data-n="블랙"></i></div></div>',
       css: '$ .pv{height:70px;border-radius:12px;background:var(--bg2);display:grid;place-items:center}$ .cup{width:44px;height:46px;border-radius:6px 6px 14px 14px;background:var(--c,#efe3c8);transition:background .3s;box-shadow:inset -6px 0 0 rgba(0,0,0,.08)}' +
@@ -920,10 +986,14 @@
     ask: '리뷰 작성에 star rating 입력을 넣어 줘. 마우스를 올린 위치까지 별을 미리 채워 줘. 점수에 맞는 문구(‘별로예요’~‘최고예요’)도 보여 줘.',
     rel: ['slider', 'toggle-button'],
     parts: [
-      ['.st .ic:nth-child(1)', 'Star', '별', 0, 0],
-      ['.st', 'Rating control', '별점 막대', 1, 0],
-      ['.lb2', 'Rating label', '점수 설명', 1, .5],
+      ['.st .ic:nth-child(1)', 'Star', '별', 0, .5],
+      ['.st', 'Rating control', '별점 막대', 1, .5],
+      ['.lb2', 'Rating label', '점수 설명', .5, 1],
     ],
+    anat: {
+      html: '<div class="sp"><div class="st">' + I.star.repeat(5) + '</div><div class="lb2">좋아요</div></div>',
+      css: '$ .st{display:flex;gap:4px}$ .st .ic{width:30px;height:30px;color:#d1d6db}$ .st .ic:nth-child(-n+4){color:#ffc61a;fill:#ffc61a}$ .lb2{text-align:center;margin-top:6px;font-weight:600}',
+    },
     demo: {
       mouse: true,
       html: '<div class="scr" style="text-align:center"><div class="t3">상품은 어떠셨나요?</div><div class="st">' + I.star.repeat(5) + '</div><div class="t2 lb2">별점을 선택해 주세요</div></div>',
@@ -969,10 +1039,14 @@
     ask: '상품 목록 위에 filter chips를 가로 스크롤로 넣어 줘. 칩은 ‘무료배송’, ‘할인 중’, ‘오늘 출발’이야. 켜진 칩은 검은 배경으로 해 줘.',
     rel: ['chip', 'segmented', 'slider', 'checkbox'],
     parts: [
-      ['.chip[data-f=a]', 'Filter chip', '필터 칩', 1, 0],
-      ['.chip[data-f=f]', 'Filter settings', '필터 설정', 0, 0],
-      ['.cn', 'Result count', '결과 수', 1, .5],
+      ['.chip[data-f=a]', 'Filter chip', '필터 칩', .5, 0],
+      ['.chip[data-f=f]', 'Filter settings', '필터 설정', 0, .5],
+      ['.cn', 'Result count', '결과 수', 0, .5],
     ],
+    anat: {
+      html: '<div class="sp"><div class="hstack"><span class="chip" data-f="f">' + I.sliders + '</span><span class="chip on" data-f="a">' + I.check + '무료배송</span><span class="chip">할인 중</span><span class="chip">오늘 출발</span></div><div class="cap cn mt8">상품 128개</div></div>',
+      css: '$ .chip .ic{width:13px;height:13px}$ .chip{height:30px;padding:0 12px;font-size:12px}',
+    },
     demo: {
       html: '<div class="scr"><div class="hstack fc"><span class="chip" data-f="f">' + I.sliders + '</span><span class="chip" data-f="a">무료배송</span><span class="chip" data-f="b">할인 중</span><span class="chip" data-f="c">오늘 출발</span></div><div class="t2 mt8 cn">상품 128개</div><div class="ls">' + H.rows([['기모 후드티', '무료배송 · 20%', 'c5'], ['코듀로이 팬츠', '오늘 출발', 'c4']]) + '</div></div>',
       css: '$ .fc .chip .ic{width:13px;height:13px}$ .ls{margin-top:6px}$ .row{padding:5px 7px}$ .th{width:22px;height:22px}$ .chip{transition:all .2s}$ .chip.on::before{content:"✓";font-size:10px}$ .chip[data-f=f].on::before{content:none}',
@@ -1003,10 +1077,17 @@
     ask: '첨부 파일 영역을 file dropzone으로 만들어 줘. 파일을 끌어오면 테두리를 파란색으로 바꿔 줘. 파일을 놓으면 progress bar와 함께 업로드해 줘.',
     rel: ['drag-drop', 'progress-bar'],
     parts: [
-      ['.dz', 'Dropzone', '파일 놓는 영역', 1, 0],
-      ['.fi', 'File item', '올린 파일', 1, 0],
+      ['.dz', 'Dropzone', '파일 놓는 영역', 1, .5],
+      ['.fi', 'File item', '올린 파일', 0, .5],
       ['.pb', 'Progress bar', '진행 막대', .5, 1],
     ],
+    anat: {
+      html: '<div class="sp dz">' + I.upload + '<span>파일을 끌어다 놓으세요</span><span class="cap">또는 눌러서 고르기</span></div>' +
+        '<div class="sp fi sf"><span class="fic">' + I.file + '</span><div class="grow"><div class="between"><b>기획안.pdf</b><span class="cap">60%</span></div><div class="pb"><i></i></div></div></div>',
+      css: '$ .dz{width:210px;height:110px;border:1.5px dashed #b0b8c1;border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}$ .dz .ic{width:22px;height:22px;color:var(--mut)}' +
+        '$ .fi{width:210px;display:flex;gap:10px;align-items:center;padding:10px 12px}$ .fic{width:32px;height:32px;border-radius:8px;background:var(--bg2);display:grid;place-items:center}$ .fic .ic{color:var(--mut)}' +
+        '$ .pb{height:5px;border-radius:3px;background:var(--ln);margin-top:6px;overflow:hidden}$ .pb i{display:block;width:60%;height:100%;background:var(--b)}',
+    },
     demo: {
       mouse: true,
       html: '<div class="scr"><div class="dz">' + I.upload + '<span>파일을 끌어다 놓으세요</span></div><div class="fi"><span class="fic">' + I.file + '</span><div class="grow"><div class="t3">기획안.pdf</div><div class="pb"><i></i></div></div></div><div class="fl">' + I.file + '<span>기획안.pdf</span></div></div>',
