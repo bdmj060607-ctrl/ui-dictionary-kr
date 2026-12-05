@@ -296,7 +296,9 @@ body.locked { overflow: hidden; }
 /* 넓은 화면: 목록 왼쪽, 상세 오른쪽 분할 보기 */
 @media (min-width: 1100px) {
   :root { --pane: min(600px, 44vw); }
-  body.split.wide-dt { --pane: min(920px, 62vw); }
+  body.split.wide-dt { --pane: min(1040px, 68vw); }
+  /* 구성 요소 그림: 표본을 한 줄에 최대 3개 */
+  body.split .fig .dm.ax { display: grid; grid-template-columns: repeat(var(--c, 3), auto); justify-content: center; justify-items: center; gap: 56px 40px; }
   body.split { padding-right: var(--pane); }
   body.split .sheet {
     inset: 0 0 0 auto; width: var(--pane); z-index: 30; display: block; padding: 0;

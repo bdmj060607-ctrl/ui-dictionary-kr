@@ -551,8 +551,20 @@
     return '<div class="fig" id="fig" aria-hidden="true"><div class="fx"></div>' + marks + '</div>';
   }
   const figCls = t => 'dm ax ax-' + t.id + (t.anat.d ? ' d-' + t.id : '');
+  /* 넓은 화면에서 표본을 한 줄에 최대 3개 둔다. 들어가지 않으면 열 수를 줄인다 */
+  function fitCols(ax) {
+    const sps = ax.querySelectorAll(':scope > .sp');
+    for (let c = Math.min(3, sps.length || 1); c >= 1; c--) {
+      ax.style.setProperty('--c', c);
+      const rs = [...sps].map(e => e.getBoundingClientRect());
+      const span = rs.length ? Math.max(...rs.map(r => r.right)) - Math.min(...rs.map(r => r.left)) : 0;
+      if (span <= ax.clientWidth - 64) break; // 양쪽에 번호 자리(32px)를 남긴다
+    }
+  }
   function mountFig(host, t, html) {
     host.innerHTML = '<div class="' + figCls(t) + '">' + (html || t.anat.html) + '</div>';
+    // 넓은 화면에서 표본을 한 줄에 최대 3개 둔다
+    fitCols(host.firstChild);
     return host.firstChild;
   }
   /* 직접 해 보기: live 를 달고, 손을 뗄 때마다 번호 선을 다시 잇는다 */
@@ -702,7 +714,7 @@
       fresh();
       // 직접 해 보다가 사라진 요소의 번호에 마우스를 올리면 처음 그림으로 돌아간다
       box.drawFig = () => { if (anatHot >= 0 && !pts[anatHot]) { fresh(); layout(); } else draw(); };
-      figRO = new ResizeObserver(layout);
+      figRO = new ResizeObserver(() => { box.querySelectorAll('.dm.ax').forEach(fitCols); layout(); });
       figRO.observe(box);
       layout();
     }
@@ -735,7 +747,7 @@
     if (dtScene) { dtScene.stop(); dtScene = null; }
     stopFig();
     // 구성 요소가 있으면 구성 요소 그림, 없으면 예시 자동 재생
-    document.body.classList.toggle('wide-dt', !!(t.anat && t.parts && figMode(t.anat) === 'w'));
+    document.body.classList.toggle('wide-dt', !!(t.anat && t.parts));
     if (t.anat && t.parts) startFig(t);
     else {
       dtScene = new Scene($('#dt-stage'), Object.assign({ id: t.id }, t.demo));
