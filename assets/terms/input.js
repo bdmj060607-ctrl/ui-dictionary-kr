@@ -467,7 +467,7 @@
         '<div class="sp s2"><span class="lb">관심 분야</span><div class="fl on"><span class="chip">디자인<i>×</i></span><span class="chip">개발<i>×</i></span>' + I.chevD + '</div>' +
         '<div class="mn sf"><span><i class="ck on">' + I.check + '</i>디자인</span><span><i class="ck on">' + I.check + '</i>개발</span><span><i class="ck"></i>마케팅</span></div></div>',
       css: '$ .sp{width:210px}$ .mn{margin-top:4px}$ .s2 .fl{padding-left:6px;gap:4px}$ .s2 .chip{height:24px;padding:0 8px}$ .chip i{font-style:normal}' +
-        '$ .fl{cursor:pointer}$ .mn span{cursor:pointer}$ .mn span:hover{background:var(--bg2)}$ .x{visibility:hidden}$ .ck{width:16px;height:16px;border-radius:4px;border:1.5px solid #c4cad1;display:grid;place-items:center}$ .ck.on{background:var(--b);border-color:var(--b)}$ .mn .ck .ic{width:11px;height:11px;color:#fff}',
+        '$ .fl{cursor:pointer}$ .mn span{cursor:pointer}$ .mn span:hover{background:var(--bg2)}$ .hz{visibility:hidden}$ .ck{width:16px;height:16px;border-radius:4px;border:1.5px solid #c4cad1;display:grid;place-items:center}$ .ck.on{background:var(--b);border-color:var(--b)}$ .mn .ck .ic{width:11px;height:11px;color:#fff}',
       // 칸을 누르면 목록이 열리고 닫힌다. 위는 하나를 고르면 닫히고, 아래는 여러 개를 고르면 칩이 늘고 준다
       live: root => {
         const [s1, s2] = root.querySelectorAll('.sp');
@@ -486,9 +486,9 @@
             const t = x.parentElement.textContent.slice(0, -1);
             [...s2.querySelectorAll('.mn span')].forEach(s => { if (s.textContent === t) s.querySelector('.ck').classList.remove('on'); });
             chips();
-          } else if (o && sp === s1) { s1.querySelector('.fl > span').textContent = o.textContent; s1.querySelector('.fl > span').className = ''; mn.querySelectorAll('span').forEach(s => s.classList.toggle('hv', s === o)); mn.classList.add('x'); }
+          } else if (o && sp === s1) { s1.querySelector('.fl > span').textContent = o.textContent; s1.querySelector('.fl > span').className = ''; mn.querySelectorAll('span').forEach(s => s.classList.toggle('hv', s === o)); mn.classList.add('hz'); }
           else if (o) { o.querySelector('.ck').classList.toggle('on'); chips(); }
-          else if (e.target.closest('.fl')) mn.classList.toggle('x');
+          else if (e.target.closest('.fl')) mn.classList.toggle('hz');
         });
       },
     },

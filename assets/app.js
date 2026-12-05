@@ -683,15 +683,12 @@
         else if (anatHot < 0 && !sc.running && figScene === sc) sc.start();
         draw();
       };
+      if (mode === 'w') liveFig(mountFig(box.querySelector('.fd .fx'), t, a.tryHtml), t);
       still();
       sc.start();
       // 재생 중에는 화면 너비가 바뀔 때만 번호 자리를 다시 잡는다
       figRO = new ResizeObserver(() => { if (box.clientWidth !== w) { const run = sc.running; still(); if (run) sc.start(); } });
       figRO.observe(box);
-      if (mode === 'w') {
-        const try_ = box.querySelector('.fd .fx');
-        liveFig(mountFig(try_, t, a.tryHtml), t);
-      }
     } else {
       const fresh = () => { figOff.forEach(f => f()); figOff = []; mountFig(fx, t); if (mode === 'd') liveFig(fx.firstChild, t, () => requestAnimationFrame(layout)); };
       fresh();

@@ -21,7 +21,7 @@
     ],
     anat: {
       html: '<div class="sp sk"><span class="kb ib">' + I.moreV + '</span><div class="mn sf"><span>' + I.edit + '수정</span><span class="rd">' + I.trash + '삭제</span></div></div>' +
-        '<div class="sp sk2"><span class="mb ib">' + I.moreH + '</span><div class="mn sf x"><span>' + I.edit + '수정</span><span class="rd">' + I.trash + '삭제</span></div></div>' +
+        '<div class="sp sk2"><span class="mb ib">' + I.moreH + '</span><div class="mn sf hz"><span>' + I.edit + '수정</span><span class="rd">' + I.trash + '삭제</span></div></div>' +
         '<div class="sp sw"><span class="wf ib">' + '<i></i>'.repeat(9) + '</span><div class="lp3 sf">' + [['메일', '#3182f6'], ['캘린더', '#12b886'], ['드라이브', '#f5b83d'], ['문서', '#4e5968'], ['사진', '#f04452'], ['지도', '#8d6cf0']].map(a => '<span class="ap"><i style="background:' + a[1] + '"></i>' + a[0] + '</span>').join('') + '</div></div>' +
         '<div class="sp sh"><span class="hb ib"><i></i><i></i><i></i></span></div>',
       css: '$ .sk,$ .sk2,$ .sw{display:flex;flex-direction:column;align-items:flex-end}$ .ib{width:36px;height:36px;display:grid;place-items:center;border-radius:8px;background:var(--bg2)}$ .ib .ic{width:20px;height:20px}' +
@@ -30,7 +30,7 @@
         '$ .lp3{margin-top:4px;width:200px;padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 4px}$ .ap{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px}$ .ap i{width:30px;height:30px;border-radius:8px}' +
         '$ .hb{position:relative}$ .hb i{position:absolute;left:9px;width:18px;height:2px;border-radius:1px;background:#4e5968;transition:transform .2s,opacity .2s}$ .hb i:nth-child(1){top:11px}$ .hb i:nth-child(2){top:17px}$ .hb i:nth-child(3){top:23px}' +
         '$ .hb.on i:nth-child(1){transform:translateY(6px) rotate(45deg)}$ .hb.on i:nth-child(2){opacity:0}$ .hb.on i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}' +
-        '$ .ib{cursor:pointer}$ .x{visibility:hidden}',
+        '$ .ib{cursor:pointer}$ .hz{visibility:hidden}',
       // 아이콘을 누르면 그 메뉴가 열리고 닫힌다. 햄버거 아이콘은 X로 바뀐다
       live: root => {
         root.addEventListener('click', e => {
@@ -38,7 +38,7 @@
           if (!b) return;
           if (b.classList.contains('hb')) { b.classList.toggle('on'); return; }
           const m = b.nextElementSibling;
-          if (m) m.classList.toggle('x');
+          if (m) m.classList.toggle('hz');
         });
       },
     },
@@ -146,19 +146,19 @@
         '$ .bt{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid #d1d6db;border-radius:8px;background:#fff;font-weight:700;cursor:pointer}$ .bt .ic{width:14px;height:14px}' +
         '$ .dd{position:absolute;left:0;top:42px;width:150px;padding:5px}$ .sbm{position:absolute;left:156px;top:111px;width:116px;padding:5px}' +
         '$ .dd span,$ .sbm span{display:flex;gap:8px;align-items:center;height:30px;padding:0 8px;border-radius:6px;font-weight:600;cursor:pointer}$ .dd .ic{width:15px;height:15px;color:var(--mut)}$ .dd em{margin-left:auto;font-style:normal;color:var(--mut)}$ .dd .par{background:var(--bg2)}' +
-        '$ .dd span:hover,$ .sbm span:hover{background:var(--bg2)}$ .x{visibility:hidden}',
+        '$ .dd span:hover,$ .sbm span:hover{background:var(--bg2)}$ .hz{visibility:hidden}',
       // 버튼을 누르면 열리고 닫힌다. ‘공유’에 마우스를 올리면 하위 메뉴가 열린다. 항목을 누르면 닫힌다
       live: root => {
         const dd = root.querySelector('.dd'), sb = root.querySelector('.sbm'), par = root.querySelector('.par');
-        const close = () => { dd.classList.add('x'); sb.classList.add('x'); };
+        const close = () => { dd.classList.add('hz'); sb.classList.add('hz'); };
         root.addEventListener('click', e => {
-          if (e.target.closest('.bt')) { if (dd.classList.contains('x')) dd.classList.remove('x'); else close(); }
+          if (e.target.closest('.bt')) { if (dd.classList.contains('hz')) dd.classList.remove('hz'); else close(); }
           else if (e.target.closest('.dd span:not(.par), .sbm span')) close();
         });
         dd.addEventListener('pointerover', e => {
           const it = e.target.closest('span');
           if (!it) return;
-          sb.classList.toggle('x', it !== par);
+          sb.classList.toggle('hz', it !== par);
           par.style.background = it === par ? '' : 'none';
         });
       },
@@ -215,7 +215,7 @@
         '<div class="sp lp"><div class="f on"><span>' + I.file + '</span>기획서</div><i class="tap"><b></b><b></b></i></div>',
       css: '$ .sc{width:200px;height:190px}$ .fs{display:flex;gap:10px}$ .f{width:54px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border-radius:8px;font-size:11.5px;cursor:context-menu}$ .f span .ic{width:26px;height:26px;color:#4e5968}$ .f.on{background:var(--b2)}' +
         '$ .cx{position:absolute;left:50px;top:74px;width:150px}$ .cx i{display:block;height:1px;margin:4px 2px;background:var(--ln)}$ .rd{color:var(--red)}$ .cx span{cursor:pointer}$ .cx span:hover{background:var(--bg2)}' +
-        '$ .lp .f{width:70px}$ .tap{position:absolute;left:38px;top:22px;width:30px;height:30px}$ .tap b{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(25,31,40,.55)}$ .tap b+b{inset:7px;background:rgba(25,31,40,.35);border:0}$ .x{visibility:hidden}',
+        '$ .lp .f{width:70px}$ .tap{position:absolute;left:38px;top:22px;width:30px;height:30px}$ .tap b{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(25,31,40,.55)}$ .tap b+b{inset:7px;background:rgba(25,31,40,.35);border:0}$ .hz{visibility:hidden}',
       // 파일을 오른쪽 클릭하거나 길게 누르면 그 자리에 메뉴가 뜬다. 다른 곳을 누르면 닫힌다
       live: root => {
         const sc = root.querySelector('.sc'), cx = root.querySelector('.cx');
@@ -224,13 +224,13 @@
           const r = sc.getBoundingClientRect();
           cx.style.left = Math.min(Math.max(0, x - r.left), sc.clientWidth - cx.offsetWidth) + 'px';
           cx.style.top = (y - r.top + 4) + 'px';
-          cx.classList.remove('x');
+          cx.classList.remove('hz');
         };
         sc.addEventListener('contextmenu', e => { const f = e.target.closest('.f'); if (f) { e.preventDefault(); open(f, e.clientX, e.clientY); } });
         let hold = 0;
         sc.addEventListener('pointerdown', e => {
           const f = e.target.closest('.f');
-          if (!f) { if (!e.target.closest('.cx') || e.target.closest('.cx span')) setTimeout(() => cx.classList.add('x'), 120); return; }
+          if (!f) { if (!e.target.closest('.cx') || e.target.closest('.cx span')) setTimeout(() => cx.classList.add('hz'), 120); return; }
           if (e.pointerType !== 'mouse') hold = setTimeout(() => open(f, e.clientX, e.clientY), 500);
         });
         ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => sc.addEventListener(ev, () => clearTimeout(hold)));
