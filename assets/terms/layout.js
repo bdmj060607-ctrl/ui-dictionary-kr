@@ -6,9 +6,9 @@
     id: 'list', ko: '리스트', en: 'List / List Item',
     ai: 'List view',
     desc: '같은 형식의 항목을 세로로 줄지어 놓은 것',
-    aka: ['목록', '리스트 아이템', '셀', '테이블 뷰(iOS)', '리스트 뷰', '로우'],
+    aka: ['목록', '리스트 아이템', '셀', '리스트 셀', '테이블 셀', '테이블 뷰(iOS)', '리스트 뷰', '로우', 'Cell', 'Table view cell', 'List cell', 'Disclosure indicator'],
     find: '세로 목록 한 줄씩 항목 줄줄이 메뉴 목록 설정 목록 행',
-    more: '같은 형식의 항목을 세로로 한 줄씩 늘어놓는 배치. 한 줄은 list item, row, cell\n## 사용\n- 이름·제목처럼 글자로 훑어보는 항목(예: 연락처, 설정, 메일)\n## 효과\n- 빠른 훑어보기: 눈이 한 방향(위 → 아래)으로만 움직임\n- 많은 항목: 한 화면에 가장 많은 항목을 담음\n## 구현\n- 왼쪽 아이콘, 가운데 제목·보조 글, 오른쪽 값·화살표·스위치\n- 줄 사이는 [[divider|구분선]]\n- 항목을 밀어 동작을 꺼내기도 함 → [[swipe-action|밀어서 삭제]]\n## 대안\n- [[card-grid|카드 그리드]]: 사진이 중요할 때\n- [[table|테이블]]: 항목마다 비교할 값이 많을 때',
+    more: '같은 형식의 항목을 세로로 한 줄씩 늘어놓는 배치. 한 줄은 list item, row, cell\n## 사용\n- 이름·제목처럼 글자로 훑어보는 항목(예: 연락처, 설정, 메일)\n## 효과\n- 빠른 훑어보기: 눈이 한 방향(위 → 아래)으로만 움직임\n- 많은 항목: 한 화면에 가장 많은 항목을 담음\n## 구현\n- 한 줄(cell): 왼쪽 아이콘, 가운데 제목·보조 글, 오른쪽 값·화살표·스위치\n- 오른쪽 › 화살표(disclosure indicator)는 누르면 다음 화면으로 간다는 뜻\n- 줄 사이는 [[divider|구분선]]\n- 항목을 밀어 동작을 꺼내기도 함 → [[swipe-action|밀어서 삭제]]\n## 대안\n- [[card-grid|카드 그리드]]: 사진이 중요할 때\n- [[table|테이블]]: 항목마다 비교할 값이 많을 때',
     ask: '설정 화면을 list view로 만들어 줘. 항목마다 왼쪽에 아이콘, 가운데에 제목, 오른쪽에 › 화살표를 넣어 줘. 항목 사이에 divider를 넣어 줘.',
     rel: ['card', 'divider', 'swipe-action', 'grid-view'],
     parts: [
@@ -16,7 +16,7 @@
       ['.li:nth-child(1) .grow b', 'Primary text', '제목', .5, 0],
       ['.li:nth-child(3) .grow span', 'Secondary text', '보조 설명', .5, 1],
       ['.li:nth-child(1) em', 'Trailing meta', '뒤쪽 값', .5, 0],
-      ['.li:nth-child(1) > .ic', 'Chevron', '이동 표시', 1, .5],
+      ['.li:nth-child(1) > .ic', 'Disclosure indicator', '오른쪽 화살표', 1, .5],
     ],
     anat: {
       side: { 1: 't', 3: 't' },
@@ -78,28 +78,23 @@
   });
 
   T(N, {
-    id: 'card', ko: '카드', en: 'Card / Cell',
+    id: 'card', ko: '카드', en: 'Card',
     ai: 'Card',
-    desc: '사진·제목·설명을 하나의 상자로 묶은 단위. 목록의 한 줄로 묶으면 셀',
-    aka: ['카드 UI', '카드형 레이아웃', '타일', '카드 컴포넌트', '셀', '리스트 셀', '테이블 셀', '패딩', 'Cell', 'Table view cell', 'List cell', 'Padding'],
+    desc: '사진·제목·설명을 하나의 상자로 묶은 단위',
+    aka: ['카드 UI', '카드형 레이아웃', '타일', '카드 컴포넌트', '패딩', 'Padding'],
     find: '둥근 네모 박스 사진이랑 제목 묶음 그림자 있는 상자 상품 카드',
-    more: '관련 정보를 한 덩어리로 묶은 상자\n## 사용\n- card: 사진·제목·요약이 함께 있는 항목(예: 상품, 글). 따로 떠 있는 상자\n- cell: 목록의 한 줄. 앞 아이콘, 제목, 보조 값, 오른쪽 화살표(disclosure indicator). 설정 화면. 선으로 나뉘어 이어짐\n## 효과\n- 묶음 인지: 상자 경계로 무엇이 한 항목인지 앎\n- 재사용: 같은 틀을 목록, 그리드, 추천 영역 어디서나 씀\n## 구현\n- 둥근 모서리, 옅은 그림자나 테두리. 카드 전체가 눌림\n- padding(패딩): 테두리와 안쪽 내용 사이 여백. 카드와 셀의 패딩을 같게 맞추면 가지런함\n## 대안\n- [[list|리스트]]: 글자 위주로 많은 항목을 훑을 때',
-    ask: '여행지 목록을 card 형태로 바꿔 줘. 위에는 사진, 아래에는 제목과 가격을 넣어 줘. 글 영역의 padding은 12px로 해 줘. 설정 화면의 각 줄은 cell로 만들고 오른쪽에 disclosure indicator를 넣어 줘.',
-    rel: ['list', 'grid-view', 'skeleton'],
+    more: '사진·제목·요약처럼 관련 정보를 한 덩어리로 묶은, 따로 떠 있는 상자\n## 사용\n- 사진과 글이 함께 있는 항목(예: 상품, 글, 숙소)\n- [[card-grid|카드 그리드]], 추천 영역, [[carousel|캐러셀]]\n## 효과\n- 묶음 인지: 상자 경계로 무엇이 한 항목인지 앎\n- 재사용: 같은 틀을 목록, 그리드, 추천 영역 어디서나 씀\n## 구현\n- 둥근 모서리, 옅은 그림자나 테두리. 카드 전체가 눌림\n- padding(패딩): 테두리와 안쪽 내용 사이 여백. 화면 안 카드끼리 같은 값으로 맞추면 가지런함\n## 대안\n- [[list|리스트]]: 글자 위주로 많은 항목을 훑을 때. 한 줄(cell)이 선으로 이어짐',
+    ask: '여행지 목록을 card 형태로 바꿔 줘. 위에는 사진, 아래에는 제목과 가격을 넣어 줘. 글 영역의 padding은 12px로 해 줘.',
+    rel: ['list', 'card-grid', 'grid-view', 'skeleton'],
     parts: [
       ['.s1 .cd', 'Card', '카드', 0, .3],
       ['.s1 .im', 'Media', '사진', 1, .5],
       ['.s1 .tx b', 'Title', '제목', 1, .5],
       ['.s1 .pd', 'Padding', '패딩', 0, .8],
-      ['.s2 .ce:nth-child(2)', 'Cell', '셀', 1, .5],
-      ['.s2 .ce:nth-child(1) > .ic', 'Leading icon', '앞 아이콘', 0, .5],
-      ['.s2 .ce:nth-child(1) .cv', 'Disclosure indicator', '오른쪽 화살표', 1, .5],
     ],
     anat: {
       side: { 2: 'r', 3: 'l' },
-      cols: [['카드', 'Card', ['.s1']], ['셀', 'Cell', ['.s2']]],
-      html: '<div class="sp s1"><div class="cd sf"><div class="im"></div><div class="tx"><b>제주 한 달 살기</b><span class="cap">4박부터 · 320,000원</span><i class="pd"></i></div></div></div>' +
-        '<div class="sp s2 sf ls2"><div class="ce">' + I.bell + '<span class="grow"><b>알림</b><small>켜짐</small></span><i class="cv">' + I.chevR + '</i></div><div class="ce">' + I.lock + '<span class="grow"><b>개인정보</b></span><i class="cv">' + I.chevR + '</i></div><div class="ce">' + I.globe + '<span class="grow"><b>언어</b><small>한국어</small></span><i class="cv">' + I.chevR + '</i></div></div>',
+      html: '<div class="sp s1"><div class="cd sf"><div class="im"></div><div class="tx"><b>제주 한 달 살기</b><span class="cap">4박부터 · 320,000원</span><i class="pd"></i></div></div></div>',
       css: '$ .cd{width:200px;overflow:hidden}$ .im{height:110px;background:#cfe0ff}$ .tx{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px}$ .pd{position:absolute;inset:0;border:12px solid rgba(240,68,82,.1);pointer-events:none}$ .ls2{width:200px;padding:0 12px}$ .ce{display:flex;align-items:center;gap:10px;height:46px}$ .ce+.ce{border-top:1px solid var(--ln)}$ .ce > .ic{width:16px;height:16px;color:var(--mut)}$ .ce b{display:block;font-size:12px;font-weight:600}$ .ce small{font-size:10px;color:var(--mut)}$ .cv{display:grid;color:#b0b8c1}$ .cv .ic{width:14px;height:14px}',
     },
     demo: {
@@ -383,7 +378,7 @@
     desc: '화면을 두 칸으로 나누고 가운데 경계선을 끌어 크기를 조절',
     aka: ['분할 화면', '스플릿 뷰', 'Split screen', 'Resizable split view', '리사이저', '분할 패널', '마스터-디테일', '2단 레이아웃', '리사이즈 핸들'],
     find: '화면 두개로 나눔 가운데 선 끌어서 크기 조절 왼쪽 목록 오른쪽 내용',
-    more: '화면을 두 칸으로 나눠 왼쪽에 목록, 오른쪽에 상세를 함께 보여 주는 배치(master-detail)\n## 사용\n- 넓은 화면의 메일, 메모, 파일 관리\n## 효과\n- 빠른 비교: 목록을 떠나지 않고 항목을 차례로 열어 봄\n## 구현\n- 가운데 경계선(resize handle)을 끌어 너비를 바꿈\n- resize handle은 여러 줄 입력칸·패널의 오른쪽 아래 빗금에도 씀\n- 화면이 좁으면 목록 → 상세 [[push|푸시]] 이동으로 바꿈\n## 대안\n- [[bottom-sheet|바텀시트]](side sheet): 상세를 잠깐 띄울 때',
+    more: '화면을 두 칸으로 나눠 왼쪽에 목록, 오른쪽에 상세를 함께 보여 주는 배치(master-detail)\n## 사용\n- 넓은 화면의 메일, 메모, 파일 관리\n## 효과\n- 빠른 비교: 목록을 떠나지 않고 항목을 차례로 열어 봄\n## 구현\n- 가운데 경계선(resize handle)을 끌어 너비를 바꿈\n- resize handle은 여러 줄 입력칸·패널의 오른쪽 아래 빗금에도 씀\n- 화면이 좁으면 목록 → 상세 [[push|푸시]] 이동으로 바꿈\n## 대안\n- [[side-sheet|사이드 시트]]: 상세를 잠깐 띄울 때',
     ask: '메일 화면을 resizable split view로 만들어 줘. 왼쪽은 목록, 오른쪽은 본문이야. 가운데 경계선을 끌면 목록 너비를 바꿔 줘.',
     rel: ['bottom-sheet', 'lnb', 'responsive', 'comparison-slider'],
     parts: [

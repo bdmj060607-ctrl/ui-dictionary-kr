@@ -296,28 +296,26 @@
   });
 
   T(N, {
-    id: 'fab', ko: '플로팅 버튼', en: 'Floating Action Button / Chat Launcher / Back to Top',
+    id: 'fab', ko: '플로팅 버튼', en: 'Floating Action Button / Chat Launcher',
     ai: 'Floating action button (FAB)',
-    desc: '화면 구석에 떠 있는 동그란 버튼: 핵심 행동, 상담 채팅, 맨 위로',
+    desc: '화면 구석에 떠 있는 동그란 버튼: 핵심 행동, 상담 채팅',
     aka: ['FAB', '플로팅 액션 버튼', '떠 있는 버튼', '스피드 다이얼', '글쓰기 버튼'],
     find: '오른쪽 아래 동그란 플러스 버튼 떠있는 버튼 글쓰기 버튼 눌러서 펼쳐짐',
-    more: '화면 오른쪽 아래에 떠 있는 동그란 버튼\n## 사용\n- floating action button(FAB): 그 화면의 가장 중요한 행동(예: 글쓰기). 누르면 작은 버튼이 펼쳐지는 형태는 speed dial\n- chat launcher: 웹사이트 상담 버튼. 누르면 상담 창이 열림\n- back-to-top button: 스크롤을 많이 내리면 나타나 맨 위로 이동\n## 효과\n- 주요 행동 강조: 스크롤해도 늘 같은 자리에 있어 바로 누름\n- 엄지 접근성: 손가락이 닿기 쉬운 오른쪽 아래\n## 구현\n- 한 화면에 하나만 둠\n- 아래 내용을 가릴 수 있어 목록 끝에 여백을 둠\n- 새 답장이 오면 chat launcher에 [[badge|뱃지]]\n## 대안\n- [[sticky-cta|하단 고정 버튼]]: 행동에 글자 설명이 필요할 때',
-    ask: '게시판 목록 오른쪽 아래에 글쓰기 floating action button을 넣어 줘. 누르면 + 아이콘을 X로 돌리고 위로 ‘사진’, ‘글’ 작은 버튼을 펼쳐 줘(speed dial). 사이트에는 chat launcher를 넣고, 한 화면 이상 내리면 그 위에 back-to-top button을 보여 줘.',
-    rel: ['sticky-cta', 'icon-button', 'chat-bubble', 'badge', 'scroll-progress'],
+    more: '화면 오른쪽 아래에 떠서, 그 화면의 가장 중요한 행동을 늘 같은 자리에 두는 동그란 버튼\n## 사용\n- floating action button(FAB): 앱 화면의 핵심 행동(예: 글쓰기). 누르면 작은 버튼이 펼쳐지는 형태는 speed dial\n- chat launcher: 웹사이트 상담 버튼. 누르면 상담 창이 열림\n## 효과\n- 주요 행동 강조: 스크롤해도 늘 같은 자리에 있어 바로 누름\n- 엄지 접근성: 손가락이 닿기 쉬운 오른쪽 아래\n## 구현\n- 한 화면에 하나만 둠\n- 아래 내용을 가릴 수 있어 목록 끝에 여백을 둠\n- 새 답장이 오면 chat launcher에 [[badge|뱃지]]\n## 대안\n- [[sticky-cta|하단 고정 버튼]]: 행동에 글자 설명이 필요할 때\n- [[back-to-top|맨 위로 버튼]]: 같은 자리에 뜨지만 역할은 페이지 이동',
+    ask: '게시판 목록 오른쪽 아래에 글쓰기 floating action button을 넣어 줘. 누르면 + 아이콘을 X로 돌리고 위로 ‘사진’, ‘글’ 작은 버튼을 펼쳐 줘(speed dial). 사이트 오른쪽 아래에는 chat launcher를 넣어 줘.',
+    rel: ['sticky-cta', 'back-to-top', 'chat-bubble', 'badge'],
     parts: [
       ['.fb', 'Floating action button', '떠 있는 버튼', 1, .5],
       ['.s1 i', 'Speed dial action', '펼쳐진 작은 버튼', 1, .5],
       ['.s1 em', 'Action label', '라벨', 0, .5],
-      ['.tp', 'Back-to-top button', '맨 위로 버튼', 1, .5],
       ['.cw', 'Chat window', '채팅 창', 0, .4],
       ['.lc', 'Chat launcher', '채팅 상담 버튼', 1, .5],
       ['.lc .bdg', 'Unread badge', '새 메시지 표시', .5, 0],
     ],
     anat: {
-      cols: [['플로팅 버튼', 'Floating action button', ['.sd']], ['맨 위로 버튼', 'Back to top button', ['.sp:nth-child(2)']], ['채팅 상담 버튼', 'Chat launcher', ['.ch']]],
-      side: { 6: 'r' },
+      cols: [['플로팅 버튼', 'Floating action button', ['.sd']], ['채팅 상담 버튼', 'Chat launcher', ['.ch']]],
+      side: { 5: 'r' },
       html: '<div class="sp sd"><span class="s s2"><em>글쓰기</em><i>' + I.edit + '</i></span><span class="s s1"><em>사진</em><i>' + I.image + '</i></span><span class="fb">' + I.x + '</span></div>' +
-        '<div class="sp"><span class="tp">' + I.arrowUp + '</span></div>' +
         '<div class="sp ch"><div class="cw sf"><div class="hd"><b>상담</b><span class="cap">보통 5분 안에 답해요</span></div><div class="bb">무엇을 도와드릴까요?</div><div class="in2">메시지 입력…</div></div>' +
         '<div class="lc"><span>' + I.msg + '</span><span class="bdg">1</span></div></div>',
       css: '$ .sd{display:flex;flex-direction:column;align-items:flex-end;gap:10px}$ .s{display:flex;align-items:center;gap:8px}$ .s em{font-style:normal;font-weight:600;padding:3px 8px;border-radius:6px;background:#fff;border:1px solid #d1d6db}' +
@@ -332,14 +330,10 @@
       { id: 'chat-launcher', ko: '채팅 상담 버튼', part: 'Chat launcher', en: 'Chat Launcher / Chat Widget',
         aka: ['채팅 위젯', '상담 버튼', '1:1 문의 버튼', 'Live Chat Widget', 'Messenger Launcher'],
         find: '오른쪽 아래 말풍선 동그란 버튼 상담 채팅 창 열림 고객센터 채널톡' },
-      { id: 'back-to-top', ko: '맨 위로 버튼', part: 'Back-to-top button', en: 'Back to Top Button',
-        aka: ['TOP 버튼', '탑 버튼', '스크롤 탑 버튼', '위로 가기'],
-        find: '위로 화살표 버튼 맨위로 스크롤 올리기 오른쪽 아래 동그란 버튼 top' },
     ],
     demo: {
       html: '<div class="scr wide fw"><div class="phone"><div class="ct">' + H.rows([['오늘 점심 메뉴', '', 'c1'], ['산책 코스 추천', '', 'c2'], ['주말 계획', '', 'c3'], ['책 리뷰', '', 'c4']]) + '</div><div class="dim"></div><div class="sd"><span class="s s2"><em>글쓰기</em><i>' + I.edit + '</i></span><span class="s s1"><em>사진</em><i>' + I.image + '</i></span></div><span class="fb">' + I.plus + '</span></div>' +
         '<div class="site"><div class="ct2"><b>고객센터</b>' + H.lines([70, 90, 60, 85, 75, 50, 80, 65, 90, 70, 55, 85, 60, 75, 90, 50]) + '</div>' +
-        '<span class="tp">' + I.arrowUp + '</span>' +
         '<div class="cw"><div class="ch"><b>상담</b><span>보통 5분 안에 답해요</span></div><div class="bb">무엇을 도와드릴까요?</div><div class="in2">메시지 입력…</div></div>' +
         '<div class="lc"><span class="i1">' + I.msg + '</span><span class="i2">' + I.x + '</span><span class="bdg">1</span></div></div></div>',
       css: '$ .fw{display:flex;gap:10px;align-items:center;padding:8px}$ .phone{flex:none;height:170px}$ .ct{padding:14px 8px}$ .row{padding:5px 6px}$ .th{width:22px;height:22px}' +
@@ -355,10 +349,6 @@
         '$ .i2{opacity:0;transform:rotate(-90deg)}$ .lc.on .i1{opacity:0;transform:rotate(90deg)}$ .lc.on .i2{opacity:1;transform:none}$ .lc .bdg{position:absolute;top:-3px;right:-3px;transition:opacity .2s}$ .lc.on .bdg,$ .lc.rd .bdg{opacity:0}' +
         '$ .cw{position:absolute;left:8px;right:8px;bottom:52px;border-radius:12px;background:#fff;box-shadow:0 8px 28px rgba(20,30,60,.2);overflow:hidden;opacity:0;transform:translateY(8px) scale(.97);transform-origin:bottom right;transition:all .2s;pointer-events:none;z-index:5}$ .cw.on{opacity:1;transform:none;pointer-events:auto}' +
         '$ .ch{background:var(--ink);color:#fff;padding:7px 9px;display:flex;flex-direction:column}$ .ch b{font-size:11px}$ .ch span{font-size:8.5px;opacity:.7}$ .bb{margin:7px;padding:6px 8px;border-radius:9px 9px 9px 3px;background:var(--bg2);font-size:9.5px}$ .in2{margin:0 7px 7px;padding:5px 8px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--ln);font-size:9.5px;color:#b0b8c1}',
-      init: S => {
-        S.y = 0;
-        S.sy = v => { S.y = Math.max(-200, Math.min(0, v)); S.q('.ct2').style.transform = 'translateY(' + S.y + 'px)'; S.q('.tp').classList.toggle('on', S.y < -60 && !S.q('.cw').classList.contains('on')); };
-      },
       play: async S => {
         await S.tap('.fb');
         S.on('.fb'); S.on('.sd'); S.on('.dim');
@@ -366,16 +356,48 @@
         await S.tap('.fb');
         S.off('.fb'); S.off('.sd'); S.off('.dim');
         await S.w(300);
-        await S.to('.site', { y: .5 });
-        await S.drag(0, -50, 900, t => S.sy(-180 * t), 'out');
-        await S.w(500);
-        await S.tap('.tp');
-        await S.anim(600, t => S.sy(-180 + 180 * t));
-        await S.w(300);
         await S.tap('.lc'); S.on('.lc'); S.on('.cw');
         await S.w(1300);
         await S.tap('.lc'); S.off('.lc'); S.off('.cw'); S.on('.lc', 'rd');
         await S.w(600); S.off('.lc', 'rd'); S.hide();
+      },
+    },
+  });
+
+  T(N, {
+    id: 'back-to-top', ko: '맨 위로 버튼', en: 'Back to Top Button',
+    ai: 'Back-to-top button',
+    desc: '스크롤을 많이 내리면 나타나, 누르면 페이지 맨 위로 이동하는 버튼',
+    aka: ['TOP 버튼', '탑 버튼', '스크롤 탑 버튼', '위로 가기', 'Scroll to top'],
+    find: '위로 화살표 버튼 맨위로 스크롤 올리기 오른쪽 아래 동그란 버튼 top',
+    more: '스크롤을 많이 내리면 화면 구석에 나타나, 누르면 페이지 맨 위로 부드럽게 이동하는 버튼\n## 사용\n- 여러 화면 높이의 긴 페이지(예: 상품 목록, 긴 글, [[infinite-scroll|무한 스크롤]] 피드)\n## 효과\n- 빠른 복귀: 메뉴·검색이 있는 맨 위로 한 번에 돌아감\n- 화면 정리: 필요할 때만 나타나 내용을 덜 가림\n## 구현\n- 한 화면 높이쯤 내리면 나타나고, 맨 위에 닿으면 사라짐\n- 이동은 부드럽게(smooth scroll). 이동 뒤 키보드 포커스도 맨 위로\n- [[fab|플로팅 버튼]]과 겹치지 않게 그 위에 둠\n## 대안\n- [[hide-header|숨는 헤더]]: 위로 조금만 올려도 메뉴가 다시 나올 때\n- [[scrollspy|목차 하이라이트]]: 원하는 섹션으로 바로 갈 때',
+    ask: '한 화면 이상 스크롤하면 오른쪽 아래에 back-to-top button을 보여 줘. 누르면 맨 위로 부드럽게 올라가고, 맨 위에 닿으면 버튼을 숨겨 줘.',
+    rel: ['fab', 'hide-header', 'scroll-progress', 'infinite-scroll'],
+    parts: [
+      ['.tp', 'Back-to-top button', '맨 위로 버튼', 1, .5],
+    ],
+    anat: {
+      html: '<div class="sp"><span class="tp">' + I.arrowUp + '</span></div>',
+      css: '$ .tp{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #d1d6db;display:grid;place-items:center}$ .tp .ic{width:18px;height:18px}',
+    },
+    demo: {
+      html: '<div class="scr wide"><div class="site"><div class="ct2"><b>고객센터</b>' + H.lines([70, 90, 60, 85, 75, 50, 80, 65, 90, 70, 55, 85, 60, 75, 90, 50]) + '</div>' +
+        '<span class="tp">' + I.arrowUp + '</span></div></div>',
+      css: '$ .site{position:relative;height:170px;overflow:hidden;border-radius:10px;box-shadow:inset 0 0 0 1px var(--ln)}$ .ct2{padding:10px}$ .ct2 b{font-size:12px;display:block;margin-bottom:4px}' +
+        '$ .tp{position:absolute;right:12px;bottom:12px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.04);display:grid;place-items:center;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s;z-index:3;pointer-events:none}' +
+        '$ .tp.on{opacity:1;transform:none;pointer-events:auto}$ .tp .ic{width:14px;height:14px}',
+      init: S => {
+        S.y = 0;
+        S.sy = v => { S.y = Math.max(-200, Math.min(0, v)); S.q('.ct2').style.transform = 'translateY(' + S.y + 'px)'; S.q('.tp').classList.toggle('on', S.y < -60); };
+      },
+      play: async S => {
+        S.sy(0);
+        await S.to('.site', { y: .5 });
+        await S.drag(0, -60, 1000, t => S.sy(-190 * t), 'out');
+        await S.w(600);
+        await S.tap('.tp');
+        await S.anim(600, t => S.sy(-190 + 190 * t));
+        await S.w(800); S.hide();
       },
     },
   });

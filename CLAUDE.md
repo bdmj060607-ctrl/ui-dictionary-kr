@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로젝트
 
-한국어 UI 용어 사전. 웹·앱 UI 용어(현재 카드 154개와 견본 24개, 15개 구분)마다 JS로 반복 재생되는 예시가 붙어 있다. 게임 UI는 범위 밖이다. 사이트에서는 범주를 '구분'이라고 부른다. 구분 체계는 사용자가 정한 목록을 따른다(아래 '구분').
+한국어 UI 용어 사전. 웹·앱 UI 용어(현재 카드 160개와 견본 24개, 15개 구분)마다 JS로 반복 재생되는 예시가 붙어 있다. 게임 UI는 범위 밖이다. 사이트에서는 범주를 '구분'이라고 부른다. 구분 체계는 사용자가 정한 목록을 따른다(아래 '구분').
 사이트는 GitHub Pages(`main` 브랜치 루트)로 배포된다: https://bdmj060607-ctrl.github.io/ui-dictionary-kr/
 
 ## 명령

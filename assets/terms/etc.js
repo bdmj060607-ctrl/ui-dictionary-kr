@@ -15,33 +15,27 @@
   T(N, {
     id: 'search-bar', ko: '검색창', en: 'Search Bar',
     ai: 'Search bar',
-    desc: '돋보기 아이콘이 있는 검색어 입력칸과 추천 검색어',
+    desc: '돋보기 아이콘이 있는 검색어 입력칸',
     aka: ['서치 바', '검색 필드', '검색 박스', '서치 인풋'],
     find: '돋보기 검색 칸 찾기 입력 지우기 x 버튼',
-    more: '찾을 단어를 입력하는 칸. 왼쪽에 돋보기 아이콘\n## 사용\n- 내용이 많아 둘러보기만으로 찾기 어려운 서비스\n## 효과\n- 빠른 도달: 메뉴를 여러 번 누르지 않고 바로 찾음\n- autocomplete: 입력하는 동안 추천어 목록. 오타를 줄이고 입력을 줄임\n- search term highlighting: 결과 안의 검색어를 색으로 칠함. 왜 이 결과가 나왔는지 앎\n## 구현\n- 글자가 있으면 오른쪽에 지우기(X) → [[password-toggle|보기 토글과 지우기 버튼]]\n- 추천어에서 입력한 글자와 같은 부분은 굵게, 방향키로 고름\n- 칸이 비어 있으면 최근 검색어\n## 대안\n- [[command-palette|커맨드 팔레트]]: 내용이 아니라 기능을 찾을 때\n- [[filter-chip|필터 칩]]: 정해진 조건으로 거를 때',
-    ask: '상단에 둥근 search bar를 넣어 줘. 글자를 입력하면 오른쪽에 지우기(X) 버튼을 보여 줘. 두 글자 이상 입력하면 autocomplete 목록을 최대 5개 보여 줘. 입력한 부분은 굵게 표시해 줘. 검색 결과에서는 검색어를 연노랑 배경으로 칠해 줘(search term highlighting).',
-    rel: ['command-palette', 'filter-chip'],
+    more: '찾을 단어를 입력하는 칸. 왼쪽에 돋보기 아이콘\n## 사용\n- 내용이 많아 둘러보기만으로 찾기 어려운 서비스\n## 효과\n- 빠른 도달: 메뉴를 여러 번 누르지 않고 바로 찾음\n- 결과 이해: 결과 안의 검색어를 색으로 칠해(search term highlighting) 왜 이 결과가 나왔는지 앎\n## 구현\n- 글자가 있으면 오른쪽에 지우기(X) → [[password-toggle|보기 토글과 지우기 버튼]]\n- 칸이 비어 있으면 최근 검색어\n- 입력하는 동안 추천어 목록 → [[autocomplete|자동완성]]\n## 대안\n- [[command-palette|커맨드 팔레트]]: 내용이 아니라 기능을 찾을 때\n- [[filter-chip|필터 칩]]: 정해진 조건으로 거를 때',
+    ask: '상단에 둥근 search bar를 넣어 줘. 글자를 입력하면 오른쪽에 지우기(X) 버튼을 보여 줘. 검색 결과에서는 검색어를 연노랑 배경으로 칠해 줘(search term highlighting).',
+    rel: ['autocomplete', 'command-palette', 'filter-chip'],
     parts: [
       ['.sb > .ic', 'Search icon', '돋보기 아이콘', 0, .5],
       ['.sb', 'Search input', '검색 입력칸', .5, 0],
       ['.cl', 'Clear button', '지우기 버튼', 1, .5],
       ['.rc', 'Recent searches', '최근 검색어', 1, .5],
-      ['.sg', 'Autocomplete suggestions', '자동완성', 1, .5],
-      ['.sg span:nth-child(2) b', 'Matched text', '일치한 글자', 0, .5],
       ['.rs p:nth-child(1) .k', 'Search term highlighting', '검색어 하이라이트', .5, 0],
     ],
     anat: {
-      html: '<div class="sp s1"><div class="fl sb">' + I.search + '<span>아이</span><span class="cl">' + I.x + '</span></div>' +
-        '<div class="sg sf mn"><span><b>아이</b>폰 케이스</span><span><b>아이</b>패드 거치대</span><span><b>아이</b>스크림 메이커</span></div></div>' +
+      html: '<div class="sp s1"><div class="fl sb">' + I.search + '<span>아이패드</span><span class="cl">' + I.x + '</span></div></div>' +
         '<div class="sp rc"><span class="cap">최근 검색</span><div class="hstack mt4"><span class="chip">겨울 코트</span><span class="chip">러닝화</span></div></div>' +
         '<div class="sp rs sf"><p><span class="k">아이패드 거치대</span> 알루미늄</p><p>접이식 <span class="k">아이패드 거치대</span></p></div>',
       css: '$ .sp{width:230px}$ .sb{border-radius:19px}$ .sb > .ic{margin:0}$ .cl{margin-left:auto;width:18px;height:18px;border-radius:50%;background:#c4cad1;display:grid;place-items:center}$ .cl .ic{width:11px;height:11px;color:#fff;margin:0}' +
         '$ .sg{margin-top:4px}$ .sg b{font-weight:800}$ .mn.sg span{display:block;line-height:30px}$ .rc{width:auto}$ .rs p{margin:0;padding:9px 12px}$ .rs p+p{border-top:1px solid var(--ln)}$ .k{background:#fff1a8;font-weight:700}',
     },
     merged: [
-      { id: 'autocomplete', ko: '자동완성', part: 'Autocomplete suggestions', en: 'Autocomplete',
-        aka: ['오토컴플리트', '추천 검색어', '검색어 제안', '타입어헤드', 'Typeahead', '콤보박스'],
-        find: '입력하면 아래 추천 목록 검색어 추천 연관 검색어 미리 보여줌' },
       { id: 'highlight', ko: '검색어 하이라이트', part: 'Search term highlighting', en: 'Search Highlight',
         aka: ['하이라이트', '키워드 강조', '매칭 강조', '형광펜 표시'],
         find: '검색한 글자 노란색 강조 형광펜 표시 일치하는 부분 굵게' },
@@ -49,7 +43,7 @@
     demo: {
       html: '<div class="scr" style="height:172px"><div class="fld sb">' + I.search + '<span class="tx"></span><span class="ph">무엇을 찾으세요?</span><span class="cl">' + I.x + '</span></div>' +
         '<div class="mt12 rc"><span class="t2">최근 검색</span><div class="hstack mt4"><span class="chip">겨울 코트</span><span class="chip">러닝화</span></div></div>' +
-        '<div class="rs mt8"></div><div class="sg"><span><b>아이</b>폰 케이스</span><span><b>아이</b>패드 거치대</span><span><b>아이</b>스크림 메이커</span></div></div>',
+        '<div class="rs mt8"></div></div>',
       css: '$ .sb{border-radius:17px}$ .sb .ic{color:var(--mut);width:15px;height:15px}$ .tx:not(:empty)+.ph{display:none}' +
         '$ .cl{margin-left:auto;width:18px;height:18px;border-radius:50%;background:#c4cad1;color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.5);transition:all .2s}$ .cl .ic{width:11px;height:11px;color:#fff;stroke-width:3}$ .cl.on{opacity:1;transform:none}' +
         '$ .sg{position:absolute;left:16px;right:16px;top:54px;background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.04);padding:4px;opacity:0;transform:translateY(-4px);transition:all .2s;pointer-events:none;z-index:2}$ .sg.on{opacity:1;transform:none;pointer-events:auto}' +
@@ -64,18 +58,55 @@
         S.on('.sb'); S.on('.tx', 'caret');
         await S.w(300);
         S.on('.cl');
-        await S.type('.tx', '아이', 250);
-        S.on('.sg');
-        await S.w(700);
-        for (const n of [1, 2]) { S.off('.sg span', 'sel'); S.on('.sg span:nth-child(' + n + ')', 'sel'); await S.w(450); }
-        await S.tap('.sg span:nth-child(2)');
-        S.txt('.tx', '아이패드 거치대'); S.off('.sg');
+        await S.type('.tx', '아이패드 거치대', 120);
+        await S.w(400);
         S.on('.scr', 'res'); await S.w(300); S.on('.rs');
         await S.w(1500);
         await S.tap('.cl');
         S.txt('.tx', ''); S.off('.cl'); S.off('.rs'); S.off('.scr', 'res');
         await S.w(600);
         S.off('.sb'); S.off('.tx', 'caret'); S.hide();
+      },
+    },
+  });
+
+  T(N, {
+    id: 'autocomplete', ko: '자동완성', en: 'Autocomplete',
+    ai: 'Autocomplete',
+    desc: '입력하는 동안 칸 아래에 추천 검색어 목록이 뜸',
+    aka: ['오토컴플리트', '추천 검색어', '검색어 제안', '타입어헤드', 'Typeahead', '콤보박스', 'Combobox'],
+    find: '입력하면 아래 추천 목록 검색어 추천 연관 검색어 미리 보여줌',
+    more: '사용자가 입력하는 동안, 입력한 글자로 시작하거나 그 글자를 포함한 값을 칸 아래에 추천하는 목록\n## 사용\n- [[search-bar|검색창]], 주소·도시 입력처럼 가능한 값이 많지만 정해져 있는 칸\n- 두 글자쯤 입력한 뒤부터\n## 효과\n- 입력 줄이기: 끝까지 치지 않고 골라서 넣음\n- 오타 방지: 맞는 철자의 값을 고름\n- 탐색 도움: 사람들이 많이 찾는 말을 알려 줌\n## 구현\n- 입력한 글자와 같은 부분은 굵게\n- 위·아래 방향키로 고르고 Enter로 확정, Esc로 닫음\n- 목록은 5~8개까지\n## 대안\n- [[select|드롭다운과 피커]]: 보기가 적어 다 보여 줘도 될 때',
+    ask: '검색창에 autocomplete를 넣어 줘. 두 글자 이상 입력하면 추천 검색어를 최대 5개 보여 주고, 입력한 부분은 굵게 표시해 줘. 방향키로 고를 수 있게 해 줘.',
+    rel: ['search-bar', 'select', 'command-palette'],
+    parts: [
+      ['.sb', 'Input', '입력칸', .5, 0],
+      ['.sg', 'Suggestion list', '추천 목록', 1, .5],
+      ['.sg span:nth-child(2)', 'Highlighted suggestion', '고른 추천어', 1, .5],
+      ['.sg span:nth-child(1) b', 'Matched text', '일치한 글자', 0, .5],
+    ],
+    anat: {
+      html: '<div class="sp"><div class="fl sb">' + I.search + '<span>아이</span></div>' +
+        '<div class="sg sf mn"><span><b>아이</b>폰 케이스</span><span class="sel"><b>아이</b>패드 거치대</span><span><b>아이</b>스크림 메이커</span></div></div>',
+      css: '$ .sp{width:230px}$ .sb{border-radius:19px}$ .sb > .ic{margin:0}$ .sg{margin-top:4px}$ .sg b{font-weight:800}$ .mn.sg span{display:block;line-height:30px;padding:0 8px;border-radius:6px}$ .sg .sel{background:var(--bg2)}',
+    },
+    demo: {
+      html: '<div class="scr" style="height:172px"><div class="fld sb">' + I.search + '<span class="tx"></span><span class="ph">무엇을 찾으세요?</span></div>' +
+        '<div class="sg"><span><b>아이</b>폰 케이스</span><span><b>아이</b>패드 거치대</span><span><b>아이</b>스크림 메이커</span></div></div>',
+      css: '$ .sb{border-radius:17px}$ .sb .ic{color:var(--mut);width:15px;height:15px}$ .tx:not(:empty)+.ph{display:none}' +
+        '$ .sg{position:absolute;left:16px;right:16px;top:54px;background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.04);padding:4px;opacity:0;transform:translateY(-4px);transition:all .2s;pointer-events:none;z-index:2}$ .sg.on{opacity:1;transform:none;pointer-events:auto}' +
+        '$ .sg span{display:block;padding:6px 8px;border-radius:7px;color:#4e5968}$ .sg b{color:var(--ink)}$ .sg span.sel{background:var(--bg2)}',
+      play: async S => {
+        await S.tap('.sb');
+        S.on('.sb'); S.on('.tx', 'caret');
+        await S.type('.tx', '아이', 250);
+        S.on('.sg');
+        await S.w(700);
+        for (const n of [1, 2]) { S.off('.sg span', 'sel'); S.on('.sg span:nth-child(' + n + ')', 'sel'); await S.w(500); }
+        await S.tap('.sg span:nth-child(2)');
+        S.txt('.tx', '아이패드 거치대'); S.off('.sg'); S.off('.sg span', 'sel');
+        await S.w(1000);
+        S.txt('.tx', ''); S.off('.sb'); S.off('.tx', 'caret'); S.hide();
       },
     },
   });
@@ -190,35 +221,25 @@
   });
 
   T(N, {
-    id: 'date-picker', ko: '날짜·시간 선택', en: 'Date Picker / Time Picker',
-    ai: 'Date and time picker',
-    desc: '달력이나 시간 칸, 휠, 시계 다이얼로 날짜와 시간을 고르는 입력',
-    aka: ['데이트 피커', '타임 피커', '날짜 선택기', '시간 선택기', '캘린더 피커', '달력 선택', 'Date Picker', 'Time Picker'],
-    find: '달력 날짜 고르기 캘린더 팝업 예약 날짜 선택 시간 고르기',
-    more: '날짜나 시간을 고르는 입력\n## 사용\n- calendar(date picker): 날짜 칸을 누르면 달력이 열림. 시작일·종료일을 함께 고르면 date range picker\n- segmented time input: 시·분·오전/오후 칸. 숫자나 화살표 키로. 데스크톱\n- wheel picker: 여러 열을 굴려 가운데 값을 고름. iOS 알람\n- clock dial: 원판의 숫자를 누르거나 바늘을 끎. Android Material\n## 효과\n- 형식 오류 방지: 날짜 형식을 몰라도 됨\n- 맥락 제공: 달력에서 요일과 주를 함께 봄\n## 구현\n- 오늘 날짜 표시, 고를 수 없는 날짜는 흐리게\n- 생년월일처럼 먼 날짜는 달력보다 직접 입력이 빠름\n## 대안\n- [[select|드롭다운과 피커]]: 연·월만 고를 때',
-    ask: '예약 날짜 칸을 누르면 date picker를 열어 줘. 오늘 이전 날짜는 흐리게 하고 고를 수 없게 해 줘. 시간은 segmented time input으로 만들고 분은 5분 단위로 해 줘. 모바일에서는 iOS 스타일 wheel picker로 시간을 고르게 해 줘.',
-    rel: ['select', 'tooltip', 'bottom-sheet', 'text-field'],
+    id: 'date-picker', ko: '날짜 선택', en: 'Date Picker / Calendar',
+    ai: 'Date picker',
+    desc: '날짜 칸을 누르면 달력이 열려 날짜를 고르는 입력',
+    aka: ['데이트 피커', '날짜 선택기', '캘린더 피커', '달력 선택', 'Date range picker', '기간 선택'],
+    find: '달력 날짜 고르기 캘린더 팝업 예약 날짜 선택 기간 시작일 종료일',
+    more: '날짜 칸을 누르면 달력이 열리고, 달력에서 날짜를 눌러 고르는 입력\n## 사용\n- 요일과 주가 중요한 가까운 날짜(예: 예약, 배송일, 일정)\n- 시작일·종료일을 함께 고르면 date range picker(예: 숙소 체크인·체크아웃)\n## 효과\n- 형식 오류 방지: 날짜 형식을 몰라도 됨\n- 맥락 제공: 요일, 주말, 오늘과의 거리를 함께 봄\n## 구현\n- 오늘 날짜 표시, 고를 수 없는 날짜는 흐리게\n- 화살표로 달 이동\n- 생년월일처럼 먼 날짜는 달력보다 직접 입력이 빠름\n## 대안\n- [[time-picker|시간 선택]]: 시간을 고를 때\n- [[select|드롭다운과 피커]]: 연·월만 고를 때',
+    ask: '예약 날짜 칸을 누르면 date picker를 열어 줘. 오늘 이전 날짜는 흐리게 하고 고를 수 없게 해 줘.',
+    rel: ['time-picker', 'select', 'text-field', 'bottom-sheet'],
     parts: [
       ['.dp', 'Date input', '날짜 입력칸', 0, .5],
       ['.cal .mh', 'Month navigation', '월 이동', 0, .5],
       ['.cal', 'Calendar', '달력', 0, .75],
       ['.td', 'Today', '오늘', 1, .5],
-      ['.tf', 'Segmented time input', '시간 입력 필드', 1, .5],
-      ['.tf .hh', 'Hour segment', '시 칸', .5, 0],
-      ['.wp', 'Wheel picker', '휠 피커', 1, .5],
-      ['.dial', 'Clock dial', '시계 다이얼', 0, .5],
-      ['.hand', 'Clock hand', '바늘', .7, .5],
     ],
     anat: {
-      cols: [['날짜 선택', 'Date picker', ['.sp:nth-child(1)']], ['시간 입력', 'Time field', ['.sp:nth-child(2)']], ['휠 피커', 'Wheel picker', ['.wp']], ['시계 다이얼', 'Clock dial time picker', ['.dial']]],
-      side: { 8: 'b' },
       html: '<div class="sp"><div class="fl dp on">' + I.cal + '<span>2026. 12. 24</span></div>' +
         '<div class="cal sf"><div class="mh">' + I.chevL + '<b>2026년 12월</b>' + I.chevR + '</div><div class="g">' +
         ['일', '월', '화', '수', '목', '금', '토'].map(d => '<i class="wd">' + d + '</i>').join('') + '<i></i><i></i>' +
-        Array.from({ length: 31 }, (_, k) => '<i' + (k === 4 ? ' class="td"' : k === 23 ? ' class="sel"' : '') + '>' + (k + 1) + '</i>').join('') + '</div></div></div>' +
-        '<div class="sp"><div class="tf"><span>오후</span><span class="hh">03</span><em>:</em><span>30</span></div></div>' +
-        '<div class="sp wp"><i class="band"></i>' + [['오전', '오후', '&nbsp;'], ['02', '03', '04'], ['25', '30', '35']].map(c => '<div>' + c.map(v => '<span>' + v + '</span>').join('') + '</div>').join('') + '</div>' +
-        '<div class="sp dial">' + ['12', '3', '6', '9'].map((n, k) => '<span class="n' + k + '">' + n + '</span>').join('') + '<i class="hand"></i><i class="ctr"></i></div>',
+        Array.from({ length: 31 }, (_, k) => '<i' + (k === 4 ? ' class="td"' : k === 23 ? ' class="sel"' : '') + '>' + (k + 1) + '</i>').join('') + '</div></div></div>',
       css: '$ .dp .ic{margin:0;color:var(--b)}$ .cal{margin-top:4px;width:224px;padding:8px}$ .mh{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 6px}$ .mh .ic{width:15px;height:15px;color:var(--mut)}' +
         '$ .g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11.5px}$ .g i{font-style:normal;line-height:26px;border-radius:50%}$ .g .wd{color:var(--mut);font-size:10.5px}$ .g .td{box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}$ .g .sel{background:var(--b);color:#fff;font-weight:700}' +
         '$ .tf{display:flex;align-items:center;gap:2px;height:38px;padding:0 8px;border:1.5px solid var(--b);border-radius:8px;background:#fff;font-size:14px}$ .tf span{padding:2px 4px;border-radius:4px}$ .tf .hh{background:var(--b2);color:var(--b);font-weight:700}$ .tf em{font-style:normal}' +
@@ -227,7 +248,7 @@
         '$ .dial{width:124px;height:124px;border-radius:50%;background:#fff;border:1px solid #d1d6db}$ .dial span{position:absolute;font-weight:600;font-size:12px;transform:translate(-50%,-50%)}' +
         '$ .n0{left:50%;top:14px}$ .n1{left:calc(100% - 14px);top:50%}$ .n2{left:50%;top:calc(100% - 14px)}$ .n3{left:14px;top:50%}' +
         '$ .hand{position:absolute;left:50%;top:calc(50% - 1px);width:40px;height:2px;background:var(--b)}$ .g i:not(.wd):not(:empty),$ .mh .ic,$ .tf span{cursor:pointer}$ .wp div,$ .dial{cursor:grab;touch-action:none}$ .ctr{position:absolute;left:calc(50% - 4px);top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--b)}',
-      // 날짜를 누르면 고른 날이 바뀐다. 화살표로 달을 넘긴다. 휠은 위아래로, 시계 바늘은 돌려서 끈다
+      // 날짜를 누르면 고른 날이 바뀐다. 화살표로 달을 넘긴다
       live: (root, api) => {
         const cal = root.querySelector('.cal'), g = cal.querySelector('.g'), dp = root.querySelector('.dp span'), mh = cal.querySelector('.mh b');
         let y = 2026, m = 11, sel = 24;
@@ -244,43 +265,15 @@
           if (!d || d.classList.contains('wd') || !d.textContent) return;
           sel = +d.textContent; draw(); dp.textContent = y + '. ' + (m + 1) + '. ' + sel;
         });
-        const tf = root.querySelector('.tf');
-        tf.addEventListener('click', e => { const s = e.target.closest('span'); if (s) tf.querySelectorAll('span').forEach(x => x.classList.toggle('hh', x === s)); });
-        const cols = [['', '오전', '오후', ''], ['', ...Array.from({ length: 12 }, (_, k) => String(k + 1).padStart(2, '0')), ''], ['', ...Array.from({ length: 12 }, (_, k) => String(k * 5).padStart(2, '0')), '']];
-        const at = [2, 3, 7];
-        root.querySelectorAll('.wp div').forEach((c, n) => {
-          const put = i => { at[n] = Math.min(cols[n].length - 2, Math.max(1, i)); c.innerHTML = [-1, 0, 1].map(d => '<span>' + (cols[n][at[n] + d] || '&nbsp;') + '</span>').join(''); };
-          let i0 = 0;
-          api.drag(c, (dx, dy, e, first) => { if (first) i0 = at[n]; put(i0 - Math.round(dy / 34)); });
-        });
-        const dial = root.querySelector('.dial'), hand = dial.querySelector('.hand');
-        hand.style.transformOrigin = '0 50%';
-        api.drag(dial, (dx, dy, e) => {
-          const r = dial.getBoundingClientRect(), a = Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2);
-          const h = Math.round(a / (Math.PI / 6));
-          hand.style.transform = 'rotate(' + h * 30 + 'deg)';
-          tf.querySelector('span:nth-child(2)').textContent = String(((h + 3 + 12) % 12) || 12).padStart(2, '0');
-        });
       },
     },
-    merged: [
-      { id: 'time-field', ko: '시간 입력 필드', part: 'Segmented time input', en: 'Time Field / Segmented Time Input',
-        aka: ['시간 입력', '타임 필드', 'Time Input', 'Time Field'],
-        find: '시 분 칸 나뉜 시간 입력 숫자 위아래 화살표 오전 오후 입력칸' },
-      { id: 'wheel-picker', ko: '휠 피커', part: 'Wheel picker', en: 'Wheel Picker',
-        aka: ['드럼 피커', '스크롤 피커', '룰렛 피커', 'iOS 피커'],
-        find: '돌려서 고르는 위아래 굴리기 시간 선택 아이폰 알람 시간 룰렛' },
-      { id: 'clock-dial', ko: '시계 다이얼', part: 'Clock dial', en: 'Clock Dial Time Picker',
-        aka: ['아날로그 시간 선택', '다이얼 피커', '시계형 피커', 'Analog Time Picker', 'Dial Picker'],
-        find: '시계 모양 원 숫자 바늘 돌려서 시간 고르기 안드로이드 시간 선택 동그란 시계' },
-    ],
     demo: {
       mouse: true,
       html: '<div class="scr wide" style="height:236px"><div class="fr2"><div class="c-d">' + lab('체크인 날짜') + '<div class="fld dp">' + I.cal + '<span class="vl ph">날짜 선택</span></div></div>' +
         '<div class="c-t">' + lab('시간') + '<div class="tf"><span class="sg"></span><span class="cl2">:</span><span class="sg"></span><span class="sg ap"></span><svg class="ic ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div></div></div>' +
         '<div class="pop cal"><div class="between t3"><span>' + I.chevL + '</span>2026년 12월<span>' + I.chevR + '</span></div><div class="g"></div></div>' +
         '<div class="pop tp"><div class="wp"><i class="band"></i><div class="wc"><div class="cv"></div></div><div class="wc"><div class="cv"></div></div><div class="wc"><div class="cv"></div></div></div><div class="dial"><i class="hand"></i><i class="ctr"></i></div></div></div>',
-      css: BASE + '$ .fr2{display:flex;gap:10px}$ .c-d{flex:1;min-width:0}$ .c-t{flex:1.15;min-width:0}$ .dp .ic{width:14px;height:14px;color:var(--mut)}$ .vl{white-space:nowrap;overflow:hidden}$ .vl.v{color:var(--ink);font-weight:600}' +
+      css: BASE + '$ .c-t,$ .tp{display:none!important}$ .fr2{display:flex;gap:10px}$ .c-d{flex:1;min-width:0}$ .c-t{flex:1.15;min-width:0}$ .dp .ic{width:14px;height:14px;color:var(--mut)}$ .vl{white-space:nowrap;overflow:hidden}$ .vl.v{color:var(--ink);font-weight:600}' +
         '$ .tf{display:flex;align-items:center;gap:1px;height:38px;padding:0 8px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--ln);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}' +
         '$ .tf .ck{margin-left:auto;width:15px;height:15px;color:var(--mut);flex:none}$ .sg{padding:2px 2px;border-radius:4px;white-space:nowrap;transition:background .15s}$ .sg.ap{font-size:11px;margin-left:4px}$ .sg.on{background:var(--b);color:#fff}$ .cl2{color:var(--mut)}$ .tf.on{box-shadow:inset 0 0 0 1.5px var(--b)}' +
         '$ .pop{position:absolute;left:14px;right:14px;top:78px;background:#fff;border-radius:12px;padding:8px;box-shadow:0 10px 26px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.04);opacity:0;transform:translateY(-6px);transition:all .2s;pointer-events:none}$ .pop.on{opacity:1;transform:none;pointer-events:auto}' +
@@ -324,7 +317,117 @@
         await S.w(300);
         S.txt('.vl', '12. 18 (금)'); S.off('.vl', 'ph'); S.on('.vl', 'v');
         S.off('.cal'); S.off('.dp');
-        await S.w(400);
+        await S.w(1300);
+        S.off('.g span', 'sel'); S.txt('.vl', '날짜 선택'); S.on('.vl', 'ph'); S.off('.vl', 'v'); S.hide();
+      },
+    },
+  });
+
+  T(N, {
+    id: 'time-picker', ko: '시간 선택', en: 'Time Picker',
+    ai: 'Time picker',
+    desc: '시간 칸, 휠, 시계 다이얼로 시와 분을 고르는 입력',
+    aka: ['타임 피커', '시간 선택기', '시간 고르기'],
+    find: '시간 고르기 시 분 오전 오후 알람 시간 설정 예약 시간',
+    more: '시와 분, 오전·오후를 고르는 입력\n## 사용\n- segmented time input: 시·분·오전/오후 칸. 숫자나 위·아래 화살표 키로. 키보드가 빠른 데스크톱\n- wheel picker: 여러 열을 위아래로 굴려 가운데 줄의 값을 고름. iOS 알람\n- clock dial: 원판의 숫자를 누르거나 바늘을 끎. 시를 고르면 분으로 넘어감. Android Material\n## 효과\n- 형식 오류 방지: ‘3시 30분’, ‘15:30’ 같은 형식을 몰라도 됨\n- 범위 제한: 고를 수 있는 시간만 보여 줌(예: 5분 단위, 영업시간)\n## 구현\n- 분은 필요한 단위(1·5·15분)로만\n- 시간대가 중요하면 옆에 시간대 표시\n## 대안\n- [[date-picker|날짜 선택]]: 날짜를 고를 때\n- [[select|드롭다운과 피커]]: ‘오전 10시, 오후 2시’처럼 보기가 몇 개뿐일 때',
+    ask: '예약 시간을 segmented time input으로 만들고 분은 5분 단위로 해 줘. 모바일에서는 iOS 스타일 wheel picker로 시간을 고르게 해 줘.',
+    rel: ['date-picker', 'select', 'bottom-sheet'],
+    parts: [
+      ['.tf', 'Segmented time input', '시간 입력 필드', 1, .5],
+      ['.tf .hh', 'Hour segment', '시 칸', .5, 0],
+      ['.wp', 'Wheel picker', '휠 피커', 1, .5],
+      ['.dial', 'Clock dial', '시계 다이얼', 0, .5],
+      ['.hand', 'Clock hand', '바늘', .7, .5],
+    ],
+    anat: {
+      cols: [['시간 입력', 'Time field', ['.sp:nth-child(1)']], ['휠 피커', 'Wheel picker', ['.wp']], ['시계 다이얼', 'Clock dial time picker', ['.dial']]],
+      side: { 4: 'b' },
+      html: '<div class="sp"><div class="tf"><span>오후</span><span class="hh">03</span><em>:</em><span>30</span></div></div>' +
+        '<div class="sp wp"><i class="band"></i>' + [['오전', '오후', '&nbsp;'], ['02', '03', '04'], ['25', '30', '35']].map(c => '<div>' + c.map(v => '<span>' + v + '</span>').join('') + '</div>').join('') + '</div>' +
+        '<div class="sp dial">' + ['12', '3', '6', '9'].map((n, k) => '<span class="n' + k + '">' + n + '</span>').join('') + '<i class="hand"></i><i class="ctr"></i></div>',
+      css: '$ .dp .ic{margin:0;color:var(--b)}$ .cal{margin-top:4px;width:224px;padding:8px}$ .mh{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 6px}$ .mh .ic{width:15px;height:15px;color:var(--mut)}' +
+        '$ .g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11.5px}$ .g i{font-style:normal;line-height:26px;border-radius:50%}$ .g .wd{color:var(--mut);font-size:10.5px}$ .g .td{box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}$ .g .sel{background:var(--b);color:#fff;font-weight:700}' +
+        '$ .tf{display:flex;align-items:center;gap:2px;height:38px;padding:0 8px;border:1.5px solid var(--b);border-radius:8px;background:#fff;font-size:14px}$ .tf span{padding:2px 4px;border-radius:4px}$ .tf .hh{background:var(--b2);color:var(--b);font-weight:700}$ .tf em{font-style:normal}' +
+        '$ .wp{display:flex;width:170px;height:114px;padding:0 6px;border:1px solid #d1d6db;border-radius:10px;background:#fff;overflow:hidden}$ .wp div{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center}$ .wp span{line-height:34px;color:#b0b8c1}$ .wp span:nth-child(2){color:var(--ink);font-weight:700}' +
+        '$ .band{position:absolute;left:6px;right:6px;top:40px;height:34px;border-radius:7px;background:var(--bg2)}$ .wp div{position:relative}' +
+        '$ .dial{width:124px;height:124px;border-radius:50%;background:#fff;border:1px solid #d1d6db}$ .dial span{position:absolute;font-weight:600;font-size:12px;transform:translate(-50%,-50%)}' +
+        '$ .n0{left:50%;top:14px}$ .n1{left:calc(100% - 14px);top:50%}$ .n2{left:50%;top:calc(100% - 14px)}$ .n3{left:14px;top:50%}' +
+        '$ .hand{position:absolute;left:50%;top:calc(50% - 1px);width:40px;height:2px;background:var(--b)}$ .g i:not(.wd):not(:empty),$ .mh .ic,$ .tf span{cursor:pointer}$ .wp div,$ .dial{cursor:grab;touch-action:none}$ .ctr{position:absolute;left:calc(50% - 4px);top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--b)}',
+      // 칸을 누르면 그 칸을 고른다. 휠은 위아래로, 시계 바늘은 돌려서 끈다
+      live: (root, api) => {
+        const tf = root.querySelector('.tf');
+        tf.addEventListener('click', e => { const s = e.target.closest('span'); if (s) tf.querySelectorAll('span').forEach(x => x.classList.toggle('hh', x === s)); });
+        const cols = [['', '오전', '오후', ''], ['', ...Array.from({ length: 12 }, (_, k) => String(k + 1).padStart(2, '0')), ''], ['', ...Array.from({ length: 12 }, (_, k) => String(k * 5).padStart(2, '0')), '']];
+        const at = [2, 3, 7];
+        root.querySelectorAll('.wp div').forEach((c, n) => {
+          const put = i => { at[n] = Math.min(cols[n].length - 2, Math.max(1, i)); c.innerHTML = [-1, 0, 1].map(d => '<span>' + (cols[n][at[n] + d] || '&nbsp;') + '</span>').join(''); };
+          let i0 = 0;
+          api.drag(c, (dx, dy, e, first) => { if (first) i0 = at[n]; put(i0 - Math.round(dy / 34)); });
+        });
+        const dial = root.querySelector('.dial'), hand = dial.querySelector('.hand');
+        hand.style.transformOrigin = '0 50%';
+        api.drag(dial, (dx, dy, e) => {
+          const r = dial.getBoundingClientRect(), a = Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2);
+          const h = Math.round(a / (Math.PI / 6));
+          hand.style.transform = 'rotate(' + h * 30 + 'deg)';
+          tf.querySelector('span:nth-child(2)').textContent = String(((h + 3 + 12) % 12) || 12).padStart(2, '0');
+        });
+      },
+    },
+    merged: [
+      { id: 'time-field', ko: '시간 입력 필드', part: 'Segmented time input', en: 'Time Field / Segmented Time Input',
+        aka: ['시간 입력', '타임 필드', 'Time Input', 'Time Field'],
+        find: '시 분 칸 나뉜 시간 입력 숫자 위아래 화살표 오전 오후 입력칸' },
+      { id: 'wheel-picker', ko: '휠 피커', part: 'Wheel picker', en: 'Wheel Picker',
+        aka: ['드럼 피커', '스크롤 피커', '룰렛 피커', 'iOS 피커'],
+        find: '돌려서 고르는 위아래 굴리기 시간 선택 아이폰 알람 시간 룰렛' },
+      { id: 'clock-dial', ko: '시계 다이얼', part: 'Clock dial', en: 'Clock Dial Time Picker',
+        aka: ['아날로그 시간 선택', '다이얼 피커', '시계형 피커', 'Analog Time Picker', 'Dial Picker'],
+        find: '시계 모양 원 숫자 바늘 돌려서 시간 고르기 안드로이드 시간 선택 동그란 시계' },
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="height:236px"><div class="fr2"><div class="c-d">' + lab('체크인 날짜') + '<div class="fld dp">' + I.cal + '<span class="vl ph">날짜 선택</span></div></div>' +
+        '<div class="c-t">' + lab('시간') + '<div class="tf"><span class="sg"></span><span class="cl2">:</span><span class="sg"></span><span class="sg ap"></span><svg class="ic ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div></div></div>' +
+        '<div class="pop cal"><div class="between t3"><span>' + I.chevL + '</span>2026년 12월<span>' + I.chevR + '</span></div><div class="g"></div></div>' +
+        '<div class="pop tp"><div class="wp"><i class="band"></i><div class="wc"><div class="cv"></div></div><div class="wc"><div class="cv"></div></div><div class="wc"><div class="cv"></div></div></div><div class="dial"><i class="hand"></i><i class="ctr"></i></div></div></div>',
+      css: BASE + '$ .c-d,$ .cal{display:none!important}$ .fr2{display:flex;gap:10px}$ .c-d{flex:1;min-width:0}$ .c-t{flex:1.15;min-width:0}$ .dp .ic{width:14px;height:14px;color:var(--mut)}$ .vl{white-space:nowrap;overflow:hidden}$ .vl.v{color:var(--ink);font-weight:600}' +
+        '$ .tf{display:flex;align-items:center;gap:1px;height:38px;padding:0 8px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--ln);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}' +
+        '$ .tf .ck{margin-left:auto;width:15px;height:15px;color:var(--mut);flex:none}$ .sg{padding:2px 2px;border-radius:4px;white-space:nowrap;transition:background .15s}$ .sg.ap{font-size:11px;margin-left:4px}$ .sg.on{background:var(--b);color:#fff}$ .cl2{color:var(--mut)}$ .tf.on{box-shadow:inset 0 0 0 1.5px var(--b)}' +
+        '$ .pop{position:absolute;left:14px;right:14px;top:78px;background:#fff;border-radius:12px;padding:8px;box-shadow:0 10px 26px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.04);opacity:0;transform:translateY(-6px);transition:all .2s;pointer-events:none}$ .pop.on{opacity:1;transform:none;pointer-events:auto}' +
+        '$ .cal{right:120px}$ .cal .t3{font-size:11px}$ .cal .t3 .ic{width:12px;height:12px}' +
+        '$ .g{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;margin-top:4px;text-align:center;font-size:9px}$ .g span{height:16px;line-height:16px;border-radius:5px;transition:all .15s}$ .g .ps{color:#c4cad1}$ .g .sel{background:var(--b);color:#fff;font-weight:700}$ .g .td{color:var(--b);font-weight:800}' +
+        '$ .tp{display:flex;gap:10px;align-items:center}' +
+        '$ .wp{position:relative;flex:1;display:flex;height:110px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}' +
+        '$ .band{position:absolute;left:0;right:0;top:44px;height:22px;background:var(--bg2);border-radius:7px}' +
+        '$ .wc{flex:1;position:relative;touch-action:none;cursor:ns-resize}$ .cv{position:absolute;left:0;right:0;top:44px}$ .cv span{display:block;height:22px;line-height:22px;text-align:center;font-size:13px;font-weight:600}' +
+        '$ .dial{position:relative;width:110px;height:110px;flex:none;border-radius:50%;background:var(--bg2);touch-action:none}$ .n{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:600;z-index:2;transition:background .15s,color .15s}$ .n.on{background:var(--b);color:#fff}' +
+        '$ .hand{position:absolute;left:50%;top:50%;width:2px;height:40px;margin-left:-1px;background:var(--b);transform-origin:50% 0;z-index:1;transition:transform .2s}$ .ctr{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--b)}',
+      init: S => {
+        let h = '';
+        for (let i = 0; i < 2; i++) h += '<span></span>';
+        for (let d = 1; d <= 28; d++) h += '<span class="' + (d < 4 ? 'ps' : d === 4 ? 'td' : '') + '" data-d="' + d + '">' + d + '</span>';
+        S.q('.g').innerHTML = h;
+        const cols = [['오전', '오후'], Array.from({ length: 12 }, (_, i) => String(i + 1)), Array.from({ length: 12 }, (_, i) => String(i * 5).padStart(2, '0'))];
+        S.qa('.cv').forEach((c, i) => c.innerHTML = cols[i].map(v => '<span>' + v + '</span>').join(''));
+        let n = '';
+        for (let i = 1; i <= 12; i++) { const a = i / 12 * Math.PI * 2; n += '<span class="n" data-v="' + i + '" style="left:' + (55 + 40 * Math.sin(a)) + 'px;top:' + (55 - 40 * Math.cos(a)) + 'px"></span>'; }
+        S.q('.dial').insertAdjacentHTML('beforeend', n);
+        S.t = { ap: 0, h: 9, m: 6 }; S.dm = 'h';
+        S.wheelAt = (i, p) => { S.qa('.cv')[i].style.transform = 'translateY(' + (-22 * p) + 'px)'; };
+        S.handAt = v => { S.q('.hand').style.transform = 'rotate(' + (180 + v / 12 * 360) + 'deg)'; };
+        S.draw = () => {
+          const sg = S.qa('.sg'), t = S.t;
+          sg[0].textContent = String(t.h).padStart(2, '0'); sg[1].textContent = String(t.m * 5).padStart(2, '0'); sg[2].textContent = t.ap ? '오후' : '오전';
+          [t.ap, t.h - 1, t.m].forEach((p, i) => S.wheelAt(i, p));
+          const v = S.dm === 'h' ? t.h : (t.m || 12);
+          S.qa('.n').forEach(e => { e.textContent = S.dm === 'h' ? e.dataset.v : String((+e.dataset.v % 12) * 5).padStart(2, '0'); e.classList.toggle('on', +e.dataset.v === v); });
+          S.handAt(v);
+        };
+        S.draw();
+      },
+      play: async S => {
+        await S.w(500);
         await S.tap('.sg:nth-child(1)'); S.on('.tf'); S.on('.sg:nth-child(1)');
         for (const v of [10, 11]) { await S.w(350); S.t.h = v; S.draw(); }
         await S.w(250); await S.tap('.sg:nth-child(3)'); S.off('.sg'); S.on('.sg:nth-child(3)');
@@ -1537,7 +1640,7 @@
     desc: '옆에서 서랍처럼 밀려 나오는 메뉴 패널',
     aka: ['사이드 메뉴', '사이드 드로어', '슬라이드 메뉴', '오프캔버스 메뉴', '전체 메뉴'],
     find: '왼쪽에서 나오는 메뉴 옆에서 튀어나오는 메뉴 서랍 슬라이드 메뉴',
-    more: '평소에는 숨어 있다가 햄버거 버튼(≡)을 누르면 옆에서 나오는 메뉴 패널\n## 사용\n- 메뉴가 많지만 화면이 좁은 곳(모바일 웹, 반응형 사이트)\n## 효과\n- 화면 확보: 메뉴를 숨겨 내용 영역을 넓게 씀\n- 단점: 숨어 있어 메뉴를 덜 쓰게 됨\n## 구현\n- hamburger menu: 가로줄 세 개. 열리면 X로 바뀌기도 함\n- 뒤 화면은 backdrop으로 어둡게\n- 오른쪽에서 나오는 정보 패널은 side panel → [[bottom-sheet|바텀시트]]\n## 대안\n- [[tab-bar|탭바]]: 주요 화면이 5개 이하일 때',
+    more: '평소에는 숨어 있다가 햄버거 버튼(≡)을 누르면 옆에서 나오는 메뉴 패널\n## 사용\n- 메뉴가 많지만 화면이 좁은 곳(모바일 웹, 반응형 사이트)\n## 효과\n- 화면 확보: 메뉴를 숨겨 내용 영역을 넓게 씀\n- 단점: 숨어 있어 메뉴를 덜 쓰게 됨\n## 구현\n- hamburger menu: 가로줄 세 개. 열리면 X로 바뀌기도 함\n- 뒤 화면은 backdrop으로 어둡게\n- 오른쪽에서 나오는 정보 패널은 [[side-sheet|사이드 시트]]\n## 대안\n- [[tab-bar|탭바]]: 주요 화면이 5개 이하일 때',
     ask: 'hamburger menu를 누르면 왼쪽에서 navigation drawer가 나오게 해 줘. 너비는 화면의 80%로 해 줘. 바깥 backdrop을 누르면 닫히게 해 줘.',
     rel: ['bottom-sheet', 'gnb'],
     parts: [
@@ -1968,21 +2071,19 @@
     desc: '접어 둔 내용을 눌러서 펼치고 다시 접는 UI',
     aka: ['아코디언·더보기', '아코디언', '접이식 메뉴', '펼침 메뉴', '익스팬더', 'Collapse', '토글 목록', 'FAQ 목록'],
     find: '누르면 펼쳐짐 접었다 폈다 자주 묻는 질문 FAQ 화살표 눌러서 내용 보기 글 더보기 긴 글 접힘',
-    more: '긴 내용을 접어 두고 필요할 때 펼쳐 보게 하는 방식\n## 사용\n- accordion: 제목을 누르면 아래 내용이 펼쳐짐. FAQ, 설정 묶음\n- read more toggle: 긴 글을 몇 줄만 보여 주고 ‘더보기’\n- text truncation: 칸보다 긴 글자를 자르고 ‘…’. 몇 줄까지 보여 주면 line clamp\n## 효과\n- 화면 정리: 제목만 훑고 필요한 것만 엶\n## 구현\n- 오른쪽 ▾ 아이콘이 열리면 뒤집힘\n- 하나만 펼치는 방식과 여러 개를 함께 펼치는 방식\n## 대안\n- [[pagination|페이지네이션]](load more): 항목을 더 불러올 때\n- [[tree|트리 뷰]]: 여러 단계 계층',
-    ask: 'FAQ를 accordion으로 만들어 줘. 질문을 누르면 답을 부드럽게 펼치고 화살표를 위로 돌려 줘. 리뷰 본문에는 read more toggle을 넣어 줘. 처음에는 2줄만 보여 주고 ‘더보기’를 누르면 전체를 펼쳐 줘. 상품명이 길면 한 줄로 자르고 ellipsis(…)를 붙여 줘.',
-    rel: ['tree', 'list', 'pagination'],
+    more: '긴 내용을 접어 두고, 사용자가 누를 때만 펼쳐 보게 하는 방식\n## 사용\n- accordion: 제목을 누르면 아래 내용이 펼쳐짐. FAQ, 설정 묶음처럼 항목이 많을 때\n- read more toggle: 긴 글을 몇 줄만 보여 주고 ‘더보기’. 리뷰, 소개 글\n## 효과\n- 화면 정리: 제목만 훑고 필요한 것만 엶\n- 찾기 쉬움: 질문 목록이 한 화면에 들어옴\n## 구현\n- 오른쪽 ▾ 아이콘이 열리면 뒤집힘\n- 하나만 펼치는 방식과 여러 개를 함께 펼치는 방식\n- 더보기를 누르면 ‘접기’로 바뀜\n## 대안\n- [[truncate|말줄임]]: 펼칠 필요 없이 잘라서 보여 줄 때\n- [[pagination|페이지네이션]](load more): 항목을 더 불러올 때\n- [[tree|트리 뷰]]: 여러 단계 계층',
+    ask: 'FAQ를 accordion으로 만들어 줘. 질문을 누르면 답을 부드럽게 펼치고 화살표를 위로 돌려 줘. 리뷰 본문에는 read more toggle을 넣어 줘. 처음에는 2줄만 보여 주고 ‘더보기’를 누르면 전체를 펼쳐 줘.',
+    rel: ['truncate', 'tree', 'pagination'],
     parts: [
       ['.ac:nth-child(1) .q', 'Accordion header', '질문 줄', 0, .5],
       ['.ac:nth-child(1) .q .ic', 'Chevron', '펼침 화살표', 1, .5],
       ['.ac:nth-child(1) .a', 'Panel', '펼쳐지는 내용', 0, .5],
-      ['.nm3', 'Text truncation (ellipsis)', '말줄임표', 1, .5],
       ['.rv', 'Truncated text', '잘린 글', 0, .5],
       ['.mr2', 'Read more toggle', '더보기 버튼', 1, .5],
     ],
     anat: {
-      cols: [['아코디언', 'Accordion', ['.s1']], ['말줄임표', 'Text truncation', ['.sp:nth-child(2)']], ['더보기', 'Read more toggle', ['.s3']]],
+      cols: [['아코디언', 'Accordion', ['.s1']], ['더보기', 'Read more toggle', ['.s3']]],
       html: '<div class="sp s1"><div class="ac op"><div class="q">배송은 얼마나 걸리나요?' + I.chevD + '</div><div class="a">보통 2~3일 안에 도착해요.</div></div><div class="ac"><div class="q">주문을 취소할 수 있나요?' + I.chevD + '</div><div class="a">결제 후 1시간 안에는 바로 취소돼요.</div></div></div>' +
-        '<div class="sp"><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터</b></div>' +
         '<div class="sp s3"><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨요.</p><span class="mr2">더보기</span></div>',
       css: '$ .s1{width:250px}$ .ac{border-bottom:1px solid #d1d6db}$ .ac:first-child{border-top:1px solid #d1d6db}$ .q{display:flex;align-items:center;justify-content:space-between;height:44px;font-weight:700}$ .q .ic{width:16px;height:16px;color:var(--mut)}' +
         '$ .op .q .ic{transform:rotate(180deg)}$ .a{padding:0 0 12px;color:#4e5968;font-size:12.5px}$ .ac:not(.op) .a{display:none}$ .q .ic{transition:transform .2s}$ .q,$ .mr2{cursor:pointer}$ .rv.ex{-webkit-line-clamp:unset}' +
@@ -2000,12 +2101,9 @@
       { id: 'read-more', ko: '더보기 (글 펼치기)', part: 'Read more toggle', en: 'Read more toggle',
         aka: ['더보기', '펼치기', '접기', '전체 보기', 'See More', 'Show More', 'Expandable Text'],
         find: '글 더보기 눌러서 펼치기 긴 글 접힘 ...더보기 접기' },
-      { id: 'truncate', ko: '말줄임표', part: 'Text truncation (ellipsis)', en: 'Truncation / Ellipsis',
-        aka: ['말줄임', '엘립시스', '텍스트 자르기', '줄임표 처리', '...처리', 'Line Clamp'],
-        find: '글자 잘림 점점점 ... 처리 한줄로 자르기 제목 길면 잘림 두줄 말줄임' },
     ],
     demo: {
-      html: '<div class="scr"><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터 5컬러</b><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨서 만족합니다.</p><span class="mr2">더보기</span>' +
+      html: '<div class="scr"><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨서 만족합니다.</p><span class="mr2">더보기</span>' +
         '<div class="fq"><div class="ac"><div class="q">배송은 얼마나 걸리나요?' + I.chevD + '</div><div class="a"><p>보통 2~3일 안에 도착해요.</p></div></div><div class="ac"><div class="q">주문을 취소할 수 있나요?' + I.chevD + '</div><div class="a"><p>배송 시작 전까지 취소할 수 있어요.</p></div></div></div></div>',
       css: '$ .nm3{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}$ .rv{margin:6px 0 2px;font-size:11px;line-height:1.5;color:#333;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}$ .rv.on{-webkit-line-clamp:6}' +
         '$ .mr2{font-size:10.5px;font-weight:700;color:var(--mut);border-radius:5px;padding:2px 3px;transition:background .15s}' +
@@ -2019,6 +2117,37 @@
         await S.tap('.ac:nth-child(2) .q'); S.off('.ac'); S.on('.ac:nth-child(2)'); await S.w(1100);
         await S.tap('.ac:nth-child(2) .q'); S.off('.ac'); await S.w(500);
         S.hide();
+      },
+    },
+  });
+
+  T(N, {
+    id: 'truncate', ko: '말줄임', en: 'Text Truncation / Ellipsis',
+    ai: 'Text truncation with ellipsis',
+    desc: '칸보다 긴 글자를 자르고 끝에 ‘…’을 붙임',
+    aka: ['말줄임표', '엘립시스', '텍스트 자르기', '줄임표 처리', '...처리', 'Line Clamp', 'Truncation'],
+    find: '글자 잘림 점점점 ... 처리 한줄로 자르기 제목 길면 잘림 두줄 말줄임',
+    more: '정해진 칸보다 긴 글자를 잘라 내고, 잘린 자리에 ‘…’(ellipsis)을 붙이는 처리\n## 사용\n- 칸 크기가 정해진 곳의 긴 글자(예: 상품명, 파일 이름, 알림 미리보기)\n- 한 줄로 자름: 제목, 표의 칸\n- 여러 줄까지 보여 주고 자름(line clamp): 카드 요약, 리뷰 미리보기\n## 효과\n- 배치 유지: 글자 길이와 상관없이 카드와 줄 높이가 같음\n- 잘림 표시: ‘…’로 글이 더 있다는 것을 알림\n## 구현\n- 한 줄: white-space: nowrap; overflow: hidden; text-overflow: ellipsis\n- 여러 줄: -webkit-line-clamp\n- 잘린 전체 글은 [[tooltip|툴팁]]이나 상세 화면에서 보여 줌\n- 파일 이름은 확장자가 보이게 가운데를 자르기도 함(middle truncation)\n## 대안\n- [[accordion|접고 펼치기]](read more): 그 자리에서 전체를 펼쳐 볼 때',
+    ask: '상품 카드의 상품명이 길면 한 줄로 자르고 끝에 ellipsis(…)를 붙여 줘. 상품 설명은 2줄까지 보여 주고 line clamp로 잘라 줘.',
+    rel: ['accordion', 'card', 'tooltip'],
+    parts: [
+      ['.nm3', 'Single-line truncation', '한 줄 말줄임', 1, .5],
+      ['.ds3', 'Multi-line clamp', '여러 줄 말줄임', 1, .5],
+    ],
+    anat: {
+      html: '<div class="sp"><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터</b><p class="ds3">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨요.</p></div>',
+      css: '$ .sp{width:220px}$ .nm3{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}$ .ds3{margin:8px 0 0;color:#4e5968;font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+    },
+    demo: {
+      html: '<div class="scr"><div class="pc"><div class="th c4"></div><div class="tx3"><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터 5컬러</b><p class="ds3">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요.</p></div></div></div>',
+      css: '$ .pc{display:flex;gap:10px;align-items:flex-start;transition:width .8s;width:100%}$ .pc .th{width:54px;height:54px;flex:none}$ .tx3{min-width:0;flex:1}' +
+        '$ .nm3{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}$ .ds3{margin:4px 0 0;font-size:10.5px;color:#4e5968;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}',
+      play: async S => {
+        await S.w(1000);
+        await S.anim(900, t => { S.q('.pc').style.width = (100 - 35 * t) + '%'; });
+        await S.w(1200);
+        await S.anim(900, t => { S.q('.pc').style.width = (65 + 35 * t) + '%'; });
+        await S.w(800);
       },
     },
   });
