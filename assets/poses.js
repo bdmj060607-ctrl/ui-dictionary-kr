@@ -118,7 +118,7 @@ window.POSES = {
   "infinite-scroll": [1900, ".ld, .mr"],
   "text-scramble": [700, ".sc2"],
   "rotating-words": [1500, ".hl"],
-  "text-shimmer": [600, ".sh2"],
+  "shimmer": [600, ".sk,.sh2"],
   "masonry": [900, null],
   "bento": [1000, null],
   "story-bar": [2000, ".sg, .who"],
@@ -163,7 +163,7 @@ window.POSES = {
 /* 대표 장면에서만 쓰는 CSS. id: CSS. $ 는 그 용어의 예시 화면(.d-<id>)으로 바뀐다 */
 window.POSE_CSS = {
   'hide-header': '$.posed .hd.hid{transform:translateY(-22px)}', // 숨는 중간
-  'text-shimmer': '$.posed .sh2{animation:none!important;background-position:20% 0}', // 밝은 띠가 글자 가운데
+  'shimmer': '$.posed .sh2{animation:none!important;background-position:20% 0}$.posed .sk i{animation:none!important;background-position:50% 0}', // 밝은 띠가 글자 가운데
   'double-tap': '$.posed .bh.on{animation:none!important;opacity:1;transform:none}', // 가운데 큰 하트를 보이게
   push: '$.posed .v1.on{transform:translateX(42%)}$.posed .v0.pushed{transform:translateX(-12%)}', // 들어오는 중간
   fade: '$.posed .bk3:nth-child(3){opacity:.35;transform:translateY(10px)}', // 떠오르는 중간

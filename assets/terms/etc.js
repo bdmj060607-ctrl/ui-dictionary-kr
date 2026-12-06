@@ -2722,33 +2722,4 @@
       },
     },
   });
-
-  T(N, {
-    id: 'text-shimmer', ko: '글자 반짝임', en: 'Text Shimmer',
-    ai: 'Shimmering text',
-    desc: '회색 글자 위로 밝은 띠가 계속 지나가며 처리 중임을 알리는 효과',
-    aka: ['시머 텍스트', '반짝이는 글자', '생각 중 표시', 'Shimmer text', 'Loading text', 'Text shimmer'],
-    find: '글자 위로 빛 지나감 반짝이는 글자 생각 중 AI 답변 기다리는 중 회색 글자 빛',
-    more: 'Text shimmer는 회색 글자 위로 밝은 띠가 왼쪽에서 오른쪽으로 계속 지나가요. ‘생각하는 중…’처럼 처리 중인 상태를 글자로 알려요. AI 답변을 기다리는 화면에서 많이 써요.\n\n회색 상자가 반짝이는 skeleton loader와 원리가 같아요.',
-    ask: 'AI 답변을 기다리는 동안 ‘생각하는 중…’ 문구에 shimmering text를 넣어 줘. 밝은 띠가 1.6초마다 왼쪽에서 오른쪽으로 지나가게 해 줘.',
-    rel: ['skeleton', 'spinner', 'chat-bubble', 'typewriter'],
-    parts: [
-      ['.sh2', 'Shimmering text', '반짝이는 글자', 1, .5],
-    ],
-    anat: {
-      html: '<div class="sp"><span class="sh2">생각하는 중…</span></div>',
-      css: '$ .sh2{font-size:17px;font-weight:600;background:linear-gradient(90deg,#8b95a1 30%,#e5e8eb 50%,#8b95a1 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}',
-      play: async S => {
-        for (let k = 0; k < 2; k++) await S.anim(1500, t => S.css('.sh2', { backgroundPosition: (100 - 200 * t) + '% 0' }), 'lin');
-      },
-    },
-    demo: {
-      html: '<div class="scr wide"><div class="q">이번 주 회의록을 요약해 줘</div><div class="ai mt8"><span class="sh2">생각하는 중…</span></div></div>',
-      css: '$ .q{margin-left:auto;width:fit-content;padding:7px 10px;border-radius:12px;background:var(--b);color:#fff;font-size:10.5px}$ .ai{padding:8px 10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--ln)}' +
-        '$ .sh2{font-size:12px;font-weight:700;color:transparent;background:linear-gradient(90deg,#8b95a1 0%,#8b95a1 40%,#e5e8eb 50%,#8b95a1 60%,#8b95a1 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:shm 1.6s linear infinite}' +
-        '@keyframes shm{from{background-position:100% 0}to{background-position:-150% 0}}',
-      play: async S => { await S.w(3200); },
-      rest: 0,
-    },
-  });
 })();

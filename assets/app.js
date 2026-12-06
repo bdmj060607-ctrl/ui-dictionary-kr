@@ -795,6 +795,30 @@
   $('#dt').addEventListener('pointerleave', () => setHot(-1));
 
   let pointTimer = 0;
+
+  // 설명: 첫 줄은 정의, '## 제목'은 소제목, '- '는 항목('  - '는 하위 항목), [[id|글자]]는 다른 카드 링크
+  function moreHtml(src) {
+    const link = h => h.replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, (m, id, tx) => '<a class="tl" href="#/' + id + '">' + tx + '</a>')
+      .replace(/^([^:<]{2,14}): /, '<b>$1</b>: ');
+    if (!/\n(## |- )/.test(src)) return esc(src).split('\n\n').map(p => '<p>' + link(p) + '</p>').join('');
+    let out = '', lv = 0;
+    const close = to => { while (lv > to) { out += '</li></ul>'; lv--; } };
+    for (const raw of src.split('\n')) {
+      const m = raw.match(/^( *)- (.*)$/);
+      if (m) {
+        const d = m[1].length / 2 + 1;
+        if (d > lv) { out += '<ul class="mo">'; lv++; } else { close(d); out += '</li>'; }
+        out += '<li>' + link(esc(m[2]));
+      } else {
+        close(0);
+        if (raw.startsWith('## ')) out += '<h5>' + esc(raw.slice(3)) + '</h5>';
+        else if (raw.trim()) out += '<p>' + link(esc(raw)) + '</p>';
+      }
+    }
+    close(0);
+    return out;
+  }
+
   function openDetail(t, pi) {
     const c = catOf(t.cat);
     const i = ordered.indexOf(t);
@@ -808,7 +832,7 @@
       (t.anat && t.parts ? figHtml(t) : '<div class="stage dt-stage" id="dt-stage"></div>') +
       (t.parts ? '<div class="dt-sec"><h4>구성 요소</h4><ol class="parts">' + t.parts.map((p, i) =>
         '<li data-i="' + i + '"><span class="pn">' + (i + 1) + '</span><code>' + esc(p[1]) + '</code>' + (p[2] ? '<span class="pk">' + esc(p[2]) + '</span>' : '') + copyBtn(p[1], 'sm') + '</li>').join('') + '</ol></div>' : '') +
-      (t.more ? '<div class="dt-sec"><h4>설명</h4>' + esc(t.more).split('\n\n').map(p => '<p>' + p + '</p>').join('') + '</div>' : '') +
+      (t.more ? '<div class="dt-sec"><h4>설명</h4>' + moreHtml(t.more) + '</div>' : '') +
       (t.aka.length ? '<div class="dt-sec"><h4>다른 이름</h4><div class="aka">' + t.aka.map(a => '<span>' + esc(a) + '</span>').join('') + '</div></div>' : '') +
       (t.ask ? '<div class="dt-sec"><h4>이렇게 요청해 보세요</h4><div class="ask"><p>' + esc(t.ask) + '</p>' + copyBtn(t.ask, 'copy') + '</div></div>' : '') +
       (rel.length ? '<div class="dt-sec"><h4>함께 보면 좋은 용어</h4><div class="rel">' + rel.map(r => '<a href="#/' + r.id + '"><b>' + esc(r.ko) + '</b><span>' + esc(r.desc) + '</span></a>').join('') + '</div></div>' : '') +

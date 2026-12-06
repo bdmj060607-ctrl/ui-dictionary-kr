@@ -396,3 +396,9 @@ body.locked { overflow: hidden; }
 @media (max-width: 520px) {
   .fig .dm.ax { gap: 48px 40px; padding: 44px 38px; }
 }
+.dt-sec h5 { margin: 14px 0 4px; font-size: 13px; font-weight: 650; }
+.dt-sec ul.mo { margin: 0; padding-left: 18px; }
+.dt-sec ul.mo ul.mo { margin-top: 2px; color: var(--mut); }
+.dt-sec ul.mo li + li { margin-top: 3px; }
+.dt-sec a.tl { color: #3182f6; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.dt-sec a.tl:hover { text-decoration-thickness: 2px; }
