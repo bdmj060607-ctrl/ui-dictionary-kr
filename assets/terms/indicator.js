@@ -114,7 +114,7 @@
     ],
     anat: {
       side: { 0: 't', 1: 't', 2: 't' },
-      html: '<div class="sp"><div class="st"><div class="sg"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="who"><span class="av"></span>사용자</div></div></div>',
+      html: '<div class="sp"><div class="st"><div class="sg"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="who"><span class="av"></span>오늘의 날씨</div></div></div>',
       css: '$ .st{width:180px;height:230px;border-radius:12px;background:#4b5563;padding:10px}$ .sg{display:flex;gap:4px}$ .sg i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.4);overflow:hidden}$ .sg b{display:block;height:100%;width:0;background:#fff}' +
         '$ .sg i:nth-child(1) b{width:100%}$ .sg i:nth-child(2) b{width:55%}$ .who{display:flex;align-items:center;gap:6px;margin-top:9px;color:#fff;font-size:12px;font-weight:600}$ .av{width:22px;height:22px;border-radius:50%;background:#f8e3a8}',
       play: async S => {
@@ -125,7 +125,7 @@
       },
     },
     demo: {
-      html: '<div class="phone st"><div class="sl"></div><div class="sg"><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="who"><span class="av"></span>사용자 · 2시간</div></div>',
+      html: '<div class="phone st"><div class="sl"></div><div class="sg"><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="who"><span class="av"></span>오늘의 날씨 · 2시간</div></div>',
       css: '$ .st{background:#2b3038}$ .sl{position:absolute;inset:0;background:#8d6cf0;transition:background .3s}$ .sg{position:absolute;left:6px;right:6px;top:8px;display:flex;gap:3px}$ .sg i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.4);overflow:hidden}$ .sg b{display:block;height:100%;width:0;background:#fff}' +
         '$ .who{position:absolute;left:8px;top:16px;display:flex;align-items:center;gap:5px;color:#fff;font-size:8.5px;font-weight:600}$ .av{width:15px;height:15px;border-radius:50%;background:#f8e3a8}',
       play: async S => {

@@ -135,7 +135,7 @@
         find: '글자수 0/50 숫자 세기 남은 글자 최대 글자 제한' },
     ],
     demo: {
-      html: '<div class="scr wide tf"><div class="ca">' + lab('이름') + '<div class="fld f1"><span class="tx t1v"></span><span class="ph">이름</span></div>' +
+      html: '<div class="scr wide tf"><div class="ca">' + lab('제목') + '<div class="fld f1"><span class="tx t1v"></span><span class="ph">제목 입력</span></div>' +
         '<div class="lb l2">이메일</div><div class="fld f2"><span class="tx t2v"></span><span class="ph">이메일 주소 입력</span></div></div>' +
         '<div class="cb">' + lab('자기소개') + '<div class="ta"><span class="tx tt"></span><span class="ph">자유롭게 적어 주세요</span></div><div class="cc"><b class="n">0</b>/80</div></div></div>',
       css: BASE + '$ .tf{display:flex;gap:12px}$ .ca,$ .cb{flex:1;min-width:0}$ .l2{margin-top:10px}$ .tx:not(:empty)+.ph{display:none}' +
@@ -148,7 +148,7 @@
         await S.tap('.f1');
         S.on('.f1'); S.on('.t1v', 'caret');
         await S.w(300);
-        await S.type('.t1v', '사용자', 160);
+        await S.type('.t1v', '주말 산책', 160);
         await S.w(500);
         S.off('.f1'); S.off('.t1v', 'caret');
         await S.tap('.ta');

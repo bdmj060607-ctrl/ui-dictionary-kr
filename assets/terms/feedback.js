@@ -457,7 +457,7 @@
     desc: '마우스를 올리면 요소 옆에 뜨는 짧은 설명이나 미리보기 카드',
     aka: ['툴팁·호버 카드', '툴팁', '툴팁 말풍선', '도움말 말풍선', '힌트', '마우스오버 설명'],
     find: '마우스 올리면 설명 말풍선 물음표 아이콘 설명 작은 검은 말풍선 이름에 마우스 올리면 프로필 카드',
-    more: '마우스를 올리면 요소 옆에 떠서 그 요소를 설명하거나 미리 보여 주는 작은 상자\n## 사용\n- tooltip: 짧은 설명(예: 아이콘 버튼의 이름, ⓘ 아이콘의 뜻). 글자만\n- hover card: @이름·링크에 마우스를 올리고 잠시 기다리면 프로필 같은 미리보기\n## 효과\n- 화면 정리: 설명을 숨겨 두고 필요할 때만 보여 줌\n- 이동 없이 확인: 페이지를 열지 않고 내용을 미리 봄\n## 구현\n- tooltip은 마우스가 벗어나면 사라짐. 누를 것을 넣지 않음\n- hover card는 0.5초쯤 기다린 뒤 열고, 마우스를 카드로 옮겨도 닫히지 않음\n- 터치 화면에는 hover가 없어 중요한 정보를 넣지 않음\n## 대안\n- [[popover|팝오버]]: 눌러서 열고, 버튼·링크를 넣을 때\n- [[coachmark|코치마크]]: 처음 쓰는 사람에게 먼저 알려 줄 때',
+    more: '마우스를 올리면 요소 옆에 떠서 그 요소를 설명하거나 미리 보여 주는 작은 상자\n## 사용\n- tooltip: 짧은 설명(예: 아이콘 버튼의 이름, ⓘ 아이콘의 뜻). 글자만\n- hover card: 링크에 마우스를 올리고 잠시 기다리면 보이는 페이지 미리보기\n## 효과\n- 화면 정리: 설명을 숨겨 두고 필요할 때만 보여 줌\n- 이동 없이 확인: 페이지를 열지 않고 내용을 미리 봄\n## 구현\n- tooltip은 마우스가 벗어나면 사라짐. 누를 것을 넣지 않음\n- hover card는 0.5초쯤 기다린 뒤 열고, 마우스를 카드로 옮겨도 닫히지 않음\n- 터치 화면에는 hover가 없어 중요한 정보를 넣지 않음\n## 대안\n- [[popover|팝오버]]: 눌러서 열고, 버튼·링크를 넣을 때\n- [[coachmark|코치마크]]: 처음 쓰는 사람에게 먼저 알려 줄 때',
     rel: ['popover', 'coachmark', 'avatar', 'icon-button'],
     parts: [
       ['.if', 'Trigger icon', '안내 아이콘', .5, 1],
@@ -472,13 +472,13 @@
       side: { 2: 't' },
       html: '<div class="sp ta"><div class="tt2">결제 금액의 3%가 부과돼요</div><span class="hstack">수수료 <span class="if">' + I.info + '</span></span></div>' +
         '<div class="sp tb"><span class="sh">' + I.share + '</span><div class="tt3">공유하기</div></div>' +
-        '<div class="sp hh"><p class="tx2"><span class="mt2">@user</span> 님 시안 잘 봤어요.</p><div class="hc sf"><div class="between"><span class="av a3">B</span><span class="btn sm2">팔로우</span></div><b>user</b><span class="cap">프로덕트 디자이너 · 서울</span></div></div>',
+        '<div class="sp hh"><p class="tx2"><span class="mt2">배송 안내</span>를 확인해 주세요.</p><div class="hc sf"><div class="between"><span class="pv"></span><span class="btn sm2">열기</span></div><b>배송 안내</b><span class="cap">평일 오후 2시까지 주문하면 당일 출발</span></div></div>',
       css: '$ .ta{display:flex;flex-direction:column;align-items:flex-start}$ .tt2,$ .tt3{position:relative;padding:6px 10px;border-radius:6px;background:#1d2129;color:#fff;font-size:12px;white-space:nowrap}' +
         '$ .tt2{margin:0 0 8px 0}$ .tt2::after{content:"";position:absolute;left:44px;bottom:-4px;width:8px;height:8px;background:#1d2129;transform:rotate(45deg)}$ .if .ic{width:16px;height:16px;color:var(--mut)}' +
         '$ .tb{display:flex;flex-direction:column;align-items:center}$ .sh{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;background:var(--bg2)}$ .sh .ic{width:18px;height:18px}$ .tt3{margin-top:8px}$ .tt3::after{content:"";position:absolute;left:calc(50% - 4px);top:-4px;width:8px;height:8px;background:#1d2129;transform:rotate(45deg)}' +
         '$ .pp{display:flex;flex-direction:column;align-items:flex-end}$ .me2{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;background:var(--bg2)}$ .me2 .ic{width:18px;height:18px}$ .po b{font-size:12.5px}$ .nc{padding-left:23px!important}$ .it2 .ic{color:var(--b)!important}$ .po{position:relative;margin-top:10px;width:190px;padding:12px}$ .po::before{content:"";position:absolute;right:12px;top:-6px;width:10px;height:10px;background:#fff;border-left:1px solid #d1d6db;border-top:1px solid #d1d6db;transform:rotate(45deg)}' +
         '$ .po .av{width:30px;height:30px}$ .dv{display:block;height:1px;background:var(--ln);margin:8px 0 4px}$ .it2{display:flex;align-items:center;gap:8px;padding:6px 0}$ .it2 .ic{width:15px;height:15px;color:var(--mut)}$ .lo{color:var(--red)}' +
-        '$ .hh{width:220px}$ .tx2{margin:0 0 6px}$ .mt2{color:var(--b);font-weight:600;text-decoration:underline;text-underline-offset:2px}$ .hc{display:flex;flex-direction:column;gap:2px;padding:12px;width:200px}$ .hc .between{margin-bottom:6px}$ .tt2,$ .tt3,$ .po,$ .hc{transition:opacity .18s}$ .hz{opacity:0}',
+        '$ .pv{width:56px;height:36px;border-radius:6px;background:#dbe4ff}$ .hh{width:220px}$ .tx2{margin:0 0 6px}$ .mt2{color:var(--b);font-weight:600;text-decoration:underline;text-underline-offset:2px}$ .hc{display:flex;flex-direction:column;gap:2px;padding:12px;width:200px}$ .hc .between{margin-bottom:6px}$ .tt2,$ .tt3,$ .po,$ .hc{transition:opacity .18s}$ .hz{opacity:0}',
       // 마우스를 올리면 툴팁과 호버 카드가 뜨고, 누르면 팝오버가 열린다. 떠나면 사라진다
       mouse: true,
       play: async S => {
@@ -497,12 +497,12 @@
     ],
     demo: {
       mouse: true,
-      html: '<div class="scr wide" style="height:184px"><div class="between"><b>주문서</b><span class="av a5 me2">U</span></div>' +
+      html: '<div class="scr wide" style="height:184px"><div class="between"><b>주문서</b><span class="me2">' + I.sliders + '</span></div>' +
         '<div class="between mt12"><span class="hstack">수수료 <span class="if">' + I.info + '</span></span><b>1,500원</b></div><div class="between mt4"><span>총 결제 금액</span><b>51,500원</b></div>' +
-        '<div class="cm"><span class="av a2">A</span><p class="tx2"><span class="mn">@user</span> 님 주소 확인 부탁해요.</p></div>' +
+        '<div class="cm"><span class="ci">' + I.info + '</span><p class="tx2"><span class="mn">배송 안내</span>를 확인해 주세요.</p></div>' +
         '<div class="tt2">결제 금액의 3%가 부과돼요</div>' +
-        '<div class="hc"><div class="between"><span class="av a3">B</span><span class="btn sm2">팔로우</span></div><b>user</b><span>프로덕트 디자이너 · 서울</span></div></div>',
-      css: '$ .if{color:var(--mut);display:grid;place-items:center}$ .if .ic{width:14px;height:14px}$ .me2{width:28px;height:28px;transition:box-shadow .2s}$ .me2.on{box-shadow:0 0 0 3px var(--b2)}' +
+        '<div class="hc"><div class="between"><span class="pv"></span><span class="btn sm2">열기</span></div><b>배송 안내</b><span>평일 오후 2시까지 주문하면 당일 출발</span></div></div>',
+      css: '$ .if{color:var(--mut);display:grid;place-items:center}$ .if .ic{width:14px;height:14px}$ .me2{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:var(--bg2);transition:box-shadow .2s}$ .me2 .ic{width:15px;height:15px}$ .ci{display:grid;place-items:center;color:var(--mut)}$ .ci .ic{width:16px;height:16px}$ .pv{width:44px;height:30px;border-radius:6px;background:#dbe4ff}$ .me2.on{box-shadow:0 0 0 3px var(--b2)}' +
         '$ .cm{display:flex;gap:8px;align-items:center;margin-top:14px;padding-top:10px;border-top:1px solid var(--ln)}$ .cm .av{width:22px;height:22px;font-size:9px;flex:none}$ .tx2{font-size:11px;margin:0}$ .mn{color:var(--b);font-weight:700;border-radius:3px;transition:background .15s}$ .mn.on{background:var(--b2)}' +
         '$ .tt2{position:absolute;background:#2b3038;color:#fff;font-size:10px;font-weight:600;padding:5px 8px;border-radius:7px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:all .15s;pointer-events:none;z-index:4}' +
         '$ .tt2::after{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top-color:#2b3038}$ .tt2.on{opacity:1;transform:none}' +
@@ -554,10 +554,10 @@
       },
     },
     demo: {
-      html: '<div class="scr wide" style="height:184px"><div class="between"><b>주문서</b><span class="av a5 me2">U</span></div>' +
+      html: '<div class="scr wide" style="height:184px"><div class="between"><b>주문서</b><span class="me2">' + I.sliders + '</span></div>' +
         '<div class="between mt12"><span>상품 금액</span><b>50,000원</b></div><div class="between mt4"><span>총 결제 금액</span><b>51,500원</b></div>' +
-        '<div class="po"><div class="hstack"><span class="av a5" style="width:26px;height:26px">U</span><div><b>사용자</b><div class="sm mut">내 계정</div></div></div><div class="ln2"></div><span class="it2">' + I.sliders + '설정</span><span class="it2 lo">로그아웃</span></div></div>',
-      css: '$ .me2{width:28px;height:28px;transition:box-shadow .2s}$ .me2.on{box-shadow:0 0 0 3px var(--b2)}' +
+        '<div class="po"><b>정렬</b><div class="ln2"></div><span class="it2">' + I.check + '최신순</span><span class="it2 nc">인기순</span><span class="it2 nc">가격 낮은 순</span></div></div>',
+      css: '$ .me2{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:var(--bg2);transition:box-shadow .2s}$ .me2 .ic{width:15px;height:15px}$ .po b{font-size:11.5px}$ .nc{padding-left:21px!important}$ .it2:first-of-type .ic{color:var(--b)}$ .ci{display:grid;place-items:center;color:var(--mut)}$ .ci .ic{width:16px;height:16px}$ .pv{width:44px;height:30px;border-radius:6px;background:#dbe4ff}$ .me2.on{box-shadow:0 0 0 3px var(--b2)}' +
         '$ .po{position:absolute;right:10px;top:50px;width:130px;background:#fff;border-radius:11px;padding:9px;box-shadow:0 10px 26px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.05);z-index:4;opacity:0;transform:translateY(-6px);transition:all .2s;font-size:11px}' +
         '$ .po.on{opacity:1;transform:none}$ .po::before{content:"";position:absolute;right:14px;top:-5px;width:10px;height:10px;background:#fff;transform:rotate(45deg);box-shadow:-1px -1px 0 rgba(0,0,0,.05)}' +
         '$ .ln2{height:1px;background:var(--ln);margin:8px 0 4px}$ .it2{display:flex;gap:6px;align-items:center;padding:5px 2px;font-weight:600}$ .it2 .ic{width:13px;height:13px;color:var(--mut)}$ .lo{color:var(--red)}',

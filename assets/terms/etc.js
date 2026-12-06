@@ -942,12 +942,12 @@
     rel: ['avatar', 'dropdown-menu', 'gnb'],
     parts: [
       ['.av', 'Avatar trigger', '여는 버튼', .5, 0],
-      ['.who', 'User info', '사용자 정보', 0, .5],
+      ['.who', 'Account info', '계정 정보', 0, .5],
       ['.mn .mi:nth-child(2)', 'Menu item', '메뉴 항목', 0, .5],
       ['.mn .out', 'Sign out', '로그아웃', 0, .5],
     ],
     anat: {
-      html: '<div class="sp"><span class="av a3">U</span><div class="mn sf"><div class="who"><b>사용자</b><span class="cap">user@example.com</span></div><span class="mi">' + I.user + '프로필</span><span class="mi">' + I.sliders + '설정</span><span class="mi out">로그아웃</span></div></div>',
+      html: '<div class="sp"><span class="av a3">' + I.user + '</span><div class="mn sf"><div class="who"><b>내 계정</b><span class="cap">무료 플랜</span></div><span class="mi">' + I.user + '프로필</span><span class="mi">' + I.sliders + '설정</span><span class="mi out">로그아웃</span></div></div>',
       css: '$ .sp{display:flex;flex-direction:column;align-items:flex-end}$ .av{width:34px;height:34px}$ .mn{margin-top:4px;width:190px}$ .who{display:flex;flex-direction:column;padding:6px 8px 8px;margin-bottom:4px;border-bottom:1px solid var(--ln)}$ .out{color:var(--red)}$ .mn{transition:opacity .18s,visibility .18s}$ .mn.hz{visibility:hidden;opacity:0}$ .av,$ .mi{cursor:pointer}$ .mi:hover,$ .mi.hv{background:var(--bg2)}',
       // 프로필 사진을 누르면 계정 메뉴가 열리고, 항목을 고르면 닫힌다
       init: S => S.on('.mn', 'hz'),
@@ -963,8 +963,8 @@
     },
     demo: {
       mouse: true,
-      html: '<div class="scr wide" style="padding:0;height:180px"><div class="hdr"><b>Workspace</b><span class="av a3">U</span></div><div class="bd2">' + H.lines([80, 60, 90, 70]) + '</div>' +
-        '<div class="am"><div class="who"><b>사용자</b><span>user@example.com</span></div><div class="mi">' + I.user + '프로필</div><div class="mi">' + I.sliders + '설정</div><div class="mi out">로그아웃</div></div></div>',
+      html: '<div class="scr wide" style="padding:0;height:180px"><div class="hdr"><b>Workspace</b><span class="av a3">' + I.user + '</span></div><div class="bd2">' + H.lines([80, 60, 90, 70]) + '</div>' +
+        '<div class="am"><div class="who"><b>내 계정</b><span>무료 플랜</span></div><div class="mi">' + I.user + '프로필</div><div class="mi">' + I.sliders + '설정</div><div class="mi out">로그아웃</div></div></div>',
       css: '$ .hdr{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ln)}$ .hdr b{font-size:12px}$ .hdr .av{width:26px;height:26px;font-size:10px;transition:box-shadow .2s}$ .hdr .av.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--b2)}$ .bd2{padding:12px}' +
         '$ .am{position:absolute;right:10px;top:44px;width:168px;background:#fff;border-radius:10px;box-shadow:0 8px 24px rgba(20,30,60,.18);padding:4px;opacity:0;transform:translateY(-4px) scale(.98);transform-origin:top right;transition:all .18s;pointer-events:none}$ .am.on{opacity:1;transform:none;pointer-events:auto}' +
         '$ .who{display:flex;flex-direction:column;padding:8px 8px 9px;border-bottom:1px solid var(--ln);margin-bottom:4px}$ .who b{font-size:11.5px}$ .who span{font-size:10px;color:var(--mut)}' +
@@ -1619,7 +1619,7 @@
     ],
     anat: {
       html: '<div class="sp"><span class="mb">' + I.menu + '</span></div>' +
-        '<div class="sp s2 vp"><div class="pg">' + [90,70,85,60,75].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><i class="dm2"></i><div class="dr"><div class="pf"><span class="av">U</span><b>사용자</b></div><span>' + I.home + '홈</span><span>' + I.bookmark + '저장함</span><span>' + I.bell + '알림</span><span>' + I.sliders + '설정</span></div></div>',
+        '<div class="sp s2 vp"><div class="pg">' + [90,70,85,60,75].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><i class="dm2"></i><div class="dr"><div class="pf"><span class="av">' + I.home + '</span><b>메모장</b></div><span>' + I.home + '홈</span><span>' + I.bookmark + '저장함</span><span>' + I.bell + '알림</span><span>' + I.sliders + '설정</span></div></div>',
       css: '$ .mb{width:40px;height:40px;display:grid;place-items:center;border-radius:8px;background:var(--bg2)}$ .mb .ic{width:22px;height:22px}' +
         '$ .vp{width:180px;height:210px}$ .pg{padding-top:12px}$ .dr{position:absolute;left:0;top:0;bottom:0;width:122px;background:#fff;padding:12px 8px;display:flex;flex-direction:column;gap:2px}' +
         '$ .pf{display:flex;align-items:center;gap:6px;padding-bottom:10px;margin-bottom:4px;border-bottom:1px solid var(--ln)}$ .pf .av{width:26px;height:26px;font-size:10px}' +
@@ -1632,7 +1632,7 @@
       },
     },
     demo: {
-      html: '<div class="phone"><div class="stat"><span>9:41</span><span>●●●</span></div><div class="hd"><span class="mb">' + I.menu + '</span><b>홈</b></div><div class="pg">' + H.lines([90, 70, 80, 60, 75]) + '</div><div class="dim"></div><div class="dr"><div class="pf"><div class="av">U</div><div><b>사용자</b><div class="sm mut">내 정보</div></div></div><span>' + I.home + '홈</span><span>' + I.bookmark + '저장함</span><span>' + I.bell + '알림</span><span>' + I.sliders + '설정</span></div></div>',
+      html: '<div class="phone"><div class="stat"><span>9:41</span><span>●●●</span></div><div class="hd"><span class="mb">' + I.menu + '</span><b>홈</b></div><div class="pg">' + H.lines([90, 70, 80, 60, 75]) + '</div><div class="dim"></div><div class="dr"><div class="pf"><div class="av">' + I.home + '</div><div><b>메모장</b><div class="sm mut">메모 24개</div></div></div><span>' + I.home + '홈</span><span>' + I.bookmark + '저장함</span><span>' + I.bell + '알림</span><span>' + I.sliders + '설정</span></div></div>',
       css: '$ .hd{display:flex;gap:8px;align-items:center;padding:6px 10px;font-size:12px}$ .mb{width:24px;height:24px;display:grid;place-items:center;border-radius:6px}' +
         '$ .pg{padding:4px 12px}' +
         '$ .dr{position:absolute;top:0;bottom:0;left:0;width:78%;background:#fff;z-index:6;transform:translateX(-102%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding:22px 10px 10px;box-shadow:4px 0 18px rgba(0,0,0,.15)}' +
@@ -1778,7 +1778,7 @@
     anat: {
       cols: [['체크 애니메이션', 'Success checkmark', ['.s1']], ['컨페티', 'Confetti', ['.s2']]],
       side: { 0: 'r', 2: 't' },
-      html: '<div class="sp s1"><svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg><b>송금을 완료했어요</b><span class="cap">사용자님에게 50,000원</span><span class="btn">확인</span></div>' +
+      html: '<div class="sp s1"><svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg><b>결제를 완료했어요</b><span class="cap">결제 금액 50,000원</span><span class="btn">확인</span></div>' +
         '<div class="sp s2">' + [[12, 8, 20, '#3182f6'], [40, 30, -30, '#f04452'], [78, 4, 45, '#ffc23d'], [120, 22, 10, '#12b886'], [160, 6, -50, '#ae3ec9'], [190, 34, 30, '#ff922b'], [20, 120, 60, '#ffc23d'], [70, 132, -20, '#12b886'], [150, 128, 15, '#3182f6'], [196, 112, -35, '#f04452']].map(p => '<i class="pc" style="left:' + p[0] + 'px;top:' + p[1] + 'px;transform:rotate(' + p[2] + 'deg);background:' + p[3] + '"></i>').join('') + '<b>첫 주문 축하해요!</b><span class="cap">1,000 포인트를 드렸어요</span></div>',
       css: '$ .sp{display:flex;flex-direction:column;align-items:center;gap:4px;width:210px}$ .ck{width:52px;height:52px;margin-bottom:6px}$ .ck circle{fill:#e6f8f1;stroke:var(--grn);stroke-width:3}$ .ck path{fill:none;stroke:var(--grn);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}' +
         '$ .s1 .btn{width:100%;height:36px;margin-top:10px;border-radius:8px}$ .s2{height:150px;justify-content:center}$ .pc{position:absolute;width:8px;height:11px;border-radius:2px}',
@@ -1803,7 +1803,7 @@
         find: '색종이 터짐 축하 폭죽 빵빠레 완료 축하 효과' },
     ],
     demo: {
-      html: '<div class="scr" style="text-align:center;overflow:visible;height:120px"><div class="v1"><svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg><div class="t1 mt8 tt">송금을 완료했어요</div><div class="t2">사용자님에게 50,000원</div></div>' +
+      html: '<div class="scr" style="text-align:center;overflow:visible;height:120px"><div class="v1"><svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg><div class="t1 mt8 tt">결제를 완료했어요</div><div class="t2">결제 금액 50,000원</div></div>' +
         '<div class="v2"><div class="t1">첫 주문 축하해요!</div><div class="t2">1,000 포인트를 드렸어요</div></div></div><div class="cf"></div>',
       css: '$ .v1,$ .v2{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);transition:opacity .3s}$ .v2{opacity:0}$ .v2.on{opacity:1}$ .v1.off{opacity:0}' +
         '$ .ck{width:52px;height:52px}$ .ck circle{fill:#e6f8f1;stroke:var(--grn);stroke-width:3;stroke-dasharray:145;stroke-dashoffset:145}$ .ck.on circle{animation:ckc .5s ease-out forwards}' +
@@ -1893,7 +1893,7 @@
     more: '어두운 배경에 밝은 글자를 쓰는 테마\n## 사용\n- 어두운 곳에서 오래 보는 앱, 사용자가 선택할 때\n## 효과\n- 눈부심 감소: 밤에 화면이 덜 밝음\n- 배터리 절약: OLED 화면에서\n## 구현\n- 시스템 설정을 따르거나 앱 안의 [[checkbox|토글 스위치]]\n- 배경은 순수한 검정보다 짙은 회색, 글자는 순수한 흰색보다 옅게\n## 대안\n- 없음. 밝은 테마와 짝을 이룸',
     rel: ['checkbox', 'tabs'],
     demo: {
-      html: '<div class="phone thm"><div class="hd4"><b>설정</b><span class="mo">' + I.moon + '</span></div><div class="cd3"><div class="th c3"></div><div><b>사용자</b><div class="sub2">프로필 편집</div></div></div><div class="cd3 r2"><span>알림</span><i class="tg5"></i></div><div class="cd3 r2"><span>다크 모드</span><i class="tg5 dk"></i></div></div>',
+      html: '<div class="phone thm"><div class="hd4"><b>설정</b><span class="mo">' + I.moon + '</span></div><div class="cd3"><div class="th c3"></div><div><b>내 기기</b><div class="sub2">저장 공간 12GB 사용</div></div></div><div class="cd3 r2"><span>알림</span><i class="tg5"></i></div><div class="cd3 r2"><span>다크 모드</span><i class="tg5 dk"></i></div></div>',
       css: '$ .thm{--pb:#f2f4f6;--pc:#fff;--pt:#191f28;--pm:#8b95a1;background:var(--pb);color:var(--pt);transition:background .4s,color .4s}$ .thm.dark{--pb:#121417;--pc:#1f2329;--pt:#eef1f5;--pm:#8d97a5}' +
         '$ .hd4{display:flex;justify-content:space-between;align-items:center;padding:16px 10px 6px;font-size:12px}$ .mo{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--pc);transition:background .4s}$ .mo .ic{width:13px;height:13px}' +
         '$ .cd3{margin:6px 8px 0;padding:8px;border-radius:10px;background:var(--pc);display:flex;align-items:center;gap:8px;font-size:10.5px;transition:background .4s}$ .cd3 .th{width:26px;height:26px;border-radius:50%}$ .sub2{font-size:9px;color:var(--pm)}$ .r2{justify-content:space-between}' +

@@ -342,7 +342,7 @@
       },
     },
     demo: {
-      html: '<div class="scr" style="width:200px"><div class="hstack" style="margin-bottom:6px"><div class="th c4" style="width:18px;height:18px;border-radius:50%"></div><span class="t3" style="font-size:10px">사용자</span></div><div class="ph5 th c1"><span class="bh">' + I.heart + '</span></div><div class="hstack mt8"><span class="lk"><span class="h">' + I.heart + '</span></span><span class="sm mut n">좋아요 128개</span></div></div>',
+      html: '<div class="scr" style="width:200px"><div class="hstack" style="margin-bottom:6px"><div class="th c4" style="width:18px;height:18px;border-radius:50%"></div><span class="t3" style="font-size:10px">제주 바다</span></div><div class="ph5 th c1"><span class="bh">' + I.heart + '</span></div><div class="hstack mt8"><span class="lk"><span class="h">' + I.heart + '</span></span><span class="sm mut n">좋아요 128개</span></div></div>',
       css: '$ .ph5{width:100%;height:100px;display:grid;place-items:center}$ .bh{opacity:0;transform:scale(0)}$ .bh .ic{width:46px;height:46px;fill:#fff;color:#fff;stroke:none}$ .bh.on{animation:bh .9s forwards}' +
         '@keyframes bh{0%{opacity:0;transform:scale(0)}20%{opacity:1;transform:scale(1.2)}35%{transform:scale(.95)}50%{transform:scale(1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1) translateY(-20px)}}' +
         '$ .h .ic{width:18px;height:18px;color:#8b95a1;transition:color .2s,fill .2s}$ .lk.on .h .ic{color:var(--red);fill:var(--red);animation:pop .4s}@keyframes pop{30%{transform:scale(.7)}60%{transform:scale(1.25)}}',
