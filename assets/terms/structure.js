@@ -8,7 +8,7 @@
     desc: '앱 맨 아래에 고정된 주요 화면 이동 버튼 줄',
     aka: ['탭 바', '하단 내비게이션', '바텀 내비게이션', '하단 탭', '바텀 탭 바', 'GNB(앱)'],
     find: '앱 아래 메뉴 하단 아이콘 메뉴 홈 검색 마이 아래쪽 버튼 줄',
-    more: '앱의 주요 화면 3~5개를 오가는 메뉴예요. 화면 맨 아래에 고정돼요. iOS에서는 tab bar, Android에서는 bottom navigation이라고 해요. 화면 안의 내용만 바꾸는 탭(tabs)과는 달라요.',
+    more: '화면 맨 아래에 고정되어, 앱의 주요 화면 3~5개를 오가는 메뉴\n## 사용\n- 모바일 앱의 최상위 화면 이동(예: 홈, 검색, 알림, 내 정보)\n- iOS 이름 tab bar, Android 이름 bottom navigation\n## 효과\n- 빠른 이동: 어느 화면에서나 한 번에 주요 화면으로\n- 엄지 접근성: 손가락이 닿기 쉬운 아래쪽\n- 현재 위치 확인: 선택한 탭의 아이콘 색으로 지금 위치를 앎\n## 구현\n- 아이콘 + 짧은 이름. 이름 없이 아이콘만 쓰면 뜻을 알기 어려움\n- 6개 이상이면 ‘더보기’로 묶음\n## 대안\n- [[tabs|상단 탭]]: 화면 안의 내용만 바꿀 때\n- [[drawer|내비게이션 드로어]]: 메뉴가 많을 때',
     ask: '앱 하단에 bottom tab bar를 고정해 줘. 항목은 홈, 검색, 찜, 마이 4개야. 선택된 항목은 아이콘과 글자를 진하게 해 줘.',
     rel: ['tabs', 'gnb', 'fab'],
     parts: [
@@ -47,7 +47,7 @@
     desc: '나란한 선택지 하나로 내용이나 보기를 바꾸는 UI',
     aka: ['탭', '탭·세그먼트 컨트롤', '탭 메뉴', 'Top tabs', '탭 바(콘텐츠)'],
     find: '메뉴 위에 밑줄 이동 카테고리 전환 상단 탭 글자 아래 줄 알약 모양 선택 일간 주간 월간 붙어있는 버튼 보기 전환',
-    more: 'Tabs는 나란히 있는 제목을 누르면 아래 내용이 바뀌어요. 선택된 탭 아래에서 밑줄이 따라 움직이는 형태가 흔해요. 화면 맨 아래 고정 메뉴는 bottom tab bar라고 해요.\n\nSegmented control은 붙어 있는 버튼 중 하나를 골라요. 선택 표시가 고른 칸으로 미끄러져요. 같은 데이터를 다른 방식으로 볼 때 써요. 예: 일간·주간·월간. 완전히 다른 내용을 오갈 때는 tabs를 써요.',
+    more: '나란히 있는 제목을 누르면 같은 화면 안에서 아래 내용이 바뀌는 메뉴\n## 사용\n- tabs: 같은 수준의 서로 다른 내용(예: 상품 정보, 리뷰, 문의)\n- segmented control: 같은 데이터를 다른 방식으로 볼 때(예: 일간·주간·월간)\n## 효과\n- 공간 절약: 여러 내용을 한 자리에 겹쳐 둠\n- 맥락 유지: 페이지를 떠나지 않고 내용을 바꿈\n## 구현\n- 선택한 탭 아래 밑줄 → [[tab-indicator|탭 인디케이터]]\n- segmented control은 붙은 버튼 중 하나를 고르고, 선택 표시가 고른 칸으로 미끄러짐\n## 대안\n- [[tab-bar|탭바]]: 앱의 주요 화면 사이를 오갈 때\n- [[filter-chip|필터 칩]]: 여러 개를 동시에 고를 때',
     ask: '가계부 화면 위에 ‘소비 / 수입’ tabs를 넣어 줘. 선택된 탭 아래의 밑줄이 미끄러지며 이동하게 해 줘. 그 아래에 ‘일간 / 주간 / 월간’ segmented control을 넣어 줘. 선택하면 흰 배경이 그 칸으로 미끄러지게 해 줘.',
     rel: ['tab-bar', 'filter-chip', 'checkbox'],
     parts: [
@@ -125,7 +125,7 @@
     desc: '지금 위치까지 거쳐 온 경로를 보여 주는 링크 줄',
     aka: ['빵 부스러기', '경로 표시', '위치 표시', '로케이션 바'],
     find: '홈 > 카테고리 > 상품 경로 위치 화살표로 이어진 링크 상위 폴더',
-    more: '‘홈 › 패션 › 원피스’처럼 지금 위치까지의 경로를 보여 줘요. 앞 단계를 누르면 그 페이지로 돌아가요.',
+    more: '‘홈 › 패션 › 원피스’처럼 지금 페이지까지의 경로를 한 줄로 보여 주는 링크 목록\n## 사용\n- 3단계 이상 계층이 있는 사이트(예: 쇼핑몰 분류, 문서, 관리 도구)\n## 효과\n- 현재 위치 확인: 사이트 구조 안에서 지금 위치를 앎\n- 빠른 상위 이동: 앞 단계를 눌러 한 번에 돌아감\n## 구현\n- 앞 단계는 링크, 마지막(지금 페이지)은 일반 글자\n- 단계가 많으면 가운데를 ‘…’로 줄임\n## 대안\n- [[lnb|LNB (로컬 내비게이션)]]: 같은 단계의 다른 페이지까지 보여 줄 때\n- [[tree|트리 뷰]]: 전체 구조를 펼쳐 보여 줄 때',
     ask: '상품 상세 페이지 제목 위에 breadcrumbs를 넣어 줘. 형식은 ‘홈 › 카테고리 › 상품명’이야. 각 단계를 누르면 그 페이지로 이동하게 해 줘.',
     rel: ['lnb', 'app-bar', 'tree'],
     parts: [
@@ -174,7 +174,7 @@
     desc: '스크롤해도 화면 맨 위에 붙어 있는 헤더',
     aka: ['스티키 헤더', '플로팅 헤더', 'Fixed Header', '스크롤 헤더', 'Scroll-aware header'],
     find: '스크롤해도 위에 고정 따라오는 상단 바 붙어있는 헤더 제목 작아짐',
-    more: 'Sticky header는 스크롤해도 화면 맨 위에 남아요. 스크롤이 시작되면 아래에 선이나 배경을 더하는 경우가 많아요. 내릴 때 숨는 헤더는 ‘숨는 헤더’ 카드를 보세요.\n\nCollapsing header는 처음에 제목을 크게 보여 줘요. 스크롤하면 큰 제목이 작아져 바 가운데로 들어가요. iOS에서는 large title, Android에서는 collapsing toolbar라고 해요.',
+    more: '스크롤해도 화면 맨 위에 남아 있는 헤더\n## 사용\n- sticky header: 검색·메뉴를 계속 써야 하는 화면\n- collapsing header: 처음엔 큰 제목, 스크롤하면 작아져 바 가운데로 들어감. iOS 이름 large title, Android 이름 collapsing toolbar\n## 효과\n- 빠른 접근: 어디까지 내려가도 메뉴를 바로 씀\n- 현재 위치 확인: 제목이 남아 무엇을 보는지 앎\n## 구현\n- 스크롤이 시작되면 아래에 선이나 배경을 더함\n- CSS position: sticky\n## 대안\n- [[hide-header|숨는 헤더]]: 읽는 동안 화면을 넓게 쓸 때',
     ask: '헤더를 sticky header로 만들어 줘. 스크롤이 시작되면 헤더 아래에 1px 선을 넣어 줘. 목록 화면 제목은 collapsing header로 만들어 줘.',
     rel: ['hide-header', 'app-bar', 'gnb', 'sticky-cta'],
     parts: [
@@ -249,7 +249,7 @@
     desc: '아래로 스크롤하면 숨고, 위로 올리면 다시 나오는 헤더',
     aka: ['스크롤 시 숨는 헤더', '자동 숨김 헤더', '스마트 헤더', 'Headroom', 'Auto-hide header', 'Quick return'],
     find: '내리면 헤더 사라짐 올리면 다시 나타남 스크롤 방향 따라 숨는 상단 바',
-    more: 'Hide-on-scroll header는 아래로 스크롤하면 위로 밀려 숨어요. 위로 조금만 올려도 다시 내려와요. 읽는 동안 화면을 넓게 쓰고, 필요할 때는 바로 메뉴를 쓸 수 있어요.\n\n하단 tab bar에도 같은 방식을 써요. 스크롤 방향을 보고 판단하므로 quick return pattern이라고도 해요.',
+    more: '아래로 스크롤하면 위로 숨고, 위로 조금만 올려도 다시 나오는 헤더. quick return pattern이라고도 함\n## 사용\n- 긴 글, 피드처럼 읽는 시간이 긴 화면\n- 하단 [[tab-bar|탭바]]에도 같은 방식을 씀\n## 효과\n- 화면 확보: 읽는 동안 내용 영역이 넓어짐\n- 빠른 복귀: 위로 살짝 올리면 바로 메뉴를 씀\n## 구현\n- 스크롤 방향을 보고 숨기거나 보임\n## 대안\n- [[sticky-header|고정 헤더]]: 메뉴를 늘 보여야 할 때',
     ask: '모바일 헤더를 hide-on-scroll header로 만들어 줘. 아래로 스크롤하면 0.25초 동안 위로 숨겨 줘. 위로 10px 이상 올리면 다시 보여 줘.',
     rel: ['sticky-header', 'tab-bar', 'app-bar'],
     parts: [
@@ -296,28 +296,26 @@
   });
 
   T(N, {
-    id: 'fab', ko: '플로팅 버튼', en: 'Floating Action Button / Chat Launcher / Back to Top',
+    id: 'fab', ko: '플로팅 버튼', en: 'Floating Action Button / Chat Launcher',
     ai: 'Floating action button (FAB)',
-    desc: '화면 구석에 떠 있는 동그란 버튼: 핵심 행동, 상담 채팅, 맨 위로',
+    desc: '화면 구석에 떠 있는 동그란 버튼: 핵심 행동, 상담 채팅',
     aka: ['FAB', '플로팅 액션 버튼', '떠 있는 버튼', '스피드 다이얼', '글쓰기 버튼'],
     find: '오른쪽 아래 동그란 플러스 버튼 떠있는 버튼 글쓰기 버튼 눌러서 펼쳐짐',
-    more: '화면 오른쪽 아래에 떠 있는 동그란 버튼이에요. 쓰임에 따라 세 가지가 흔해요.\n\nFloating action button(FAB)은 그 화면의 가장 중요한 행동(글쓰기 등)에 써요. 누르면 작은 버튼 여러 개가 펼쳐지는 형태는 speed dial이라고 해요.\n\nChat launcher는 웹사이트의 상담 버튼이에요. 누르면 작은 상담 창이 위로 열려요. 새 답장이 오면 badge를 달아요.\n\nBack-to-top button은 스크롤을 많이 내리면 나타나요. 누르면 페이지 맨 위로 부드럽게 이동해요. 맨 위에 도착하면 다시 사라져요.',
-    ask: '게시판 목록 오른쪽 아래에 글쓰기 floating action button을 넣어 줘. 누르면 + 아이콘을 X로 돌리고 위로 ‘사진’, ‘글’ 작은 버튼을 펼쳐 줘(speed dial). 사이트에는 chat launcher를 넣고, 한 화면 이상 내리면 그 위에 back-to-top button을 보여 줘.',
-    rel: ['sticky-cta', 'icon-button', 'chat-bubble', 'badge', 'scroll-progress'],
+    more: '화면 오른쪽 아래에 떠서, 그 화면의 가장 중요한 행동을 늘 같은 자리에 두는 동그란 버튼\n## 사용\n- floating action button(FAB): 앱 화면의 핵심 행동(예: 글쓰기). 누르면 작은 버튼이 펼쳐지는 형태는 speed dial\n- chat launcher: 웹사이트 상담 버튼. 누르면 상담 창이 열림\n## 효과\n- 주요 행동 강조: 스크롤해도 늘 같은 자리에 있어 바로 누름\n- 엄지 접근성: 손가락이 닿기 쉬운 오른쪽 아래\n## 구현\n- 한 화면에 하나만 둠\n- 아래 내용을 가릴 수 있어 목록 끝에 여백을 둠\n- 새 답장이 오면 chat launcher에 [[badge|뱃지]]\n## 대안\n- [[sticky-cta|하단 고정 버튼]]: 행동에 글자 설명이 필요할 때\n- [[back-to-top|맨 위로 버튼]]: 같은 자리에 뜨지만 역할은 페이지 이동',
+    ask: '게시판 목록 오른쪽 아래에 글쓰기 floating action button을 넣어 줘. 누르면 + 아이콘을 X로 돌리고 위로 ‘사진’, ‘글’ 작은 버튼을 펼쳐 줘(speed dial). 사이트 오른쪽 아래에는 chat launcher를 넣어 줘.',
+    rel: ['sticky-cta', 'back-to-top', 'chat-bubble', 'badge'],
     parts: [
       ['.fb', 'Floating action button', '떠 있는 버튼', 1, .5],
       ['.s1 i', 'Speed dial action', '펼쳐진 작은 버튼', 1, .5],
       ['.s1 em', 'Action label', '라벨', 0, .5],
-      ['.tp', 'Back-to-top button', '맨 위로 버튼', 1, .5],
       ['.cw', 'Chat window', '채팅 창', 0, .4],
       ['.lc', 'Chat launcher', '채팅 상담 버튼', 1, .5],
       ['.lc .bdg', 'Unread badge', '새 메시지 표시', .5, 0],
     ],
     anat: {
-      cols: [['플로팅 버튼', 'Floating action button', ['.sd']], ['맨 위로 버튼', 'Back to top button', ['.sp:nth-child(2)']], ['채팅 상담 버튼', 'Chat launcher', ['.ch']]],
-      side: { 6: 'r' },
+      cols: [['플로팅 버튼', 'Floating action button', ['.sd']], ['채팅 상담 버튼', 'Chat launcher', ['.ch']]],
+      side: { 5: 'r' },
       html: '<div class="sp sd"><span class="s s2"><em>글쓰기</em><i>' + I.edit + '</i></span><span class="s s1"><em>사진</em><i>' + I.image + '</i></span><span class="fb">' + I.x + '</span></div>' +
-        '<div class="sp"><span class="tp">' + I.arrowUp + '</span></div>' +
         '<div class="sp ch"><div class="cw sf"><div class="hd"><b>상담</b><span class="cap">보통 5분 안에 답해요</span></div><div class="bb">무엇을 도와드릴까요?</div><div class="in2">메시지 입력…</div></div>' +
         '<div class="lc"><span>' + I.msg + '</span><span class="bdg">1</span></div></div>',
       css: '$ .sd{display:flex;flex-direction:column;align-items:flex-end;gap:10px}$ .s{display:flex;align-items:center;gap:8px}$ .s em{font-style:normal;font-weight:600;padding:3px 8px;border-radius:6px;background:#fff;border:1px solid #d1d6db}' +
@@ -332,14 +330,10 @@
       { id: 'chat-launcher', ko: '채팅 상담 버튼', part: 'Chat launcher', en: 'Chat Launcher / Chat Widget',
         aka: ['채팅 위젯', '상담 버튼', '1:1 문의 버튼', 'Live Chat Widget', 'Messenger Launcher'],
         find: '오른쪽 아래 말풍선 동그란 버튼 상담 채팅 창 열림 고객센터 채널톡' },
-      { id: 'back-to-top', ko: '맨 위로 버튼', part: 'Back-to-top button', en: 'Back to Top Button',
-        aka: ['TOP 버튼', '탑 버튼', '스크롤 탑 버튼', '위로 가기'],
-        find: '위로 화살표 버튼 맨위로 스크롤 올리기 오른쪽 아래 동그란 버튼 top' },
     ],
     demo: {
       html: '<div class="scr wide fw"><div class="phone"><div class="ct">' + H.rows([['오늘 점심 메뉴', '', 'c1'], ['산책 코스 추천', '', 'c2'], ['주말 계획', '', 'c3'], ['책 리뷰', '', 'c4']]) + '</div><div class="dim"></div><div class="sd"><span class="s s2"><em>글쓰기</em><i>' + I.edit + '</i></span><span class="s s1"><em>사진</em><i>' + I.image + '</i></span></div><span class="fb">' + I.plus + '</span></div>' +
         '<div class="site"><div class="ct2"><b>고객센터</b>' + H.lines([70, 90, 60, 85, 75, 50, 80, 65, 90, 70, 55, 85, 60, 75, 90, 50]) + '</div>' +
-        '<span class="tp">' + I.arrowUp + '</span>' +
         '<div class="cw"><div class="ch"><b>상담</b><span>보통 5분 안에 답해요</span></div><div class="bb">무엇을 도와드릴까요?</div><div class="in2">메시지 입력…</div></div>' +
         '<div class="lc"><span class="i1">' + I.msg + '</span><span class="i2">' + I.x + '</span><span class="bdg">1</span></div></div></div>',
       css: '$ .fw{display:flex;gap:10px;align-items:center;padding:8px}$ .phone{flex:none;height:170px}$ .ct{padding:14px 8px}$ .row{padding:5px 6px}$ .th{width:22px;height:22px}' +
@@ -355,22 +349,12 @@
         '$ .i2{opacity:0;transform:rotate(-90deg)}$ .lc.on .i1{opacity:0;transform:rotate(90deg)}$ .lc.on .i2{opacity:1;transform:none}$ .lc .bdg{position:absolute;top:-3px;right:-3px;transition:opacity .2s}$ .lc.on .bdg,$ .lc.rd .bdg{opacity:0}' +
         '$ .cw{position:absolute;left:8px;right:8px;bottom:52px;border-radius:12px;background:#fff;box-shadow:0 8px 28px rgba(20,30,60,.2);overflow:hidden;opacity:0;transform:translateY(8px) scale(.97);transform-origin:bottom right;transition:all .2s;pointer-events:none;z-index:5}$ .cw.on{opacity:1;transform:none;pointer-events:auto}' +
         '$ .ch{background:var(--ink);color:#fff;padding:7px 9px;display:flex;flex-direction:column}$ .ch b{font-size:11px}$ .ch span{font-size:8.5px;opacity:.7}$ .bb{margin:7px;padding:6px 8px;border-radius:9px 9px 9px 3px;background:var(--bg2);font-size:9.5px}$ .in2{margin:0 7px 7px;padding:5px 8px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--ln);font-size:9.5px;color:#b0b8c1}',
-      init: S => {
-        S.y = 0;
-        S.sy = v => { S.y = Math.max(-200, Math.min(0, v)); S.q('.ct2').style.transform = 'translateY(' + S.y + 'px)'; S.q('.tp').classList.toggle('on', S.y < -60 && !S.q('.cw').classList.contains('on')); };
-      },
       play: async S => {
         await S.tap('.fb');
         S.on('.fb'); S.on('.sd'); S.on('.dim');
         await S.w(1200);
         await S.tap('.fb');
         S.off('.fb'); S.off('.sd'); S.off('.dim');
-        await S.w(300);
-        await S.to('.site', { y: .5 });
-        await S.drag(0, -50, 900, t => S.sy(-180 * t), 'out');
-        await S.w(500);
-        await S.tap('.tp');
-        await S.anim(600, t => S.sy(-180 + 180 * t));
         await S.w(300);
         await S.tap('.lc'); S.on('.lc'); S.on('.cw');
         await S.w(1300);
@@ -381,12 +365,50 @@
   });
 
   T(N, {
+    id: 'back-to-top', ko: '맨 위로 버튼', en: 'Back to Top Button',
+    ai: 'Back-to-top button',
+    desc: '스크롤을 많이 내리면 나타나, 누르면 페이지 맨 위로 이동하는 버튼',
+    aka: ['TOP 버튼', '탑 버튼', '스크롤 탑 버튼', '위로 가기', 'Scroll to top'],
+    find: '위로 화살표 버튼 맨위로 스크롤 올리기 오른쪽 아래 동그란 버튼 top',
+    more: '스크롤을 많이 내리면 화면 구석에 나타나, 누르면 페이지 맨 위로 부드럽게 이동하는 버튼\n## 사용\n- 여러 화면 높이의 긴 페이지(예: 상품 목록, 긴 글, [[infinite-scroll|무한 스크롤]] 피드)\n## 효과\n- 빠른 복귀: 메뉴·검색이 있는 맨 위로 한 번에 돌아감\n- 화면 정리: 필요할 때만 나타나 내용을 덜 가림\n## 구현\n- 한 화면 높이쯤 내리면 나타나고, 맨 위에 닿으면 사라짐\n- 이동은 부드럽게(smooth scroll). 이동 뒤 키보드 포커스도 맨 위로\n- [[fab|플로팅 버튼]]과 겹치지 않게 그 위에 둠\n## 대안\n- [[hide-header|숨는 헤더]]: 위로 조금만 올려도 메뉴가 다시 나올 때\n- [[scrollspy|목차 하이라이트]]: 원하는 섹션으로 바로 갈 때',
+    ask: '한 화면 이상 스크롤하면 오른쪽 아래에 back-to-top button을 보여 줘. 누르면 맨 위로 부드럽게 올라가고, 맨 위에 닿으면 버튼을 숨겨 줘.',
+    rel: ['fab', 'hide-header', 'scroll-progress', 'infinite-scroll'],
+    parts: [
+      ['.tp', 'Back-to-top button', '맨 위로 버튼', 1, .5],
+    ],
+    anat: {
+      html: '<div class="sp"><span class="tp">' + I.arrowUp + '</span></div>',
+      css: '$ .tp{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #d1d6db;display:grid;place-items:center}$ .tp .ic{width:18px;height:18px}',
+    },
+    demo: {
+      html: '<div class="scr wide"><div class="site"><div class="ct2"><b>고객센터</b>' + H.lines([70, 90, 60, 85, 75, 50, 80, 65, 90, 70, 55, 85, 60, 75, 90, 50]) + '</div>' +
+        '<span class="tp">' + I.arrowUp + '</span></div></div>',
+      css: '$ .site{position:relative;height:170px;overflow:hidden;border-radius:10px;box-shadow:inset 0 0 0 1px var(--ln)}$ .ct2{padding:10px}$ .ct2 b{font-size:12px;display:block;margin-bottom:4px}' +
+        '$ .tp{position:absolute;right:12px;bottom:12px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.04);display:grid;place-items:center;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s;z-index:3;pointer-events:none}' +
+        '$ .tp.on{opacity:1;transform:none;pointer-events:auto}$ .tp .ic{width:14px;height:14px}',
+      init: S => {
+        S.y = 0;
+        S.sy = v => { S.y = Math.max(-200, Math.min(0, v)); S.q('.ct2').style.transform = 'translateY(' + S.y + 'px)'; S.q('.tp').classList.toggle('on', S.y < -60); };
+      },
+      play: async S => {
+        S.sy(0);
+        await S.to('.site', { y: .5 });
+        await S.drag(0, -60, 1000, t => S.sy(-190 * t), 'out');
+        await S.w(600);
+        await S.tap('.tp');
+        await S.anim(600, t => S.sy(-190 + 190 * t));
+        await S.w(800); S.hide();
+      },
+    },
+  });
+
+  T(N, {
     id: 'pagination', ko: '페이지네이션', en: 'Pagination / Load More',
     ai: 'Pagination',
     desc: '긴 목록을 번호로 넘기거나, 버튼으로 이어서 불러오는 방식',
     aka: ['목록 나눠 보기', '페이징', '쪽 번호', '페이지 번호', '목록 더 불러오기'],
     find: '페이지 넘기기 쪽 넘기기 1 2 3 4 5 번호 다음 페이지 이전 페이지 숫자 버튼 게시판 아래',
-    more: '긴 목록을 다 보여 주지 않고 나눠서 보여 주는 방법이에요. 스크롤만으로 이어서 불러오는 방식은 ‘무한 스크롤’ 카드를 보세요.\n\nPagination은 목록을 쪽으로 나눠요. 번호를 눌러 쪽을 넘겨요. 게시판과 검색 결과에서 많이 써요.\n\nLoad more button은 누를 때마다 다음 내용을 목록 아래에 붙여요. 사용자가 원할 때만 불러와요. 남은 개수를 함께 보여 주기도 해요.',
+    more: '긴 목록을 다 보여 주지 않고 나눠서 보여 주는 방법\n## 사용\n- pagination: 번호를 눌러 쪽을 넘김. 게시판, 검색 결과\n- load more button: 누를 때마다 다음 내용을 아래에 붙임\n## 효과\n- 위치 기억: 몇 쪽에 무엇이 있었는지 기억하고 돌아옴\n- 끝이 보임: 전체 분량을 알고, [[footer|푸터]]에도 닿음\n## 구현\n- 이전·다음 버튼, 현재 쪽 강조, 쪽이 많으면 ‘…’로 줄임\n- load more에는 남은 개수를 함께 보여 주기도 함\n## 대안\n- [[infinite-scroll|무한 스크롤]]: 계속 훑어보는 피드',
     ask: '게시판 목록 아래에 pagination을 넣어 줘. 번호는 한 번에 5개를 보여 줘. 양옆에 이전/다음 화살표를 둬. 리뷰 목록은 load more button으로 3개씩 더 불러와 줘.',
     rel: ['infinite-scroll', 'table', 'accordion'],
     parts: [
@@ -462,7 +484,7 @@
     desc: '목록 끝에 닿으면 다음 내용을 저절로 불러와 붙이는 방식',
     aka: ['인피니트 스크롤', '자동 불러오기', '끝없는 스크롤', 'Endless scroll'],
     find: '계속 내려도 끝이 없음 자동으로 더 불러옴 피드 스크롤 로딩 아래 스피너',
-    more: 'Infinite scroll은 목록 끝에 가까워지면 다음 내용을 자동으로 불러와 아래에 붙여요. 불러오는 동안 목록 끝에 spinner를 보여 줘요. 누를 것이 없어서 SNS 피드처럼 계속 훑어보는 화면에 잘 맞아요.\n\n목록 끝에 닿기 전에 미리 불러오면 기다림이 줄어요. 대신 푸터에 닿기 어렵고, 보던 위치로 돌아오기 어려워요. 검색 결과처럼 위치가 중요하면 pagination을 써요.',
+    more: '목록 끝에 가까워지면 다음 내용을 자동으로 불러와 아래에 붙이는 방식\n## 사용\n- SNS 피드처럼 특정 항목을 찾기보다 계속 훑어보는 화면\n## 효과\n- 끊김 없음: 누를 것이 없어 흐름이 이어짐\n## 구현\n- 불러오는 동안 목록 끝에 [[spinner|스피너]] 또는 [[skeleton|스켈레톤]]\n- 끝에 닿기 전에 미리 불러오면 기다림이 줄어듦\n- 단점: [[footer|푸터]]에 닿기 어렵고, 보던 위치로 돌아오기 어려움\n## 대안\n- [[pagination|페이지네이션]]: 검색 결과처럼 위치가 중요할 때',
     ask: '피드를 infinite scroll로 바꿔 줘. 목록 끝에서 300px 전에 다음 20개를 불러와 줘. 불러오는 동안 목록 아래에 spinner를 보여 줘.',
     rel: ['pagination', 'spinner', 'skeleton', 'pull-to-refresh'],
     parts: [

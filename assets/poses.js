@@ -25,10 +25,12 @@ window.POSES = {
   "text-field": [4300, null],
   "floating-label": [3900, null],
   "search-bar": [2100, null],
+  "autocomplete": [1500, ".sb, .sg"],
   "select": [990, ".se, .se .ic, .op, .op span:nth-child(1)"],
   "checkbox": [2600, null],
   "slider": [2720, ".trk, .fill, .th2, .vv, .vv2"],
-  "date-picker": [6900, null],
+  "date-picker": [1500, null],
+  "time-picker": [5200, null],
   "file-upload": [2750, ".dz, .fi, .pb"],
   "tag-input": [4090, ".ti"],
   "rating": [3660, ".st .ic:nth-child(1), .st, .lb2"],
@@ -43,6 +45,7 @@ window.POSES = {
   "split-button": [2630, ".m, .ar, .dd"],
   "sticky-cta": [1710, ".cta .btn, .cta, .ct"],
   "fab": [1340, null],
+  "back-to-top": [2000, ".tp"],
   "ripple": [915, ".scr > div:nth-child(1)"],
   "copy-button": [1440, ".cd"],
   "slide-to-confirm": [3620, ".sl"],
@@ -60,14 +63,17 @@ window.POSES = {
   "success-check": [3500, null],
   "scroll-progress": [1760, ".pb"],
   "modal": [2900, null],
-  "bottom-sheet": [1440, ".hd2, .bs, .dim, .dk"],
+  "bottom-sheet": [1440, ".hd2, .bs, .dim"],
+  "side-sheet": [1900, ".dk"],
   "lightbox": [1190, ".lbx"],
-  "tooltip": [1100, ".if, .tt2, .me2, .po"],
+  "tooltip": [1100, ".if, .tt2"],
+  "popover": [2300, ".me2, .po"],
   "coachmark": [1100, ".spot, .cm2, .cmn, .nx2"],
   "card": [850, ".c1x"],
   "list": [null, null],
   "grid-view": [1400, null],
   "accordion": [5000, null],
+  "truncate": [2500, null],
   "divider": [1650, null],
   "carousel": [650, ".vw, .dts, .hv, .t3"],
   "swipe-action": [1610, ".scr > div:nth-child(1)"],
@@ -118,7 +124,7 @@ window.POSES = {
   "infinite-scroll": [1900, ".ld, .mr"],
   "text-scramble": [700, ".sc2"],
   "rotating-words": [1500, ".hl"],
-  "text-shimmer": [600, ".sh2"],
+  "shimmer": [600, ".sk,.sh2"],
   "masonry": [900, null],
   "bento": [1000, null],
   "story-bar": [2000, ".sg, .who"],
@@ -163,14 +169,13 @@ window.POSES = {
 /* 대표 장면에서만 쓰는 CSS. id: CSS. $ 는 그 용어의 예시 화면(.d-<id>)으로 바뀐다 */
 window.POSE_CSS = {
   'hide-header': '$.posed .hd.hid{transform:translateY(-22px)}', // 숨는 중간
-  'text-shimmer': '$.posed .sh2{animation:none!important;background-position:20% 0}', // 밝은 띠가 글자 가운데
+  'shimmer': '$.posed .sh2{animation:none!important;background-position:20% 0}$.posed .sk i{animation:none!important;background-position:50% 0}', // 밝은 띠가 글자 가운데
   'double-tap': '$.posed .bh.on{animation:none!important;opacity:1;transform:none}', // 가운데 큰 하트를 보이게
   push: '$.posed .v1.on{transform:translateX(42%)}$.posed .v0.pushed{transform:translateX(-12%)}', // 들어오는 중간
   fade: '$.posed .bk3:nth-child(3){opacity:.35;transform:translateY(10px)}', // 떠오르는 중간
   stagger: '$.posed .it:nth-child(3){opacity:.6;transform:translateY(6px)}$.posed .it:nth-child(4){opacity:.25;transform:translateY(11px)}',
   ripple: '$.posed .rp{animation:none!important;transform:scale(7);opacity:.8}', // 퍼지는 물결을 중간 크기로
-  'bottom-sheet': '$.posed .ss{transform:none}$.posed .tr2.sel{background:var(--b2)}', // 사이드 시트도 함께 열어 둠
-  tooltip: '$.posed .po{opacity:1;transform:none}', // 팝오버도 함께 열어 둠
+  'side-sheet': '$.posed .ss{transform:none}$.posed .tr2.sel{background:var(--b2)}',
   zoom: '$.posed .app2.on{transform:scale(.6)}', // 커지는 중간
   'card-expand': '$.posed .xp.on{left:4px;top:24px!important;width:132px;height:140px;border-radius:8px}', // 커지는 중간
 };

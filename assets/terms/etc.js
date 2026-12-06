@@ -15,33 +15,27 @@
   T(N, {
     id: 'search-bar', ko: '검색창', en: 'Search Bar',
     ai: 'Search bar',
-    desc: '돋보기 아이콘이 있는 검색어 입력칸과 추천 검색어',
+    desc: '돋보기 아이콘이 있는 검색어 입력칸',
     aka: ['서치 바', '검색 필드', '검색 박스', '서치 인풋'],
     find: '돋보기 검색 칸 찾기 입력 지우기 x 버튼',
-    more: '왼쪽에 돋보기 아이콘이 있는 입력칸이에요. 글자를 입력하면 오른쪽에 지우기(X) 버튼이 생겨요. 입력하는 동안 아래에 추천어 목록이 뜨면 autocomplete라고 해요. 입력한 글자와 같은 부분은 굵게 보여 줘요. 방향키로 추천어를 고를 수 있어요. 칸이 비어 있을 때는 최근 검색어를 보여 주기도 해요. 검색 결과 안에서 검색어와 같은 부분을 색으로 칠하는 것은 search term highlighting이에요. 왜 이 결과가 나왔는지 바로 알 수 있어요.',
-    ask: '상단에 둥근 search bar를 넣어 줘. 글자를 입력하면 오른쪽에 지우기(X) 버튼을 보여 줘. 두 글자 이상 입력하면 autocomplete 목록을 최대 5개 보여 줘. 입력한 부분은 굵게 표시해 줘. 검색 결과에서는 검색어를 연노랑 배경으로 칠해 줘(search term highlighting).',
-    rel: ['command-palette', 'filter-chip'],
+    more: '찾을 단어를 입력하는 칸. 왼쪽에 돋보기 아이콘\n## 사용\n- 내용이 많아 둘러보기만으로 찾기 어려운 서비스\n## 효과\n- 빠른 도달: 메뉴를 여러 번 누르지 않고 바로 찾음\n- 결과 이해: 결과 안의 검색어를 색으로 칠해(search term highlighting) 왜 이 결과가 나왔는지 앎\n## 구현\n- 글자가 있으면 오른쪽에 지우기(X) → [[password-toggle|보기 토글과 지우기 버튼]]\n- 칸이 비어 있으면 최근 검색어\n- 입력하는 동안 추천어 목록 → [[autocomplete|자동완성]]\n## 대안\n- [[command-palette|커맨드 팔레트]]: 내용이 아니라 기능을 찾을 때\n- [[filter-chip|필터 칩]]: 정해진 조건으로 거를 때',
+    ask: '상단에 둥근 search bar를 넣어 줘. 글자를 입력하면 오른쪽에 지우기(X) 버튼을 보여 줘. 검색 결과에서는 검색어를 연노랑 배경으로 칠해 줘(search term highlighting).',
+    rel: ['autocomplete', 'command-palette', 'filter-chip'],
     parts: [
       ['.sb > .ic', 'Search icon', '돋보기 아이콘', 0, .5],
       ['.sb', 'Search input', '검색 입력칸', .5, 0],
       ['.cl', 'Clear button', '지우기 버튼', 1, .5],
       ['.rc', 'Recent searches', '최근 검색어', 1, .5],
-      ['.sg', 'Autocomplete suggestions', '자동완성', 1, .5],
-      ['.sg span:nth-child(2) b', 'Matched text', '일치한 글자', 0, .5],
       ['.rs p:nth-child(1) .k', 'Search term highlighting', '검색어 하이라이트', .5, 0],
     ],
     anat: {
-      html: '<div class="sp s1"><div class="fl sb">' + I.search + '<span>아이</span><span class="cl">' + I.x + '</span></div>' +
-        '<div class="sg sf mn"><span><b>아이</b>폰 케이스</span><span><b>아이</b>패드 거치대</span><span><b>아이</b>스크림 메이커</span></div></div>' +
+      html: '<div class="sp s1"><div class="fl sb">' + I.search + '<span>아이패드</span><span class="cl">' + I.x + '</span></div></div>' +
         '<div class="sp rc"><span class="cap">최근 검색</span><div class="hstack mt4"><span class="chip">겨울 코트</span><span class="chip">러닝화</span></div></div>' +
         '<div class="sp rs sf"><p><span class="k">아이패드 거치대</span> 알루미늄</p><p>접이식 <span class="k">아이패드 거치대</span></p></div>',
       css: '$ .sp{width:230px}$ .sb{border-radius:19px}$ .sb > .ic{margin:0}$ .cl{margin-left:auto;width:18px;height:18px;border-radius:50%;background:#c4cad1;display:grid;place-items:center}$ .cl .ic{width:11px;height:11px;color:#fff;margin:0}' +
         '$ .sg{margin-top:4px}$ .sg b{font-weight:800}$ .mn.sg span{display:block;line-height:30px}$ .rc{width:auto}$ .rs p{margin:0;padding:9px 12px}$ .rs p+p{border-top:1px solid var(--ln)}$ .k{background:#fff1a8;font-weight:700}',
     },
     merged: [
-      { id: 'autocomplete', ko: '자동완성', part: 'Autocomplete suggestions', en: 'Autocomplete',
-        aka: ['오토컴플리트', '추천 검색어', '검색어 제안', '타입어헤드', 'Typeahead', '콤보박스'],
-        find: '입력하면 아래 추천 목록 검색어 추천 연관 검색어 미리 보여줌' },
       { id: 'highlight', ko: '검색어 하이라이트', part: 'Search term highlighting', en: 'Search Highlight',
         aka: ['하이라이트', '키워드 강조', '매칭 강조', '형광펜 표시'],
         find: '검색한 글자 노란색 강조 형광펜 표시 일치하는 부분 굵게' },
@@ -49,7 +43,7 @@
     demo: {
       html: '<div class="scr" style="height:172px"><div class="fld sb">' + I.search + '<span class="tx"></span><span class="ph">무엇을 찾으세요?</span><span class="cl">' + I.x + '</span></div>' +
         '<div class="mt12 rc"><span class="t2">최근 검색</span><div class="hstack mt4"><span class="chip">겨울 코트</span><span class="chip">러닝화</span></div></div>' +
-        '<div class="rs mt8"></div><div class="sg"><span><b>아이</b>폰 케이스</span><span><b>아이</b>패드 거치대</span><span><b>아이</b>스크림 메이커</span></div></div>',
+        '<div class="rs mt8"></div></div>',
       css: '$ .sb{border-radius:17px}$ .sb .ic{color:var(--mut);width:15px;height:15px}$ .tx:not(:empty)+.ph{display:none}' +
         '$ .cl{margin-left:auto;width:18px;height:18px;border-radius:50%;background:#c4cad1;color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.5);transition:all .2s}$ .cl .ic{width:11px;height:11px;color:#fff;stroke-width:3}$ .cl.on{opacity:1;transform:none}' +
         '$ .sg{position:absolute;left:16px;right:16px;top:54px;background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.04);padding:4px;opacity:0;transform:translateY(-4px);transition:all .2s;pointer-events:none;z-index:2}$ .sg.on{opacity:1;transform:none;pointer-events:auto}' +
@@ -64,12 +58,8 @@
         S.on('.sb'); S.on('.tx', 'caret');
         await S.w(300);
         S.on('.cl');
-        await S.type('.tx', '아이', 250);
-        S.on('.sg');
-        await S.w(700);
-        for (const n of [1, 2]) { S.off('.sg span', 'sel'); S.on('.sg span:nth-child(' + n + ')', 'sel'); await S.w(450); }
-        await S.tap('.sg span:nth-child(2)');
-        S.txt('.tx', '아이패드 거치대'); S.off('.sg');
+        await S.type('.tx', '아이패드 거치대', 120);
+        await S.w(400);
         S.on('.scr', 'res'); await S.w(300); S.on('.rs');
         await S.w(1500);
         await S.tap('.cl');
@@ -81,12 +71,53 @@
   });
 
   T(N, {
+    id: 'autocomplete', ko: '자동완성', en: 'Autocomplete',
+    ai: 'Autocomplete',
+    desc: '입력하는 동안 칸 아래에 추천 검색어 목록이 뜸',
+    aka: ['오토컴플리트', '추천 검색어', '검색어 제안', '타입어헤드', 'Typeahead', '콤보박스', 'Combobox'],
+    find: '입력하면 아래 추천 목록 검색어 추천 연관 검색어 미리 보여줌',
+    more: '사용자가 입력하는 동안, 입력한 글자로 시작하거나 그 글자를 포함한 값을 칸 아래에 추천하는 목록\n## 사용\n- [[search-bar|검색창]], 주소·도시 입력처럼 가능한 값이 많지만 정해져 있는 칸\n- 두 글자쯤 입력한 뒤부터\n## 효과\n- 입력 줄이기: 끝까지 치지 않고 골라서 넣음\n- 오타 방지: 맞는 철자의 값을 고름\n- 탐색 도움: 사람들이 많이 찾는 말을 알려 줌\n## 구현\n- 입력한 글자와 같은 부분은 굵게\n- 위·아래 방향키로 고르고 Enter로 확정, Esc로 닫음\n- 목록은 5~8개까지\n## 대안\n- [[select|드롭다운과 피커]]: 보기가 적어 다 보여 줘도 될 때',
+    ask: '검색창에 autocomplete를 넣어 줘. 두 글자 이상 입력하면 추천 검색어를 최대 5개 보여 주고, 입력한 부분은 굵게 표시해 줘. 방향키로 고를 수 있게 해 줘.',
+    rel: ['search-bar', 'select', 'command-palette'],
+    parts: [
+      ['.sb', 'Input', '입력칸', .5, 0],
+      ['.sg', 'Suggestion list', '추천 목록', 1, .5],
+      ['.sg span:nth-child(2)', 'Highlighted suggestion', '고른 추천어', 1, .5],
+      ['.sg span:nth-child(1) b', 'Matched text', '일치한 글자', 0, .5],
+    ],
+    anat: {
+      html: '<div class="sp"><div class="fl sb">' + I.search + '<span>아이</span></div>' +
+        '<div class="sg sf mn"><span><b>아이</b>폰 케이스</span><span class="sel"><b>아이</b>패드 거치대</span><span><b>아이</b>스크림 메이커</span></div></div>',
+      css: '$ .sp{width:230px}$ .sb{border-radius:19px}$ .sb > .ic{margin:0}$ .sg{margin-top:4px}$ .sg b{font-weight:800}$ .mn.sg span{display:block;line-height:30px;padding:0 8px;border-radius:6px}$ .sg .sel{background:var(--bg2)}',
+    },
+    demo: {
+      html: '<div class="scr" style="height:172px"><div class="fld sb">' + I.search + '<span class="tx"></span><span class="ph">무엇을 찾으세요?</span></div>' +
+        '<div class="sg"><span><b>아이</b>폰 케이스</span><span><b>아이</b>패드 거치대</span><span><b>아이</b>스크림 메이커</span></div></div>',
+      css: '$ .sb{border-radius:17px}$ .sb .ic{color:var(--mut);width:15px;height:15px}$ .tx:not(:empty)+.ph{display:none}' +
+        '$ .sg{position:absolute;left:16px;right:16px;top:54px;background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.04);padding:4px;opacity:0;transform:translateY(-4px);transition:all .2s;pointer-events:none;z-index:2}$ .sg.on{opacity:1;transform:none;pointer-events:auto}' +
+        '$ .sg span{display:block;padding:6px 8px;border-radius:7px;color:#4e5968}$ .sg b{color:var(--ink)}$ .sg span.sel{background:var(--bg2)}',
+      play: async S => {
+        await S.tap('.sb');
+        S.on('.sb'); S.on('.tx', 'caret');
+        await S.type('.tx', '아이', 250);
+        S.on('.sg');
+        await S.w(700);
+        for (const n of [1, 2]) { S.off('.sg span', 'sel'); S.on('.sg span:nth-child(' + n + ')', 'sel'); await S.w(500); }
+        await S.tap('.sg span:nth-child(2)');
+        S.txt('.tx', '아이패드 거치대'); S.off('.sg'); S.off('.sg span', 'sel');
+        await S.w(1000);
+        S.txt('.tx', ''); S.off('.sb'); S.off('.tx', 'caret'); S.hide();
+      },
+    },
+  });
+
+  T(N, {
     id: 'tag-input', ko: '태그 입력', en: 'Tag Input / Chip Input',
     ai: 'Tag input',
     desc: '입력한 단어가 엔터를 치면 칩으로 바뀌는 입력칸',
     aka: ['칩 입력', '해시태그 입력', '토큰 필드', '멀티 셀렉트 입력'],
     find: '엔터 치면 태그로 변함 해시태그 여러 키워드 입력 x 눌러 삭제',
-    more: '단어를 입력하고 Enter를 누르면 칩으로 바뀌어요. 한 칸에 여러 값을 받아요. 칩의 X를 누르면 지워져요.',
+    more: '단어를 입력하고 Enter를 누르면 칩으로 바뀌어, 한 칸에 여러 값을 받는 입력칸\n## 사용\n- 개수가 정해지지 않은 짧은 값(예: 해시태그, 받는 사람 이메일, 관심사)\n## 효과\n- 값 구분: 각 값이 칩으로 나뉘어 하나씩 확인·삭제\n## 구현\n- 칩의 X 또는 빈 칸에서 지우기 키로 마지막 칩 삭제\n- 쉼표 입력도 Enter처럼 처리하기도 함\n## 대안\n- [[select|드롭다운과 피커]](multi-select): 정해진 목록에서만 고를 때\n- [[tag|태그]]: 칩을 보여 주기만 할 때',
     ask: '게시글 태그 입력칸을 tag input으로 바꿔 줘. 단어를 입력하고 Enter를 누르면 칩으로 바꿔 줘. 칩의 X를 누르면 지워 줘.',
     rel: ['tag', 'text-field', 'search-bar'],
     parts: [
@@ -139,7 +170,7 @@
     desc: '이메일과 비밀번호, 소셜 로그인 버튼으로 이루어진 로그인 화면',
     aka: ['로그인 화면', '로그인 창', '로그인 페이지', 'Login Form', 'Sign In Page'],
     find: '이메일 비밀번호 로그인 버튼 구글로 계속하기 또는 회원가입 링크 로그인 화면',
-    more: '보통 위에서 아래로 놓여요. 소셜 로그인 버튼, ‘또는’ 구분선, 이메일과 비밀번호 칸, 로그인 버튼, 비밀번호 찾기와 회원가입 링크예요.\n\n비밀번호 칸은 친 글자를 ●로 가려요. 오른쪽 눈 아이콘이 password visibility toggle이에요. 누르면 글자가 보이고, 다시 누르면 가려져요. 휴대폰에서 오타를 확인할 때 써요.',
+    more: '아이디와 비밀번호로 사용자를 확인하는 폼\n## 사용\n- 로그인 화면. 위에서 아래로: 소셜 로그인 버튼, ‘또는’ [[divider|구분선]], 이메일·비밀번호 칸, 로그인 버튼, 비밀번호 찾기·회원가입 링크\n## 효과\n- 빠른 로그인: 소셜 로그인으로 입력을 줄임\n- 실수 줄이기: 비밀번호 [[password-toggle|보기 토글]]로 오타 확인\n## 구현\n- 비밀번호는 ●로 가림 → [[otp|비밀번호와 OTP]]\n- 브라우저 자동 완성이 되게 칸 종류를 지정(autocomplete="email", "current-password")\n- 틀리면 어느 칸이 틀렸는지보다 ‘이메일 또는 비밀번호가 맞지 않음’으로 알림(보안)\n## 대안\n- 비밀번호 없는 로그인(이메일 링크, 패스키)',
     ask: '로그인 화면을 sign-in form으로 만들어 줘. 맨 위에 ‘Google로 계속하기’ 버튼을 넣어 줘. 그 아래에 ‘또는’ 구분선, 이메일과 비밀번호 칸, 로그인 버튼을 차례로 넣어 줘. 비밀번호 칸 오른쪽에는 password visibility toggle(눈 아이콘)을 넣어 줘. 맨 아래에 회원가입 링크를 넣어 줘.',
     rel: ['text-field', 'validation', 'otp'],
     parts: [
@@ -190,35 +221,25 @@
   });
 
   T(N, {
-    id: 'date-picker', ko: '날짜·시간 선택', en: 'Date Picker / Time Picker',
-    ai: 'Date and time picker',
-    desc: '달력이나 시간 칸, 휠, 시계 다이얼로 날짜와 시간을 고르는 입력',
-    aka: ['데이트 피커', '타임 피커', '날짜 선택기', '시간 선택기', '캘린더 피커', '달력 선택', 'Date Picker', 'Time Picker'],
-    find: '달력 날짜 고르기 캘린더 팝업 예약 날짜 선택 시간 고르기',
-    more: '날짜 칸을 누르면 달력이 열려요. 날짜를 누르면 칸에 들어가요. 시작일과 종료일을 함께 고르면 date range picker라고 해요.\n\n시간 칸은 시, 분, 오전/오후 칸으로 나뉘어 있어요(segmented time input). 칸을 누르고 숫자를 치거나 위·아래 화살표 키로 바꿔요. 키보드 입력이 빠른 데스크톱에 맞아요.\n\n모바일에서는 시계 아이콘을 누르면 시간 선택기가 열려요. 여러 열을 위아래로 굴려 가운데 줄의 값을 고르는 것은 wheel picker예요. iOS 알람 시간 설정이 대표적이에요. 원판 둘레의 숫자를 누르거나 바늘을 끌어 고르는 것은 clock dial이에요. Android의 Material 시간 선택기가 대표적이에요. 시를 고르면 분 고르기로 넘어가요.',
-    ask: '예약 날짜 칸을 누르면 date picker를 열어 줘. 오늘 이전 날짜는 흐리게 하고 고를 수 없게 해 줘. 시간은 segmented time input으로 만들고 분은 5분 단위로 해 줘. 모바일에서는 iOS 스타일 wheel picker로 시간을 고르게 해 줘.',
-    rel: ['select', 'tooltip', 'bottom-sheet', 'text-field'],
+    id: 'date-picker', ko: '날짜 선택', en: 'Date Picker / Calendar',
+    ai: 'Date picker',
+    desc: '날짜 칸을 누르면 달력이 열려 날짜를 고르는 입력',
+    aka: ['데이트 피커', '날짜 선택기', '캘린더 피커', '달력 선택', 'Date range picker', '기간 선택'],
+    find: '달력 날짜 고르기 캘린더 팝업 예약 날짜 선택 기간 시작일 종료일',
+    more: '날짜 칸을 누르면 달력이 열리고, 달력에서 날짜를 눌러 고르는 입력\n## 사용\n- 요일과 주가 중요한 가까운 날짜(예: 예약, 배송일, 일정)\n- 시작일·종료일을 함께 고르면 date range picker(예: 숙소 체크인·체크아웃)\n## 효과\n- 형식 오류 방지: 날짜 형식을 몰라도 됨\n- 맥락 제공: 요일, 주말, 오늘과의 거리를 함께 봄\n## 구현\n- 오늘 날짜 표시, 고를 수 없는 날짜는 흐리게\n- 화살표로 달 이동\n- 생년월일처럼 먼 날짜는 달력보다 직접 입력이 빠름\n## 대안\n- [[time-picker|시간 선택]]: 시간을 고를 때\n- [[select|드롭다운과 피커]]: 연·월만 고를 때',
+    ask: '예약 날짜 칸을 누르면 date picker를 열어 줘. 오늘 이전 날짜는 흐리게 하고 고를 수 없게 해 줘.',
+    rel: ['time-picker', 'select', 'text-field', 'bottom-sheet'],
     parts: [
       ['.dp', 'Date input', '날짜 입력칸', 0, .5],
       ['.cal .mh', 'Month navigation', '월 이동', 0, .5],
       ['.cal', 'Calendar', '달력', 0, .75],
       ['.td', 'Today', '오늘', 1, .5],
-      ['.tf', 'Segmented time input', '시간 입력 필드', 1, .5],
-      ['.tf .hh', 'Hour segment', '시 칸', .5, 0],
-      ['.wp', 'Wheel picker', '휠 피커', 1, .5],
-      ['.dial', 'Clock dial', '시계 다이얼', 0, .5],
-      ['.hand', 'Clock hand', '바늘', .7, .5],
     ],
     anat: {
-      cols: [['날짜 선택', 'Date picker', ['.sp:nth-child(1)']], ['시간 입력', 'Time field', ['.sp:nth-child(2)']], ['휠 피커', 'Wheel picker', ['.wp']], ['시계 다이얼', 'Clock dial time picker', ['.dial']]],
-      side: { 8: 'b' },
       html: '<div class="sp"><div class="fl dp on">' + I.cal + '<span>2026. 12. 24</span></div>' +
         '<div class="cal sf"><div class="mh">' + I.chevL + '<b>2026년 12월</b>' + I.chevR + '</div><div class="g">' +
         ['일', '월', '화', '수', '목', '금', '토'].map(d => '<i class="wd">' + d + '</i>').join('') + '<i></i><i></i>' +
-        Array.from({ length: 31 }, (_, k) => '<i' + (k === 4 ? ' class="td"' : k === 23 ? ' class="sel"' : '') + '>' + (k + 1) + '</i>').join('') + '</div></div></div>' +
-        '<div class="sp"><div class="tf"><span>오후</span><span class="hh">03</span><em>:</em><span>30</span></div></div>' +
-        '<div class="sp wp"><i class="band"></i>' + [['오전', '오후', '&nbsp;'], ['02', '03', '04'], ['25', '30', '35']].map(c => '<div>' + c.map(v => '<span>' + v + '</span>').join('') + '</div>').join('') + '</div>' +
-        '<div class="sp dial">' + ['12', '3', '6', '9'].map((n, k) => '<span class="n' + k + '">' + n + '</span>').join('') + '<i class="hand"></i><i class="ctr"></i></div>',
+        Array.from({ length: 31 }, (_, k) => '<i' + (k === 4 ? ' class="td"' : k === 23 ? ' class="sel"' : '') + '>' + (k + 1) + '</i>').join('') + '</div></div></div>',
       css: '$ .dp .ic{margin:0;color:var(--b)}$ .cal{margin-top:4px;width:224px;padding:8px}$ .mh{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 6px}$ .mh .ic{width:15px;height:15px;color:var(--mut)}' +
         '$ .g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11.5px}$ .g i{font-style:normal;line-height:26px;border-radius:50%}$ .g .wd{color:var(--mut);font-size:10.5px}$ .g .td{box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}$ .g .sel{background:var(--b);color:#fff;font-weight:700}' +
         '$ .tf{display:flex;align-items:center;gap:2px;height:38px;padding:0 8px;border:1.5px solid var(--b);border-radius:8px;background:#fff;font-size:14px}$ .tf span{padding:2px 4px;border-radius:4px}$ .tf .hh{background:var(--b2);color:var(--b);font-weight:700}$ .tf em{font-style:normal}' +
@@ -227,7 +248,7 @@
         '$ .dial{width:124px;height:124px;border-radius:50%;background:#fff;border:1px solid #d1d6db}$ .dial span{position:absolute;font-weight:600;font-size:12px;transform:translate(-50%,-50%)}' +
         '$ .n0{left:50%;top:14px}$ .n1{left:calc(100% - 14px);top:50%}$ .n2{left:50%;top:calc(100% - 14px)}$ .n3{left:14px;top:50%}' +
         '$ .hand{position:absolute;left:50%;top:calc(50% - 1px);width:40px;height:2px;background:var(--b)}$ .g i:not(.wd):not(:empty),$ .mh .ic,$ .tf span{cursor:pointer}$ .wp div,$ .dial{cursor:grab;touch-action:none}$ .ctr{position:absolute;left:calc(50% - 4px);top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--b)}',
-      // 날짜를 누르면 고른 날이 바뀐다. 화살표로 달을 넘긴다. 휠은 위아래로, 시계 바늘은 돌려서 끈다
+      // 날짜를 누르면 고른 날이 바뀐다. 화살표로 달을 넘긴다
       live: (root, api) => {
         const cal = root.querySelector('.cal'), g = cal.querySelector('.g'), dp = root.querySelector('.dp span'), mh = cal.querySelector('.mh b');
         let y = 2026, m = 11, sel = 24;
@@ -244,43 +265,15 @@
           if (!d || d.classList.contains('wd') || !d.textContent) return;
           sel = +d.textContent; draw(); dp.textContent = y + '. ' + (m + 1) + '. ' + sel;
         });
-        const tf = root.querySelector('.tf');
-        tf.addEventListener('click', e => { const s = e.target.closest('span'); if (s) tf.querySelectorAll('span').forEach(x => x.classList.toggle('hh', x === s)); });
-        const cols = [['', '오전', '오후', ''], ['', ...Array.from({ length: 12 }, (_, k) => String(k + 1).padStart(2, '0')), ''], ['', ...Array.from({ length: 12 }, (_, k) => String(k * 5).padStart(2, '0')), '']];
-        const at = [2, 3, 7];
-        root.querySelectorAll('.wp div').forEach((c, n) => {
-          const put = i => { at[n] = Math.min(cols[n].length - 2, Math.max(1, i)); c.innerHTML = [-1, 0, 1].map(d => '<span>' + (cols[n][at[n] + d] || '&nbsp;') + '</span>').join(''); };
-          let i0 = 0;
-          api.drag(c, (dx, dy, e, first) => { if (first) i0 = at[n]; put(i0 - Math.round(dy / 34)); });
-        });
-        const dial = root.querySelector('.dial'), hand = dial.querySelector('.hand');
-        hand.style.transformOrigin = '0 50%';
-        api.drag(dial, (dx, dy, e) => {
-          const r = dial.getBoundingClientRect(), a = Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2);
-          const h = Math.round(a / (Math.PI / 6));
-          hand.style.transform = 'rotate(' + h * 30 + 'deg)';
-          tf.querySelector('span:nth-child(2)').textContent = String(((h + 3 + 12) % 12) || 12).padStart(2, '0');
-        });
       },
     },
-    merged: [
-      { id: 'time-field', ko: '시간 입력 필드', part: 'Segmented time input', en: 'Time Field / Segmented Time Input',
-        aka: ['시간 입력', '타임 필드', 'Time Input', 'Time Field'],
-        find: '시 분 칸 나뉜 시간 입력 숫자 위아래 화살표 오전 오후 입력칸' },
-      { id: 'wheel-picker', ko: '휠 피커', part: 'Wheel picker', en: 'Wheel Picker',
-        aka: ['드럼 피커', '스크롤 피커', '룰렛 피커', 'iOS 피커'],
-        find: '돌려서 고르는 위아래 굴리기 시간 선택 아이폰 알람 시간 룰렛' },
-      { id: 'clock-dial', ko: '시계 다이얼', part: 'Clock dial', en: 'Clock Dial Time Picker',
-        aka: ['아날로그 시간 선택', '다이얼 피커', '시계형 피커', 'Analog Time Picker', 'Dial Picker'],
-        find: '시계 모양 원 숫자 바늘 돌려서 시간 고르기 안드로이드 시간 선택 동그란 시계' },
-    ],
     demo: {
       mouse: true,
       html: '<div class="scr wide" style="height:236px"><div class="fr2"><div class="c-d">' + lab('체크인 날짜') + '<div class="fld dp">' + I.cal + '<span class="vl ph">날짜 선택</span></div></div>' +
         '<div class="c-t">' + lab('시간') + '<div class="tf"><span class="sg"></span><span class="cl2">:</span><span class="sg"></span><span class="sg ap"></span><svg class="ic ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div></div></div>' +
         '<div class="pop cal"><div class="between t3"><span>' + I.chevL + '</span>2026년 12월<span>' + I.chevR + '</span></div><div class="g"></div></div>' +
         '<div class="pop tp"><div class="wp"><i class="band"></i><div class="wc"><div class="cv"></div></div><div class="wc"><div class="cv"></div></div><div class="wc"><div class="cv"></div></div></div><div class="dial"><i class="hand"></i><i class="ctr"></i></div></div></div>',
-      css: BASE + '$ .fr2{display:flex;gap:10px}$ .c-d{flex:1;min-width:0}$ .c-t{flex:1.15;min-width:0}$ .dp .ic{width:14px;height:14px;color:var(--mut)}$ .vl{white-space:nowrap;overflow:hidden}$ .vl.v{color:var(--ink);font-weight:600}' +
+      css: BASE + '$ .c-t,$ .tp{display:none!important}$ .fr2{display:flex;gap:10px}$ .c-d{flex:1;min-width:0}$ .c-t{flex:1.15;min-width:0}$ .dp .ic{width:14px;height:14px;color:var(--mut)}$ .vl{white-space:nowrap;overflow:hidden}$ .vl.v{color:var(--ink);font-weight:600}' +
         '$ .tf{display:flex;align-items:center;gap:1px;height:38px;padding:0 8px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--ln);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}' +
         '$ .tf .ck{margin-left:auto;width:15px;height:15px;color:var(--mut);flex:none}$ .sg{padding:2px 2px;border-radius:4px;white-space:nowrap;transition:background .15s}$ .sg.ap{font-size:11px;margin-left:4px}$ .sg.on{background:var(--b);color:#fff}$ .cl2{color:var(--mut)}$ .tf.on{box-shadow:inset 0 0 0 1.5px var(--b)}' +
         '$ .pop{position:absolute;left:14px;right:14px;top:78px;background:#fff;border-radius:12px;padding:8px;box-shadow:0 10px 26px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.04);opacity:0;transform:translateY(-6px);transition:all .2s;pointer-events:none}$ .pop.on{opacity:1;transform:none;pointer-events:auto}' +
@@ -324,7 +317,117 @@
         await S.w(300);
         S.txt('.vl', '12. 18 (금)'); S.off('.vl', 'ph'); S.on('.vl', 'v');
         S.off('.cal'); S.off('.dp');
-        await S.w(400);
+        await S.w(1300);
+        S.off('.g span', 'sel'); S.txt('.vl', '날짜 선택'); S.on('.vl', 'ph'); S.off('.vl', 'v'); S.hide();
+      },
+    },
+  });
+
+  T(N, {
+    id: 'time-picker', ko: '시간 선택', en: 'Time Picker',
+    ai: 'Time picker',
+    desc: '시간 칸, 휠, 시계 다이얼로 시와 분을 고르는 입력',
+    aka: ['타임 피커', '시간 선택기', '시간 고르기'],
+    find: '시간 고르기 시 분 오전 오후 알람 시간 설정 예약 시간',
+    more: '시와 분, 오전·오후를 고르는 입력\n## 사용\n- segmented time input: 시·분·오전/오후 칸. 숫자나 위·아래 화살표 키로. 키보드가 빠른 데스크톱\n- wheel picker: 여러 열을 위아래로 굴려 가운데 줄의 값을 고름. iOS 알람\n- clock dial: 원판의 숫자를 누르거나 바늘을 끎. 시를 고르면 분으로 넘어감. Android Material\n## 효과\n- 형식 오류 방지: ‘3시 30분’, ‘15:30’ 같은 형식을 몰라도 됨\n- 범위 제한: 고를 수 있는 시간만 보여 줌(예: 5분 단위, 영업시간)\n## 구현\n- 분은 필요한 단위(1·5·15분)로만\n- 시간대가 중요하면 옆에 시간대 표시\n## 대안\n- [[date-picker|날짜 선택]]: 날짜를 고를 때\n- [[select|드롭다운과 피커]]: ‘오전 10시, 오후 2시’처럼 보기가 몇 개뿐일 때',
+    ask: '예약 시간을 segmented time input으로 만들고 분은 5분 단위로 해 줘. 모바일에서는 iOS 스타일 wheel picker로 시간을 고르게 해 줘.',
+    rel: ['date-picker', 'select', 'bottom-sheet'],
+    parts: [
+      ['.tf', 'Segmented time input', '시간 입력 필드', 1, .5],
+      ['.tf .hh', 'Hour segment', '시 칸', .5, 0],
+      ['.wp', 'Wheel picker', '휠 피커', 1, .5],
+      ['.dial', 'Clock dial', '시계 다이얼', 0, .5],
+      ['.hand', 'Clock hand', '바늘', .7, .5],
+    ],
+    anat: {
+      cols: [['시간 입력', 'Time field', ['.sp:nth-child(1)']], ['휠 피커', 'Wheel picker', ['.wp']], ['시계 다이얼', 'Clock dial time picker', ['.dial']]],
+      side: { 4: 'b' },
+      html: '<div class="sp"><div class="tf"><span>오후</span><span class="hh">03</span><em>:</em><span>30</span></div></div>' +
+        '<div class="sp wp"><i class="band"></i>' + [['오전', '오후', '&nbsp;'], ['02', '03', '04'], ['25', '30', '35']].map(c => '<div>' + c.map(v => '<span>' + v + '</span>').join('') + '</div>').join('') + '</div>' +
+        '<div class="sp dial">' + ['12', '3', '6', '9'].map((n, k) => '<span class="n' + k + '">' + n + '</span>').join('') + '<i class="hand"></i><i class="ctr"></i></div>',
+      css: '$ .dp .ic{margin:0;color:var(--b)}$ .cal{margin-top:4px;width:224px;padding:8px}$ .mh{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 6px}$ .mh .ic{width:15px;height:15px;color:var(--mut)}' +
+        '$ .g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11.5px}$ .g i{font-style:normal;line-height:26px;border-radius:50%}$ .g .wd{color:var(--mut);font-size:10.5px}$ .g .td{box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}$ .g .sel{background:var(--b);color:#fff;font-weight:700}' +
+        '$ .tf{display:flex;align-items:center;gap:2px;height:38px;padding:0 8px;border:1.5px solid var(--b);border-radius:8px;background:#fff;font-size:14px}$ .tf span{padding:2px 4px;border-radius:4px}$ .tf .hh{background:var(--b2);color:var(--b);font-weight:700}$ .tf em{font-style:normal}' +
+        '$ .wp{display:flex;width:170px;height:114px;padding:0 6px;border:1px solid #d1d6db;border-radius:10px;background:#fff;overflow:hidden}$ .wp div{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center}$ .wp span{line-height:34px;color:#b0b8c1}$ .wp span:nth-child(2){color:var(--ink);font-weight:700}' +
+        '$ .band{position:absolute;left:6px;right:6px;top:40px;height:34px;border-radius:7px;background:var(--bg2)}$ .wp div{position:relative}' +
+        '$ .dial{width:124px;height:124px;border-radius:50%;background:#fff;border:1px solid #d1d6db}$ .dial span{position:absolute;font-weight:600;font-size:12px;transform:translate(-50%,-50%)}' +
+        '$ .n0{left:50%;top:14px}$ .n1{left:calc(100% - 14px);top:50%}$ .n2{left:50%;top:calc(100% - 14px)}$ .n3{left:14px;top:50%}' +
+        '$ .hand{position:absolute;left:50%;top:calc(50% - 1px);width:40px;height:2px;background:var(--b)}$ .g i:not(.wd):not(:empty),$ .mh .ic,$ .tf span{cursor:pointer}$ .wp div,$ .dial{cursor:grab;touch-action:none}$ .ctr{position:absolute;left:calc(50% - 4px);top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--b)}',
+      // 칸을 누르면 그 칸을 고른다. 휠은 위아래로, 시계 바늘은 돌려서 끈다
+      live: (root, api) => {
+        const tf = root.querySelector('.tf');
+        tf.addEventListener('click', e => { const s = e.target.closest('span'); if (s) tf.querySelectorAll('span').forEach(x => x.classList.toggle('hh', x === s)); });
+        const cols = [['', '오전', '오후', ''], ['', ...Array.from({ length: 12 }, (_, k) => String(k + 1).padStart(2, '0')), ''], ['', ...Array.from({ length: 12 }, (_, k) => String(k * 5).padStart(2, '0')), '']];
+        const at = [2, 3, 7];
+        root.querySelectorAll('.wp div').forEach((c, n) => {
+          const put = i => { at[n] = Math.min(cols[n].length - 2, Math.max(1, i)); c.innerHTML = [-1, 0, 1].map(d => '<span>' + (cols[n][at[n] + d] || '&nbsp;') + '</span>').join(''); };
+          let i0 = 0;
+          api.drag(c, (dx, dy, e, first) => { if (first) i0 = at[n]; put(i0 - Math.round(dy / 34)); });
+        });
+        const dial = root.querySelector('.dial'), hand = dial.querySelector('.hand');
+        hand.style.transformOrigin = '0 50%';
+        api.drag(dial, (dx, dy, e) => {
+          const r = dial.getBoundingClientRect(), a = Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2);
+          const h = Math.round(a / (Math.PI / 6));
+          hand.style.transform = 'rotate(' + h * 30 + 'deg)';
+          tf.querySelector('span:nth-child(2)').textContent = String(((h + 3 + 12) % 12) || 12).padStart(2, '0');
+        });
+      },
+    },
+    merged: [
+      { id: 'time-field', ko: '시간 입력 필드', part: 'Segmented time input', en: 'Time Field / Segmented Time Input',
+        aka: ['시간 입력', '타임 필드', 'Time Input', 'Time Field'],
+        find: '시 분 칸 나뉜 시간 입력 숫자 위아래 화살표 오전 오후 입력칸' },
+      { id: 'wheel-picker', ko: '휠 피커', part: 'Wheel picker', en: 'Wheel Picker',
+        aka: ['드럼 피커', '스크롤 피커', '룰렛 피커', 'iOS 피커'],
+        find: '돌려서 고르는 위아래 굴리기 시간 선택 아이폰 알람 시간 룰렛' },
+      { id: 'clock-dial', ko: '시계 다이얼', part: 'Clock dial', en: 'Clock Dial Time Picker',
+        aka: ['아날로그 시간 선택', '다이얼 피커', '시계형 피커', 'Analog Time Picker', 'Dial Picker'],
+        find: '시계 모양 원 숫자 바늘 돌려서 시간 고르기 안드로이드 시간 선택 동그란 시계' },
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="height:236px"><div class="fr2"><div class="c-d">' + lab('체크인 날짜') + '<div class="fld dp">' + I.cal + '<span class="vl ph">날짜 선택</span></div></div>' +
+        '<div class="c-t">' + lab('시간') + '<div class="tf"><span class="sg"></span><span class="cl2">:</span><span class="sg"></span><span class="sg ap"></span><svg class="ic ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div></div></div>' +
+        '<div class="pop cal"><div class="between t3"><span>' + I.chevL + '</span>2026년 12월<span>' + I.chevR + '</span></div><div class="g"></div></div>' +
+        '<div class="pop tp"><div class="wp"><i class="band"></i><div class="wc"><div class="cv"></div></div><div class="wc"><div class="cv"></div></div><div class="wc"><div class="cv"></div></div></div><div class="dial"><i class="hand"></i><i class="ctr"></i></div></div></div>',
+      css: BASE + '$ .c-d,$ .cal{display:none!important}$ .fr2{display:flex;gap:10px}$ .c-d{flex:1;min-width:0}$ .c-t{flex:1.15;min-width:0}$ .dp .ic{width:14px;height:14px;color:var(--mut)}$ .vl{white-space:nowrap;overflow:hidden}$ .vl.v{color:var(--ink);font-weight:600}' +
+        '$ .tf{display:flex;align-items:center;gap:1px;height:38px;padding:0 8px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--ln);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}' +
+        '$ .tf .ck{margin-left:auto;width:15px;height:15px;color:var(--mut);flex:none}$ .sg{padding:2px 2px;border-radius:4px;white-space:nowrap;transition:background .15s}$ .sg.ap{font-size:11px;margin-left:4px}$ .sg.on{background:var(--b);color:#fff}$ .cl2{color:var(--mut)}$ .tf.on{box-shadow:inset 0 0 0 1.5px var(--b)}' +
+        '$ .pop{position:absolute;left:14px;right:14px;top:78px;background:#fff;border-radius:12px;padding:8px;box-shadow:0 10px 26px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.04);opacity:0;transform:translateY(-6px);transition:all .2s;pointer-events:none}$ .pop.on{opacity:1;transform:none;pointer-events:auto}' +
+        '$ .cal{right:120px}$ .cal .t3{font-size:11px}$ .cal .t3 .ic{width:12px;height:12px}' +
+        '$ .g{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;margin-top:4px;text-align:center;font-size:9px}$ .g span{height:16px;line-height:16px;border-radius:5px;transition:all .15s}$ .g .ps{color:#c4cad1}$ .g .sel{background:var(--b);color:#fff;font-weight:700}$ .g .td{color:var(--b);font-weight:800}' +
+        '$ .tp{display:flex;gap:10px;align-items:center}' +
+        '$ .wp{position:relative;flex:1;display:flex;height:110px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}' +
+        '$ .band{position:absolute;left:0;right:0;top:44px;height:22px;background:var(--bg2);border-radius:7px}' +
+        '$ .wc{flex:1;position:relative;touch-action:none;cursor:ns-resize}$ .cv{position:absolute;left:0;right:0;top:44px}$ .cv span{display:block;height:22px;line-height:22px;text-align:center;font-size:13px;font-weight:600}' +
+        '$ .dial{position:relative;width:110px;height:110px;flex:none;border-radius:50%;background:var(--bg2);touch-action:none}$ .n{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:600;z-index:2;transition:background .15s,color .15s}$ .n.on{background:var(--b);color:#fff}' +
+        '$ .hand{position:absolute;left:50%;top:50%;width:2px;height:40px;margin-left:-1px;background:var(--b);transform-origin:50% 0;z-index:1;transition:transform .2s}$ .ctr{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--b)}',
+      init: S => {
+        let h = '';
+        for (let i = 0; i < 2; i++) h += '<span></span>';
+        for (let d = 1; d <= 28; d++) h += '<span class="' + (d < 4 ? 'ps' : d === 4 ? 'td' : '') + '" data-d="' + d + '">' + d + '</span>';
+        S.q('.g').innerHTML = h;
+        const cols = [['오전', '오후'], Array.from({ length: 12 }, (_, i) => String(i + 1)), Array.from({ length: 12 }, (_, i) => String(i * 5).padStart(2, '0'))];
+        S.qa('.cv').forEach((c, i) => c.innerHTML = cols[i].map(v => '<span>' + v + '</span>').join(''));
+        let n = '';
+        for (let i = 1; i <= 12; i++) { const a = i / 12 * Math.PI * 2; n += '<span class="n" data-v="' + i + '" style="left:' + (55 + 40 * Math.sin(a)) + 'px;top:' + (55 - 40 * Math.cos(a)) + 'px"></span>'; }
+        S.q('.dial').insertAdjacentHTML('beforeend', n);
+        S.t = { ap: 0, h: 9, m: 6 }; S.dm = 'h';
+        S.wheelAt = (i, p) => { S.qa('.cv')[i].style.transform = 'translateY(' + (-22 * p) + 'px)'; };
+        S.handAt = v => { S.q('.hand').style.transform = 'rotate(' + (180 + v / 12 * 360) + 'deg)'; };
+        S.draw = () => {
+          const sg = S.qa('.sg'), t = S.t;
+          sg[0].textContent = String(t.h).padStart(2, '0'); sg[1].textContent = String(t.m * 5).padStart(2, '0'); sg[2].textContent = t.ap ? '오후' : '오전';
+          [t.ap, t.h - 1, t.m].forEach((p, i) => S.wheelAt(i, p));
+          const v = S.dm === 'h' ? t.h : (t.m || 12);
+          S.qa('.n').forEach(e => { e.textContent = S.dm === 'h' ? e.dataset.v : String((+e.dataset.v % 12) * 5).padStart(2, '0'); e.classList.toggle('on', +e.dataset.v === v); });
+          S.handAt(v);
+        };
+        S.draw();
+      },
+      play: async S => {
+        await S.w(500);
         await S.tap('.sg:nth-child(1)'); S.on('.tf'); S.on('.sg:nth-child(1)');
         for (const v of [10, 11]) { await S.w(350); S.t.h = v; S.draw(); }
         await S.w(250); await S.tap('.sg:nth-child(3)'); S.off('.sg'); S.on('.sg:nth-child(3)');
@@ -352,7 +455,7 @@
     desc: '색상 견본을 눌러 색을 고르는 입력',
     aka: ['색상 선택기', '스와치', '색상 칩', '컬러 칩'],
     find: '색 고르기 동그라미 색깔 선택 상품 색상 옵션',
-    more: '정해 둔 색 견본(swatch) 중 하나를 골라요. 고른 색은 바깥 링으로 표시해요. 색을 자유롭게 고르는 판도 color picker라고 해요.',
+    more: '색을 고르는 입력\n## 사용\n- swatch picker: 정해 둔 색 견본 중 하나(예: 상품 색상, 라벨 색)\n- 자유 색 판: 디자인 도구처럼 원하는 색을 아무거나\n## 효과\n- 빠른 선택: 견본은 누르기 한 번\n- 결과 확인: 고른 색을 미리 보기로 보여 줌\n## 구현\n- 고른 견본은 바깥 링으로 표시\n- 색 이름을 함께 보여 줌. 색만으로 구분하기 어려운 사람이 있음\n## 대안\n- [[checkbox|라디오]]: 색이 아닌 보기',
     ask: '상품 색상 선택을 동그란 color swatch picker로 바꿔 줘. 선택된 색은 바깥 링으로 표시해 줘.',
     rel: ['checkbox', 'tag'],
     parts: [
@@ -402,7 +505,7 @@
     desc: '별 개수로 점수를 매기는 입력',
     aka: ['별점 입력', '스타 레이팅', '평점'],
     find: '별 다섯개 점수 매기기 리뷰 별 평가',
-    more: '보통 별 5개로 점수를 매겨요. 마우스를 올리면 그 위치까지 별이 미리 채워져요. 누르면 점수가 정해져요.',
+    more: '별 몇 개로 점수를 매기는 입력과 표시\n## 사용\n- 리뷰 작성, 상품 평점 표시\n## 효과\n- 빠른 평가: 글을 쓰지 않고 한 번에 의견을 남김\n- 비교: 평균 별점으로 상품을 빠르게 비교\n## 구현\n- 보통 별 5개. 마우스를 올리면 그 위치까지 미리 채움, 누르면 확정\n- 표시용은 반 개(0.5) 단위로 채우기도 함\n## 대안\n- [[slider|스테퍼와 슬라이더]]: 더 세밀한 점수\n- [[toggle-button|좋아요 버튼]]: 좋음·아님만',
     ask: '리뷰 작성에 star rating 입력을 넣어 줘. 마우스를 올린 위치까지 별을 미리 채워 줘. 점수에 맞는 문구(‘별로예요’~‘최고예요’)도 보여 줘.',
     rel: ['slider', 'toggle-button'],
     parts: [
@@ -453,7 +556,7 @@
     desc: '알약 모양 버튼을 켜고 꺼서 목록을 걸러내는 UI',
     aka: ['필터 버튼', '퀵 필터', '태그 필터', '칩 필터'],
     find: '알약 버튼 여러개 눌러서 필터 무료배송 할인 조건 버튼 거르기',
-    more: '목록 위에 가로로 놓인 칩이에요. 칩을 눌러 조건을 켜고 꺼요. 여러 개를 동시에 켤 수 있어요. 켜진 칩은 색이 채워져요.',
+    more: '목록 위에 가로로 놓여, 눌러서 조건을 켜고 끄는 칩\n## 사용\n- 상품·검색 결과처럼 많은 목록을 거를 때\n## 효과\n- 빠른 거르기: 설정 화면을 열지 않고 바로 결과를 바꿈\n- 현재 조건 확인: 켜진 칩이 지금 걸린 조건을 보여 줌\n## 구현\n- 여러 개를 동시에 켬. 켜진 칩은 색이 채워짐\n- 끝에 상세 필터 버튼과 결과 개수\n## 대안\n- [[tabs|상단 탭]](segmented control): 하나만 고를 때\n- [[checkbox|체크박스]] 목록: 조건이 많을 때',
     ask: '상품 목록 위에 filter chips를 가로 스크롤로 넣어 줘. 칩은 ‘무료배송’, ‘할인 중’, ‘오늘 출발’이야. 켜진 칩은 검은 배경으로 해 줘.',
     rel: ['tag', 'tabs', 'slider', 'checkbox'],
     parts: [
@@ -496,7 +599,7 @@
     desc: '파일을 끌어다 놓거나 눌러서 올리는 점선 영역',
     aka: ['드롭존', '드래그 앤 드롭 업로드', '첨부 영역', '업로더'],
     find: '파일 끌어다 놓기 점선 박스 첨부 파일 올리기 사진 업로드',
-    more: '점선 상자에 파일을 끌어다 놓아 올려요. 파일을 끌어오면 상자가 강조돼요. 상자를 누르면 파일 선택 창도 열려요.',
+    more: '파일을 끌어다 놓거나 눌러서 올리는 점선 상자\n## 사용\n- 첨부 파일, 사진, 문서를 올리는 곳\n## 효과\n- 빠른 올리기: 파일 창을 열지 않고 바로 끌어 놓음\n## 구현\n- 파일을 끌어오면 상자 강조 → [[drag-drop|드래그]]\n- 상자를 누르면 파일 선택 창\n- 올리는 동안 파일마다 [[progress-bar|진행 바]]\n- 허용 형식과 최대 크기를 미리 적음\n## 대안\n- 일반 ‘파일 선택’ 버튼: 모바일',
     ask: '첨부 파일 영역을 file dropzone으로 만들어 줘. 파일을 끌어오면 테두리를 파란색으로 바꿔 줘. 파일을 놓으면 progress bar와 함께 업로드해 줘.',
     rel: ['drag-drop', 'progress-bar'],
     parts: [
@@ -555,7 +658,7 @@
     desc: '중요도에 따라 모양을 나눈 버튼: 주요·보조·아웃라인·텍스트',
     aka: ['프라이머리 버튼', '세컨더리 버튼', '메인 버튼', '서브 버튼', 'CTA 버튼', 'Primary button', 'Secondary button', '버튼 위계'],
     find: '파란 버튼 회색 버튼 확인 취소 버튼 두개 중요한 버튼',
-    more: '중요도에 따라 버튼 모양을 나눠요. 가장 중요한 행동에는 진한 색의 primary button을 써요. 덜 중요한 행동에는 연한 secondary button을 써요. outline button은 배경 없이 테두리만 있어요. 사진 위에 놓는 투명한 테두리 버튼은 ghost button이라고 해요. text button은 글자만 있어요. ‘전체 보기’, ‘건너뛰기’처럼 가장 가벼운 행동에 써요. 사용자를 행동으로 이끄는 버튼은 CTA(call to action)라고도 해요. 누를 수 없는 상태(disabled, loading)는 따로 설명해요.',
+    more: '행동을 실행하는 버튼의 종류. 중요도에 따라 모양을 나눔\n## 사용\n- primary button: 가장 중요한 행동. 진한 색. 한 화면에 하나\n- secondary button: 덜 중요한 행동. 연한 색\n- outline button: 테두리만. ghost button은 사진 위의 투명한 테두리 버튼\n- text button: 글자만. ‘전체 보기’처럼 가장 가벼운 행동\n## 효과\n- 우선순위: 무엇을 먼저 누를지 모양으로 알림\n- CTA(call to action): 사용자를 핵심 행동으로 이끔\n## 구현\n- 누를 수 없는 상태(disabled), 처리 중(loading)은 버튼 구분의 견본 참고\n## 대안\n- [[link|텍스트 링크]]: 행동이 아니라 다른 페이지로 이동할 때\n- [[icon-button|아이콘 버튼]]: 잘 알려진 동작',
     ask: '팝업 하단에 버튼 두 개를 나란히 둬. ‘취소’는 회색 secondary button, ‘삭제’는 빨간 primary button으로 해 줘. ‘자세히 보기’는 회색 outline button으로 바꿔 줘.',
     rel: ['icon-button', 'link'],
     parts: [
@@ -601,7 +704,7 @@
     desc: '글자 없이 아이콘 하나로 된 버튼',
     aka: ['아이콘 버튼', '심볼 버튼'],
     find: '아이콘만 있는 버튼 공유 버튼 검색 아이콘 버튼 닫기 x',
-    more: '글자 없이 아이콘 하나로 된 버튼이에요. 공유, 검색, 닫기처럼 잘 알려진 동작에 써요. 뜻이 애매하면 tooltip을 함께 둬요. 누르는 영역은 약 44px로 넉넉하게 잡아요.',
+    more: '글자 없이 아이콘 하나로 된 버튼\n## 사용\n- 공유, 검색, 닫기처럼 아이콘만 봐도 아는 동작\n## 효과\n- 공간 절약: [[app-bar|상단 앱 바]]처럼 좁은 곳에 여러 동작을 둠\n## 구현\n- 누르는 영역은 약 44px로 넉넉히 → [[tap|탭]]\n- 뜻이 애매하면 [[tooltip|툴팁]], 화면 낭독기용 이름(aria-label)\n## 대안\n- [[button|버튼 종류]]: 아이콘만으로 뜻이 분명하지 않을 때',
     ask: '상단 바 오른쪽에 공유와 북마크 icon button을 넣어 줘. 누르면 회색 원 배경을 잠깐 보여 줘.',
     rel: ['toggle-button', 'tooltip', 'app-bar'],
     parts: [
@@ -630,7 +733,7 @@
     desc: '누를 때마다 켜짐·꺼짐이 바뀌는 아이콘 버튼',
     aka: ['토글 버튼', '하트 버튼', '찜 버튼', '북마크 버튼', '마이크로 인터랙션'],
     find: '하트 누르면 빨개짐 좋아요 찜하기 북마크 채워짐 하트 팡',
-    more: '누를 때마다 켜짐과 꺼짐이 바뀌는 아이콘 버튼이에요. 켜지면 아이콘이 채워져요. 켜질 때 살짝 커졌다 돌아오는 작은 애니메이션을 micro-interaction이라고 해요. 사진을 두 번 누르는 double tap으로 켜기도 해요.',
+    more: '누를 때마다 켜짐과 꺼짐이 바뀌는 아이콘 버튼\n## 사용\n- 좋아요, 저장, 즐겨찾기\n## 효과\n- 즉시 확인: 켜지면 아이콘이 채워져 상태를 바로 앎\n- 즐거움: 켜질 때 살짝 커졌다 돌아오는 작은 애니메이션(micro-interaction)\n## 구현\n- 아이콘 옆 개수는 누르는 즉시 바꿈(서버 응답을 기다리지 않음)\n- 사진 [[double-tap|더블 탭]]으로 켜기도 함\n## 대안\n- [[checkbox|토글 스위치]]: 설정을 켜고 끌 때',
     ask: '상품 카드에 하트 like button을 넣어 줘. 누르면 빨갛게 채우고 살짝 튀는 애니메이션을 보여 줘. 옆의 숫자는 1 올려 줘.',
     rel: ['icon-button', 'double-tap', 'checkbox'],
     parts: [
@@ -674,7 +777,7 @@
     desc: '기본 동작 버튼과 다른 옵션을 여는 ▾ 버튼이 붙어 있는 형태',
     aka: ['분할 버튼', '드롭다운 버튼', '옵션 버튼'],
     find: '버튼 오른쪽에 작은 화살표 버튼 두개로 나뉜 버튼 저장 옵션',
-    more: '두 부분으로 된 버튼이에요. 왼쪽은 기본 동작을 바로 실행해요. 오른쪽 ▾를 누르면 다른 동작 목록이 나와요. GitHub의 ‘Merge pull request ▾’ 버튼이 예예요.',
+    more: '두 부분으로 된 버튼. 왼쪽은 기본 동작을 바로 실행, 오른쪽 ▾는 다른 동작 목록을 엶\n## 사용\n- 대부분 같은 동작을 쓰지만 가끔 다른 방식이 필요할 때(예: ‘Merge pull request ▾’)\n## 효과\n- 빠른 기본 실행: 자주 쓰는 동작은 한 번에\n- 공간 절약: 비슷한 동작을 한 버튼에 묶음\n## 구현\n- 두 부분 사이에 세로선\n- 목록 → [[dropdown-menu|드롭다운 메뉴]]\n## 대안\n- [[button|버튼 종류]] 여러 개: 동작이 2개뿐일 때',
     ask: '‘저장’ 버튼을 split button으로 바꿔 줘. 오른쪽 ▾를 누르면 ‘다른 이름으로 저장’과 ‘PDF로 내보내기’ 메뉴를 보여 줘.',
     rel: ['dropdown-menu', 'button'],
     parts: [
@@ -728,7 +831,7 @@
     desc: '누르면 내용을 복사하고 잠깐 ‘복사됨’으로 바뀌는 버튼',
     aka: ['클립보드 복사', '복사하기', 'Copy to Clipboard'],
     find: '복사 아이콘 눌렀더니 체크로 바뀜 계좌번호 복사 코드 복사 링크 복사',
-    more: '누르면 옆의 값을 클립보드에 복사해요. 계좌번호, 쿠폰 코드, 링크 옆에 둬요. 복사하면 아이콘이 잠깐 체크로 바뀌어요.',
+    more: '누르면 옆의 값을 클립보드에 복사하는 버튼\n## 사용\n- 계좌번호, 쿠폰 코드, 링크, 코드 상자\n## 효과\n- 실수 방지: 직접 드래그해 고르다 틀리지 않음\n## 구현\n- 복사하면 아이콘이 잠깐(약 2초) 체크로 바뀜\n- 화면 밖 값이면 [[toast|토스트]]로 알림\n## 대안\n- [[icon-button|아이콘 버튼]]: 공유 같은 다른 동작',
     ask: '쿠폰 코드 옆에 copy button을 넣어 줘. 누르면 아이콘을 2초 동안 체크 표시와 ‘복사됨’으로 바꿔 줘.',
     rel: ['toast', 'icon-button'],
     parts: [
@@ -766,7 +869,7 @@
     desc: '누르면 다른 페이지로 이동하는 밑줄 글자',
     aka: ['하이퍼링크', '링크', '앵커', '인라인 링크'],
     find: '밑줄 글자 파란 글씨 누르면 이동 하이퍼링크 약관 보기',
-    more: '문장 안에서 다른 페이지로 이동하는 글자예요. 보통 파란색이나 밑줄로 구분해요. 마우스를 올리면 밑줄이 생기거나 진해져요.',
+    more: '문장 안에서 다른 페이지로 이동하는 글자\n## 사용\n- 본문 속 참고 페이지, 약관, 더 읽을 곳\n## 효과\n- 흐름 유지: 문장을 끊지 않고 이동할 곳을 알림\n## 구현\n- 파란색이나 밑줄로 구분. 마우스를 올리면 밑줄이 생기거나 진해짐\n- 링크 글자만 읽어도 어디로 가는지 알게 씀(‘여기’ 대신 ‘환불 규정’)\n## 대안\n- [[button|버튼 종류]]: 이동이 아니라 행동을 실행할 때',
     ask: '약관 안내 문장의 ‘이용약관’과 ‘개인정보 처리방침’을 text link로 만들어 줘. 마우스를 올리면 밑줄을 보여 줘.',
     rel: ['button', 'breadcrumb'],
     parts: [
@@ -796,7 +899,7 @@
     desc: '손잡이를 끝까지 밀어야 실행되는 확인 장치',
     aka: ['밀어서 잠금 해제', '슬라이드 투 액션', '스와이프 버튼', 'Slide Button'],
     find: '밀어서 잠금해제 끝까지 밀기 옆으로 밀어서 확인 송금 밀기',
-    more: '손잡이를 끝까지 밀어야 실행돼요. 송금처럼 실수하면 곤란한 행동에 써요. 중간에 놓으면 손잡이가 처음 자리로 돌아가요.',
+    more: '손잡이를 끝까지 밀어야 실행되는 컨트롤\n## 사용\n- 실수하면 곤란한 행동(예: 송금, 전원 끄기, 주문 확정)\n## 효과\n- 실수 방지: 스치듯 누르는 것으로는 실행되지 않음\n- 흐름 유지: 확인 창 없이도 신중함을 요구\n## 구현\n- 중간에 놓으면 처음 자리로 돌아감\n## 대안\n- [[modal|모달]](confirmation dialog): 데스크톱, 설명이 필요할 때',
     ask: '송금 확인 버튼을 slide to confirm으로 바꿔 줘. 끝까지 밀었을 때만 송금해 줘. 중간에 놓으면 손잡이를 처음 자리로 돌려 줘.',
     rel: ['swipe-action', 'slider', 'modal'],
     parts: [
@@ -852,7 +955,7 @@
     desc: '오른쪽 위 프로필 사진을 누르면 열리는 내 계정 메뉴',
     aka: ['유저 메뉴', '프로필 메뉴', '내 정보 메뉴', 'User Menu', 'Profile Dropdown'],
     find: '오른쪽 위 프로필 사진 누르면 메뉴 로그아웃 내 정보 설정 동그란 사진',
-    more: '화면 오른쪽 위의 avatar를 누르면 열려요. 맨 위에 이름과 이메일을 보여 줘요. 그 아래에 프로필, 설정, 로그아웃을 둬요. 로그아웃은 맨 아래에 따로 떼어 둬요.',
+    more: '화면 오른쪽 위의 [[avatar|아바타]]를 누르면 열리는 계정 관련 메뉴\n## 사용\n- 로그인한 사용자가 있는 모든 서비스\n## 효과\n- 일관된 위치: 계정 기능은 늘 오른쪽 위에 있다는 관례를 따름\n## 구현\n- 맨 위 이름과 이메일, 아래 프로필·설정, 맨 아래에 떨어진 로그아웃\n## 대안\n- [[dropdown-menu|드롭다운 메뉴]]: 계정 외의 명령',
     ask: '헤더 오른쪽 avatar를 누르면 account menu를 열어 줘. 맨 위에 이름과 이메일, 그 아래에 ‘프로필’, ‘설정’을 넣어 줘. 구분선 아래에 ‘로그아웃’을 넣어 줘.',
     rel: ['avatar', 'dropdown-menu', 'gnb'],
     parts: [
@@ -901,7 +1004,7 @@
     desc: '버튼을 누르면 아래로 펼쳐지는 명령 목록',
     aka: ['드롭다운', '풀다운 메뉴', '메뉴 버튼', '명령 메뉴'],
     find: '누르면 아래로 펼쳐지는 메뉴 화살표 버튼 목록 펼침',
-    more: 'Dropdown menu는 할 일(명령)의 목록이에요. 버튼을 누르면 아래로 펼쳐져요. 값을 고르는 select와 모양이 비슷해요. 그러나 메뉴는 할 일을 고르는 데 써요.\n\n항목 오른쪽에 ›가 있으면 하위 메뉴가 있다는 뜻이에요. 마우스를 올리면 옆으로 다음 단계 메뉴(nested submenu)가 열려요.',
+    more: '버튼을 누르면 아래로 펼쳐지는 명령 목록\n## 사용\n- 한 버튼에 여러 명령을 담을 때(예: 더보기 ⋯, 정렬, 내보내기)\n## 효과\n- 화면 정리: 자주 쓰지 않는 명령을 숨겨 둠\n## 구현\n- 항목 오른쪽 ›는 하위 메뉴. 마우스를 올리면 옆으로 nested submenu가 열림\n- 위험한 명령은 빨간 글자, 맨 아래\n## 대안\n- [[select|드롭다운과 피커]]: 명령이 아니라 값을 고를 때\n- [[context-menu|컨텍스트 메뉴]]: 누른 대상에 맞는 명령',
     ask: '‘새로 만들기’ 버튼 바로 아래에 dropdown menu를 열어 줘. 항목은 문서, 폴더, 공유야. ‘공유’에 마우스를 올리면 nested submenu로 ‘링크 복사’, ‘이메일’을 열어 줘.',
     rel: ['context-menu', 'select', 'split-button', 'cascader'],
     parts: [
@@ -973,7 +1076,7 @@
     desc: '오른쪽 클릭이나 길게 누른 자리에 뜨는 메뉴',
     aka: ['우클릭 메뉴', '오른쪽 클릭 메뉴', '바로가기 메뉴', '팝업 메뉴'],
     find: '오른쪽 클릭 우클릭 마우스 오른쪽 버튼 메뉴 길게 누르면 나오는 메뉴',
-    more: 'Context menu는 누른 대상에 맞는 명령만 보여 줘요. 데스크톱에서는 오른쪽 클릭으로, 모바일에서는 길게 눌러서(long press) 열어요. 마우스나 손가락이 있던 자리에 떠요.\n\n삭제처럼 되돌리기 어려운 명령은 빨간 글자로 맨 아래에 두고, 선으로 나눠요.',
+    more: '누른 대상에 맞는 명령만 그 자리에 보여 주는 메뉴\n## 사용\n- 데스크톱 오른쪽 클릭, 모바일 [[long-press|길게 누르기]]\n- 파일, 메시지, 목록 항목처럼 대상마다 할 일이 다를 때\n## 효과\n- 맥락 맞춤: 지금 대상에 쓸 수 있는 명령만 보여 줌\n- 빠른 실행: 마우스나 손가락이 있던 자리에 뜸\n## 구현\n- 되돌리기 어려운 명령은 빨간 글자로 맨 아래, 선으로 나눔\n- 숨은 기능이라 같은 명령을 다른 곳에도 둠\n## 대안\n- [[dropdown-menu|드롭다운 메뉴]]: 눈에 보이는 버튼으로 열 때',
     ask: '파일을 오른쪽 클릭하면 마우스 위치에 context menu를 열어 줘. 항목은 열기, 이름 바꾸기, 삭제야. 삭제는 빨간 글자로 맨 아래에 두고 선으로 나눠 줘. 모바일에서는 길게 누르면 같은 메뉴를 열어 줘.',
     rel: ['dropdown-menu', 'long-press', 'bottom-sheet'],
     parts: [
@@ -1041,7 +1144,7 @@
     desc: '여러 단계를 열마다 차례로 골라 하나의 값을 정하는 선택 상자',
     aka: ['단계별 선택', '연쇄 선택', '다단계 셀렉트', 'Cascading Dropdown', 'Multi-level Select'],
     find: '시 구 동 차례로 고르기 지역 선택 열이 옆으로 늘어나는 선택 카테고리 단계 선택',
-    more: '선택 상자를 열면 첫 열에 큰 분류가 나와요. 하나를 고르면 오른쪽에 다음 열이 열려요. 마지막 열에서 고르면 값이 ‘서울 / 강남구 / 역삼동’처럼 정해져요. 주소와 상품 분류에 써요.',
+    more: '열을 하나씩 열어 가며 계층이 있는 값을 고르는 입력\n## 사용\n- 주소(시 / 구 / 동), 상품 분류처럼 단계가 정해진 값\n## 효과\n- 한눈에 경로: 앞 단계 선택을 보면서 다음 단계를 고름\n## 구현\n- 하나를 고르면 오른쪽에 다음 열, 마지막 열에서 고르면 ‘서울 / 강남구 / 역삼동’\n## 대안\n- [[drill-down|드릴다운 메뉴]]: 좁은 화면\n- [[select|드롭다운과 피커]] 여러 개: 단계가 2개뿐일 때',
     ask: '주소 입력에 cascader를 써 줘. 시·도, 시·군·구, 동 순서로 열을 열어 줘. 고른 값은 ‘서울 / 강남구 / 역삼동’ 형식으로 보여 줘.',
     rel: ['select', 'dropdown-menu', 'drill-down'],
     parts: [
@@ -1106,7 +1209,7 @@
     desc: '항목을 누르면 메뉴 전체가 다음 단계 목록으로 밀려 바뀌는 메뉴',
     aka: ['단계 이동 메뉴', '슬라이드 메뉴', '계층 메뉴', 'Sliding Menu', 'Push Menu'],
     find: '메뉴 누르면 옆으로 넘어가서 하위 목록 뒤로 버튼 모바일 카테고리 메뉴 단계별',
-    more: '모바일처럼 좁은 화면에서 써요. 항목을 누르면 지금 목록이 왼쪽으로 밀려나고 하위 목록이 들어와요. 맨 위의 ‘‹ 뒤로’로 앞 단계에 돌아가요. 옆으로 펼치는 submenu와 달리 한 번에 한 단계만 보여요.',
+    more: '항목을 누르면 지금 목록이 밀려나고 하위 목록이 들어오는 메뉴\n## 사용\n- 모바일처럼 좁은 화면의 여러 단계 메뉴(예: 설정, 분류)\n## 효과\n- 공간 절약: 한 번에 한 단계만 보여 줌\n## 구현\n- 맨 위 ‘‹ 뒤로’로 앞 단계\n- 들어갈 때 [[push|푸시]] 전환\n## 대안\n- [[dropdown-menu|드롭다운 메뉴]]의 submenu: 넓은 화면\n- [[cascader|캐스케이더]]: 값을 고를 때',
     ask: '모바일 카테고리 메뉴를 drill-down menu로 만들어 줘. 항목을 누르면 하위 목록을 오른쪽에서 밀어 넣어 줘. 맨 위에 ‘‹ 상위 이름’ 뒤로 버튼을 넣어 줘.',
     rel: ['dropdown-menu', 'drawer', 'push'],
     parts: [
@@ -1150,7 +1253,7 @@
     desc: '단축키로 띄워 검색하듯 기능을 실행하는 창',
     aka: ['⌘K 메뉴', '명령 팔레트', '퀵 오픈', '스포트라이트 검색'],
     find: '단축키 검색창 명령 실행 cmd k 컨트롤 k 빠른 실행',
-    more: '단축키(⌘K 또는 Ctrl+K)를 누르면 화면 가운데에 검색창이 떠요. 기능 이름을 입력해 바로 실행해요. VS Code, Notion, Slack에서 써요.',
+    more: '단축키(⌘K, Ctrl+K)로 여는, 기능 이름을 입력해 바로 실행하는 검색창\n## 사용\n- 기능이 많은 도구(예: VS Code, Notion, Slack)\n## 효과\n- 빠른 실행: 메뉴 위치를 몰라도 이름으로 찾음\n- 숙련자 속도: 손을 키보드에서 떼지 않음\n## 구현\n- 화면 가운데 [[modal|모달]]처럼 뜸\n- 명령 옆에 단축키 표시 → [[kbd|단축키 표시]]\n## 대안\n- [[search-bar|검색창]]: 기능이 아니라 내용을 찾을 때',
     ask: 'Ctrl+K(Mac은 ⌘K)를 누르면 화면 중앙에 command palette를 열어 줘. 입력한 글자에 맞춰 명령 목록을 걸러 줘.',
     rel: ['search-bar', 'modal'],
     parts: [
@@ -1211,7 +1314,7 @@
     desc: '사이트 어디서나 맨 위에 보이는 주 메뉴',
     aka: ['헤더 메뉴', '상단 메뉴', '메인 메뉴', '내비게이션 바', 'Navbar'],
     find: '맨 위 메뉴 상단 메뉴 줄 홈페이지 위쪽 메뉴 헤더',
-    more: '모든 페이지 맨 위에 있는 주 메뉴예요. 한국 웹 업계에서는 GNB라고 불러요. AI에게는 top navigation bar라고 말하세요. 메뉴에 마우스를 올리면 넓은 패널이 내려오고 하위 메뉴가 여러 열로 보이기도 해요. 이것을 mega menu라고 해요. 하위 메뉴가 많은 쇼핑몰에서 많이 써요. 바를 화면 끝에 붙이지 않고 조금 띄워 둥글게 만들면 floating navbar라고 해요. 랜딩 페이지에서 자주 써요.',
+    more: '모든 페이지 맨 위에 있는 사이트의 주 메뉴. 한국 업계 이름 GNB\n## 사용\n- 웹사이트 전체 이동\n- mega menu: 마우스를 올리면 넓은 패널에 하위 메뉴가 여러 열로. 하위 메뉴가 많은 쇼핑몰\n- floating navbar: 화면 끝에서 띄워 둥글게. 랜딩 페이지\n## 효과\n- 일관된 이동: 어느 페이지에서나 같은 자리\n## 구현\n- 왼쪽 로고, 가운데 메뉴, 오른쪽 검색·계정 아이콘\n- 지금 섹션 강조\n## 대안\n- [[lnb|LNB (로컬 내비게이션)]]: 한 섹션 안의 메뉴\n- [[drawer|내비게이션 드로어]]: 좁은 화면',
     ask: 'top navigation bar의 메뉴에 마우스를 올리면 그 메뉴 아래로 밑줄이 이동하게 해 줘. ‘쇼핑’에 마우스를 올리면 mega menu를 열어 패션, 뷰티, 리빙 세 열로 보여 줘.',
     rel: ['lnb', 'sticky-header', 'account-menu'],
     parts: [
@@ -1276,7 +1379,7 @@
     desc: '한 섹션 안에서만 쓰는 하위 메뉴',
     aka: ['사이드 메뉴', '서브 메뉴', '좌측 메뉴', 'SNB'],
     find: '왼쪽 메뉴 옆 메뉴 마이페이지 메뉴 하위 메뉴',
-    more: '한 섹션 안의 세부 페이지를 오가는 메뉴예요. 보통 왼쪽에 세로 목록으로 있어요. 한국 웹 업계에서는 LNB라고 불러요.',
+    more: '한 섹션 안의 세부 페이지를 오가는 세로 메뉴. 한국 업계 이름 LNB\n## 사용\n- 고객센터, 마이페이지, 문서처럼 한 섹션에 하위 페이지가 많은 곳\n## 효과\n- 섹션 안 이동: 같은 수준의 페이지를 한 번에\n- 현재 위치 확인: 지금 페이지가 강조됨\n## 구현\n- 보통 왼쪽 세로 목록\n## 대안\n- [[gnb|GNB (글로벌 내비게이션)]]: 사이트 전체 메뉴\n- [[breadcrumb|브레드크럼]]: 경로만 보여 줄 때',
     ask: '마이페이지 왼쪽에 sidebar navigation을 넣어 줘. 항목은 주문 내역, 쿠폰, 포인트, 회원 정보야. 현재 페이지 항목은 배경색으로 강조해 줘.',
     rel: ['gnb', 'tabs', 'drawer'],
     parts: [
@@ -1320,7 +1423,7 @@
     desc: '화면 맨 위에서 뒤로 가기, 제목, 주요 버튼을 담는 줄',
     aka: ['내비게이션 바', '툴바', '헤더', '타이틀 바', '앱 헤더'],
     find: '화면 위 제목 줄 뒤로가기 화살표 위쪽 바 상단 제목',
-    more: '화면 맨 위의 줄이에요. 왼쪽에 뒤로 가기, 가운데에 제목, 오른쪽에 액션 아이콘이 있어요. iOS에서는 navigation bar라고 해요. Android에서는 top app bar 또는 toolbar라고 해요. 스크롤할 때 바가 붙거나 숨거나 작아지는 방식은 sticky header에서 설명해요.',
+    more: '화면 맨 위의 줄. 왼쪽 뒤로 가기, 가운데 제목, 오른쪽 액션 아이콘\n## 사용\n- 모바일 앱의 거의 모든 화면\n- iOS 이름 navigation bar, Android 이름 top app bar(toolbar)\n## 효과\n- 현재 위치 확인: 제목으로 지금 화면을 앎\n- 빠른 뒤로: 늘 같은 자리의 뒤로 가기\n## 구현\n- 스크롤할 때 붙거나 숨거나 작아짐 → [[sticky-header|고정 헤더]], [[hide-header|숨는 헤더]]\n## 대안\n- [[gnb|GNB (글로벌 내비게이션)]]: 웹사이트',
     ask: '상품 상세 화면에 top app bar를 넣어 줘. 왼쪽은 뒤로 가기, 가운데는 상품명, 오른쪽은 공유 아이콘이야.',
     rel: ['sticky-header', 'icon-button', 'tab-bar'],
     parts: [
@@ -1362,7 +1465,7 @@
     desc: '스크롤 위치에 맞춰 옆 목차의 현재 항목이 강조됨',
     aka: ['스크롤스파이', '목차', 'TOC', '앵커 메뉴', '플로팅 목차'],
     find: '옆에 목차 읽는 위치 표시 스크롤 따라 목차 강조 문서 목차',
-    more: '긴 글 옆에 목차가 고정돼요. 지금 읽는 섹션이 목차에서 자동으로 강조돼요. 목차를 누르면 그 섹션으로 이동해요.',
+    more: '긴 글 옆에 고정된 목차에서, 지금 읽는 섹션을 자동으로 강조하는 표시\n## 사용\n- 긴 문서, 도움말, 기술 블로그\n## 효과\n- 현재 위치 확인: 지금 어느 소제목을 읽는지 앎\n- 빠른 이동: 목차를 눌러 그 섹션으로\n## 구현\n- 섹션이 화면 위쪽에 닿을 때 강조를 바꿈(IntersectionObserver)\n## 대안\n- [[scroll-progress|스크롤 진행 바]]: 남은 분량만 보여 줄 때',
     ask: '긴 글 오른쪽에 scrollspy table of contents를 고정해 줘. 스크롤하면 지금 읽는 섹션을 목차에서 진하게 표시해 줘.',
     rel: ['sticky-header', 'scroll-progress', 'link'],
     demo: {
@@ -1401,7 +1504,7 @@
     desc: '편집 화면 위에 떠 있는 도구 버튼 묶음',
     aka: ['도구 막대', '툴 팔레트', '하단 툴바', 'Tool Palette', 'Dock'],
     find: '그림판 도구 모음 떠있는 아이콘 묶음 펜 선택 도구 아래쪽 떠 있는 바',
-    more: '편집 화면 위에 도구 버튼을 한 줄로 띄워 둬요. 고른 도구는 진하게 표시해요. 디자인 툴과 화이트보드에서 흔해요. 페이지 이동 메뉴인 floating navbar와 달리 지금 화면에서 쓰는 도구를 담아요. 글자를 드래그해 고르면 그 바로 위에 작은 서식 툴바가 뜨기도 해요. 이것을 text selection toolbar(bubble menu)라고 해요. 굵게, 기울임, 링크 같은 버튼이 있고 선택을 풀면 사라져요.',
+    more: '편집 화면 위에 도구 버튼을 한 줄로 띄워 둔 바\n## 사용\n- floating toolbar: 디자인 툴, 화이트보드\n- text selection toolbar(bubble menu): 글자를 고르면 그 위에 뜨는 서식 버튼(굵게, 기울임, 링크)\n## 효과\n- 작업 공간 확보: 고정된 큰 바 대신 작게 띄움\n- 맥락 맞춤: 선택한 글자 바로 위에 필요한 도구만\n## 구현\n- 고른 도구는 진하게, 묶음 사이는 세로선\n- bubble menu는 선택을 풀면 사라짐\n## 대안\n- [[gnb|GNB (글로벌 내비게이션)]]의 floating navbar: 도구가 아니라 페이지 이동',
     ask: '캔버스 아래 가운데에 floating toolbar를 넣어 줘. 도구는 선택, 펜, 도형, 글자야. 고른 도구는 검은 배경으로 표시해 줘.',
     rel: ['gnb', 'icon-button', 'tabs'],
     parts: [
@@ -1472,7 +1575,7 @@
     desc: '스크롤해도 화면 아래에 붙어 있는 핵심 행동 버튼',
     aka: ['하단 CTA', '플로팅 버튼 바', '고정 버튼', '바텀 버튼', '스티키 버튼'],
     find: '화면 아래 고정된 구매 버튼 스크롤해도 아래 붙은 버튼 결제 버튼 하단',
-    more: '가장 중요한 버튼을 화면 아래에 고정해요. 스크롤해도 언제든 누를 수 있어요. 버튼 위에 흰 그라데이션을 깔아 내용을 자연스럽게 가려요.',
+    more: '가장 중요한 버튼을 화면 아래에 고정해 언제든 누를 수 있게 하는 배치\n## 사용\n- 상품 상세의 ‘구매하기’, 폼의 ‘다음’처럼 화면의 목적이 하나일 때\n## 효과\n- 행동 유도: 스크롤해도 늘 보여 바로 누름\n- 엄지 접근성: 손가락이 닿기 쉬운 아래쪽\n## 구현\n- 버튼 위에 흰 그라데이션으로 내용을 자연스럽게 가림\n- [[home-indicator|홈 인디케이터]] 영역 위에 둠\n## 대안\n- [[fab|플로팅 버튼]]: 아이콘 하나로 충분할 때',
     ask: '상품 상세 화면에 sticky bottom CTA를 넣어 줘. 버튼은 ‘장바구니’와 ‘바로 구매’야. 버튼 영역 위쪽에 흰 그라데이션을 깔아 줘.',
     rel: ['sticky-header', 'button', 'fab'],
     parts: [
@@ -1517,7 +1620,7 @@
     desc: '웹사이트 하단에 뜨는 쿠키 사용 동의 요청 띠',
     aka: ['쿠키 배너', '쿠키 팝업', '쿠키 동의', '개인정보 동의 배너', 'Cookie Notice'],
     find: '쿠키 허용 모두 허용 거부 웹사이트 아래 쿠키 안내 동의 배너',
-    more: '쿠키 사용 동의를 받는 배너예요. 보통 웹사이트 아래에 떠요. 유럽 서비스에서는 법으로 요구되는 경우가 많아요.',
+    more: '웹사이트가 쿠키를 쓰기 전에 동의를 받는 배너\n## 사용\n- 유럽 등 법이 동의를 요구하는 지역의 서비스\n## 효과\n- 법 준수: 개인정보 규정(GDPR 등)을 지킴\n## 구현\n- 보통 화면 아래. ‘모두 허용’, ‘거부’, ‘설정’ 버튼\n- 거부를 허용과 같은 크기로 둬야 함(지역에 따라 법적 요구)\n## 대안\n- [[banner|배너]]: 다른 안내\n- [[modal|모달]]: 동의 전에 화면을 막아야 할 때',
     ask: '사이트에 처음 들어오면 하단에 cookie consent banner를 보여 줘. 버튼은 ‘모두 허용’, ‘필수만 허용’, ‘설정’이야. 하나를 고르면 다시 보여 주지 마.',
     rel: ['banner', 'modal'],
     demo: {
@@ -1537,7 +1640,7 @@
     desc: '옆에서 서랍처럼 밀려 나오는 메뉴 패널',
     aka: ['사이드 메뉴', '사이드 드로어', '슬라이드 메뉴', '오프캔버스 메뉴', '전체 메뉴'],
     find: '왼쪽에서 나오는 메뉴 옆에서 튀어나오는 메뉴 서랍 슬라이드 메뉴',
-    more: '평소에는 숨어 있는 메뉴 패널이에요. hamburger menu를 누르면 옆에서 나와요. hamburger menu는 가로줄 세 개(≡) 아이콘 버튼이에요. 메뉴가 열리면 아이콘이 X로 바뀌기도 해요. 뒤 화면은 어둡게 덮여요. 오른쪽에서 나오는 정보 패널은 side panel이라고 해요.',
+    more: '평소에는 숨어 있다가 햄버거 버튼(≡)을 누르면 옆에서 나오는 메뉴 패널\n## 사용\n- 메뉴가 많지만 화면이 좁은 곳(모바일 웹, 반응형 사이트)\n## 효과\n- 화면 확보: 메뉴를 숨겨 내용 영역을 넓게 씀\n- 단점: 숨어 있어 메뉴를 덜 쓰게 됨\n## 구현\n- hamburger menu: 가로줄 세 개. 열리면 X로 바뀌기도 함\n- 뒤 화면은 backdrop으로 어둡게\n- 오른쪽에서 나오는 정보 패널은 [[side-sheet|사이드 시트]]\n## 대안\n- [[tab-bar|탭바]]: 주요 화면이 5개 이하일 때',
     ask: 'hamburger menu를 누르면 왼쪽에서 navigation drawer가 나오게 해 줘. 너비는 화면의 80%로 해 줘. 바깥 backdrop을 누르면 닫히게 해 줘.',
     rel: ['bottom-sheet', 'gnb'],
     parts: [
@@ -1585,7 +1688,7 @@
     desc: '작은 사진을 누르면 어두운 배경 위에 크게 띄워 보여 줌',
     aka: ['이미지 뷰어', '사진 확대 보기', '갤러리 뷰어', '이미지 팝업'],
     find: '사진 누르면 크게 보기 이미지 확대 검은 배경 사진 넘기기',
-    more: '작은 사진을 누르면 어두운 배경 위에 크게 보여 줘요. 좌우로 넘겨 다른 사진을 봐요.',
+    more: '작은 사진을 누르면 어두운 배경 위에 크게 보여 주는 보기 화면\n## 사용\n- 상품 사진, 갤러리, 게시글 첨부 사진\n## 효과\n- 집중: 주변을 어둡게 해 사진만 보게 함\n- 맥락 유지: 닫으면 원래 페이지 그 자리\n## 구현\n- 좌우로 넘겨 다른 사진, ‘2 / 8’ 개수 표시\n- [[pinch-zoom|핀치]]로 확대\n- 작은 사진에서 커지는 [[shared-element|공유 요소 전환]]\n## 대안\n- [[carousel|캐러셀]]: 페이지 안에서 바로 넘겨 볼 때',
     ask: '리뷰 사진 썸네일을 누르면 lightbox로 크게 열어 줘. 좌우로 넘기면 다른 사진을 보여 줘. X를 누르면 닫아 줘.',
     rel: ['modal', 'pinch-zoom', 'push', 'carousel'],
     parts: [
@@ -1649,7 +1752,7 @@
     desc: '알림·위치·카메라 사용 허락을 받기 전후에 띄우는 안내',
     aka: ['권한 팝업', '접근 권한 안내', '프리퍼미션', '권한 프라이밍', '알림 허용 요청'],
     find: '알림 허용 위치 권한 카메라 접근 허용 안 함 허용 팝업 접근 권한 안내',
-    more: '운영체제의 권한 요청 창은 한 번 거절되면 다시 띄우기 어려워요. 그래서 먼저 앱의 안내 화면으로 왜 필요한지 설명해요. 이것을 permission priming이라고 해요.',
+    more: '운영체제의 권한 요청 창을 띄우기 전에, 왜 필요한지 앱이 먼저 설명하는 화면(permission priming)\n## 사용\n- 알림, 위치, 카메라처럼 운영체제 권한이 필요한 기능을 처음 쓸 때\n## 효과\n- 허용률 향상: 이유를 알면 더 많이 허용함\n- 기회 보존: 운영체제 창은 한 번 거절되면 다시 띄우기 어려움. 앱 화면에서 거절하면 나중에 다시 물을 수 있음\n## 구현\n- 기능을 쓰려는 바로 그 순간에 물음. 앱을 켜자마자 묻지 않음\n## 대안\n- [[onboarding|온보딩]]: 앱 소개 중에 함께 물을 때',
     ask: '알림 권한을 바로 요청하지 마. 먼저 permission priming screen을 bottom sheet로 보여 줘. 문구는 ‘배송 소식을 알려 드릴까요?’야. ‘알림 받기’를 누르면 그때 시스템 권한 창을 열어 줘.',
     rel: ['bottom-sheet', 'modal', 'onboarding'],
     demo: {
@@ -1675,7 +1778,7 @@
     desc: '앱을 안 보고 있어도 화면 위에서 내려오는 알림',
     aka: ['헤드업 알림', '알림 배너(OS)', '노티', '노티피케이션', '인앱 알림'],
     find: '위에서 내려오는 알림 휴대폰 알림 카톡 오듯 상단 알림 배너',
-    more: '서버가 보내는 알림이에요. 앱을 보고 있지 않아도 휴대폰 화면 위에서 내려와요. 앱 안에서 비슷하게 띄우는 알림은 in-app notification이라고 해요.',
+    more: '앱을 보고 있지 않아도 서버가 보내 휴대폰 화면 위에 내려오는 알림\n## 사용\n- 메시지, 배송 상태, 예약 알림처럼 사용자가 지금 알아야 할 일\n## 효과\n- 재방문: 앱 밖에 있는 사용자를 다시 부름\n- 단점: 너무 자주 보내면 알림을 끔\n## 구현\n- 운영체제 허락이 필요 → [[permission|권한 요청]]\n- 앱 안에서 비슷하게 띄우면 in-app notification\n## 대안\n- [[toast|토스트]], [[banner|배너]]: 앱 안의 알림\n- [[badge|뱃지]]: 조용히 개수만',
     ask: '배송이 시작되면 ‘상품이 출발했어요’ push notification을 보내 줘. 알림을 누르면 배송 조회 화면을 열어 줘.',
     rel: ['toast', 'banner', 'badge'],
     demo: {
@@ -1699,7 +1802,7 @@
     desc: '끝났을 때 체크 표시가 그려지거나 색종이가 터짐',
     aka: ['완료 애니메이션·컨페티', '완료 애니메이션', '성공 화면', '완료 화면', '체크 애니메이션', '컨펌 화면'],
     find: '체크 표시 그려짐 완료 화면 성공 초록 체크 결제 완료 동그라미 체크 색종이 터짐 축하 폭죽',
-    more: 'Success checkmark animation은 작업이 끝나면 체크 표시가 그려지며 성공을 알려요. 주문과 송금 완료 화면에 써요. 아래에 다음 행동 버튼을 함께 둬요.\n\nConfetti animation은 축하할 때 색종이 조각이 터져 흩날리는 효과예요. 목표 달성이나 첫 구매처럼 특별한 순간에만 써요. 자주 쓰면 의미가 약해져요.',
+    more: '작업이 성공적으로 끝났음을 움직임으로 알리는 표시\n## 사용\n- success checkmark: 주문, 송금, 제출 완료 화면\n- confetti: 목표 달성, 첫 구매처럼 특별한 순간\n## 효과\n- 안심: 작업이 확실히 끝났음을 앎\n- 성취감: confetti로 축하 분위기\n## 구현\n- 체크 표시가 선으로 그려짐\n- 아래에 다음 행동 버튼\n- confetti는 자주 쓰면 의미가 약해짐\n## 대안\n- [[toast|토스트]]: 작은 작업의 결과',
     ask: '송금이 끝나면 success checkmark animation을 보여 줘. 초록 원 안에 체크 표시를 그려 줘. 첫 주문을 완료하면 화면 위에서 confetti animation을 터뜨려 줘. ‘첫 주문 축하해요!’ 문구도 보여 줘.',
     rel: ['toast', 'count-up'],
     parts: [
@@ -1773,7 +1876,7 @@
     desc: '보여 줄 내용이 없을 때 그 이유와 다음 행동을 알려 주는 화면',
     aka: ['엠티 스테이트', '빈 화면', '제로 스테이트', '결과 없음', 'No Data'],
     find: '아무것도 없을 때 화면 내역 없음 비어 있음 검색 결과 없음 일러스트',
-    more: '보여 줄 내용이 없을 때의 화면이에요. 빈 화면 대신 아이콘, 안내 문구, 행동 버튼을 보여 줘요.',
+    more: '보여 줄 내용이 없을 때, 빈 화면 대신 보여 주는 안내 화면\n## 사용\n- 아직 데이터가 없을 때(첫 사용), 검색 결과가 없을 때, 모두 처리했을 때\n## 효과\n- 오해 방지: 오류가 아니라 비어 있을 뿐임을 알림\n- 다음 행동: 무엇을 하면 채워지는지 버튼으로 안내\n## 구현\n- 아이콘이나 그림, 안내 문구, 행동 버튼\n## 대안\n- [[error-state|에러 화면]]: 불러오기에 실패했을 때\n- [[skeleton|스켈레톤]]: 아직 불러오는 중일 때',
     ask: '장바구니가 비었을 때 empty state를 보여 줘. 가운데에 아이콘, ‘장바구니가 비어 있어요’ 문구, ‘상품 둘러보기’ 버튼을 넣어 줘.',
     rel: ['error-state', 'skeleton', 'banner'],
     demo: {
@@ -1789,7 +1892,7 @@
     desc: '불러오기에 실패했을 때 원인과 ‘다시 시도’를 보여 주는 화면',
     aka: ['오류 화면', '에러 페이지', '404 페이지', '네트워크 오류 화면', 'Retry'],
     find: '오류 났을 때 화면 다시 시도 버튼 인터넷 연결 끊김 404 페이지 없음',
-    more: '불러오기에 실패했을 때의 화면이에요. 무엇이 잘못됐는지 쉬운 말로 알려 줘요. ‘다시 시도’ 버튼을 함께 둬요. 없는 주소의 화면은 404 page라고 해요.',
+    more: '불러오기에 실패했을 때 무엇이 잘못됐는지 알리고 다시 시도하게 하는 화면\n## 사용\n- 네트워크 오류, 서버 오류, 없는 주소(404 page)\n## 효과\n- 불안 해소: 쉬운 말로 무슨 일인지 알림\n- 복구: ‘다시 시도’ 버튼으로 바로 해결\n## 구현\n- 그림, 쉬운 오류 문구(오류 코드는 작게), 다시 시도 버튼\n## 대안\n- [[empty-state|빈 상태]]: 오류가 아니라 내용이 없을 때\n- [[banner|배너]]: 화면 일부만 실패했을 때',
     ask: '목록 불러오기에 실패하면 error state를 보여 줘. 문구는 ‘연결이 불안정해요’, 버튼은 ‘다시 시도’야. 버튼을 누르면 목록을 다시 불러와 줘.',
     rel: ['empty-state', 'spinner', 'banner'],
     parts: [
@@ -1824,7 +1927,7 @@
     desc: '배경을 어둡게, 글자를 밝게 바꾼 화면 테마',
     aka: ['다크 테마', '어두운 모드', '야간 모드', '테마 전환', '라이트/다크'],
     find: '검은 배경 어두운 화면 밤 모드 테마 바꾸기 달 아이콘',
-    more: '어두운 배경에 밝은 글자를 쓰는 테마예요. 시스템 설정을 따르거나 앱 안의 토글로 바꿔요. 배경에는 순수한 검정보다 짙은 회색을 많이 써요.',
+    more: '어두운 배경에 밝은 글자를 쓰는 테마\n## 사용\n- 어두운 곳에서 오래 보는 앱, 사용자가 선택할 때\n## 효과\n- 눈부심 감소: 밤에 화면이 덜 밝음\n- 배터리 절약: OLED 화면에서\n## 구현\n- 시스템 설정을 따르거나 앱 안의 [[checkbox|토글 스위치]]\n- 배경은 순수한 검정보다 짙은 회색, 글자는 순수한 흰색보다 옅게\n## 대안\n- 없음. 밝은 테마와 짝을 이룸',
     ask: '설정에 테마 선택(라이트/다크/시스템 설정)을 넣어 줘. dark mode에서는 배경을 #121212, 카드를 #1E1E1E로 해 줘.',
     rel: ['checkbox', 'tabs'],
     demo: {
@@ -1848,7 +1951,7 @@
     desc: '앱을 켤 때 로고와 함께 잠깐 보이는 첫 화면',
     aka: ['스플래시', '로딩 화면', '인트로 화면', '런치 스크린', 'Launch Screen'],
     find: '앱 켤 때 로고 화면 처음 뜨는 화면 시작 화면 로딩 로고',
-    more: '앱을 켤 때 1~2초 동안 로고를 보여 주는 첫 화면이에요. iOS에서는 launch screen이라고 해요. 준비가 끝나면 바로 홈으로 넘어가요.',
+    more: '앱을 켤 때 1~2초 동안 로고를 보여 주는 첫 화면. iOS 이름 launch screen\n## 사용\n- 앱을 처음 켤 때, 준비하는 동안\n## 효과\n- 브랜드 인지: 로고를 먼저 보여 줌\n- 빈 화면 방지: 준비하는 동안 검은 화면 대신\n## 구현\n- 준비가 끝나면 바로 홈으로. 일부러 오래 두지 않음\n## 대안\n- [[skeleton|스켈레톤]]: 홈 화면을 바로 보여 주고 내용만 기다릴 때',
     ask: '앱을 실행하면 splash screen을 1초 보여 줘. 흰 배경 가운데에 로고가 살짝 커지며 나타나게 해 줘. 그다음 홈으로 fade 전환해 줘.',
     rel: ['onboarding', 'push'],
     demo: {
@@ -1867,7 +1970,7 @@
     desc: '상태를 알리는 글자 상자와 누를 수 있는 작은 선택값',
     aka: ['태그·칩', '태그', '라벨', '상태 라벨', '상태 뱃지', '플래그', '스티커'],
     find: '배송중 표시 작은 색깔 박스 상태 표시 품절 NEW BEST 라벨 알약 모양 작은 버튼 추천 검색어',
-    more: 'Tag는 상태나 분류를 알려 주는 작은 글자 상자예요. ‘배송 중’, ‘품절’, ‘NEW’ 같은 것이에요. 누를 수 없어요. 색으로 종류를 나눠요.\n\nChip은 짧은 정보나 선택값을 담는 작은 상자예요. 누를 수 있어요. 이 점이 tag와 달라요. 용도에 따라 filter chip, choice chip, input chip, suggestion chip으로 나눠요. 목록을 걸러 내는 chip은 filter chip에서, 입력값을 chip으로 바꾸는 칸은 tag input에서 설명해요.',
+    more: '상태나 분류를 알려 주는 작은 글자 상자\n## 사용\n- tag: 누를 수 없음. ‘배송 중’, ‘품절’, ‘NEW’\n- chip: 누를 수 있음. filter chip, choice chip, input chip, suggestion chip\n## 효과\n- 빠른 분류: 글을 읽지 않고 상태를 앎\n- 종류 구분: 색으로 나눔\n## 구현\n- 짧은 글자. 색만이 아니라 글자로도 구분\n## 대안\n- [[filter-chip|필터 칩]]: 목록을 거르는 chip\n- [[tag-input|태그 입력]]: 입력값을 chip으로 바꾸는 칸\n- [[badge|뱃지]]: 아이콘에 붙는 개수',
     ask: '주문 목록의 주문 상태를 색깔 status tag로 보여 줘. 결제 완료는 파랑, 배송 중은 주황, 배송 완료는 초록으로 해 줘. 검색창 아래에는 추천 검색어를 chip으로 보여 줘. chip을 누르면 그 검색어로 바로 검색해 줘.',
     rel: ['badge', 'filter-chip', 'tag-input'],
     parts: [
@@ -1920,7 +2023,7 @@
     desc: '원래 가격에 취소선을 긋고 할인율과 판매가를 강조',
     aka: ['취소선 가격', '정가 할인가', '할인율 표시', '세일 가격'],
     find: '취소선 가격 줄 그어진 가격 빨간 할인율 퍼센트 원가 할인가',
-    more: '한국 쇼핑몰에서 정해진 가격 표시 형식이에요. 정가는 회색 취소선으로 보여 줘요. 할인율은 빨간 굵은 글씨로 앞에 둬요. 판매가는 검정 굵은 글씨로 보여 줘요.',
+    more: '정가에 취소선을 긋고, 할인율과 판매가를 강조하는 가격 표시\n## 사용\n- 한국 쇼핑몰의 할인 상품\n## 효과\n- 할인 인지: 원래 가격과 비교해 싸다는 것을 바로 앎\n## 구현\n- 정가: 회색 취소선\n- 할인율: 빨간 굵은 글씨, 판매가 앞\n- 판매가: 검정 굵은 글씨\n## 대안\n- [[tag|태그]]: ‘특가’처럼 글자로만 알릴 때',
     ask: '상품 카드 가격을 strikethrough discount price로 보여 줘. 정가 49,000원은 회색 취소선으로 위에 둬. 그 아래에 빨간 ‘20%’와 굵은 ‘39,200원’을 넣어 줘.',
     rel: ['tag', 'card'],
     demo: {
@@ -1943,7 +2046,7 @@
     desc: '메뉴 옆에 키보드 단축키를 키캡 모양으로 보여 줌',
     aka: ['키캡', 'Kbd', '단축키 힌트', '키보드 단축키 라벨'],
     find: '메뉴 옆 ctrl c 단축키 표시 키보드 키 모양 커맨드 키',
-    more: '메뉴 옆에 ⌘C, Ctrl+K 같은 단축키를 작은 키 모양으로 보여 줘요. 숙련자가 더 빨리 쓰게 도와요. HTML의 <kbd> 태그로 만들어요.',
+    more: '메뉴나 버튼 옆에 ⌘C, Ctrl+K 같은 단축키를 작은 키 모양으로 보여 주는 표시\n## 사용\n- [[dropdown-menu|드롭다운 메뉴]], [[command-palette|커맨드 팔레트]], [[tooltip|툴팁]]\n## 효과\n- 학습: 자주 쓰는 기능의 단축키를 자연스럽게 익힘\n- 숙련자 속도: 마우스 없이 더 빨리\n## 구현\n- HTML <kbd> 태그\n- 운영체제에 맞춰 ⌘(Mac)와 Ctrl(Windows)을 바꿈\n## 대안\n- 없음. 메뉴 항목에 붙는 부가 표시',
     ask: '편집 메뉴의 각 항목 오른쪽 끝에 keyboard shortcut hint를 넣어 줘. 회색 키 모양으로 그려 줘. Mac은 ⌘, Windows는 Ctrl로 보여 줘.',
     rel: ['command-palette', 'dropdown-menu', 'tooltip'],
     demo: {
@@ -1968,21 +2071,19 @@
     desc: '접어 둔 내용을 눌러서 펼치고 다시 접는 UI',
     aka: ['아코디언·더보기', '아코디언', '접이식 메뉴', '펼침 메뉴', '익스팬더', 'Collapse', '토글 목록', 'FAQ 목록'],
     find: '누르면 펼쳐짐 접었다 폈다 자주 묻는 질문 FAQ 화살표 눌러서 내용 보기 글 더보기 긴 글 접힘',
-    more: 'Accordion은 제목을 누르면 아래 내용이 펼쳐지고, 다시 누르면 접혀요. FAQ처럼 항목이 많을 때 써요. 하나만 펼치는 방식과 여러 개를 함께 펼치는 방식이 있어요.\n\nRead more toggle은 긴 글을 몇 줄만 보여 주고 끝에 ‘더보기’를 붙여요. 누르면 전체가 펼쳐지고 ‘접기’로 바뀌어요. 목록에 항목을 더 불러오는 load more button과 달라요.\n\n칸보다 긴 글자를 잘라 끝에 ‘…’을 붙이는 처리는 text truncation이에요. 한 줄만 남기거나 몇 줄까지 보여 주고 자를 수 있어요(line clamp).',
-    ask: 'FAQ를 accordion으로 만들어 줘. 질문을 누르면 답을 부드럽게 펼치고 화살표를 위로 돌려 줘. 리뷰 본문에는 read more toggle을 넣어 줘. 처음에는 2줄만 보여 주고 ‘더보기’를 누르면 전체를 펼쳐 줘. 상품명이 길면 한 줄로 자르고 ellipsis(…)를 붙여 줘.',
-    rel: ['tree', 'list', 'pagination'],
+    more: '긴 내용을 접어 두고, 사용자가 누를 때만 펼쳐 보게 하는 방식\n## 사용\n- accordion: 제목을 누르면 아래 내용이 펼쳐짐. FAQ, 설정 묶음처럼 항목이 많을 때\n- read more toggle: 긴 글을 몇 줄만 보여 주고 ‘더보기’. 리뷰, 소개 글\n## 효과\n- 화면 정리: 제목만 훑고 필요한 것만 엶\n- 찾기 쉬움: 질문 목록이 한 화면에 들어옴\n## 구현\n- 오른쪽 ▾ 아이콘이 열리면 뒤집힘\n- 하나만 펼치는 방식과 여러 개를 함께 펼치는 방식\n- 더보기를 누르면 ‘접기’로 바뀜\n## 대안\n- [[truncate|말줄임]]: 펼칠 필요 없이 잘라서 보여 줄 때\n- [[pagination|페이지네이션]](load more): 항목을 더 불러올 때\n- [[tree|트리 뷰]]: 여러 단계 계층',
+    ask: 'FAQ를 accordion으로 만들어 줘. 질문을 누르면 답을 부드럽게 펼치고 화살표를 위로 돌려 줘. 리뷰 본문에는 read more toggle을 넣어 줘. 처음에는 2줄만 보여 주고 ‘더보기’를 누르면 전체를 펼쳐 줘.',
+    rel: ['truncate', 'tree', 'pagination'],
     parts: [
       ['.ac:nth-child(1) .q', 'Accordion header', '질문 줄', 0, .5],
       ['.ac:nth-child(1) .q .ic', 'Chevron', '펼침 화살표', 1, .5],
       ['.ac:nth-child(1) .a', 'Panel', '펼쳐지는 내용', 0, .5],
-      ['.nm3', 'Text truncation (ellipsis)', '말줄임표', 1, .5],
       ['.rv', 'Truncated text', '잘린 글', 0, .5],
       ['.mr2', 'Read more toggle', '더보기 버튼', 1, .5],
     ],
     anat: {
-      cols: [['아코디언', 'Accordion', ['.s1']], ['말줄임표', 'Text truncation', ['.sp:nth-child(2)']], ['더보기', 'Read more toggle', ['.s3']]],
+      cols: [['아코디언', 'Accordion', ['.s1']], ['더보기', 'Read more toggle', ['.s3']]],
       html: '<div class="sp s1"><div class="ac op"><div class="q">배송은 얼마나 걸리나요?' + I.chevD + '</div><div class="a">보통 2~3일 안에 도착해요.</div></div><div class="ac"><div class="q">주문을 취소할 수 있나요?' + I.chevD + '</div><div class="a">결제 후 1시간 안에는 바로 취소돼요.</div></div></div>' +
-        '<div class="sp"><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터</b></div>' +
         '<div class="sp s3"><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨요.</p><span class="mr2">더보기</span></div>',
       css: '$ .s1{width:250px}$ .ac{border-bottom:1px solid #d1d6db}$ .ac:first-child{border-top:1px solid #d1d6db}$ .q{display:flex;align-items:center;justify-content:space-between;height:44px;font-weight:700}$ .q .ic{width:16px;height:16px;color:var(--mut)}' +
         '$ .op .q .ic{transform:rotate(180deg)}$ .a{padding:0 0 12px;color:#4e5968;font-size:12.5px}$ .ac:not(.op) .a{display:none}$ .q .ic{transition:transform .2s}$ .q,$ .mr2{cursor:pointer}$ .rv.ex{-webkit-line-clamp:unset}' +
@@ -2000,12 +2101,9 @@
       { id: 'read-more', ko: '더보기 (글 펼치기)', part: 'Read more toggle', en: 'Read more toggle',
         aka: ['더보기', '펼치기', '접기', '전체 보기', 'See More', 'Show More', 'Expandable Text'],
         find: '글 더보기 눌러서 펼치기 긴 글 접힘 ...더보기 접기' },
-      { id: 'truncate', ko: '말줄임표', part: 'Text truncation (ellipsis)', en: 'Truncation / Ellipsis',
-        aka: ['말줄임', '엘립시스', '텍스트 자르기', '줄임표 처리', '...처리', 'Line Clamp'],
-        find: '글자 잘림 점점점 ... 처리 한줄로 자르기 제목 길면 잘림 두줄 말줄임' },
     ],
     demo: {
-      html: '<div class="scr"><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터 5컬러</b><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨서 만족합니다.</p><span class="mr2">더보기</span>' +
+      html: '<div class="scr"><p class="rv">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨서 만족합니다.</p><span class="mr2">더보기</span>' +
         '<div class="fq"><div class="ac"><div class="q">배송은 얼마나 걸리나요?' + I.chevD + '</div><div class="a"><p>보통 2~3일 안에 도착해요.</p></div></div><div class="ac"><div class="q">주문을 취소할 수 있나요?' + I.chevD + '</div><div class="a"><p>배송 시작 전까지 취소할 수 있어요.</p></div></div></div></div>',
       css: '$ .nm3{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}$ .rv{margin:6px 0 2px;font-size:11px;line-height:1.5;color:#333;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}$ .rv.on{-webkit-line-clamp:6}' +
         '$ .mr2{font-size:10.5px;font-weight:700;color:var(--mut);border-radius:5px;padding:2px 3px;transition:background .15s}' +
@@ -2024,12 +2122,43 @@
   });
 
   T(N, {
+    id: 'truncate', ko: '말줄임', en: 'Text Truncation / Ellipsis',
+    ai: 'Text truncation with ellipsis',
+    desc: '칸보다 긴 글자를 자르고 끝에 ‘…’을 붙임',
+    aka: ['말줄임표', '엘립시스', '텍스트 자르기', '줄임표 처리', '...처리', 'Line Clamp', 'Truncation'],
+    find: '글자 잘림 점점점 ... 처리 한줄로 자르기 제목 길면 잘림 두줄 말줄임',
+    more: '정해진 칸보다 긴 글자를 잘라 내고, 잘린 자리에 ‘…’(ellipsis)을 붙이는 처리\n## 사용\n- 칸 크기가 정해진 곳의 긴 글자(예: 상품명, 파일 이름, 알림 미리보기)\n- 한 줄로 자름: 제목, 표의 칸\n- 여러 줄까지 보여 주고 자름(line clamp): 카드 요약, 리뷰 미리보기\n## 효과\n- 배치 유지: 글자 길이와 상관없이 카드와 줄 높이가 같음\n- 잘림 표시: ‘…’로 글이 더 있다는 것을 알림\n## 구현\n- 한 줄: white-space: nowrap; overflow: hidden; text-overflow: ellipsis\n- 여러 줄: -webkit-line-clamp\n- 잘린 전체 글은 [[tooltip|툴팁]]이나 상세 화면에서 보여 줌\n- 파일 이름은 확장자가 보이게 가운데를 자르기도 함(middle truncation)\n## 대안\n- [[accordion|접고 펼치기]](read more): 그 자리에서 전체를 펼쳐 볼 때',
+    ask: '상품 카드의 상품명이 길면 한 줄로 자르고 끝에 ellipsis(…)를 붙여 줘. 상품 설명은 2줄까지 보여 주고 line clamp로 잘라 줘.',
+    rel: ['accordion', 'card', 'tooltip'],
+    parts: [
+      ['.nm3', 'Single-line truncation', '한 줄 말줄임', 1, .5],
+      ['.ds3', 'Multi-line clamp', '여러 줄 말줄임', 1, .5],
+    ],
+    anat: {
+      html: '<div class="sp"><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터</b><p class="ds3">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요. 세탁 후에도 보풀이 거의 안 생겨요.</p></div>',
+      css: '$ .sp{width:220px}$ .nm3{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}$ .ds3{margin:8px 0 0;color:#4e5968;font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+    },
+    demo: {
+      html: '<div class="scr"><div class="pc"><div class="th c4"></div><div class="tx3"><b class="nm3">[단독 특가] 프리미엄 구스다운 롱패딩 오버핏 후드 탈부착 겨울 아우터 5컬러</b><p class="ds3">두께감이 적당해서 한겨울에도 충분히 따뜻해요. 소매 기장도 딱 맞고 색감이 사진보다 더 예뻐요.</p></div></div></div>',
+      css: '$ .pc{display:flex;gap:10px;align-items:flex-start;transition:width .8s;width:100%}$ .pc .th{width:54px;height:54px;flex:none}$ .tx3{min-width:0;flex:1}' +
+        '$ .nm3{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}$ .ds3{margin:4px 0 0;font-size:10.5px;color:#4e5968;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}',
+      play: async S => {
+        await S.w(1000);
+        await S.anim(900, t => { S.q('.pc').style.width = (100 - 35 * t) + '%'; });
+        await S.w(1200);
+        await S.anim(900, t => { S.q('.pc').style.width = (65 + 35 * t) + '%'; });
+        await S.w(800);
+      },
+    },
+  });
+
+  T(N, {
     id: 'kanban', ko: '칸반 보드', en: 'Kanban Board',
     ai: 'Kanban board',
     desc: '할 일 카드를 단계별 열 사이로 끌어 옮기는 보드',
     aka: ['칸반', '보드 뷰', '태스크 보드', '스크럼 보드'],
     find: '할일 진행중 완료 열 카드 옮기기 트렐로 보드 업무 관리',
-    more: '‘할 일 / 진행 중 / 완료’처럼 단계별 열을 둬요. 업무 카드를 끌어 다음 열로 옮겨요. Trello와 Jira가 대표적이에요.',
+    more: '‘할 일 / 진행 중 / 완료’처럼 단계별 열을 두고 업무 카드를 옮기는 보드\n## 사용\n- 업무 관리(예: Trello, Jira)\n## 효과\n- 흐름 파악: 어느 단계에 일이 몰렸는지 한눈에 봄\n- 직관적 진행: 카드를 옮기는 것이 곧 상태 변경\n## 구현\n- 카드를 끌어 다음 열로 → [[drag-drop|드래그]]\n- 열 머리글에 카드 개수\n## 대안\n- [[table|테이블]]: 속성을 비교할 때',
     ask: '업무 목록을 3열 kanban board로 보여 줘. 열은 ‘할 일 / 진행 중 / 완료’야. 카드를 끌어서 다른 열로 옮기게 해 줘.',
     rel: ['drag-drop', 'card'],
     parts: [
@@ -2094,7 +2223,7 @@
     desc: '사람을 나타내는 동그란 프로필 이미지',
     aka: ['프로필 사진', '프로필 이미지', '유저 아이콘', '프사'],
     find: '동그란 프로필 사진 사람 얼굴 동그라미 이니셜 동그라미',
-    more: '사람을 나타내는 동그란 프로필 이미지예요. 사진이 없으면 이름 첫 글자나 기본 사람 아이콘을 보여 줘요. 오른쪽 아래의 작은 점은 presence indicator예요. 접속 상태를 알려요. 초록은 온라인, 노랑은 자리 비움, 빨강은 방해 금지, 회색은 오프라인이에요. 여러 사람은 avatar를 살짝 겹쳐 나열해요. 이것을 avatar stack이라고 해요. 넘치는 인원은 ‘+5’ 같은 숫자 원으로 줄여요. 참가자와 공동 작업자를 보여 줄 때 써요.',
+    more: '사람을 나타내는 동그란 프로필 이미지\n## 사용\n- 댓글, 채팅, 계정 메뉴, 참가자 목록\n## 효과\n- 빠른 식별: 이름보다 얼굴·색으로 사람을 빨리 찾음\n- presence indicator: 오른쪽 아래 점으로 접속 상태(초록 온라인, 노랑 자리 비움, 빨강 방해 금지, 회색 오프라인)\n## 구현\n- 사진이 없으면 이름 첫 글자나 기본 사람 아이콘\n- avatar stack: 여러 사람을 살짝 겹쳐 나열, 넘치면 ‘+5’\n## 대안\n- [[badge|뱃지]]: 사람이 아니라 개수',
     ask: '댓글 작성자 이름 왼쪽에 32px 원형 avatar를 넣어 줘. 프로필 사진이 없으면 이름 첫 글자와 무작위 배경색으로 보여 줘. avatar 오른쪽 아래에 presence indicator를 붙여 줘. 모임 카드에는 참가자 avatar stack을 넣어 줘. 4명까지 겹쳐 보여 주고 나머지는 ‘+N’ 원으로 표시해 줘.',
     rel: ['badge', 'chat-bubble'],
     parts: [
@@ -2146,7 +2275,7 @@
     desc: '채팅에서 내 메시지와 상대 메시지를 담는 둥근 상자',
     aka: ['채팅 버블', '메시지 버블', '대화 말풍선', '채팅 UI'],
     find: '채팅 말풍선 카톡 대화 오른쪽 내 메시지 왼쪽 상대 메시지 읽음 표시',
-    more: '채팅에서 메시지를 담는 둥근 상자예요. 내 메시지는 오른쪽에 강조색으로, 상대 메시지는 왼쪽에 회색으로 둬요. 옆에 보낸 시간과 읽음 표시를 붙여요. 상대가 메시지를 쓰는 동안에는 말풍선 안에서 점 세 개가 차례로 튀어요. 이것을 typing indicator라고 해요. 메시지가 오면 그 자리에 실제 말풍선이 나타나요.',
+    more: '채팅에서 메시지 하나를 담는 둥근 상자\n## 사용\n- 메신저, 고객 상담, AI 채팅\n## 효과\n- 발신자 구분: 내 메시지는 오른쪽 강조색, 상대는 왼쪽 회색\n- 대화 흐름: 시간 순서로 위에서 아래로 쌓여 대화를 따라감\n## 구현\n- 옆에 보낸 시간과 읽음 표시\n- typing indicator: 상대가 쓰는 동안 점 세 개가 차례로 튐\n- 상대 쪽에는 [[avatar|아바타]]\n## 대안\n- 댓글 목록: 대화가 아닌 의견 모음',
     ask: '1:1 문의 화면을 chat bubbles 형태로 바꿔 줘. 내 메시지는 오른쪽 파란 말풍선, 상담원 메시지는 왼쪽 회색 말풍선이야. 옆에 보낸 시간을 작게 넣어 줘. 상담원이 답을 쓰는 동안 typing indicator를 보여 줘.',
     rel: ['avatar', 'spinner'],
     parts: [
@@ -2195,7 +2324,7 @@
     desc: '폴더처럼 상위·하위 항목을 들여쓰기로 펼쳐 보는 구조',
     aka: ['트리', '계층 목록', '폴더 트리', '트리 메뉴', 'Nested List'],
     find: '폴더 안에 폴더 들여쓰기 펼치기 화살표 계층 구조 파일 탐색기',
-    more: '폴더처럼 상위와 하위 항목을 들여쓰기로 보여 줘요. ▸를 누르면 하위 항목이 펼쳐져요. 파일 탐색기와 문서 목차에 써요.',
+    more: '폴더처럼 상위와 하위 항목을 들여쓰기로 보여 주는 목록\n## 사용\n- 파일 탐색기, 문서 목차, 조직도\n## 효과\n- 구조 파악: 무엇이 무엇 안에 있는지 앎\n- 필요한 만큼만: 원하는 단계만 펼침\n## 구현\n- ▸를 누르면 하위 항목이 펼쳐지고 ▾로 바뀜\n## 대안\n- [[accordion|접고 펼치기]]: 한 단계뿐일 때\n- [[breadcrumb|브레드크럼]]: 지금 경로만',
     ask: '사이드바의 문서 목록을 tree view로 만들어 줘. 폴더 옆 ▸를 누르면 하위 문서를 들여쓰기로 펼쳐 줘.',
     rel: ['accordion', 'breadcrumb', 'lnb'],
     parts: [
@@ -2229,7 +2358,7 @@
     desc: '일어난 일을 시간 순서대로 점과 선으로 이어 보여 줌',
     aka: ['진행 내역', '히스토리', '배송 조회 단계', '활동 기록', 'Activity Feed'],
     find: '세로 선 점 시간 순서 배송 조회 진행 상황 기록 순서대로',
-    more: '세로선 위에 점을 찍어 일을 시간 순서대로 보여 줘요. 배송 조회와 활동 기록에 써요. 현재 단계는 강조색 점으로 보여 줘요.',
+    more: '세로선 위에 점을 찍어 일을 시간 순서대로 보여 주는 목록\n## 사용\n- 배송 조회, 활동 기록, 변경 이력\n## 효과\n- 순서 파악: 무엇이 언제 일어났는지 앎\n- 현재 상태: 현재 단계는 강조색 점\n## 구현\n- 각 점 옆에 시간과 설명\n## 대안\n- [[step-indicator|스텝 인디케이터]]: 앞으로 할 단계를 보여 줄 때',
     ask: '배송 조회 화면에 vertical timeline을 넣어 줘. 단계는 ‘결제 완료 → 상품 준비 → 배송 출발 → 배송 완료’야. 현재 단계는 파란 점으로 강조해 줘.',
     rel: ['step-indicator', 'list'],
     demo: {
@@ -2256,7 +2385,7 @@
     desc: '두 이미지를 겹쳐 놓고 가운데 선을 끌어 전과 후를 비교',
     aka: ['비포 애프터 슬라이더', '전후 비교', '이미지 비교 슬라이더', 'Before/After Slider', 'Image Compare'],
     find: '전후 비교 사진 겹쳐서 선 끌기 비포 애프터 보정 전 후 가운데 선 좌우로',
-    more: '같은 크기의 이미지 두 장을 겹쳐요. 가운데 세로선의 왼쪽은 ‘전’, 오른쪽은 ‘후’ 이미지를 보여 줘요. 선의 손잡이(handle)를 끌면 보이는 비율이 바뀌어요. 사진 보정, 리디자인, 지도 비교에 써요. 두 칸의 너비를 바꾸는 resizable split view와 달라요. 여기서는 두 이미지가 같은 자리에 겹쳐 있어요.',
+    more: '같은 크기의 이미지 두 장을 겹치고, 가운데 세로선을 끌어 전과 후를 비교하는 컨트롤\n## 사용\n- 사진 보정, 리디자인, 지도·위성 사진 비교\n## 효과\n- 정확한 비교: 같은 자리를 겹쳐 차이를 바로 봄\n## 구현\n- 선의 왼쪽은 ‘전’, 오른쪽은 ‘후’\n- 손잡이(handle)를 끌어 보이는 비율을 바꿈\n## 대안\n- [[split-view|스플릿]]: 두 칸을 나란히 둘 때(겹치지 않음)',
     ask: '보정 전후 사진에 before-and-after comparison slider를 넣어 줘. 가운데 handle을 끌면 경계선을 옮겨 줘. 위쪽 모서리에 ‘Before’와 ‘After’ 라벨을 넣어 줘. 키보드 화살표로도 움직이게 해 줘.',
     rel: ['split-view', 'slider', 'lightbox'],
     parts: [
@@ -2323,7 +2452,7 @@
     desc: '페이지 맨 아래 회사 정보·약관·고객센터를 모아 둔 영역',
     aka: ['하단 정보', '바닥글', '풋터', '사이트 하단', 'FNB'],
     find: '맨 아래 회사 정보 사업자 정보 약관 개인정보 처리방침 고객센터 번호',
-    more: '페이지 맨 아래의 정보 영역이에요. 한국 웹사이트에는 사업자 정보, 이용약관, 개인정보 처리방침, 고객센터 연락처가 거의 꼭 들어가요.',
+    more: '페이지 맨 아래의 정보 영역\n## 사용\n- 모든 웹사이트. 한국 사이트에는 사업자 정보, 이용약관, 개인정보 처리방침, 고객센터 연락처가 거의 꼭 들어감\n## 효과\n- 신뢰: 회사 정보와 연락처를 공개\n- 보조 이동: 주 메뉴에 없는 페이지로 가는 길\n## 구현\n- 여러 열의 링크 묶음, 맨 아래 저작권 줄\n- [[infinite-scroll|무한 스크롤]]과 함께 쓰면 닿기 어려움\n## 대안\n- 없음',
     ask: '모든 페이지 하단에 footer를 넣어 줘. 이용약관과 개인정보 처리방침 링크, 고객센터 번호, 사업자 정보를 넣어 줘. 글씨는 작은 회색으로 해 줘.',
     rel: ['gnb', 'hero'],
     demo: {
@@ -2347,7 +2476,7 @@
     desc: '화면 너비에 따라 배치가 자동으로 바뀌는 구성',
     aka: ['반응형 웹', '반응형 디자인', '브레이크포인트', '모바일 대응', '적응형 레이아웃'],
     find: '화면 줄이면 배치가 바뀜 모바일 PC 다르게 3열에서 1열로 창 크기 따라',
-    more: '화면 너비에 따라 배치가 자동으로 바뀌어요. 넓으면 여러 열, 좁으면 한 열이에요. 배치가 바뀌는 너비 기준을 breakpoint라고 해요(예: 768px).',
+    more: '화면 너비에 따라 배치가 자동으로 바뀌는 방식\n## 사용\n- 휴대폰, 태블릿, 데스크톱에서 모두 쓰는 웹사이트\n## 효과\n- 하나로 모두: 사이트 하나로 모든 화면 크기에 맞춤\n## 구현\n- breakpoint: 배치가 바뀌는 너비 기준(예: 768px)\n- 넓으면 여러 열, 좁으면 한 열 → [[grid-view|그리드]]\n- 좁으면 메뉴를 [[drawer|내비게이션 드로어]]로\n## 대안\n- 적응형(adaptive): 화면 크기별로 따로 만든 화면',
     ask: '상품 목록을 responsive layout으로 만들어 줘. breakpoint는 1024px 이상 4열, 768px 이상 3열, 그보다 작으면 2열이야.',
     rel: ['grid-view', 'drawer', 'split-view'],
     demo: {
@@ -2375,7 +2504,7 @@
     desc: '목록 끝을 흐리게 하거나 그림자를 넣어 더 스크롤할 내용이 있다고 알림',
     aka: ['스크롤 그림자', '페이드 아웃 가장자리', '스크롤 힌트', 'Scroll Shadow', 'Fade Mask'],
     find: '목록 끝이 흐려짐 아래 더 있다는 표시 가장자리 그라데이션 스크롤 그림자 잘린 느낌',
-    more: '스크롤되는 영역의 끝을 흐리게 해요. 내용이 더 있다는 신호예요. 맨 끝까지 내리면 흐림이 사라져요. 맨 위에서 내려오면 위쪽에도 흐림이 생겨요. CSS의 mask-image로 만들어요.',
+    more: '스크롤되는 영역의 끝을 흐리게 해 내용이 더 있음을 알리는 처리(scroll shadow)\n## 사용\n- 가로 스크롤 목록, 높이가 정해진 스크롤 상자\n## 효과\n- 더 있음 암시: 잘린 내용이 있다는 것을 앎\n## 구현\n- 맨 끝까지 내리면 흐림이 사라지고, 내려오면 위쪽에도 생김\n- CSS mask-image\n## 대안\n- 다음 항목을 일부 보여 주기 → [[carousel|캐러셀]]',
     ask: '설정 목록에 scroll-edge fade를 넣어 줘. 아래에 더 내용이 있으면 아래 24px를 흐리게 해 줘. 맨 아래에 닿으면 흐림을 없애 줘. 위로 스크롤할 내용이 있으면 위쪽도 흐리게 해 줘.',
     rel: ['carousel', 'list', 'scroll-progress'],
     parts: [
@@ -2418,7 +2547,7 @@
     desc: '처음 쓰는 사람에게 핵심 기능을 몇 장의 화면으로 소개',
     aka: ['워크스루', '튜토리얼', '인트로 슬라이드', '앱 소개 화면', '가입 안내'],
     find: '처음 설치하면 나오는 소개 화면 넘기는 설명 화면 시작하기 버튼 건너뛰기',
-    more: '앱을 처음 열었을 때 2~4장의 화면으로 핵심 가치를 소개해요. 아래에 page indicator dots, 오른쪽 위에 ‘건너뛰기’, 마지막 장에 ‘시작하기’ 버튼이 있어요.',
+    more: '앱을 처음 열었을 때 2~4장의 화면으로 핵심 가치를 소개하는 화면\n## 사용\n- 처음 설치한 사용자, 큰 업데이트 직후\n## 효과\n- 가치 전달: 무엇을 할 수 있는 앱인지 먼저 앎\n- 단점: 대부분 건너뜀. 짧게\n## 구현\n- 아래 [[page-indicator|페이지 인디케이터]], 오른쪽 위 ‘건너뛰기’, 마지막 장 ‘시작하기’\n## 대안\n- [[coachmark|코치마크]]: 실제 화면 위에서 기능 위치를 알릴 때\n- [[empty-state|빈 상태]]: 첫 화면에서 할 일을 안내',
     ask: '첫 실행 때 3장짜리 onboarding carousel을 보여 줘. 옆으로 넘기게 해 줘. 아래에 page indicator dots, 오른쪽 위에 ‘건너뛰기’, 마지막 장에 ‘시작하기’ 버튼을 넣어 줘.',
     rel: ['carousel', 'coachmark', 'splash'],
     demo: {
@@ -2445,7 +2574,7 @@
     desc: '요금제 카드 여러 장을 나란히 놓고 추천 플랜을 강조',
     aka: ['가격표', '플랜 비교', '요금제 카드', '프라이싱', '구독 플랜'],
     find: '요금제 비교 베이직 프로 가격 카드 추천 플랜 강조 월간 연간',
-    more: '요금제를 카드로 나란히 놓고 기능 차이를 비교해요. 추천 요금제는 테두리와 ‘인기’ badge로 강조해요. 위에 월간/연간 전환을 두는 경우가 많아요.',
+    more: '요금제를 카드로 나란히 놓고 기능 차이를 비교하는 표\n## 사용\n- 구독형 서비스의 요금 페이지\n## 효과\n- 비교: 무엇을 더 받는지 한눈에 봄\n- 선택 유도: 추천 요금제를 강조해 결정을 도움\n## 구현\n- 추천 요금제는 테두리와 ‘인기’ [[badge|뱃지]]\n- 위에 월간/연간 전환 → [[tabs|상단 탭]](segmented control)\n## 대안\n- [[table|테이블]]: 기능이 많아 줄마다 비교할 때',
     ask: '요금제 페이지에 pricing table을 만들어 줘. 무료, 프로, 팀 세 카드를 나란히 놓아 줘. 프로는 ‘가장 인기’ badge와 파란 테두리로 강조해 줘. 위에 월간/연간 segmented control을 넣어 줘.',
     rel: ['tabs', 'card', 'badge'],
     demo: {
@@ -2472,7 +2601,7 @@
     desc: '스크롤하면 다음 카드가 올라와 앞 카드 위에 겹겹이 쌓임',
     aka: ['스택 카드', '스티키 카드 스택', '카드 쌓기', 'Sticky Stacking Cards', 'Card Stack Scroll'],
     find: '스크롤하면 카드가 위에 쌓임 카드 겹침 앞 카드 작아지고 뒤로 밀림 고정되며 쌓이는',
-    more: '카드마다 position: sticky를 줘서 위쪽에 차례로 붙게 해요. 다음 카드가 올라와 앞 카드를 덮어요. 덮인 카드는 살짝 작아지거나 어두워져요. 기능 소개나 작업 사례를 순서대로 보여 줄 때 써요.',
+    more: '스크롤하면 카드가 화면 위쪽에 차례로 붙고, 다음 카드가 앞 카드를 덮는 효과\n## 사용\n- 기능 소개, 작업 사례를 순서대로 보여 주는 랜딩 페이지\n## 효과\n- 순서 강조: 한 번에 한 장씩 집중\n- 연결감: 앞 카드가 남아 흐름이 이어짐\n## 구현\n- 카드마다 position: sticky\n- 덮인 카드는 살짝 작아지거나 어두워짐\n## 대안\n- [[fade|페이드]] up: 카드를 차례로 나타내기만 할 때',
     ask: '기능 소개 섹션을 stacking cards scroll effect로 만들어 줘. 카드가 화면 위에서 24px 지점에 붙게 해 줘. 다음 카드가 덮으면 앞 카드를 95%로 줄여 줘.',
     rel: ['fade', 'sticky-header', 'parallax'],
     parts: [
@@ -2527,7 +2656,7 @@
     desc: '틀렸을 때 입력칸이 좌우로 부르르 떨리는 반응',
     aka: ['셰이크', '흔들기', '도리도리 애니메이션', '오류 진동'],
     find: '비밀번호 틀리면 흔들림 좌우로 떨림 부르르 고개 젓기 에러',
-    more: '틀렸을 때 입력칸이 좌우로 떨리는 반응이에요. 빨간 테두리, 오류 메시지와 함께 써요. 휴대폰에서는 진동을 함께 주기도 해요.',
+    more: '틀렸을 때 요소가 좌우로 떨리는 반응\n## 사용\n- 비밀번호·인증번호가 틀렸을 때\n## 효과\n- 즉시 인지: 고개를 젓는 동작처럼 ‘아니’라는 뜻이 바로 전달됨\n## 구현\n- 빨간 테두리, 오류 문구와 함께 → [[validation|인라인 오류]]\n- 휴대폰에서는 짧은 진동\n- 0.3~0.5초, 3~4번\n## 대안\n- [[validation|인라인 오류]]만: 움직임이 과할 때',
     ask: '잠금 화면에서 비밀번호 4자리가 틀리면 점들에 shake animation을 넣어 줘. 점을 빨갛게 바꾼 다음 지워 줘.',
     rel: ['validation', 'otp'],
     demo: {
@@ -2551,7 +2680,7 @@
     desc: '누른 지점에서 물결이 퍼지는 터치 반응',
     aka: ['물결 효과', '잉크 효과', '터치 피드백', 'Ink Ripple'],
     find: '누르면 물결 퍼짐 동그랗게 번지는 효과 클릭 효과 안드로이드',
-    more: '누른 위치에서 원이 퍼지는 터치 반응이에요. Material Design의 대표적인 피드백이에요.',
+    more: '누른 위치에서 원이 퍼지는 터치 반응\n## 사용\n- [[material|머터리얼]] 디자인의 버튼, 목록 항목\n## 효과\n- 즉시 피드백: 눌렸다는 것과 누른 위치를 알림\n## 구현\n- 누른 좌표에서 원이 커지며 옅어짐\n## 대안\n- 색 변화(pressed state): 더 조용한 피드백',
     ask: '목록 항목과 버튼에 ripple effect를 넣어 줘. 누른 위치에서 연한 회색 원이 퍼지게 해 줘.',
     rel: ['button'],
     parts: [
@@ -2606,7 +2735,7 @@
     desc: '마우스가 있는 자리만 은은하게 밝아지며 카드 테두리가 빛남',
     aka: ['마우스 글로우', '스포트라이트 카드', '커서 따라 빛', 'Glow Card', 'Mouse Follow Glow'],
     find: '마우스 따라 빛나는 카드 커서 위치 밝아짐 테두리 빛 어두운 카드 글로우',
-    more: '카드 위에서 마우스를 움직이면 그 자리에 둥근 빛이 따라다녀요. 가까운 테두리도 함께 밝아져요. 어두운 배경의 랜딩 페이지에서 자주 써요. CSS 변수에 마우스 좌표를 넣고 radial-gradient로 만들어요.',
+    more: '카드 위에서 마우스를 움직이면 그 자리에 둥근 빛이 따라다니는 효과\n## 사용\n- 어두운 배경의 랜딩 페이지 카드\n## 효과\n- 반응감: 마우스에 반응해 화면이 살아 있는 느낌\n## 구현\n- CSS 변수에 마우스 좌표, radial-gradient\n- 가까운 테두리도 함께 밝힘\n- 터치 화면에는 효과가 없음\n## 대안\n- [[blur|글래스모피즘]]: 움직임 없이 깊이감',
     ask: '어두운 기능 카드 3개에 cursor spotlight hover effect를 넣어 줘. 마우스 위치에 지름 200px의 옅은 흰 빛을 따라다니게 해 줘. 가까운 카드 테두리도 밝게 해 줘.',
     rel: ['card', 'blur'],
     parts: [
@@ -2664,7 +2793,7 @@
     desc: '로고나 문구가 옆으로 끊김 없이 계속 흘러가는 띠',
     aka: ['마키', '흐르는 텍스트', '로고 슬라이더', 'Logo Carousel', 'Infinite Scroll Ticker'],
     find: '옆으로 계속 흘러가는 로고 줄 끝없이 흐르는 문구 띠 고객사 로고 흐름',
-    more: '같은 내용을 두 번 이어 붙여 옆으로 계속 흘려요. 끝과 처음이 이어져 끊김이 없어요. 고객사 로고 줄과 할인 문구 띠에 써요. 마우스를 올리면 멈추게 하는 경우가 많아요.\n\n한 줄 공간에서 공지나 순위가 몇 초마다 위로 바뀌는 것은 vertical news ticker예요. 한국 웹에서는 ‘롤링’이라고 불러요.',
+    more: '같은 내용을 두 번 이어 붙여 옆으로 끊김 없이 계속 흘리는 띠\n## 사용\n- 고객사 로고 줄, 할인 문구 띠\n- vertical news ticker: 한 줄 공간에서 공지·순위가 몇 초마다 위로 바뀜. 한국 이름 ‘롤링’\n## 효과\n- 공간 절약: 많은 항목을 한 줄에\n- 생동감: 움직임으로 시선을 끔\n## 구현\n- 끝과 처음이 이어지게 같은 내용을 두 번 둠\n- 마우스를 올리면 멈춤\n- 양 끝을 흐리게 → [[scroll-fade|스크롤 끝 흐림]]\n## 대안\n- [[carousel|캐러셀]]: 사용자가 직접 넘길 때',
     ask: '‘함께하는 회사’ 섹션의 로고들을 infinite marquee로 만들어 줘. 왼쪽으로 30초에 한 바퀴 흐르게 해 줘. 마우스를 올리면 멈추고, 양 끝은 흐리게 해 줘. 헤더 아래 한 줄 공지 영역은 vertical news ticker로 만들어 공지 3개를 3초마다 위로 바꿔 줘.',
     rel: ['carousel', 'scroll-fade', 'banner'],
     parts: [
@@ -2720,35 +2849,6 @@
         await S.toXY(30, 10, 500); S.hide(); await S.tick();
         await S.w(1000); await S.tick(); await S.w(300);
       },
-    },
-  });
-
-  T(N, {
-    id: 'text-shimmer', ko: '글자 반짝임', en: 'Text Shimmer',
-    ai: 'Shimmering text',
-    desc: '회색 글자 위로 밝은 띠가 계속 지나가며 처리 중임을 알리는 효과',
-    aka: ['시머 텍스트', '반짝이는 글자', '생각 중 표시', 'Shimmer text', 'Loading text', 'Text shimmer'],
-    find: '글자 위로 빛 지나감 반짝이는 글자 생각 중 AI 답변 기다리는 중 회색 글자 빛',
-    more: 'Text shimmer는 회색 글자 위로 밝은 띠가 왼쪽에서 오른쪽으로 계속 지나가요. ‘생각하는 중…’처럼 처리 중인 상태를 글자로 알려요. AI 답변을 기다리는 화면에서 많이 써요.\n\n회색 상자가 반짝이는 skeleton loader와 원리가 같아요.',
-    ask: 'AI 답변을 기다리는 동안 ‘생각하는 중…’ 문구에 shimmering text를 넣어 줘. 밝은 띠가 1.6초마다 왼쪽에서 오른쪽으로 지나가게 해 줘.',
-    rel: ['skeleton', 'spinner', 'chat-bubble', 'typewriter'],
-    parts: [
-      ['.sh2', 'Shimmering text', '반짝이는 글자', 1, .5],
-    ],
-    anat: {
-      html: '<div class="sp"><span class="sh2">생각하는 중…</span></div>',
-      css: '$ .sh2{font-size:17px;font-weight:600;background:linear-gradient(90deg,#8b95a1 30%,#e5e8eb 50%,#8b95a1 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}',
-      play: async S => {
-        for (let k = 0; k < 2; k++) await S.anim(1500, t => S.css('.sh2', { backgroundPosition: (100 - 200 * t) + '% 0' }), 'lin');
-      },
-    },
-    demo: {
-      html: '<div class="scr wide"><div class="q">이번 주 회의록을 요약해 줘</div><div class="ai mt8"><span class="sh2">생각하는 중…</span></div></div>',
-      css: '$ .q{margin-left:auto;width:fit-content;padding:7px 10px;border-radius:12px;background:var(--b);color:#fff;font-size:10.5px}$ .ai{padding:8px 10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--ln)}' +
-        '$ .sh2{font-size:12px;font-weight:700;color:transparent;background:linear-gradient(90deg,#8b95a1 0%,#8b95a1 40%,#e5e8eb 50%,#8b95a1 60%,#8b95a1 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:shm 1.6s linear infinite}' +
-        '@keyframes shm{from{background-position:100% 0}to{background-position:-150% 0}}',
-      play: async S => { await S.w(3200); },
-      rest: 0,
     },
   });
 })();

@@ -8,7 +8,7 @@
     desc: '기다리는 동안 빙글빙글 도는 로딩 표시',
     aka: ['로딩 인디케이터', '로더', '뺑뺑이', '로딩 아이콘', 'Activity Indicator'],
     find: '빙글빙글 도는 동그라미 로딩중 기다리는 표시 돌아가는 원',
-    more: '기다리는 동안 계속 도는 로딩 표시예요. 걸리는 시간을 모르는 짧은 대기에 써요. 기다림이 길면 skeleton이나 progress bar가 더 좋아요.',
+    more: '걸리는 시간을 모를 때, 기다리는 동안 한자리에서 계속 도는 로딩 표시\n## 사용\n- 걸리는 시간을 예측할 수 없는 짧은 대기(약 1~10초)\n- 버튼 하나, 작은 영역처럼 결과 화면의 모양을 알 수 없는 곳\n## 효과\n- 작동 중 알림: 화면이 멈춘 것이 아니라 처리 중임을 알림\n- 중복 입력 방지: 버튼 안에 넣으면 같은 버튼을 다시 누르지 않게 함\n## 구현\n- 원형, 점 세 개, iOS형(짧은 막대 여러 개)\n- 0.3초 안에 끝나는 일에는 표시하지 않음. 깜빡임만 생김\n## 대안\n- [[skeleton|스켈레톤]]: 다음 화면 모양을 예측할 수 있을 때\n- [[progress-bar|진행 바]]: 진행 정도를 계산할 수 있을 때',
     ask: '목록을 불러오는 동안 화면 가운데에 작은 loading spinner를 보여 줘. 다 불러오면 없애 줘.',
     rel: ['skeleton', 'progress-bar', 'button'],
     demo: {
@@ -25,12 +25,12 @@
   T(N, {
     id: 'skeleton', ko: '스켈레톤', en: 'Skeleton Screen',
     ai: 'Skeleton loader',
-    desc: '내용이 뜨기 전 자리에 회색 상자가 반짝이며 미리 보임',
-    aka: ['스켈레톤 UI', '스켈레톤 로딩', '시머', 'Shimmer', '플레이스홀더 로딩', '고스트 로딩'],
+    desc: '콘텐츠가 뜨기 전, 그 자리에 같은 모양의 회색 상자가 먼저 보임',
+    aka: ['스켈레톤 UI', '스켈레톤 로딩', '플레이스홀더 로딩', '고스트 로딩'],
     find: '로딩 중 회색 박스 반짝이는 회색 네모 뼈대 미리보기 로딩 반짝임',
-    more: '내용이 오기 전에 같은 모양의 회색 상자를 먼저 보여 줘요. 상자 위로 빛이 지나가는 효과(shimmer)를 줘요. spinner보다 덜 지루하고 화면이 덜 흔들려요.',
+    more: '콘텐츠가 완전히 로딩되지 않았을 때 임시로 보여 주는 뼈대 형태의 사용자 인터페이스\n## 사용\n- 사용자가 다음 화면 모양을 예측할 수 있는 곳(예: [[list|목록]]·피드·[[card|카드]])\n- 1초 이상 지연 시\n  - 너무 짧게 표시되면 효과를 보기 어렵고, 너무 길면 가짜 콘텐츠로 오해받을 수 있으므로 균형이 필요\n## 효과\n- 기대감 형성: 어떤 콘텐츠가 곧 나타날지 시각적으로 암시해 사용자에게 예측 가능성을 부여\n- 지각 속도 향상: 실제 로딩 속도를 단축하지 않더라도, 사용자 입장에서는 더 빠르게 느낌\n- 브랜딩 유지: 스켈레톤 UI에도 브랜드 컬러나 스타일을 적용함으로써 로딩 중에도 일관된 경험을 제공\n## 구현\n- [[shimmer|시머]]: 멈춘 회색 상자는 고장 난 화면처럼 보일 수 있어, ‘불러오는 중’임을 알리려고 더함\n## 대안\n- [[spinner|스피너]]: 모양을 모르거나 버튼 하나만 기다릴 때',
     ask: '피드를 불러오는 동안 카드 모양 skeleton loader를 3개 보여 줘. 왼쪽에서 오른쪽으로 지나가는 shimmer 효과를 넣어 줘.',
-    rel: ['spinner', 'progress-bar', 'card'],
+    rel: ['shimmer', 'spinner', 'progress-bar', 'card'],
     demo: {
       html: '<div class="scr"><div class="sk"><div class="r"><i class="a"></i><div class="grow"><i class="l" style="width:60%"></i><i class="l" style="width:35%"></i></div></div><i class="im"></i><i class="l" style="width:90%"></i><i class="l" style="width:70%"></i></div><div class="rl"><div class="r"><div class="av a3">지</div><div class="grow"><div class="t3">지우</div><div class="sm mut">10분 전</div></div></div><div class="im c2"></div><div class="sm">첫눈 오는 날 산책했어요</div></div></div>',
       css: '$ .sk,$ .rl{transition:opacity .3s}$ .rl{position:absolute;inset:14px;opacity:0}$ .on.rl{opacity:1}$ .sk.off{opacity:0}' +
@@ -44,6 +44,40 @@
       },
     },
   });
+  T(N, {
+    id: 'shimmer', ko: '시머', en: 'Shimmer',
+    ai: 'Shimmer effect',
+    desc: '회색 상자나 글자 위로 밝은 띠가 계속 지나가며 불러오는 중임을 알리는 효과',
+    aka: ['반짝임', '글자 반짝임', '시머 텍스트', 'Shimmering text', 'Text shimmer', 'Shimmer loading'],
+    find: '빛 지나감 반짝임 회색 상자 반짝 글자 위로 빛 생각 중 AI 답변 기다리는 중',
+    merged: [{ id: 'text-shimmer', ko: '글자 반짝임', part: 'Shimmering text', aka: ['생각 중 표시', 'Loading text'] }],
+    more: '회색 상자나 글자 위로 밝은 띠가 한 방향으로 계속 지나가는 로딩 효과\n## 사용\n- [[skeleton|스켈레톤]]의 회색 상자 위\n- 처리 중임을 글자로 알릴 때(예: AI 답변을 기다리는 동안 ‘생각하는 중…’)\n## 효과\n- 진행 표시: 멈춘 회색 상자나 글자가 고장 난 화면처럼 보이지 않게 함\n- 방향 암시: 글을 읽는 방향(왼쪽 → 오른쪽)으로 지나가 내용이 채워질 것을 암시\n## 구현\n- 배경에 밝은 띠가 있는 linear-gradient를 두고 background-position을 1.3~1.6초마다 반복 이동\n- 글자는 background-clip: text로 그 배경을 글자 모양으로 자름\n## 대안\n- 펄스(pulse): 띠 대신 상자 전체를 옅게 깜빡임',
+    ask: '피드를 불러오는 동안 skeleton loader에 shimmer effect를 넣어 줘. 밝은 띠가 1.5초마다 왼쪽에서 오른쪽으로 지나가게 해 줘.',
+    rel: ['skeleton', 'spinner', 'chat-bubble', 'typewriter'],
+    parts: [
+      ['.bx .hl', 'Highlight band', '밝은 띠', .5, 0],
+      ['.bx', 'Placeholder block', '회색 상자', 0, .5],
+      ['.sh2', 'Shimmering text', '반짝이는 글자', 1, .5],
+    ],
+    anat: {
+      html: '<div class="sp"><div class="bx"><i class="hl"></i></div></div><div class="sp"><span class="sh2">생각하는 중…</span></div>',
+      css: '$ .bx{position:relative;width:150px;height:44px;border-radius:6px;background:#eceef1;overflow:hidden}$ .hl{position:absolute;top:0;bottom:0;left:40%;width:30%;background:linear-gradient(90deg,#eceef1,#f8f9fa,#eceef1)}' +
+        '$ .sh2{font-size:17px;font-weight:600;background:linear-gradient(90deg,#8b95a1 30%,#e5e8eb 50%,#8b95a1 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}',
+      cols: [['상자', 'Shimmer effect', ['.sp:nth-child(1)']], ['글자', 'Shimmering text', ['.sp:nth-child(2)']]],
+      play: async S => {
+        for (let k = 0; k < 2; k++) await S.anim(1500, t => { S.css('.hl', { left: (-30 + 130 * t) + '%' }); S.css('.sh2', { backgroundPosition: (100 - 200 * t) + '% 0' }); }, 'lin');
+      },
+    },
+    demo: {
+      html: '<div class="scr wide"><div class="sk"><i class="l" style="width:80%"></i><i class="l" style="width:55%"></i></div><div class="ai mt8"><span class="sh2">생각하는 중…</span></div></div>',
+      css: '$ .sk i{display:block;height:10px;margin-top:7px;border-radius:5px;background:linear-gradient(90deg,#eceef1 25%,#f8f9fa 45%,#eceef1 65%);background-size:300% 100%;animation:shm 1.4s linear infinite}$ .ai{padding:8px 10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--ln)}' +
+        '$ .sh2{font-size:12px;font-weight:700;color:transparent;background:linear-gradient(90deg,#8b95a1 0%,#8b95a1 40%,#e5e8eb 50%,#8b95a1 60%,#8b95a1 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:shm2 1.6s linear infinite}' +
+        '@keyframes shm{from{background-position:100% 0}to{background-position:0 0}}@keyframes shm2{from{background-position:100% 0}to{background-position:-150% 0}}',
+      play: async S => { await S.w(3200); },
+      rest: 0,
+    },
+  });
+
 
   T(N, {
     id: 'progress-bar', ko: '진행 바', en: 'Progress Bar',
@@ -51,7 +85,7 @@
     desc: '작업이 얼마나 진행됐는지 채워지는 막대',
     aka: ['프로그레스 바', '진행률 표시줄', '로딩 바', '게이지 바'],
     find: '채워지는 막대 진행률 퍼센트 다운로드 진행 업로드 몇 퍼센트',
-    more: '작업이 얼마나 진행됐는지 막대가 채워지며 보여 줘요. 업로드와 설치처럼 끝이 정해진 작업에 써요. 걸리는 시간을 모르면 막대가 계속 움직이는 indeterminate 형태를 써요. 막대 대신 원의 테두리가 채워지면 progress ring이에요. ‘원형 진행률’ 카드를 보세요.',
+    more: '작업이 얼마나 진행됐는지 막대가 채워지는 정도로 보여 주는 표시\n## 사용\n- 끝이 정해진 작업(예: 업로드, 설치, 내보내기)\n- 몇 초 이상 걸려 사용자가 남은 시간을 궁금해하는 작업\n## 효과\n- 예측 가능성: 남은 양을 보여 줘 기다림을 견디기 쉽게 함\n- 멈춤 확인: 막대가 움직이면 작업이 계속 진행 중임을 앎\n## 구현\n- 확정형(determinate): 0~100%를 계산할 수 있을 때. 숫자 라벨을 함께 둠\n- 불확정형(indeterminate): 진행 정도를 모를 때 막대 조각이 계속 왕복\n## 대안\n- [[progress-ring|원형 진행률]]: 좁은 자리, 가운데에 숫자를 넣을 때\n- [[spinner|스피너]]: 짧고 진행 정도를 모를 때',
     ask: '사진 업로드 중에 파일마다 progress bar와 퍼센트를 보여 줘. 업로드가 끝나면 초록 체크로 바꿔 줘.',
     rel: ['progress-ring', 'spinner', 'scroll-progress', 'count-up'],
     parts: [
