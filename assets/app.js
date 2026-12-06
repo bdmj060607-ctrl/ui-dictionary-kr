@@ -5,7 +5,7 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let curId = null; // 지금 상세로 보고 있는 용어
-  const wide = window.matchMedia('(min-width: 1100px)'); // 이 폭 이상이면 상세를 분할 보기로
+  const wide = window.matchMedia('(min-width: 1280px)'); // 이 폭 이상이면 상세를 분할 보기로
 
   /* ---------- 데이터 정리 ---------- */
   const byId = {};
@@ -51,10 +51,12 @@
     c.count = c.items.length + c.smps.length;
   });
   const smpCats = s => s.cats.map(k => { const c = catOf(k[0]); const sub = k[1] && (c.subs || []).find(x => x[0] === k[1]); return c.name + (sub ? ' · ' + sub[1] : ''); });
+  /* 목록 보기: 그림 › 한국어 › 영어. 한국어·영어 글자를 누르면 각각 복사된다 */
+  const cpt = (text, en) => '<button type="button" class="cpt' + (en ? ' en' : '') + '" data-copy="' + esc(text) + '">' + esc(text) + '</button>';
   function smpHTML(s, withCat) {
-    return '<button type="button" class="smp" data-sid="' + s.id + '" data-copy="' + esc(s.ai) + '" title="' + esc(s.desc) + '">' +
-      '<span class="smp-fig">' + (s.svg || s.html) + '</span><span class="smp-nm"><b>' + esc(s.ko) + '</b><code>' + esc(s.ai) + '</code>' +
-      (withCat ? smpCats(s).map(n => '<small>' + esc(n) + '</small>').join('') : '') + '</span>' + I.copy + '</button>';
+    return '<div class="smp" data-sid="' + s.id + '" title="' + esc(s.desc) + '">' +
+      '<span class="smp-fig" aria-hidden="true">' + (s.svg || s.html) + '</span><span class="smp-nm">' + cpt(s.ko) + cpt(s.ai, 1) +
+      (withCat ? smpCats(s).map(n => '<small>' + esc(n) + '</small>').join('') : '') + '</span></div>';
   }
 
   /* 열 나누기: anat.cols = [[한국어, 'English name', [표본 선택자...]], ...]
@@ -66,7 +68,7 @@
     d.innerHTML = a.html;
     a.html = a.cols.map(([ko, en, sels]) => '<div class="col">' +
       sels.map(s => { const e = d.querySelector(':scope > ' + s); return e ? e.outerHTML : ''; }).join('') +
-      '<button type="button" class="cname" data-copy="' + en.replace(/"/g, '&quot;') + '">' + I.copy + '<b>' + ko + '</b><code>' + en + '</code></button></div>').join('');
+      '<span class="cname"><button type="button" class="cpt" data-copy="' + ko.replace(/"/g, '&quot;') + '">' + ko + '</button><button type="button" class="cpt en" data-copy="' + en.replace(/"/g, '&quot;') + '">' + en + '</button></span></div>').join('');
   });
 
   /* 데모 CSS 모으기 */
@@ -363,7 +365,7 @@
 
   function renderSections() {
     unobserveAll(list);
-    const cats = (curCat === 'all' ? CATS : CATS.filter(c => c.id === curCat)).filter(c => c.count);
+    const cats = CATS.filter(c => c.count);
     const smpBlock = c => {
       if (!c.smps.length) return '';
       if (!c.subs) return '<div class="smps">' + c.smps.map(s => smpHTML(s)).join('') + '</div>';
@@ -373,13 +375,14 @@
       }).join('');
     };
     list.innerHTML = cats.map(c =>
-      '<section class="sec" id="cat-' + c.id + '"><div class="sec-hd"><h2>' + esc(c.name) + '<span class="cnt">' + c.count + '</span></h2><p>' + esc(c.desc) +
+      '<section class="sec" id="cat-' + c.id + '" data-cat="' + c.id + '"><div class="sec-hd"><h2>' + esc(c.name) + '<code>' + c.id + '</code></h2><p>' + esc(c.desc) +
       '</p></div>' + (c.items.length ? '<div class="grid">' + c.items.map(cardHTML).join('') + '</div>' : '') + smpBlock(c) + '</section>'
     ).join('');
     $('#info').hidden = true;
     $('#empty').hidden = true;
     observeAll(list);
     markSelected();
+    watchSecs();
   }
 
   function renderResults(q, items) {
@@ -392,27 +395,95 @@
       (smps.length ? '<div class="smps">' + smps.map(s => smpHTML(s, true)).join('') + '</div>' : '') + '</section>' : '';
     observeAll(list);
     markSelected();
+    watchSecs();
   }
 
   function refresh() {
     const q = $('#q').value;
     const r = searchSmart(q);
-    document.querySelectorAll('.cat-btn').forEach(b => b.setAttribute('aria-pressed', String(!r && b.dataset.cat === curCat)));
     if (r) renderResults(q.trim(), r); else renderSections();
   }
 
-  /* 범주 버튼 */
-  $('#cats').innerHTML = '<button class="cat-btn" data-cat="all" aria-pressed="true">전체<small>' + (ordered.length + SAMPLES.length) + '</small></button>' +
-    CATS.filter(c => c.count).map(c => '<button class="cat-btn" data-cat="' + c.id + '" aria-pressed="false">' + esc(c.name) + '<small>' + c.count + '</small></button>').join('');
-  $('#cats').addEventListener('click', e => {
-    const b = e.target.closest('.cat-btn');
-    if (!b) return;
-    curCat = b.dataset.cat;
-    $('#q').value = '';
-    refresh();
-    const top = $('#main').getBoundingClientRect().top + window.scrollY - 130;
-    if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
-  });
+  /* 구분 이동: 넓은 화면은 왼쪽 사이드바, 600px 아래는 위 밑줄 탭.
+   * '전체' 목록을 스크롤하면 IntersectionObserver 로 지금 보이는 구분을 찾아 선택을 옮긴다.
+   * 선택 표시(사이드바 바탕, 탭 밑줄)는 한 장이 미끄러져 움직인다. */
+  const total = ordered.length + SAMPLES.length;
+  const navCats = CATS.filter(c => c.count);
+  $('#side').innerHTML = '<div class="side-in"><i class="ind" aria-hidden="true"></i>' +
+    '<button type="button" class="si on" data-cat="all" aria-current="true">전체<small>' + total + '</small></button>' +
+    navCats.map(c => '<button type="button" class="si" data-cat="' + c.id + '">' + esc(c.name) + '<small>' + c.count + '</small></button>').join('') + '</div>';
+  $('#cats').innerHTML = '<button type="button" class="cat-btn on" data-cat="all" aria-current="true">전체</button>' +
+    navCats.map(c => '<button type="button" class="cat-btn" data-cat="' + c.id + '">' + esc(c.name) + '</button>').join('') + '<i class="ind" aria-hidden="true"></i>';
+  const navs = [$('#side'), $('#cats')];
+  function moveInd(nav, smooth) {
+    const ind = nav.querySelector('.ind'), on = nav.querySelector('[data-cat].on');
+    if (!ind) return;
+    if (!smooth) { ind.style.transition = 'none'; requestAnimationFrame(() => { ind.style.transition = ''; }); }
+    if (!on) { ind.classList.remove('on'); if (nav.id === 'cats') ind.style.width = '0'; return; }
+    ind.classList.add('on');
+    if (nav.id === 'cats') {
+      ind.style.width = on.offsetWidth + 'px';
+      ind.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+      nav.scrollTo({ left: on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2, behavior: smooth ? 'smooth' : 'auto' });
+    } else {
+      ind.style.height = on.offsetHeight + 'px';
+      ind.style.transform = 'translateY(' + on.offsetTop + 'px)';
+      const sb = $('#side');
+      if (on.offsetTop < sb.scrollTop || on.offsetTop + on.offsetHeight > sb.scrollTop + sb.clientHeight) on.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  let navCur = 'all';
+  function setNav(id, smooth) {
+    if (id === navCur) return;
+    navCur = id;
+    navs.forEach(n => {
+      n.querySelectorAll('[data-cat]').forEach(b => {
+        const on = b.dataset.cat === id;
+        b.classList.toggle('on', on);
+        if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+      moveInd(n, smooth !== false);
+    });
+  }
+  const navTop = () => $('header.top').offsetHeight + ($('#cats').offsetHeight || 0);
+  let navLock = 0, navLockT = 0;
+  function pickNav() {
+    if (navLock || $('#q').value.trim()) return;
+    const secs = list.querySelectorAll('section.sec[data-cat]');
+    if (!secs.length) return;
+    if (window.scrollY < 4) { setNav('all'); return; }
+    const y = navTop() + (window.innerHeight - navTop()) * .25;
+    let cur = secs[0];
+    secs.forEach(sec => { if (sec.getBoundingClientRect().top <= y) cur = sec; });
+    setNav(cur.dataset.cat);
+  }
+  let secIO = null;
+  function watchSecs() {
+    if (secIO) secIO.disconnect();
+    const secs = list.querySelectorAll('section.sec[data-cat]');
+    if (!secs.length) { navCur = null; navs.forEach(n => { n.querySelectorAll('[data-cat].on').forEach(b => { b.classList.remove('on'); b.removeAttribute('aria-current'); }); moveInd(n, true); }); return; }
+    secIO = new IntersectionObserver(pickNav, { rootMargin: '-' + navTop() + 'px 0px -70% 0px', threshold: [0, 1] });
+    secs.forEach(sec => secIO.observe(sec));
+    navCur = null;
+    pickNav();
+  }
+  window.addEventListener('scroll', () => { if (window.scrollY < 4) pickNav(); }, { passive: true });
+  window.addEventListener('scrollend', () => { navLock = 0; pickNav(); });
+  window.addEventListener('resize', () => navs.forEach(n => moveInd(n, false)));
+  function goCat(id) {
+    if ($('#q').value.trim()) { $('#q').value = ''; refresh(); }
+    setNav(id);
+    navLock = 1;
+    clearTimeout(navLockT);
+    navLockT = setTimeout(() => { navLock = 0; pickNav(); }, 1500);
+    const sec = $('#cat-' + id);
+    const top = id === 'all' || !sec ? 0 : sec.getBoundingClientRect().top + window.scrollY - navTop() + 1;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+  navs.forEach(n => n.addEventListener('click', e => {
+    const b = e.target.closest('[data-cat]');
+    if (b) goCat(b.dataset.cat);
+  }));
 
   /* ---------- 자동완성 ---------- */
   const AC_MAX = 6;
@@ -430,12 +501,12 @@
     const hq = lastSwap || q;
     acItems = r.slice(0, AC_MAX);
     acIdx = -1;
-    if (!acItems.length || document.activeElement !== $('#q')) { closeAc(); return; }
+    if ((!acItems.length && !recent.length) || document.activeElement !== $('#q')) { closeAc(); return; }
     ac.innerHTML = acItems.map((t, i) => {
       const m = lastVia.get(t);
       return '<li role="option" id="ac-' + i + '" data-id="' + t.id + '"><span class="ac-ko">' + markHit(m ? m.ko : t.ko, hq) + '</span>' +
         '<span class="ac-en">' + markHit(m ? m.part : t.ai, hq) + '</span><span class="ac-cat">' + (t.sample ? smpCats(t).map(esc).join('<br>') : esc(m ? t.ko + ' 구성 요소' : catOf(t.cat).name)) + '</span></li>';
-    }).join('');
+    }).join('') + recentHTML();
     ac.hidden = false;
     $('#q').setAttribute('aria-expanded', 'true');
   }
@@ -483,6 +554,8 @@
   }
   ac.addEventListener('mousedown', e => e.preventDefault());
   ac.addEventListener('click', e => {
+    const rc = e.target.closest('[data-open]');
+    if (rc) { closeAc(); $('#q').blur(); location.hash = '#/' + rc.dataset.open; return; }
     const li = e.target.closest('li[data-id]');
     if (li) jumpTo(li.dataset.id);
   });
@@ -508,7 +581,6 @@
     }
   });
 
-  $('#stats').textContent = '용어 ' + (ordered.length + SAMPLES.length) + '개 · 구분 ' + CATS.filter(c => c.count).length + '개';
 
   /* ---------- 최근 본 카드 ---------- */
   const RECENT_MAX = 8;
@@ -518,28 +590,17 @@
       .filter((id, i, a) => byId[id] && a.indexOf(id) === i).slice(0, RECENT_MAX);
   } catch (e) { recent = []; }
   function saveRecent() { try { localStorage.setItem('recent', JSON.stringify(recent)); } catch (e) {} }
-  function renderRecent(curId) {
-    const el = $('#recent');
-    el.hidden = recent.length === 0;
-    el.innerHTML = '<span class="recent-lb">최근 본</span>' +
-      recent.map(id => {
-        const t = byId[id];
-        return '<a href="#/' + id + '"' + (id === curId ? ' class="cur" aria-current="true"' : '') + '>' + esc(t.ko) + '</a>';
-      }).join('') +
-      '<button class="recent-clear" type="button">지우기</button>';
+  /* 최근 본 카드: 검색창을 열면 펼친 상자 아래쪽에 칩으로 */
+  function recentHTML() {
+    if (!recent.length) return '';
+    return '<li class="ac-rc" role="presentation"><span class="lb">최근 본</span>' +
+      recent.map(id => '<button type="button" class="nchip" data-open="' + id + '">' + esc(byId[id].ko) + '</button>').join('') + '</li>';
   }
+  function renderRecent() {}
   function pushRecent(id) {
     recent = [id].concat(recent.filter(x => x !== id)).slice(0, RECENT_MAX);
     saveRecent();
-    renderRecent(id);
   }
-  $('#recent').addEventListener('click', e => {
-    if (!e.target.closest('.recent-clear')) return;
-    recent = [];
-    saveRecent();
-    renderRecent();
-  });
-  renderRecent();
 
   /* ---------- 상세 보기 ---------- */
   let dtScene = null;
@@ -559,11 +620,6 @@
   }
   wide.addEventListener('change', applyLayout);
 
-  /* 복사 버튼: 'Copy button' 카드의 예시와 같은 모양. 누르면 2초 동안 체크와 '복사됨'으로 바뀐다 */
-  const COPY_IN = I.copy + '<span>복사</span>', COPY_DONE = I.check + '<span>복사됨</span>';
-  function copyBtn(text, cls) {
-    return '<button type="button" class="cp-btn ' + cls + '" data-copy="' + esc(text) + '">' + COPY_IN + '</button>';
-  }
 
   /* 맨 위로 버튼: 화면 한 번 높이보다 더 내려가면 나타난다 */
   const toTop = $('#to-top');
@@ -789,8 +845,28 @@
       layout();
     }
   }
-  const setHot = i => { if (i === anatHot) return; anatHot = i; const f = $('#fig'); if (f && f.drawFig) f.drawFig(); };
-  const hotOf = e => { const li = e.target.closest('.parts li, .fig .pm'); return li ? +li.dataset.i : -1; };
+  const setHot = i => {
+    if (i === anatHot) return;
+    anatHot = i;
+    document.querySelectorAll('#dt .parts li').forEach(li => li.classList.toggle('hot', +li.dataset.i === i));
+    const f = $('#fig'); if (f && f.drawFig) f.drawFig();
+  };
+  /* 목록 줄·번호에 마우스 → 그림 속 요소 강조. 그림 속 요소에 마우스 → 목록 줄 강조 */
+  const hotOf = e => {
+    const li = e.target.closest('.parts li, .fig .pm');
+    if (li) return +li.dataset.i;
+    const ax = e.target.closest('#fig .ax');
+    const t = curId && byId[curId];
+    if (!ax || !t || !t.parts) return -1;
+    let best = -1, depth = -1;
+    t.parts.forEach((p, i) => {
+      const el = e.target.closest(p[0].split(',')[0]);
+      if (!el || !ax.contains(el)) return;
+      let d = 0; for (let a = el; a && a !== ax; a = a.parentElement) d++;
+      if (d > depth) { depth = d; best = i; }
+    });
+    return best;
+  };
   $('#dt').addEventListener('pointerover', e => setHot(hotOf(e)));
   $('#dt').addEventListener('pointerleave', () => setHot(-1));
 
@@ -825,37 +901,41 @@
     const prev = ordered[i - 1], next = ordered[i + 1];
     const rel = t.rel.map(id => byId[id]).filter(Boolean);
     $('#dt').innerHTML =
-      '<p class="dt-cat">' + esc(c.name) + '</p>' +
-      '<div class="dt-nm"><h2 id="dt-name">' + esc(t.ko) + '</h2><span class="en">' + esc(t.ai) + '</span>' +
-      copyBtn(t.ai, 'name-copy') + '</div>' +
-      '<p class="dt-ds">' + esc(t.desc) + '</p>' +
+      '<nav class="crumb" aria-label="위치"><a href="#" data-goto="all">전체</a><span aria-hidden="true">/</span><a href="#" data-goto="' + c.id + '">' + esc(c.name) + '</a></nav>' +
+      '<div class="dt-nm"><h2 id="dt-name">' + cpt(t.ko) + '</h2>' + cpt(t.ai, 1) + '</div>' +
+      (t.aka.length ? '<div class="chips" aria-label="다른 이름">' + t.aka.map(a => '<button type="button" class="nchip" data-copy="' + esc(a) + '">' + esc(a) + '</button>').join('') + '</div>' : '') +
       (t.anat && t.parts ? figHtml(t) : '<div class="stage dt-stage" id="dt-stage"></div>') +
       (t.parts ? '<div class="dt-sec"><h4>구성 요소</h4><ol class="parts">' + t.parts.map((p, i) =>
-        '<li data-i="' + i + '"><span class="pn">' + (i + 1) + '</span><code>' + esc(p[1]) + '</code>' + (p[2] ? '<span class="pk">' + esc(p[2]) + '</span>' : '') + copyBtn(p[1], 'sm') + '</li>').join('') + '</ol></div>' : '') +
+        '<li data-i="' + i + '"><span class="pn">' + (i + 1) + '</span>' + (p[2] ? cpt(p[2]) : '') + cpt(p[1], 1) + '</li>').join('') + '</ol></div>' : '') +
       (t.more ? '<div class="dt-sec"><h4>설명</h4>' + moreHtml(t.more) + '</div>' : '') +
-      (t.aka.length ? '<div class="dt-sec"><h4>다른 이름</h4><div class="aka">' + t.aka.map(a => '<span>' + esc(a) + '</span>').join('') + '</div></div>' : '') +
       (rel.length ? '<div class="dt-sec"><h4>함께 보면 좋은 용어</h4><div class="rel">' + rel.map(r => '<a href="#/' + r.id + '"><b>' + esc(r.ko) + '</b><span>' + esc(r.desc) + '</span></a>').join('') + '</div></div>' : '') +
       '<div class="dt-nav">' + (prev ? '<a href="#/' + prev.id + '">‹ ' + esc(prev.ko) + '</a>' : '<span></span>') +
       (next ? '<a href="#/' + next.id + '">' + esc(next.ko) + ' ›</a>' : '') + '</div>';
     if (dtScene) { dtScene.stop(); dtScene = null; }
     stopFig();
     // 구성 요소가 있으면 구성 요소 그림, 없으면 예시 자동 재생
-    document.body.classList.toggle('wide-dt', !!(t.anat && t.parts));
     if (t.anat && t.parts) startFig(t);
     else {
       dtScene = new Scene($('#dt-stage'), Object.assign({ id: t.id }, t.demo));
       dtScene.start();
     }
+    clearTimeout(closeT);
+    $('#detail').classList.remove('out');
     if ($('#detail').hidden) {
       lastScroll = window.scrollY;
       $('#detail').hidden = false;
+    } else {
+      // 다른 카드로 바뀌면 다시 밀려 들어온다
+      const box = $('.sheet-box');
+      box.classList.remove('again'); void box.offsetWidth; box.classList.add('again');
     }
+    fitChips();
     curId = t.id;
     applyLayout();
     pushRecent(t.id);
     $('.sheet-box').scrollTop = 0;
     document.title = t.ko + ' (' + t.ai + ') · UI 용어 사전';
-    $('.x').focus({ preventScroll: true });
+    $('.sheet-box').focus({ preventScroll: true });
     /* 합쳐진 용어의 옛 주소로 왔으면 그 구성 요소를 잠깐 가리킨다 */
     clearTimeout(pointTimer);
     if (pi >= 0) {
@@ -866,12 +946,16 @@
     }
   }
 
+  let closeT = 0;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   function closeDetail() {
-    document.body.classList.remove('wide-dt');
     if (dtScene) { dtScene.stop(); dtScene = null; }
     stopFig();
     const wasSplit = document.body.classList.contains('split');
-    $('#detail').hidden = true;
+    // 닫을 때는 밀려 나간 뒤 숨긴다
+    const hide = () => { $('#detail').classList.remove('out'); $('#detail').hidden = true; applyLayout(); };
+    if (still.matches) hide();
+    else { $('#detail').classList.add('out'); clearTimeout(closeT); closeT = setTimeout(hide, 200); }
     curId = null;
     applyLayout();
     renderRecent();
@@ -882,25 +966,59 @@
 
   $('#detail').addEventListener('click', e => {
     if (e.target.closest('[data-close]')) closeDetail();
+    const g = e.target.closest('[data-goto]');
+    if (g) { e.preventDefault(); if (!isSplit()) closeDetail(); goCat(g.dataset.goto); }
   });
 
+  /* 다른 이름 칩: 넘치면 가로 스크롤. 잘린 쪽 끝을 흐리게 하고, 마우스로 끌어도 스크롤된다 */
+  function fitChips() {
+    const c = $('#dt .chips');
+    if (!c) return;
+    const f = () => { const m = c.scrollWidth - c.clientWidth; c.classList.toggle('fs', c.scrollLeft > 1); c.classList.toggle('fe', m - c.scrollLeft > 1); };
+    c.addEventListener('scroll', f, { passive: true });
+    f();
+    let down = false, moved = false, x0 = 0, s0 = 0;
+    c.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = false; x0 = e.clientX; s0 = c.scrollLeft; });
+    c.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) > 4) { moved = true; c.classList.add('drag'); c.setPointerCapture(e.pointerId); }
+      if (moved) c.scrollLeft = s0 - dx;
+    });
+    const up = () => { down = false; setTimeout(() => c.classList.remove('drag'), 0); };
+    c.addEventListener('pointerup', up);
+    c.addEventListener('pointercancel', up);
+    // 끌고 난 뒤의 클릭은 복사하지 않는다
+    c.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  }
+  window.addEventListener('resize', () => { const c = $('#dt .chips'); if (c) c.dispatchEvent(new Event('scroll')); });
+
+  /* 복사: 글자를 누르면 복사하고 화면 아래에 토스트를 띄운다.
+   * 짧은 시간에 여러 건이면 카드 스택(이전 것은 위로·뒤로·흐리게). 각각 2초 뒤 사라진다. 마우스가 없는 기기는 띄우지 않는다 */
+  const toasts = $('#toasts');
+  function stackToasts() {
+    [...toasts.children].filter(x => !x.classList.contains('out')).reverse().forEach((x, i) => {
+      x.style.transform = 'translate(-50%,' + (-i * 10) + 'px) scale(' + (1 - i * .05) + ')';
+      x.style.opacity = i > 2 ? 0 : 1 - i * .25;
+      x.style.zIndex = 10 - i;
+    });
+  }
+  function toast(msg) {
+    if (!canHover.matches) return;
+    const x = document.createElement('div');
+    x.className = 'toast';
+    x.textContent = msg;
+    toasts.appendChild(x);
+    stackToasts();
+    setTimeout(() => { x.classList.add('out'); stackToasts(); setTimeout(() => x.remove(), 200); }, 2000);
+  }
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-copy]');
     if (!b) return;
     e.preventDefault();
+    e.stopPropagation();
     const text = b.dataset.copy;
-    const done = b.classList.contains('cname') || b.classList.contains('smp') ? () => {
-      // 열 이름: 아이콘만 체크로 바꾼다
-      const ic = b.querySelector(':scope > svg'), keep = ic.outerHTML;
-      ic.outerHTML = I.check; b.classList.add('on');
-      clearTimeout(b._t);
-      b._t = setTimeout(() => { b.querySelector(':scope > svg').outerHTML = keep; b.classList.remove('on'); }, 2000);
-    } : () => {
-      b.innerHTML = COPY_DONE;
-      b.classList.add('on');
-      clearTimeout(b._t);
-      b._t = setTimeout(() => { b.innerHTML = COPY_IN; b.classList.remove('on'); }, 2000);
-    };
+    const done = () => toast('복사했습니다: ' + text);
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
     else fallbackCopy(text, done);
   });
