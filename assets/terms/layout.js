@@ -9,7 +9,6 @@
     aka: ['목록', '리스트 아이템', '셀', '리스트 셀', '테이블 셀', '테이블 뷰(iOS)', '리스트 뷰', '로우', 'Cell', 'Table view cell', 'List cell', 'Disclosure indicator'],
     find: '세로 목록 한 줄씩 항목 줄줄이 메뉴 목록 설정 목록 행',
     more: '같은 형식의 항목을 세로로 한 줄씩 늘어놓는 배치. 한 줄은 list item, row, cell\n## 사용\n- 이름·제목처럼 글자로 훑어보는 항목(예: 연락처, 설정, 메일)\n## 효과\n- 빠른 훑어보기: 눈이 한 방향(위 → 아래)으로만 움직임\n- 많은 항목: 한 화면에 가장 많은 항목을 담음\n## 구현\n- 한 줄(cell): 왼쪽 아이콘, 가운데 제목·보조 글, 오른쪽 값·화살표·스위치\n- 오른쪽 › 화살표(disclosure indicator)는 누르면 다음 화면으로 간다는 뜻\n- 줄 사이는 [[divider|구분선]]\n- 항목을 밀어 동작을 꺼내기도 함 → [[swipe-action|밀어서 삭제]]\n## 대안\n- [[card-grid|카드 그리드]]: 사진이 중요할 때\n- [[table|테이블]]: 항목마다 비교할 값이 많을 때',
-    ask: '설정 화면을 list view로 만들어 줘. 항목마다 왼쪽에 아이콘, 가운데에 제목, 오른쪽에 › 화살표를 넣어 줘. 항목 사이에 divider를 넣어 줘.',
     rel: ['card', 'divider', 'swipe-action', 'grid-view'],
     parts: [
       ['.li:nth-child(1) .ld', 'Leading icon', '앞 요소', 0, .5],
@@ -51,7 +50,6 @@
     aka: ['그리드 레이아웃', '레이아웃 그리드', '그리드 시스템', '12열 그리드', '컬럼 그리드', '그리드 뷰', '격자형', 'Layout grid', 'Column grid', 'Grid system', 'Grid view', '컬럼', '거터', '마진', 'Column', 'Gutter', 'Margin'],
     find: '열 나누기 칸 맞추기 바둑판 2열 3열 12열 간격 양옆 여백 정렬 기준선',
     more: '화면을 같은 너비의 세로 열로 나누고, 요소를 열에 맞춰 놓는 틀\n## 사용\n- 모든 화면 배치의 기준. 디자이너와 개발자가 간격을 맞추는 약속\n## 효과\n- 일관성: 화면마다 간격과 정렬이 같아짐\n- 반응형: 열 수만 바꿔 여러 화면 크기에 맞춤 → [[responsive|반응형 레이아웃]]\n## 구현\n- column(컬럼): 내용이 놓이는 열. 휴대폰 4열, 태블릿 8열, 데스크톱 12열\n- gutter(거터): 열과 열 사이 간격\n- margin(마진): 화면 가장자리와 첫 열 사이 바깥 여백\n- 요소는 열 몇 개에 걸쳐 놓임\n## 대안\n- 이 틀에 카드를 채우면 [[card-grid|카드 그리드]], 높이가 다르면 [[masonry|메이슨리]], 칸 크기를 섞으면 [[bento|벤토 그리드]]',
-    ask: '모바일 화면에 4열 grid layout을 적용해 줘. margin은 16px, gutter는 12px로 해 줘. 배너는 4열 전체에, 상품 카드는 2열씩 놓아 줘.',
     rel: ['masonry', 'bento', 'card', 'responsive'],
     parts: [
       ['.ov .c1', 'Column', '컬럼', .5, 0],
@@ -84,7 +82,6 @@
     aka: ['카드 UI', '카드형 레이아웃', '타일', '카드 컴포넌트', '패딩', 'Padding'],
     find: '둥근 네모 박스 사진이랑 제목 묶음 그림자 있는 상자 상품 카드',
     more: '사진·제목·요약처럼 관련 정보를 한 덩어리로 묶은, 따로 떠 있는 상자\n## 사용\n- 사진과 글이 함께 있는 항목(예: 상품, 글, 숙소)\n- [[card-grid|카드 그리드]], 추천 영역, [[carousel|캐러셀]]\n## 효과\n- 묶음 인지: 상자 경계로 무엇이 한 항목인지 앎\n- 재사용: 같은 틀을 목록, 그리드, 추천 영역 어디서나 씀\n## 구현\n- 둥근 모서리, 옅은 그림자나 테두리. 카드 전체가 눌림\n- padding(패딩): 테두리와 안쪽 내용 사이 여백. 화면 안 카드끼리 같은 값으로 맞추면 가지런함\n## 대안\n- [[list|리스트]]: 글자 위주로 많은 항목을 훑을 때. 한 줄(cell)이 선으로 이어짐',
-    ask: '여행지 목록을 card 형태로 바꿔 줘. 위에는 사진, 아래에는 제목과 가격을 넣어 줘. 글 영역의 padding은 12px로 해 줘.',
     rel: ['list', 'card-grid', 'grid-view', 'skeleton'],
     parts: [
       ['.s1 .cd', 'Card', '카드', 0, .3],
@@ -118,7 +115,6 @@
     aka: ['캐러셀·가로 스크롤', '캐러셀', '슬라이더', '롤링 배너', '슬라이드 배너', '배너 슬라이드', '이미지 슬라이더', '스와이퍼'],
     find: '옆으로 넘기는 배너 자동으로 넘어가는 이미지 메인 배너 좌우 화살표 넘기기 옆으로 밀어서 보는 목록 오른쪽이 잘려 보임',
     more: '여러 장의 내용을 한 자리에서 옆으로 넘겨 보여 주는 배치\n## 사용\n- carousel: 한 번에 한 장(예: 첫 화면 배너, 상품 사진). 한국 이름 ‘롤링 배너’\n- horizontal scroll list: 한 번에 여러 항목이 보이는 한 줄 목록(예: 추천 상품)\n## 효과\n- 공간 절약: 한 자리에 여러 내용을 담음\n- 단점: 첫 장 말고는 잘 보지 않음. 중요한 내용은 첫 장에\n## 구현\n- 아래 점으로 위치 표시 → [[page-indicator|페이지 인디케이터]]\n- 자동 넘김 또는 [[swipe|스와이프]]. 자동 넘김에는 멈춤 버튼을 둠\n- 다음 항목을 오른쪽에서 일부 보여 더 있음을 알림\n- scroll snap: 손을 떼면 항목이 정해진 위치에 맞춰 멈춤\n## 대안\n- [[card-grid|카드 그리드]]: 모든 항목을 한꺼번에 보여 줄 때',
-    ask: '메인 상단에 이벤트 배너 carousel을 넣어 줘. 3초마다 자동으로 넘겨 줘. 아래에 page indicator dots를 넣어 줘. ‘최근 본 상품’은 horizontal scroll list로 만들어 줘. 다음 카드가 살짝 보이게 해 줘. 손을 떼면 카드 단위로 scroll snap되게 해 줘.',
     rel: ['page-indicator', 'hero', 'swipe', 'card'],
     parts: [
       ['.s1 .vw', 'Viewport', '보이는 영역', .5, 0],
@@ -205,7 +201,6 @@
     aka: ['데이터 테이블', '표', '그리드(데이터)', '정렬 가능한 표', 'Sortable Table'],
     find: '표 엑셀처럼 행 열 머리글 눌러서 정렬 오름차순 내림차순 화살표',
     more: '데이터를 행(row)과 열(column)로 보여 주는 표\n## 사용\n- 항목마다 같은 속성을 비교해야 할 때(예: 주문 목록, 회원 관리)\n## 효과\n- 비교: 같은 열을 위아래로 훑어 값을 비교\n- 정리: 열 머리글을 눌러 원하는 순서로 정렬\n## 구현\n- 열 머리글 옆 화살표로 정렬 방향 표시\n- 행 앞 [[checkbox|체크박스]]로 여러 행을 고르면 bulk action bar(‘2개 선택됨’, 삭제, 이동)가 나타남\n- 행이 많으면 [[pagination|페이지네이션]]\n## 대안\n- [[list|리스트]]: 모바일, 비교할 값이 적을 때',
-    ask: '주문 목록을 sortable data table로 만들어 줘. ‘금액’ 열 머리글을 누르면 금액순으로 정렬해 줘. 정렬 방향은 ▲▼ 아이콘으로 보여 줘. 행마다 체크박스를 넣고, 하나 이상 고르면 ‘N개 선택됨’과 ‘삭제’ 버튼이 있는 bulk action bar를 띄워 줘.',
     rel: ['pagination', 'filter-chip', 'list', 'checkbox'],
     parts: [
       ['thead', 'Header row', '머리글 행', 0, .5],
@@ -270,7 +265,6 @@
     aka: ['메이슨리 레이아웃', '핀터레스트 레이아웃', '벽돌 레이아웃', '워터폴 레이아웃', '엇갈린 그리드', 'Masonry grid', 'Waterfall layout'],
     find: '핀터레스트처럼 높이 다른 사진 엇갈려 쌓임 벽돌 배치 들쭉날쭉 그리드',
     more: '열 너비는 같고 카드 높이는 다르게, 가장 짧은 열 아래에 새 카드를 붙여 빈틈 없이 쌓는 배치\n## 사용\n- 원래 비율을 살려야 하는 사진·그림 목록(예: Pinterest)\n## 효과\n- 원본 비율 유지: 사진을 잘라 내지 않음\n- 빈틈 없음: 높이가 달라도 공간을 꽉 채움\n## 구현\n- 새 카드는 지금 가장 짧은 열 아래에\n- 순서가 좌우로 오가므로 순서가 중요한 목록에는 맞지 않음\n## 대안\n- [[card-grid|카드 그리드]]: 높이를 맞춰 줄을 가지런히',
-    ask: '사진 갤러리를 2열 masonry layout으로 바꿔 줘. 사진은 원래 비율대로 두고, 새 사진은 가장 짧은 열 아래에 붙여 줘. 칸 사이 간격은 8px로 해 줘.',
     rel: ['grid-view', 'bento'],
     parts: [
       ['.mc > div:first-child', 'Column', '열', 0, .5],
@@ -303,7 +297,6 @@
     aka: ['히어로 섹션', '히어로 배너', '메인 비주얼', '키 비주얼', '첫 화면', '상단 비주얼', 'Above the Fold'],
     find: '홈페이지 맨 위 큰 이미지 큰 제목 메인 이미지 첫 화면 대표 문구',
     more: '페이지 맨 위에서 핵심 메시지를 가장 크게 보여 주는 영역. 한국 업계 이름 ‘메인 비주얼’\n## 사용\n- 랜딩 페이지, 제품 소개, 이벤트 페이지의 첫 화면\n## 효과\n- 첫인상: 들어오자마자 무엇을 하는 곳인지 알림\n- 행동 유도: 핵심 버튼을 가장 눈에 띄는 곳에 둠\n## 구현\n- 큰 제목, 짧은 설명, 핵심 버튼 1~2개, 배경 이미지\n## 대안\n- [[carousel|캐러셀]]: 메시지가 여러 개일 때(첫 장 말고는 잘 보지 않음)\n- [[full-bleed|풀블리드]]: 사진을 화면 끝까지 채울 때',
-    ask: '랜딩 페이지 맨 위에 hero section을 만들어 줘. 큰 제목, 한 줄 설명, ‘무료로 시작하기’ 버튼을 넣어 줘. 오른쪽에는 앱 화면 이미지를 넣어 줘.',
     rel: ['carousel', 'parallax', 'button'],
     demo: {
       html: '<div class="scr wide" style="padding:0"><div class="nv"><i></i><span></span><span></span><span></span></div><div class="hr"><div class="tx2"><b class="h1">일정 관리,<br>이제 한 곳에서</b><span>팀 캘린더와 할 일을 하나로</span><button class="btn sm2 mt8">무료로 시작하기</button></div><div class="mk"></div></div></div>',
@@ -329,7 +322,6 @@
     aka: ['벤토', '벤토 레이아웃', '도시락 레이아웃', '타일 레이아웃', '비대칭 그리드', 'Bento layout'],
     find: '크기 다른 칸 도시락 칸막이 큰 칸 작은 칸 섞인 그리드 애플 소개 페이지',
     more: '일정한 격자 위에 크고 작은 칸을 맞춰 넣는 배치. 도시락 칸막이에서 온 이름\n## 사용\n- 제품 소개 페이지의 기능 소개, [[dashboard|대시보드]]\n## 효과\n- 중요도 구분: 핵심 기능은 큰 칸, 부가 정보는 작은 칸\n- 한눈에 보기: 여러 내용을 한 화면에 정돈해 담음\n## 구현\n- 칸마다 내용은 다르지만 모서리와 간격은 같게\n## 대안\n- [[card-grid|카드 그리드]]: 모든 항목이 같은 중요도일 때',
-    ask: '기능 소개 섹션을 bento grid로 만들어 줘. 3열 격자에 대표 기능은 2×2 큰 칸, 나머지는 1×1 작은 칸으로 해 줘. 모든 칸은 모서리 16px, 간격 12px로 맞춰 줘.',
     rel: ['grid-view', 'masonry', 'hero', 'card'],
     parts: [
       ['.k1', 'Featured tile', '큰 칸', 0, .5],
@@ -361,7 +353,6 @@
     aka: ['카드 목록', '카드 리스트', '타일 그리드', '상품 그리드', 'Card list', 'Tile grid', 'Product grid'],
     find: '카드 여러 개 바둑판 줄 맞춤 상품 목록 3열 카드 같은 크기 카드',
     more: '같은 크기의 카드를 여러 열로 줄 맞춰 늘어놓은 목록\n## 사용\n- 상품, 글, 앱 목록처럼 사진과 제목이 함께 있는 항목\n## 효과\n- 비교: 같은 크기라 항목끼리 공평하게 비교\n- 훑어보기: 사진으로 빠르게 고름\n## 구현\n- 화면이 좁아지면 열 수가 줄어듦(4열 → 2열 → 1열)\n- [[grid-view|그리드]]가 화면을 나누는 틀이고, 카드 그리드는 그 틀에 [[card|카드]]를 채운 것\n## 대안\n- [[masonry|메이슨리]]: 카드 높이가 제각각일 때\n- [[list|리스트]]: 글자 위주일 때',
-    ask: '상품 목록을 card grid로 만들어 줘. 데스크톱은 4열, 태블릿은 3열, 모바일은 2열로 해 줘. 카드 사이 간격은 16px, 카드 높이는 모두 같게 해 줘.',
     rel: ['grid-view', 'card', 'masonry'],
     demo: {
       html: '<div class="bw"><div class="bb"><i></i><i></i><i></i></div><div class="cg">' + '<div class="cc2 k"><div class="bk"></div><i class="ln3"></i><i class="ln3" style="width:60%"></i></div>'.repeat(6) + '</div></div>',
@@ -379,7 +370,6 @@
     aka: ['분할 화면', '스플릿 뷰', 'Split screen', 'Resizable split view', '리사이저', '분할 패널', '마스터-디테일', '2단 레이아웃', '리사이즈 핸들'],
     find: '화면 두개로 나눔 가운데 선 끌어서 크기 조절 왼쪽 목록 오른쪽 내용',
     more: '화면을 두 칸으로 나눠 왼쪽에 목록, 오른쪽에 상세를 함께 보여 주는 배치(master-detail)\n## 사용\n- 넓은 화면의 메일, 메모, 파일 관리\n## 효과\n- 빠른 비교: 목록을 떠나지 않고 항목을 차례로 열어 봄\n## 구현\n- 가운데 경계선(resize handle)을 끌어 너비를 바꿈\n- resize handle은 여러 줄 입력칸·패널의 오른쪽 아래 빗금에도 씀\n- 화면이 좁으면 목록 → 상세 [[push|푸시]] 이동으로 바꿈\n## 대안\n- [[side-sheet|사이드 시트]]: 상세를 잠깐 띄울 때',
-    ask: '메일 화면을 resizable split view로 만들어 줘. 왼쪽은 목록, 오른쪽은 본문이야. 가운데 경계선을 끌면 목록 너비를 바꿔 줘.',
     rel: ['bottom-sheet', 'lnb', 'responsive', 'comparison-slider'],
     parts: [
       ['.lp2', 'Master pane', '목록 칸', 0, .5],
@@ -432,7 +422,6 @@
     aka: ['매거진 레이아웃', '잡지형 레이아웃', '에디토리얼 레이아웃', '뉴스 레이아웃', 'Editorial layout', 'News layout'],
     find: '잡지처럼 큰 사진 하나 작은 기사 여러 개 신문 첫 화면 기사 배치 크기가 다른 칸',
     more: '잡지 첫 면처럼 가장 중요한 글 하나를 크게, 나머지를 작게 둘러싸는 배치\n## 사용\n- 뉴스, 블로그, 쇼핑 기획전\n## 효과\n- 읽는 순서: 제목 글자 크기와 사진 크기로 중요도를 알림\n## 구현\n- 큰 기사 1개 + 작은 기사 여러 개\n## 대안\n- [[card-grid|카드 그리드]]: 모든 글이 같은 중요도일 때\n- [[bento|벤토 그리드]]: 기사보다 기능 소개에',
-    ask: '블로그 첫 화면을 magazine layout으로 바꿔 줘. 왼쪽에 대표 글 하나를 크게 두고, 오른쪽에 작은 글 3개를 세로로 놓아 줘. 아래에는 3열로 최신 글을 놓아 줘.',
     rel: ['card-grid', 'bento', 'hero'],
     demo: {
       html: '<div class="bw"><div class="bb"><i></i><i></i><i></i></div><div class="mg2"><div class="ft k"><div class="bk"></div><i class="ln3 tl"></i><i class="ln3"></i></div><div class="sd2">' + '<div class="sm2 k"><div class="bk"></div><div><i class="ln3"></i><i class="ln3" style="width:70%"></i></div></div>'.repeat(3) + '</div></div><div class="rw3">' + '<div class="k"><div class="bk"></div></div>'.repeat(3) + '</div></div>',
@@ -450,7 +439,6 @@
     aka: ['대시보드 레이아웃', '관리자 화면', '어드민 화면', '현황판', 'Admin dashboard', 'Analytics dashboard'],
     find: '숫자 카드 여러 개 차트 여러 개 한 화면 관리자 페이지 현황 통계 화면',
     more: '중요한 숫자와 차트를 한 화면에 모아 한눈에 보게 하는 배치\n## 사용\n- 매출, 방문자, 서버 상태처럼 계속 지켜봐야 하는 지표\n## 효과\n- 상황 파악: 여러 지표를 화면 이동 없이 비교\n## 구현\n- 맨 위 [[kpi-card|KPI 카드]] 한 줄, 아래 큰 차트·작은 차트·표\n- 왼쪽 [[sidebar-layout|사이드바 레이아웃]] 메뉴\n- 가장 중요한 정보는 왼쪽 위\n- 카드마다 제목과 기간\n## 대안\n- [[bento|벤토 그리드]]: 소개용으로 크기를 섞을 때',
-    ask: '관리자 첫 화면을 dashboard layout으로 만들어 줘. 맨 위에 KPI card 4개를 한 줄로 두고, 아래 왼쪽에 큰 line chart, 오른쪽에 donut chart를 놓아 줘. 맨 아래에는 최근 주문 table을 넣어 줘.',
     rel: ['kpi-card', 'sidebar-layout', 'pie-chart'],
     demo: {
       html: '<div class="bw"><div class="db"><div class="sb2 k">' + '<i class="ln3"></i>'.repeat(5) + '</div><div class="mn3"><div class="kp">' + '<div class="k"><i class="ln3" style="width:60%"></i><b></b></div>'.repeat(4) + '</div><div class="ch2"><div class="k"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 32 L15 26 L30 29 L45 18 L60 21 L75 10 L100 6"/></svg></div><div class="k dn2"><i></i></div></div><div class="k tb3">' + '<i class="ln3"></i>'.repeat(3) + '</div></div></div></div>',
@@ -469,7 +457,6 @@
     aka: ['Z 패턴 레이아웃', 'Z자 시선', '지그재그 레이아웃', 'Z-pattern', 'Zigzag layout', 'F 패턴', 'F-pattern'],
     find: 'Z 모양 시선 흐름 왼쪽 위 로고 오른쪽 위 메뉴 왼쪽 아래 설명 오른쪽 아래 버튼 랜딩 페이지',
     more: '사람의 눈이 Z자로 움직인다는 점에 맞춘 배치\n## 사용\n- 글이 적은 랜딩 페이지\n## 효과\n- 시선 유도: 로고 → 메뉴 → 그림 → 설명 → 버튼 순서로 읽게 함\n## 구현\n- 왼쪽 위 로고, 오른쪽 위 메뉴, 가운데 큰 그림, 왼쪽 아래 설명, 오른쪽 아래 행동 버튼(CTA)\n## 대안\n- F-pattern: 글이 많은 화면. 눈이 왼쪽을 따라 내려가며 가로로 훑음',
-    ask: '랜딩 페이지 첫 화면을 Z-pattern layout으로 짜 줘. 왼쪽 위에 로고, 오른쪽 위에 메뉴, 왼쪽 아래에 한 줄 소개, 오른쪽 아래에 ‘무료로 시작’ 버튼을 놓아 줘.',
     rel: ['hero', 'magazine', 'full-bleed'],
     demo: {
       html: '<div class="bw"><div class="zl"><b class="lg2">LOGO</b><span class="nv"><i class="ln3"></i><i class="ln3"></i><i class="ln3"></i></span><div class="bk hr2"></div><span class="ds"><i class="ln3"></i><i class="ln3" style="width:70%"></i></span><span class="ct3">시작하기</span></div><svg class="zp" viewBox="0 0 270 178"><path d="M30 22 L238 22 L32 150 L236 150"/></svg><i class="eye"></i></div>',
@@ -488,7 +475,6 @@
     aka: ['풀 블리드', '풀와이드', '전체 폭 이미지', '엣지 투 엣지', 'Full-width section', 'Edge-to-edge', 'Bleed'],
     find: '여백 없이 화면 꽉 찬 사진 가로 전체 배경 끝까지 이미지 본문은 가운데',
     more: '사진이나 배경을 화면 가로 끝에서 끝까지 여백 없이 채우는 배치. 인쇄 용어 bleed에서 옴\n## 사용\n- 큰 사진, 강조 섹션, [[hero|히어로]]\n## 효과\n- 시원함: 화면이 넓어 보이고 몰입감이 큼\n- 리듬: 좁은 본문 사이에 넓은 섹션을 끼워 흐름을 나눔\n## 구현\n- 글 본문은 가운데 좁은 폭, 사진·강조 섹션만 전체 폭\n## 대안\n- [[grid-view|그리드]] 안에 두기: 여백을 일정하게 유지할 때',
-    ask: '여행 글 상세 화면에서 본문은 가운데 640px 폭으로 두고, 큰 사진만 full-bleed로 화면 가로 끝까지 채워 줘.',
     rel: ['hero', 'grid-view', 'z-pattern'],
     demo: {
       html: '<div class="bw"><div class="bb"><i></i><i></i><i></i></div><div class="cn"><i class="ln3 k"></i><i class="ln3 k"></i><i class="ln3 k" style="width:70%"></i></div><div class="fb k"><svg viewBox="0 0 120 40" preserveAspectRatio="xMidYMid slice"><rect width="120" height="40" fill="#cfe0f5"/><path d="M0 40 L30 16 L50 30 L70 18 L120 40Z" fill="#7d93ad"/></svg></div><div class="cn"><i class="ln3 k"></i><i class="ln3 k"></i></div><i class="ar l2"></i><i class="ar r2"></i></div>',
@@ -506,7 +492,6 @@
     aka: ['사이드바', '좌측 메뉴 레이아웃', '2단 레이아웃', '접히는 사이드바', 'Sidebar', 'Side navigation layout', 'Collapsible sidebar'],
     find: '왼쪽 세로 메뉴 고정 오른쪽 본문 관리자 화면 메뉴 접기 아이콘만 남음',
     more: '화면 한쪽에 세로 메뉴 띠(sidebar)를 두고, 나머지 넓은 곳에 본문을 두는 배치\n## 사용\n- 메뉴가 많은 관리자 화면, 메일, 문서 도구\n## 효과\n- 빠른 이동: 메뉴가 늘 보여 한 번에 이동\n- 현재 위치 확인: 선택한 메뉴가 강조됨\n## 구현\n- collapsible sidebar: 버튼으로 아이콘만 남게 접음\n- 화면이 좁으면 숨기고 햄버거 버튼으로 여는 [[drawer|내비게이션 드로어]]로 바꿈\n## 대안\n- [[lnb|LNB (로컬 내비게이션)]]: 한 섹션 안의 메뉴',
-    ask: '관리자 화면을 sidebar layout으로 만들어 줘. 왼쪽 sidebar는 폭 240px로 고정하고, 위쪽 버튼을 누르면 아이콘만 남는 64px로 접히게 해 줘.',
     rel: ['dashboard', 'lnb', 'drawer'],
     demo: {
       html: '<div class="bw"><div class="sl"><div class="sb3"><b class="tg">' + I.menu + '</b>' + [I.home, I.grid, I.cal, I.user].map(i => '<span>' + i + '<i class="ln3"></i></span>').join('') + '</div><div class="bd3"><i class="ln3" style="width:40%;height:7px;background:#b0b8c1"></i><div class="bk" style="height:60px;margin-top:8px"></div><i class="ln3"></i><i class="ln3"></i><i class="ln3" style="width:70%"></i></div></div></div>',

@@ -265,11 +265,6 @@ mark { background: color-mix(in srgb, var(--blue) 22%, transparent); color: inhe
 .dt-sec p + p { margin-top: 8px; }
 .aka { display: flex; flex-wrap: wrap; gap: 6px; }
 .aka span { border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; font-size: 14px; color: var(--ink2); }
-.ask {
-  position: relative; background: var(--stage); border-radius: 10px; padding: 14px 16px; padding-right: 104px;
-}
-.ask p { margin: 0; }
-.copy { position: absolute; right: 10px; top: 10px; }
 .rel { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
 .rel a {
   display: block; text-decoration: none; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;

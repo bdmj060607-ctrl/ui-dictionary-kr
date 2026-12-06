@@ -11,7 +11,6 @@
     aka: ['셀렉트 박스', '드롭다운', '셀렉트', '선택 상자', '콤보 박스', '피커', '휠 피커', 'Select dropdown', 'Picker', 'Wheel picker'],
     find: '목록에서 하나 고르기 화살표 칸 펼쳐서 선택 옵션 선택 돌려서 고르기 휠 아이폰 선택 바퀴',
     more: '정해진 목록에서 값을 골라 넣는 입력\n## 사용\n- dropdown: 웹. 칸을 누르면 목록이 펼쳐짐. 오른쪽 ▾\n- multi-select dropdown: 여러 개를 고를 때. 항목마다 [[checkbox|체크박스]]\n- picker(wheel picker): 휴대폰. 위아래로 돌리는 휠. iOS에서 select를 누르면 화면 아래에 나옴\n## 효과\n- 입력 오류 방지: 정해진 값만 골라 오타가 없음\n- 공간 절약: 보기가 많아도 닫혀 있으면 한 줄\n## 구현\n- 고른 값은 칸에 chip으로 쌓이거나 ‘2개 선택됨’으로 표시\n- 보기가 5개 이하면 펼쳐 두는 [[checkbox|라디오]]가 더 빠름\n## 대안\n- [[dropdown-menu|드롭다운 메뉴]]: 값을 고르지 않고 명령을 실행할 때\n- [[tag-input|태그 입력]]: 목록에 없는 새 값을 입력할 때',
-    ask: '배송 메모 입력을 select dropdown으로 바꿔 줘. 보기는 ‘문 앞에 놓아 주세요’, ‘경비실에 맡겨 주세요’, ‘직접 입력’이야.',
     rel: ['dropdown-menu', 'checkbox', 'tag-input', 'date-picker'],
     parts: [
       ['.s1 .fl', 'Select trigger', '여는 칸', 1, .5],
@@ -111,7 +110,6 @@
     aka: ['입력창', '인풋', '입력 필드', '텍스트 박스', '텍스트 인풋', '입력칸', '한 줄 입력칸', 'Text input'],
     find: '글자 입력 칸 네모 칸 입력 박스 이름 적는 곳',
     more: '글자를 입력하는 칸\n## 사용\n- text input(한 줄): 이름, 이메일처럼 짧은 값\n- textarea(여러 줄): 리뷰, 문의처럼 긴 글. 내용이 늘면 높이도 커지게(auto-resizing textarea)\n## 효과\n- 자유 입력: 정해진 보기 없이 원하는 값을 넣음\n## 구현\n- 칸을 누르면(focus) 테두리 색이 바뀜\n- placeholder: 입력 전 칸 안의 흐린 예시 문구. 입력하면 사라지므로 꼭 필요한 설명은 [[floating-label|라벨]]이나 helper text에\n- character counter: ‘12/80’. 최대를 넘으면 빨강\n## 대안\n- [[select|드롭다운과 피커]]: 보기가 정해져 있을 때',
-    ask: '회원가입 화면의 이름 칸은 text input으로 해 줘. placeholder text는 ‘예: 홍길동’으로 해 줘. 자기소개 칸은 auto-resizing textarea로 하고 오른쪽 아래에 character counter(‘현재/80’)를 넣어 줘.',
     rel: ['floating-label', 'validation', 'sign-in-form', 'otp'],
     parts: [
       ['.s2 .fl', 'Text input', '한 줄 입력칸', 0, .5],
@@ -137,7 +135,7 @@
         find: '글자수 0/50 숫자 세기 남은 글자 최대 글자 제한' },
     ],
     demo: {
-      html: '<div class="scr wide tf"><div class="ca">' + lab('이름') + '<div class="fld f1"><span class="tx t1v"></span><span class="ph">예: 홍길동</span></div>' +
+      html: '<div class="scr wide tf"><div class="ca">' + lab('제목') + '<div class="fld f1"><span class="tx t1v"></span><span class="ph">제목 입력</span></div>' +
         '<div class="lb l2">이메일</div><div class="fld f2"><span class="tx t2v"></span><span class="ph">이메일 주소 입력</span></div></div>' +
         '<div class="cb">' + lab('자기소개') + '<div class="ta"><span class="tx tt"></span><span class="ph">자유롭게 적어 주세요</span></div><div class="cc"><b class="n">0</b>/80</div></div></div>',
       css: BASE + '$ .tf{display:flex;gap:12px}$ .ca,$ .cb{flex:1;min-width:0}$ .l2{margin-top:10px}$ .tx:not(:empty)+.ph{display:none}' +
@@ -150,7 +148,7 @@
         await S.tap('.f1');
         S.on('.f1'); S.on('.t1v', 'caret');
         await S.w(300);
-        await S.type('.t1v', '홍길동', 160);
+        await S.type('.t1v', '주말 산책', 160);
         await S.w(500);
         S.off('.f1'); S.off('.t1v', 'caret');
         await S.tap('.ta');
@@ -170,7 +168,6 @@
     aka: ['라벨·플로팅 라벨', '라벨', '레이블', '입력칸 이름', '필드 이름', '떠오르는 라벨', '움직이는 라벨', '플로팅 플레이스홀더'],
     find: '칸 위 이름 글자 입력하면 글자가 위로 올라감 라벨 위로 이동 작아지는 라벨',
     more: '입력칸의 이름\n## 사용\n- label: 칸 바로 위. 입력 중에도 늘 보임. 대부분의 폼\n- floating label: 처음엔 칸 안에 있다가, focus가 가면 작아지며 칸 위쪽으로 올라감. 세로 공간이 좁을 때\n## 효과\n- 입력 중 확인: 무엇을 넣는 칸인지 계속 앎\n- 접근성: 화면 낭독기가 칸 이름을 읽음\n## 구현\n- 라벨을 누르면 칸으로 focus\n- placeholder만으로 이름을 대신하지 않음. 입력하면 사라짐\n## 대안\n- 없음. 모든 입력칸에 이름이 필요함 → [[text-field|텍스트 필드]]',
-    ask: '회원가입 폼의 입력칸마다 위에 label을 둬. 로그인 화면의 입력칸은 floating label 스타일로 바꿔 줘. focus가 가면 라벨이 작아지며 칸 위쪽으로 올라가게 해 줘.',
     rel: ['text-field', 'sign-in-form'],
     parts: [
       ['.s1 .lb', 'Label', '라벨', 0, .5],
@@ -188,7 +185,7 @@
       init: S => { S.off('.s3 .fb'); S.txt('.s3 .fb span', ''); },
       play: async S => {
         await S.tap('.s1 .fl'); S.on('.s1 .fl'); S.txt('.s1 .fl span', ''); S.q('.s1 .fl span').className = '';
-        await S.type('.s1 .fl span', 'hong@mail.com', 70); S.off('.s1 .fl'); await S.w(300);
+        await S.type('.s1 .fl span', 'user@mail.com', 70); S.off('.s1 .fl'); await S.w(300);
         await S.tap('.s3 .fb'); S.on('.s3 .fb'); await S.w(350);
         await S.type('.s3 .fb span', '010-1234-5678', 70); await S.w(900); S.hide();
       },
@@ -203,7 +200,7 @@
       play: async S => {
         await S.tap('.f1');
         S.on('.f1'); S.on('.te', 'caret');
-        await S.type('.te', 'hong@example.com', 60);
+        await S.type('.te', 'user@example.com', 60);
         await S.w(500);
         S.off('.f1'); S.off('.te', 'caret');
         await S.tap('.fb');
@@ -226,7 +223,6 @@
     aka: ['비밀번호 보기 토글', '비밀번호 표시', '눈 아이콘', '마스킹 해제', '지우기 버튼', '클리어 버튼', 'X 버튼', 'Show Password', 'Password visibility toggle', 'Clear button', 'Clear input'],
     find: '눈 모양 아이콘 비밀번호 보이기 점으로 가려진 글자 마스킹 입력칸 오른쪽 X 한 번에 지우기 검색어 지우기',
     more: '입력칸 오른쪽 끝에 붙는 작은 버튼\n## 사용\n- password visibility toggle(눈 아이콘): 비밀번호 칸. 가린 글자를 잠깐 보이게 함. 글자 ‘보기(Show)’로 쓰기도 함\n- clear button(X): 검색창, 이메일 칸. 입력한 글자를 한 번에 지움\n## 효과\n- 오타 확인: 가린 비밀번호를 보고 틀린 글자를 찾음\n- 빠른 다시 쓰기: 지우기 키를 여러 번 누르지 않음\n## 구현\n- 눈 아이콘에 줄이 그어진 모양으로 지금 상태를 알림\n- clear button은 글자가 있을 때만 보임\n## 대안\n- 없음. [[otp|비밀번호와 OTP]], [[search-bar|검색창]]에 붙는 부가 기능',
-    ask: '비밀번호 칸 오른쪽에 password visibility toggle(눈 아이콘)을 넣어 줘. 누르면 비밀번호를 보이거나 가려 줘. 이메일 칸에는 글자가 있을 때만 clear button(X)을 보여 주고, 누르면 입력을 지워 줘.',
     rel: ['sign-in-form', 'text-field', 'search-bar', 'otp'],
     parts: [
       ['.s1 .fl', 'Password field', '비밀번호 칸', 0, .5],
@@ -237,7 +233,7 @@
     anat: {
       cols: [['보기 토글', 'Password visibility toggle', ['.s1']], ['지우기 버튼', 'Clear button', ['.s2']]],
       html: '<div class="sp s1">' + lab('비밀번호') + '<div class="fl"><span class="v" data-pw="hong1234!">••••••••</span><b class="eb">' + I.eyeOff + '</b></div></div>' +
-        '<div class="sp s2">' + lab('이메일') + '<div class="fl"><span class="v">hong@example.com</span><b class="xb">' + I.x + '</b></div></div>',
+        '<div class="sp s2">' + lab('이메일') + '<div class="fl"><span class="v">user@example.com</span><b class="xb">' + I.x + '</b></div></div>',
       css: BASE + '$ .sp{width:200px}$ .fl{display:flex;align-items:center;gap:6px;height:40px;padding:0 6px 0 12px;border:1px solid #d1d6db;border-radius:8px;background:#fff}$ .v{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden}' +
         '$ .fl b{width:28px;height:28px;display:grid;place-items:center;border-radius:6px;color:#8b95a1;cursor:pointer}$ .fl b:hover{background:#f2f4f6}$ .fl .ic{width:16px;height:16px}$ .xb .ic{width:14px;height:14px;padding:2px;border-radius:50%;background:#c4cad1;color:#fff;stroke-width:3}$ .xb.hz{visibility:hidden}',
       // 눈 아이콘은 가림·보임을 바꾸고, X는 입력을 지운다(지우면 X가 숨고 잠시 뒤 다시 채운다)
@@ -245,11 +241,11 @@
         const v = root.querySelector('.s1 .v'), eb = root.querySelector('.eb'), xb = root.querySelector('.xb'), v2 = root.querySelector('.s2 .v');
         let show = false;
         eb.addEventListener('click', () => { show = !show; v.textContent = show ? v.dataset.pw : '••••••••'; eb.innerHTML = show ? I.eye : I.eyeOff; });
-        xb.addEventListener('click', () => { v2.textContent = ''; xb.classList.add('hz'); setTimeout(() => { v2.textContent = 'hong@example.com'; xb.classList.remove('hz'); }, 1500); });
+        xb.addEventListener('click', () => { v2.textContent = ''; xb.classList.add('hz'); setTimeout(() => { v2.textContent = 'user@example.com'; xb.classList.remove('hz'); }, 1500); });
       },
     },
     demo: {
-      html: '<div class="scr">' + lab('이메일') + '<div class="fl f2"><span class="v2">hong@example.com</span><b class="xb">' + I.x + '</b></div>' + lab('비밀번호').replace('lb', 'lb mt8') + '<div class="fl"><span class="v">••••••••</span><b class="eb">' + I.eyeOff + '</b></div></div>',
+      html: '<div class="scr">' + lab('이메일') + '<div class="fl f2"><span class="v2">user@example.com</span><b class="xb">' + I.x + '</b></div>' + lab('비밀번호').replace('lb', 'lb mt8') + '<div class="fl"><span class="v">••••••••</span><b class="eb">' + I.eyeOff + '</b></div></div>',
       css: BASE + '$ .fl{display:flex;align-items:center;gap:6px;height:34px;padding:0 6px 0 10px;border:1px solid var(--ln);border-radius:8px}$ .fl > span{flex:1;font-size:11px;white-space:nowrap}$ .fl b{display:grid;width:22px;height:22px;place-items:center;color:var(--mut);border-radius:5px}$ .fl .ic{width:14px;height:14px}' +
         '$ .xb .ic{width:12px;height:12px;padding:2px;border-radius:50%;background:#c4cad1;color:#fff;stroke-width:3}$ .xb.hz{visibility:hidden}$ .fl b.pressed{background:var(--bg2)}',
       play: async S => {
@@ -260,7 +256,7 @@
         await S.w(500);
         await S.tap('.xb'); S.txt('.v2', ''); S.on('.xb', 'hz');
         await S.w(1100);
-        S.txt('.v2', 'hong@example.com'); S.off('.xb', 'hz');
+        S.txt('.v2', 'user@example.com'); S.off('.xb', 'hz');
         await S.w(300); S.hide();
       },
     },
@@ -273,7 +269,6 @@
     aka: ['인증번호 입력', '비밀번호 칸', '비밀번호 입력', '패스워드 필드', 'Password field', 'Password input', 'OTP 입력', 'PIN 입력', '코드 입력', '인증 코드 칸', '분할 입력칸'],
     find: '숫자 칸 6개 인증번호 문자 인증 코드 한칸씩 비밀번호 4자리',
     more: '남이 보면 안 되는 값을 받는 입력칸\n## 사용\n- password field: 비밀번호. 글자를 점(•)으로 가림\n- OTP input: 문자·앱으로 받은 인증번호. 한 칸에 한 자리\n## 효과\n- 엿보기 방지: 옆 사람이 볼 수 없음\n- 빠른 입력: OTP는 한 칸을 채우면 다음 칸으로 자동 이동, 다 채우면 자동 확인\n## 구현\n- 비밀번호는 눈 아이콘으로 잠깐 보이게 함 → [[password-toggle|보기 토글과 지우기 버튼]]\n- OTP는 휴대폰이 문자에서 번호를 자동으로 채우게 함(autocomplete="one-time-code")\n## 대안\n- [[sign-in-form|로그인 폼]]: 아이디와 함께 쓰는 전체 폼',
-    ask: '로그인 화면의 비밀번호 칸은 password field로 만들어 글자를 점으로 가려 줘. 문자 인증 화면에 6칸 OTP input을 만들어 줘. 한 자리를 입력하면 다음 칸으로 이동해 줘. 6칸을 다 채우면 자동으로 확인해 줘.',
     rel: ['text-field', 'validation', 'password-toggle'],
     parts: [
       ['.pw2', 'Password field', '비밀번호 칸', 1, .5],
@@ -332,7 +327,6 @@
     aka: ['디바이더', 'Divider', 'Hairline', '구분선', '세퍼레이터', '구분 띠', '섹션 구분', 'HR'],
     find: '가로줄 구분 선 회색 줄 영역 나누는 선 굵은 회색 띠',
     more: '내용 사이를 나누는 선\n## 사용\n- 1px 얇은 선(hairline): 같은 그룹 안의 항목 사이(예: [[list|리스트]]의 줄 사이)\n- 8~12px 회색 띠: 큰 섹션 사이\n## 효과\n- 묶음 구분: 무엇이 같은 묶음인지 앎\n## 구현\n- 여백만으로 나뉘면 선을 쓰지 않음. 선이 많으면 화면이 복잡해짐\n## 대안\n- 여백: 묶음 사이를 넓게 띄움\n- [[card|카드]]: 묶음을 상자로 감쌈',
-    ask: '홈 화면의 ‘나의 자산’과 ‘이번 주 추천’ 섹션 사이에 8px 두께의 연회색 divider를 넣어 줘.',
     rel: ['list', 'card'],
     demo: {
       html: '<div class="scr" style="padding:0"><div class="sc"><div class="t1">홈</div><div class="t2">오늘의 내 활동을 살펴보세요</div><div class="as3"><span class="sm">나의 자산</span><b>2,480,000원</b></div></div><div class="dv"></div><div class="sc"><div class="t3">이번 주 추천</div><div class="t2">지금 확인할 만한 소식을 모았어요</div></div></div>',
@@ -353,7 +347,6 @@
     aka: ['선택 컨트롤', '체크박스·라디오·토글', '체크박스', '체크 박스', '선택 상자', '전체 동의(체크박스)', '선택 컨트롤'],
     find: '네모 체크 여러개 선택 약관 동의 전체 동의 v 표시',
     more: '보기를 고르거나 켜고 끄는 컨트롤\n## 사용\n- checkbox: 여러 개를 각각 켜고 끔. ‘전체 동의’처럼 하위를 한 번에 켜는 상위 체크박스. 일부만 켜지면 ‘–’(indeterminate)\n- radio button: 여러 보기 중 하나만. 보기마다 설명이 길면 줄 전체를 카드로(radio cards)\n- toggle switch: 켜짐·꺼짐. 누르는 즉시 적용되는 설정\n## 효과\n- 한눈에 비교: 모든 보기가 펼쳐져 있어 고르기 전에 비교함\n## 구현\n- 라벨까지 눌리게 해 누를 영역을 넓힘\n- ‘저장’을 눌러야 적용되는 항목에는 toggle switch 대신 checkbox\n## 대안\n- [[select|드롭다운과 피커]]: 보기가 많을 때\n- [[filter-chip|필터 칩]]: 목록을 거르는 보기',
-    ask: '약관 동의 화면에 ‘전체 동의’ checkbox를 넣어 줘. 하위 항목이 모두 켜지면 ‘전체 동의’도 자동으로 켜 줘. 배송 방법은 radio buttons로 바꿔 줘. 푸시 알림 항목은 toggle switch로 바꿔 줘.',
     rel: ['tag', 'tabs', 'select', 'dark-mode'],
     parts: [
       ['.all i', 'Select-all checkbox', '전체 선택 체크박스', 0, .5],
@@ -448,7 +441,6 @@
     aka: ['슬라이더', '스테퍼', '수량 스테퍼', '수량 선택', '카운터', '플러스 마이너스 버튼', 'Quantity stepper', 'Number input', '레인지 슬라이더', '조절 바', '볼륨 바', '스크러버', 'Range Input'],
     find: '막대 끌어서 조절 볼륨 밝기 조절 동그라미 끌기 값 조절 마이너스 플러스 수량 조절 개수 숫자 올리기 내리기 장바구니 수량',
     more: '숫자 값을 바꾸는 컨트롤\n## 사용\n- stepper: − + 버튼으로 하나씩. 장바구니 수량처럼 정확한 작은 값\n- slider: 막대 위 손잡이(thumb)를 끌어서. 음량처럼 대략적인 값\n- range slider: 손잡이 두 개로 최솟값·최댓값. 가격·기간 필터\n## 효과\n- 범위 인지: slider는 최솟값과 최댓값 사이 위치를 보여 줌\n- 실수 방지: stepper는 정해진 단위로만 바뀜\n## 구현\n- 최솟값이면 − 버튼 비활성\n- range slider는 두 손잡이 사이만 강조색\n- 영상 재생 위치를 옮기는 막대는 scrubber\n## 대안\n- [[text-field|텍스트 필드]]: 큰 값을 정확히 입력할 때\n- [[progress-bar|진행 바]]: 조절하지 않고 보여 주기만 할 때',
-    ask: '장바구니 상품마다 quantity stepper(− 숫자 +)를 넣고, 수량이 1이면 − 버튼을 비활성으로 해 줘. 밝기 설정에 0~100 slider를 넣어 줘. 손잡이를 끄는 동안 현재 값을 손잡이 위에 말풍선으로 보여 줘.',
     rel: ['progress-bar', 'filter-chip', 'step-indicator'],
     parts: [
       ['.qs', 'Stepper', '스테퍼', .5, 0],
