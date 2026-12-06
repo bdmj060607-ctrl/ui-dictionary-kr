@@ -834,7 +834,6 @@
         '<li data-i="' + i + '"><span class="pn">' + (i + 1) + '</span><code>' + esc(p[1]) + '</code>' + (p[2] ? '<span class="pk">' + esc(p[2]) + '</span>' : '') + copyBtn(p[1], 'sm') + '</li>').join('') + '</ol></div>' : '') +
       (t.more ? '<div class="dt-sec"><h4>설명</h4>' + moreHtml(t.more) + '</div>' : '') +
       (t.aka.length ? '<div class="dt-sec"><h4>다른 이름</h4><div class="aka">' + t.aka.map(a => '<span>' + esc(a) + '</span>').join('') + '</div></div>' : '') +
-      (t.ask ? '<div class="dt-sec"><h4>이렇게 요청해 보세요</h4><div class="ask"><p>' + esc(t.ask) + '</p>' + copyBtn(t.ask, 'copy') + '</div></div>' : '') +
       (rel.length ? '<div class="dt-sec"><h4>함께 보면 좋은 용어</h4><div class="rel">' + rel.map(r => '<a href="#/' + r.id + '"><b>' + esc(r.ko) + '</b><span>' + esc(r.desc) + '</span></a>').join('') + '</div></div>' : '') +
       '<div class="dt-nav">' + (prev ? '<a href="#/' + prev.id + '">‹ ' + esc(prev.ko) + '</a>' : '<span></span>') +
       (next ? '<a href="#/' + next.id + '">' + esc(next.ko) + ' ›</a>' : '') + '</div>';

@@ -9,7 +9,6 @@
     aka: ['스테퍼', '진행 단계', '프로그레스 스텝', '단계 표시', '위저드 단계'],
     find: '1단계 2단계 3단계 동그라미 숫자 선으로 연결 결제 단계 회원가입 단계',
     more: '여러 단계로 나뉜 과정에서 지금 몇 번째 단계인지 보여 주는 표시\n## 사용\n- 3~7단계로 나뉜 긴 입력 과정(예: 회원가입, 결제, 신청서)\n## 효과\n- 남은 양 예측: 끝까지 몇 단계 남았는지 알아 중간에 그만두는 비율을 줄임\n- 현재 위치 확인: 끝난 단계는 체크, 현재 단계는 강조색으로 구분\n## 구현\n- 단계 표시(번호·체크), 단계 이름, 단계 사이 연결선\n- 끝난 단계를 누르면 그 단계로 돌아가게 하기도 함\n## 대안\n- [[progress-bar|진행 바]]: 단계 이름이 필요 없을 때\n- 숫자를 올리고 내리는 quantity stepper와는 다른 것 → [[slider|스테퍼와 슬라이더]]',
-    ask: '결제 화면 위에 3단계 stepper를 넣어 줘. 단계는 ‘정보 입력 → 결제 → 완료’야. 끝난 단계는 체크 표시로 바꿔 줘.',
     rel: ['progress-bar', 'onboarding', 'slider'],
     parts: [
       ['.st:nth-child(1) i', 'Step marker', '단계 번호', .5, 0],
@@ -53,7 +52,6 @@
     aka: ['인디케이터', '도트 인디케이터', '페이지 컨트롤', '페이지 점', '캐러셀 점', 'Pagination dots', 'Page control'],
     find: '점 여러개 슬라이드 위치 동그라미 점 넘기기 몇번째 배너 점 1/5 숫자',
     more: '여러 장을 옆으로 넘기는 화면에서 지금 몇 번째 장인지 알려 주는 점\n## 사용\n- [[carousel|캐러셀]], [[onboarding|온보딩]]처럼 장을 옆으로 넘기는 화면\n- 장 수가 적을 때(약 2~7장)\n## 효과\n- 전체 분량 암시: 점 개수로 장 수를 알림\n- 넘길 수 있음 암시: 점이 여러 개면 옆으로 [[swipe|스와이프]]할 수 있음을 앎\n## 구현\n- 지금 장의 점만 진하게 칠함\n- expanding dot: 지금 점을 옆으로 길게 늘림\n- 장이 많으면 점 대신 ‘2 / 5’ 숫자 표시\n- iOS 이름은 page control\n## 대안\n- [[story-bar|스토리 바]]: 장이 시간에 따라 저절로 넘어갈 때',
-    ask: '배너 carousel 아래 가운데에 page indicator를 넣어 줘. 지금 점은 너비 16px로 늘리고 검은색으로 칠해 줘. 나머지 점은 6px 회색 원으로 해 줘.',
     rel: ['carousel', 'step-indicator', 'onboarding', 'swipe'],
     parts: [
       ['.s1 i.on', 'Active dot', '현재 점', .5, 1],
@@ -108,7 +106,6 @@
     aka: ['스토리 진행 바', '스토리 인디케이터', '세그먼트 진행 바', 'Segmented progress bar', 'Stories progress'],
     find: '인스타 스토리 위 줄 여러개 차오르는 막대 다음 장 넘어감 시간 지나면',
     more: '스토리 화면 맨 위에서, 지금 장이 몇 초 동안 차오르며 다음 장까지 남은 시간을 보여 주는 칸 나뉜 막대\n## 사용\n- 정해진 시간이 지나면 저절로 다음 장으로 넘어가는 화면(예: 스토리, 짧은 광고)\n## 효과\n- 남은 시간 예측: 지금 장이 언제 넘어갈지 앎\n- 분량 암시: 칸 개수로 전체 장 수를 알림\n## 구현\n- 지난 장은 꽉 찬 흰색, 남은 장은 반투명\n- 오른쪽 누르기 = 다음 장, 왼쪽 누르기 = 이전 장, 누르고 있기 = 멈춤\n## 대안\n- [[page-indicator|페이지 인디케이터]]: 사용자가 직접 넘길 때',
-    ask: '스토리 화면 맨 위에 story progress bar를 넣어 줘. 장마다 5초 동안 칸이 차오르게 해 줘. 다 차면 다음 장으로 넘겨 줘. 화면을 누르고 있으면 멈춰 줘.',
     rel: ['page-indicator', 'progress-bar', 'swipe'],
     parts: [
       ['.sg i:nth-child(1)', 'Completed segment', '본 칸', .5, 0],
@@ -117,7 +114,7 @@
     ],
     anat: {
       side: { 0: 't', 1: 't', 2: 't' },
-      html: '<div class="sp"><div class="st"><div class="sg"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="who"><span class="av"></span>홍길동</div></div></div>',
+      html: '<div class="sp"><div class="st"><div class="sg"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="who"><span class="av"></span>사용자</div></div></div>',
       css: '$ .st{width:180px;height:230px;border-radius:12px;background:#4b5563;padding:10px}$ .sg{display:flex;gap:4px}$ .sg i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.4);overflow:hidden}$ .sg b{display:block;height:100%;width:0;background:#fff}' +
         '$ .sg i:nth-child(1) b{width:100%}$ .sg i:nth-child(2) b{width:55%}$ .who{display:flex;align-items:center;gap:6px;margin-top:9px;color:#fff;font-size:12px;font-weight:600}$ .av{width:22px;height:22px;border-radius:50%;background:#f8e3a8}',
       play: async S => {
@@ -128,7 +125,7 @@
       },
     },
     demo: {
-      html: '<div class="phone st"><div class="sl"></div><div class="sg"><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="who"><span class="av"></span>홍길동 · 2시간</div></div>',
+      html: '<div class="phone st"><div class="sl"></div><div class="sg"><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="who"><span class="av"></span>사용자 · 2시간</div></div>',
       css: '$ .st{background:#2b3038}$ .sl{position:absolute;inset:0;background:#8d6cf0;transition:background .3s}$ .sg{position:absolute;left:6px;right:6px;top:8px;display:flex;gap:3px}$ .sg i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.4);overflow:hidden}$ .sg b{display:block;height:100%;width:0;background:#fff}' +
         '$ .who{position:absolute;left:8px;top:16px;display:flex;align-items:center;gap:5px;color:#fff;font-size:8.5px;font-weight:600}$ .av{width:15px;height:15px;border-radius:50%;background:#f8e3a8}',
       play: async S => {
@@ -153,7 +150,6 @@
     aka: ['스크롤 진행 표시', '읽기 진행률', '리딩 프로그레스', '스크롤 인디케이터', 'Reading progress bar'],
     find: '맨 위 얇은 줄 읽은 만큼 차는 막대 스크롤 위치 표시 블로그 진행률',
     more: '긴 글을 내릴수록 화면 맨 위의 얇은 막대가 채워지는 표시\n## 사용\n- 긴 글(예: 블로그 글, 약관, 기사)\n## 효과\n- 남은 분량 예측: 글이 얼마나 남았는지 알아 끝까지 읽게 도움\n## 구현\n- 스크롤한 거리 ÷ (전체 높이 − 화면 높이)로 막대 너비 계산\n- [[sticky-header|고정 헤더]] 아래에 붙임\n## 대안\n- [[scrollspy|목차 하이라이트]]: 지금 읽는 소제목까지 알려 줄 때',
-    ask: '블로그 글 화면 맨 위에 3px 두께의 reading progress bar를 붙여 줘. 읽은 만큼 파란색으로 채워 줘.',
     rel: ['progress-bar', 'scrollspy', 'sticky-header'],
     parts: [
       ['.pb', 'Progress track', '진행 막대 자리', 1, .5],
@@ -193,7 +189,6 @@
     aka: ['원형 프로그레스', '프로그레스 링', '원형 게이지', '진행 링', '원형 진행 표시', 'Circular progress indicator', 'Activity ring'],
     find: '동그라미 채워짐 원형 진행 퍼센트 원 목표 달성률 링 걸음 수',
     more: '원의 테두리가 채워지는 정도로 진행률을 보여 주는 표시\n## 사용\n- 목표 달성률, 걸음 수, 저장 공간 사용량\n- 좁은 자리, 가운데에 숫자나 아이콘을 넣어야 할 때\n## 효과\n- 한눈에 비율 파악: 꽉 찬 원 = 100%라는 것을 설명 없이 앎\n- 공간 절약: 가운데 빈 곳에 값을 함께 표시\n## 구현\n- 회색 원(track) 위에 색 호(arc)가 시계 방향으로 늘어남\n- 원 여러 개를 겹치면 activity rings\n## 대안\n- [[progress-bar|진행 바]]: 가로 공간이 넉넉할 때\n- [[gauge|게이지]]: 값의 좋고 나쁨 구간을 보여 줄 때',
-    ask: '홈 화면 위쪽에 오늘 걸음 수 progress ring을 넣어 줘. 목표는 8,000보야. 가운데에 퍼센트를 크게 보여 줘.',
     rel: ['progress-bar', 'kpi-card', 'count-up'],
     parts: [
       ['.rg .bg', 'Track', '바탕 원', 0, .5],
@@ -232,7 +227,6 @@
     aka: ['비밀번호 강도', '비밀번호 강도 표시', '보안 강도 막대', 'Strength indicator', 'Password meter'],
     find: '비밀번호 칠 때 약함 보통 강함 막대 색 바뀜 빨강 노랑 초록',
     more: '비밀번호를 칠 때마다 안전한 정도를 다시 계산해 막대와 글자로 보여 주는 표시\n## 사용\n- 회원가입, 비밀번호 변경의 새 비밀번호 칸 아래\n## 효과\n- 즉시 피드백: 제출하기 전에 약한 비밀번호를 고치게 함\n- 행동 유도: 무엇을 더하면 강해지는지 힌트로 알려 줌\n## 구현\n- 막대 칸이 더 차고, 색이 빨강 → 노랑 → 초록으로 바뀜\n- ‘약함·보통·강함’ 글자를 함께 표시. 색만으로 구분하기 어려운 사람이 있음\n## 대안\n- [[validation|인라인 오류]]: 규칙을 지켰는지만 알릴 때',
-    ask: '회원 가입의 비밀번호 칸 아래에 password strength meter를 넣어 줘. 4칸 막대로 보여 주고, 약함은 빨강, 보통은 노랑, 강함은 초록으로 해 줘. 오른쪽에 단계 이름을 글자로 써 줘.',
     rel: ['validation', 'sign-in-form', 'progress-bar'],
     parts: [
       ['.fl', 'Password field', '비밀번호 칸', 1, .5],
@@ -279,7 +273,6 @@
     aka: ['탭 밑줄', '액티브 인디케이터', '슬라이딩 밑줄', 'Active indicator', 'Sliding underline', 'Ink bar'],
     find: '탭 아래 파란 줄 밑줄 이동 미끄러지는 밑줄 선택한 메뉴 아래 줄',
     more: '탭 목록에서 지금 선택한 탭을 알려 주는 밑줄 막대\n## 사용\n- [[tabs|상단 탭]]처럼 같은 화면 안에서 내용을 바꾸는 탭\n## 효과\n- 현재 위치 확인: 어느 탭이 열려 있는지 앎\n- 연결감: 밑줄이 새 탭으로 미끄러져 두 내용이 같은 묶음임을 알림\n## 구현\n- 탭 글자 아래 2~3px 밑줄\n- 다른 탭을 누르면 밑줄이 그 자리로 이동하며 길이도 글자에 맞춤\n- 내용을 옆으로 밀면 미는 만큼 밑줄도 따라 움직임\n- Material Design 이름은 active indicator\n## 대안\n- [[tab-bar|탭바]]: 화면 아래, 아이콘 색으로 선택을 표시',
-    ask: '상단 탭의 tab indicator를 글자 너비에 맞춘 2px 밑줄로 바꿔 줘. 다른 탭을 누르면 0.25초 동안 미끄러지며 옮겨 가게 해 줘.',
     rel: ['tabs', 'tab-bar', 'page-indicator'],
     parts: [
       ['.tb span.on', 'Selected tab', '선택한 탭', .5, 0],
@@ -320,7 +313,6 @@
     aka: ['홈 바', '제스처 바', '하단 바', 'Home bar', 'Gesture bar', 'Gesture navigation handle'],
     find: '아이폰 아래 가로 막대 화면 맨 밑 줄 위로 밀면 홈 제스처 바',
     more: '홈 버튼이 없는 휴대폰 화면 맨 아래 가운데의 가로 막대. 위로 밀면 홈 화면으로 감\n## 사용\n- iOS(홈 버튼 없는 iPhone), Android 제스처 내비게이션\n## 효과\n- 제스처 안내: 버튼이 없어도 어디를 밀면 되는지 알림\n## 구현\n- 앱은 막대와 겹치지 않게 아래쪽 safe area(약 34pt)를 비움\n- [[sticky-cta|하단 고정 버튼]]이나 [[tab-bar|탭바]]를 그 위에 둠\n## 대안\n- 없음. 운영체제가 그리는 요소',
-    ask: '하단 고정 버튼이 home indicator와 겹치지 않게 해 줘. 버튼 아래에 safe area inset만큼 여백을 넣어 줘.',
     rel: ['tab-bar', 'sticky-cta', 'swipe'],
     parts: [
       ['.hi', 'Home indicator', '홈 인디케이터', 1, .5],

@@ -9,7 +9,6 @@
     aka: ['터치', '누르기', '클릭', 'Click', 'Single tap', 'Touch'],
     find: '한번 누르기 짧게 터치 클릭 손가락으로 누름 터치 영역',
     more: '손가락으로 한 번 짧게 눌렀다 떼는 가장 기본적인 터치 동작. 마우스의 click과 같음\n## 사용\n- 버튼 누르기, 항목 열기, 선택하기 등 거의 모든 실행\n## 효과\n- 학습 필요 없음: 누구나 아는 동작이라 따로 알려 주지 않아도 됨\n## 구현\n- 누를 수 있는 영역(touch target): 최소 44×44pt(iOS), 48×48dp(Android). 아이콘이 작아도 영역은 넓게\n- 누르는 순간 색 변화나 [[ripple|리플 효과]]로 눌렸음을 즉시 알림\n## 대안\n- [[double-tap|더블 탭]], [[long-press|길게 누르기]]: 같은 자리에 기능을 하나 더 둘 때',
-    ask: '목록의 작은 아이콘 버튼은 아이콘을 20px로 두고, tap 영역은 48×48px로 넓혀 줘. 누르는 동안 배경을 옅은 회색으로 바꿔 줘.',
     rel: ['double-tap', 'long-press', 'ripple', 'icon-button'],
     parts: [
       ['.ib .ic', 'Icon', '아이콘', .5, 0],
@@ -46,7 +45,6 @@
     aka: ['롱프레스', '꾹 누르기', '롱 탭', '터치 앤 홀드', 'Press and Hold', 'Touch and hold'],
     find: '꾹 누르기 오래 누르면 메뉴 나옴 길게 터치 반응 확대 미리보기 공감 이모지',
     more: '손가락을 떼지 않고 약 0.5초 이상 누르고 있는 동작\n## 사용\n- 데스크톱 오른쪽 클릭과 같은 역할: 메뉴 열기, 미리 보기, 메시지에 공감 이모지 달기\n## 효과\n- 화면 정리: 자주 쓰지 않는 기능을 숨겨 두고 필요할 때 꺼냄\n## 구현\n- 0.5초가 지나면 반응, 짧은 진동으로 알림\n- 숨은 기능이라 찾기 어려움. 중요한 기능은 long press에만 두지 않음\n## 대안\n- [[context-menu|컨텍스트 메뉴]]: long press로 여는 메뉴\n- 더보기(⋯) 버튼: 눈에 보이는 곳에 같은 기능을 둘 때',
-    ask: '채팅 말풍선을 long press하면 말풍선 위에 공감 이모지 6개를 보여 줘. 아래에는 답장, 복사, 삭제 context menu를 열어 줘. 0.5초가 지나면 열리게 해 줘.',
     rel: ['context-menu', 'double-tap', 'chat-bubble'],
     parts: [
       ['.bb', 'Press target', '누른 대상', 0, .5],
@@ -103,7 +101,6 @@
     aka: ['밀기', '쓸어넘기기', '플링', '스와이프 제스처', '틴더 스와이프'],
     find: '옆으로 밀기 넘기기 쓸어넘기기 카드 좌우로 넘기기 손가락으로 밀기',
     more: '손가락을 대고 한 방향으로 빠르게 미는 동작\n## 사용\n- 사진·카드 넘기기, 뒤로 가기, 좋아요·싫어요 고르기\n## 효과\n- 빠른 탐색: 버튼을 찾지 않고 화면 어디서나 넘김\n- 직관성: 실제 종이를 넘기는 동작과 닮음\n## 구현\n- 미는 거리와 속도가 기준을 넘으면 넘김, 아니면 제자리로 돌아옴\n- 넘길 수 있다는 단서를 줌(예: 옆 카드가 살짝 보임, [[page-indicator|페이지 인디케이터]])\n## 대안\n- [[swipe-action|밀어서 삭제]]: 목록 항목을 밀어 버튼을 꺼냄\n- [[edge-swipe|가장자리 스와이프]]: 화면 끝에서 시작',
-    ask: '추천 카드에 swipe gesture를 넣어 줘. 오른쪽으로 밀면 ‘관심 있음’, 왼쪽으로 밀면 ‘관심 없음’으로 처리해 줘. 처리된 카드는 화면 밖으로 날려 줘.',
     rel: ['swipe-action', 'carousel', 'dropdown-menu'],
     parts: [
       ['.top', 'Swipeable card', '넘길 카드', 0, .5],
@@ -153,7 +150,6 @@
     aka: ['스와이프 액션', 'Swipe actions', '스와이프 메뉴', '숨은 버튼'],
     find: '밀어서 삭제 옆으로 밀면 빨간 삭제 버튼 왼쪽으로 밀기 리스트 밀기',
     more: '목록 항목을 옆으로 밀면 뒤에 숨은 버튼(예: 삭제, 보관)이 나오는 동작\n## 사용\n- 항목마다 같은 행동을 자주 하는 목록(예: 메일함, 알림 목록)\n## 효과\n- 화면 정리: 버튼을 숨겨 목록이 깔끔함\n- 빠른 처리: 항목을 열지 않고 바로 처리\n## 구현\n- 조금 밀면 버튼이 드러나고, 끝까지 밀면 바로 실행\n- 삭제 뒤에는 [[toast|토스트]](snackbar)로 실행 취소를 줌\n- 숨은 기능이므로 같은 기능을 메뉴에도 둠\n## 대안\n- [[long-press|길게 누르기]]로 여는 메뉴',
-    ask: '알림 목록 항목에 swipe actions를 넣어 줘. 왼쪽으로 밀면 빨간 삭제 버튼을 보여 줘. 끝까지 밀면 바로 삭제해 줘.',
     rel: ['toast', 'swipe', 'list'],
     parts: [
       ['.fr2.n', 'List row', '목록 행', 0, .5],
@@ -203,7 +199,6 @@
     aka: ['드래그 앤 드롭', '드래그 앤 드롭 정렬', 'Drag-and-drop reordering', '순서 변경', '드래그 정렬', '재정렬', 'Reorder', 'Sortable'],
     find: '끌어서 순서 바꾸기 손잡이 점 여섯개 위아래로 옮기기 드래그',
     more: '요소를 잡고 끌어 다른 자리에 놓는 동작\n## 사용\n- 목록 순서 바꾸기, [[kanban|칸반 보드]]의 카드 옮기기, [[file-upload|파일 업로드 영역]]에 파일 넣기\n## 효과\n- 직접 조작: 실제 물건을 옮기는 것처럼 결과를 보며 바꿈\n## 구현\n- 손잡이(drag handle, ⋮⋮)를 잡고 끎\n- 끄는 항목은 살짝 떠오르고, 다른 항목은 비켜서 자리를 내줌\n- 놓을 자리는 선(drop indicator)으로 표시\n- 키보드와 화면 낭독기 사용자를 위해 ‘위로·아래로’ 버튼도 둠\n## 대안\n- 위·아래 화살표 버튼: 항목이 적을 때',
-    ask: '즐겨찾기 목록에 drag-and-drop reordering을 넣어 줘. 항목 오른쪽에 drag handle을 둬. 끄는 항목은 살짝 떠오르게 해 줘.',
     rel: ['kanban', 'file-upload', 'list'],
     parts: [
       ['.di.cur span', 'Drag handle', '끌기 손잡이', 1, .5],
@@ -280,7 +275,6 @@
     aka: ['핀치 줌', '두 손가락 확대', '줌 인 줌 아웃', '핀치 아웃'],
     find: '두 손가락 벌리기 확대 축소 사진 크게 보기 지도 확대',
     more: '두 손가락을 벌려 확대하고, 오므려 축소하는 동작\n## 사용\n- 사진 뷰어, 지도, 문서처럼 세부를 봐야 하는 화면\n## 효과\n- 자유로운 확대: 원하는 곳을 원하는 만큼 확대\n## 구현\n- 두 손가락 사이의 가운데를 기준으로 확대\n- 최소·최대 배율을 정하고, 넘으면 살짝 늘어났다 돌아옴\n## 대안\n- [[double-tap|더블 탭]]: 한 손으로 정해진 배율만큼 확대\n- +·− 버튼: 마우스 사용자',
-    ask: '상품 이미지 lightbox에 pinch to zoom을 넣어 줘. 최대 3배까지 확대되게 해 줘.',
     rel: ['lightbox', 'toggle-button'],
     parts: [
       ['.map', 'Zoomable content', '확대할 내용', 0, .5],
@@ -329,7 +323,6 @@
     aka: ['두 번 탭', '더블 클릭', '톡톡', '더블탭 좋아요', 'Double tap to like', 'Double tap to zoom'],
     find: '두번 톡톡 누르면 하트 사진 두번 누르기 좋아요 확대',
     more: '같은 자리를 0.3초 안에 두 번 누르는 동작. 마우스의 더블 클릭과 같음\n## 사용\n- SNS 사진의 좋아요(가운데에 큰 하트가 떴다 사라짐)\n- 사진·지도의 확대(2배) 또는 원래 크기로 돌아가기\n## 효과\n- 빠른 반응: 버튼을 찾지 않고 사진 어디서나 좋아요\n## 구현\n- 한 번 누르기는 0.3초 기다린 뒤 실행해야 두 동작을 구분함\n- 숨은 기능이므로 같은 기능을 버튼으로도 둠 → [[toggle-button|좋아요 버튼]]\n## 대안\n- [[pinch-zoom|핀치]]: 확대 정도를 직접 정할 때',
-    ask: '피드 사진을 double tap하면 like button을 켜 줘. 사진 가운데에 흰 하트를 0.8초 동안 크게 보여 줘.',
     rel: ['toggle-button', 'pinch-zoom', 'long-press'],
     parts: [
       ['.ph5', 'Tap target', '누르는 사진', 0, .5],
@@ -349,7 +342,7 @@
       },
     },
     demo: {
-      html: '<div class="scr" style="width:200px"><div class="hstack" style="margin-bottom:6px"><div class="th c4" style="width:18px;height:18px;border-radius:50%"></div><span class="t3" style="font-size:10px">홍길동</span></div><div class="ph5 th c1"><span class="bh">' + I.heart + '</span></div><div class="hstack mt8"><span class="lk"><span class="h">' + I.heart + '</span></span><span class="sm mut n">좋아요 128개</span></div></div>',
+      html: '<div class="scr" style="width:200px"><div class="hstack" style="margin-bottom:6px"><div class="th c4" style="width:18px;height:18px;border-radius:50%"></div><span class="t3" style="font-size:10px">사용자</span></div><div class="ph5 th c1"><span class="bh">' + I.heart + '</span></div><div class="hstack mt8"><span class="lk"><span class="h">' + I.heart + '</span></span><span class="sm mut n">좋아요 128개</span></div></div>',
       css: '$ .ph5{width:100%;height:100px;display:grid;place-items:center}$ .bh{opacity:0;transform:scale(0)}$ .bh .ic{width:46px;height:46px;fill:#fff;color:#fff;stroke:none}$ .bh.on{animation:bh .9s forwards}' +
         '@keyframes bh{0%{opacity:0;transform:scale(0)}20%{opacity:1;transform:scale(1.2)}35%{transform:scale(.95)}50%{transform:scale(1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1) translateY(-20px)}}' +
         '$ .h .ic{width:18px;height:18px;color:#8b95a1;transition:color .2s,fill .2s}$ .lk.on .h .ic{color:var(--red);fill:var(--red);animation:pop .4s}@keyframes pop{30%{transform:scale(.7)}60%{transform:scale(1.25)}}',
@@ -370,7 +363,6 @@
     aka: ['풀 투 리프레시', '아래로 당겨 새로고침', 'PTR'],
     find: '아래로 당기면 새로고침 위에서 끌어내리기 빙글 돌고 새 글',
     more: '목록 맨 위에서 아래로 끌었다가 놓으면 최신 내용을 다시 불러오는 동작\n## 사용\n- 새 내용이 계속 쌓이는 모바일 목록(예: 피드, 메일함)\n## 효과\n- 사용자 주도: 원할 때 바로 새 내용을 확인\n- 자리 절약: 새로고침 버튼이 필요 없음\n## 구현\n- 끄는 동안 [[spinner|스피너]]가 나타나고, 놓으면 불러오기 시작\n- overscroll bounce: 새로고침이 없는 목록 끝에서 더 당기면 살짝 늘어났다 돌아옴. 끝에 닿았다는 신호. iOS 이름 rubber-band effect\n## 대안\n- 새 글 알림 띠(‘새 글 3개’): 새 내용을 자동으로 받아 알려 줄 때',
-    ask: '알림 목록에 pull to refresh를 넣어 줘. 끌어내리면 위에 spinner를 보여 줘. 손을 놓으면 새 알림을 맨 위에 추가해 줘. 목록 맨 아래에서는 overscroll bounce만 보여 줘.',
     rel: ['pagination', 'spinner'],
     parts: [
       ['.rf', 'Refresh indicator', '새로고침 표시', 1, .5],
@@ -429,7 +421,6 @@
     aka: ['엣지 스와이프', '스와이프 백', '뒤로 가기 제스처', 'Swipe back', 'Back gesture', 'Edge gesture'],
     find: '화면 왼쪽 끝에서 밀기 뒤로 가기 제스처 가장자리에서 오른쪽으로 밀기 아이폰 뒤로',
     more: '화면 가장자리(약 20px 안)에서 시작해 안쪽으로 미는 동작\n## 사용\n- iOS: 왼쪽 끝에서 오른쪽으로 밀어 이전 화면으로\n- Android: 양쪽 끝 모두 뒤로 가기\n- 앱에 따라 왼쪽 끝에서 [[drawer|내비게이션 드로어]] 열기\n## 효과\n- 한 손 조작: 화면 위쪽 뒤로 가기 버튼까지 손을 뻗지 않음\n## 구현\n- 미는 만큼 지금 화면이 따라오고 아래에 이전 화면이 드러남\n- 절반쯤 밀고 놓으면 돌아가고, 덜 밀면 제자리로\n- 가장자리에서 시작해야 일반 [[swipe|스와이프]]와 구분됨\n## 대안\n- 뒤로 가기 버튼 → [[push|푸시]] 전환과 함께',
-    ask: '상세 화면에서 왼쪽 edge swipe로 뒤로 가게 해 줘. 화면이 손가락을 따라오게 하고, 40% 넘게 밀고 놓으면 목록으로 돌아가게 해 줘.',
     rel: ['swipe', 'push', 'drawer'],
     parts: [
       ['.ez', 'Edge zone', '시작 영역 (가장자리)', 0, .5],

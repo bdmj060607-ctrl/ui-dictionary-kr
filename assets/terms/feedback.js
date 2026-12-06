@@ -11,7 +11,6 @@
     aka: ['토스트 메시지', '토스트 팝업', '알림 메시지', '스낵바', 'Snackbar'],
     find: '잠깐 떴다 사라지는 알림 저절로 사라지는 메시지 화면 아래 검은 말풍선 저장되었습니다',
     more: '잠깐 나타났다가 저절로 사라지는, 결과를 알리는 작은 알림\n## 사용\n- toast: 결과만 알릴 때(예: ‘저장했어요’)\n- snackbar: 결과와 함께 되돌릴 기회를 줄 때(예: 삭제 뒤 ‘실행 취소’)\n## 효과\n- 흐름 유지: 확인 버튼을 누를 필요가 없어 하던 일을 계속함\n- 실수 복구: snackbar의 실행 취소로 확인 창 없이도 되돌림\n## 구현\n- 4~10초 뒤 저절로 사라짐\n- snackbar는 오른쪽에 버튼 하나. Material Design 이름\n- 중요한 오류는 사라지면 놓치므로 쓰지 않음\n## 대안\n- [[banner|배너]]: 사용자가 닫을 때까지 남아야 할 때\n- [[modal|모달]]: 꼭 확인을 받아야 할 때',
-    ask: '저장 버튼을 누르면 화면 아래에 ‘저장했어요’ toast notification을 2초 동안 보여 줘. 메일을 지우면 ‘삭제했어요’ snackbar를 5초 동안 보여 주고, 오른쪽에 ‘실행 취소’ 버튼을 넣어 줘.',
     rel: ['banner', 'swipe-action', 'push-notification'],
     parts: [
       ['.ts', 'Toast', '토스트', 1, .5],
@@ -73,7 +72,6 @@
     aka: ['알림 배너', '배너 알림·인라인 알림', '배너 알림', '공지 배너', '알림 바', '띠 배너', '상단 배너'],
     find: '위쪽 띠 공지 노란 안내 박스 점검 안내 닫기 버튼 있는 안내 내용 중간에 색깔 박스 느낌표 아이콘 주의 팁',
     more: '사용자가 닫거나 문제가 풀릴 때까지 화면에 남는 안내\n## 사용\n- alert banner: 화면 전체에 관한 내용(예: 점검 안내). 화면 위쪽 띠\n- inline alert: 특정 영역에 관한 내용. 본문이나 폼 사이 상자. 문서에서는 callout\n## 효과\n- 놓치지 않음: 사라지지 않아 나중에 봐도 읽을 수 있음\n- 종류 구분: 정보 = 파랑, 경고 = 노랑, 오류 = 빨강, 성공 = 초록\n## 구현\n- 왼쪽 상태 아이콘, 오른쪽 X(닫기), 필요하면 행동 링크\n## 대안\n- [[toast|토스트]]: 잠깐 알리고 사라져도 될 때\n- [[validation|인라인 오류]]: 입력칸 하나의 오류',
-    ask: '대시보드 맨 위에 노란 경고 alert banner를 넣어 줘. 문구는 ‘12월 10일 새벽 2시~4시 점검 예정’이야. 오른쪽 X를 누르면 닫히게 해 줘. 결제 수단 입력 위에는 노란 inline alert ‘등록된 카드가 3일 뒤 만료돼요’를 넣어 줘. 오른쪽에 ‘카드 변경’ text link를 넣어 줘.',
     rel: ['toast', 'validation', 'empty-state'],
     parts: [
       ['.bn', 'Alert banner', '배너 알림', .5, 0],
@@ -125,7 +123,6 @@
     aka: ['모달 창', '팝업', '다이얼로그', '대화상자', '모달 팝업'],
     find: '가운데 뜨는 창 팝업창 뒤가 어두워지는 창 닫아야 하는 창',
     more: '화면 가운데에 떠서, 닫기 전까지 뒤 화면을 쓸 수 없게 막는 창\n## 사용\n- modal dialog: 지금 하던 일을 멈추고 꼭 처리해야 할 내용\n- confirmation dialog(alert dialog): 되돌리기 어려운 행동 직전 확인(예: 삭제)\n- promotional popup: 들어오자마자 보여 주는 공지·이벤트. 한국 업계 이름 ‘레이어 팝업’\n## 효과\n- 주의 집중: 다른 일을 막아 이 결정에만 집중하게 함\n- 실수 방지: 위험한 행동 앞에서 한 번 더 생각하게 함\n## 구현\n- 뒤 화면은 반투명 검정 막(backdrop)으로 덮음. Material 이름 scrim, 한국 업계 이름 ‘딤’\n- X, 바깥 영역, Esc 키로 닫음\n- 위험한 행동의 버튼은 빨간색\n- 자주 띄우면 흐름이 끊겨 귀찮음을 줌\n## 대안\n- [[bottom-sheet|바텀시트]]: 모바일에서 선택지를 보여 줄 때\n- [[toast|토스트]]: 확인이 필요 없는 결과',
-    ask: '‘쿠폰 받기’를 누르면 화면 가운데에 modal dialog를 열어 쿠폰 내용을 보여 줘. 뒤 화면은 backdrop으로 어둡게 덮어 줘. 바깥을 누르면 닫히게 해 줘. 게시물 삭제 버튼에는 confirmation dialog를 열어 취소(회색)와 삭제(빨간색) 버튼을 보여 줘.',
     rel: ['bottom-sheet', 'blur', 'banner'],
     parts: [
       ['.m1 .md', 'Modal dialog', '가운데 창', 1, .62],
@@ -230,7 +227,6 @@
     aka: ['시트', '바텀 시트·액션 시트', '바텀 시트', '하단 시트', '바텀 팝업', '하단 팝업', '드로어(하단)', '슬라이드 업 패널'],
     find: '아래에서 올라오는 창 밑에서 올라오는 팝업 하단에서 슬라이드 위로 올라오는 패널 손잡이',
     more: '화면 아래에서 올라와, 지금 화면을 남긴 채 선택지나 추가 내용을 보여 주는 패널\n## 사용\n- bottom sheet: 모바일의 옵션 선택, 필터, 공유\n- action sheet: 행동 목록만 담음. 맨 아래에 따로 떨어진 ‘취소’. iOS에서 자주 씀\n## 효과\n- 맥락 유지: 원래 화면이 뒤에 보여 하던 일을 잊지 않음\n- 엄지 접근성: 모바일에서 손가락이 닿기 쉬운 아래쪽에 선택지를 둠\n## 구현\n- 위쪽 가운데 짧은 막대(grab handle)를 끌어 내리면 닫힘. 여러 높이로 멈추게 하면 [[sheet-expand|시트 확장]]\n- 뒤 화면은 backdrop으로 어둡게 덮음\n## 대안\n- [[side-sheet|사이드 시트]]: 데스크톱에서 옆에서 열 때\n- [[modal|모달]]: 꼭 처리해야 할 결정',
-    ask: '‘옵션 선택’을 누르면 화면 아래에서 bottom sheet를 올려 줘. 위쪽에 grab handle을 넣어 줘. 아래로 끌어내리면 닫히게 해 줘.',
     rel: ['side-sheet', 'sheet-expand', 'modal', 'drawer'],
     parts: [
       ['.s1 .hd2', 'Drag handle', '끌기 손잡이', .5, 0],
@@ -319,7 +315,6 @@
     aka: ['사이드 패널', '오른쪽 패널', '슬라이드 패널', '디테일 패널', '오프캔버스', 'Side Panel', 'Offcanvas'],
     find: '오른쪽에서 나오는 창 옆에서 슬라이드 상세 패널 필터 패널',
     more: '화면 옆(주로 오른쪽)에서 밀려 나와, 원래 화면을 둔 채 상세나 필터를 보여 주는 패널\n## 사용\n- 데스크톱 관리 도구에서 목록의 행을 눌러 상세를 볼 때(예: 주문, 고객, 이슈)\n- 필터·설정처럼 결과를 보면서 바꿀 내용\n## 효과\n- 맥락 유지: 목록이 그대로 보여 다른 행으로 바로 옮겨 감\n- 넓은 화면 활용: 페이지 이동 없이 옆 공간에 내용을 더함\n## 구현\n- 위쪽 X로 닫음, Esc 키로도\n- 고른 행은 목록에서 강조\n- 뒤를 막지 않는 형태(non-modal)와 어둡게 덮는 형태(modal)\n## 대안\n- [[split-view|스플릿]]: 상세 칸이 늘 열려 있을 때\n- [[bottom-sheet|바텀시트]]: 모바일\n- [[drawer|내비게이션 드로어]]: 메뉴를 담아 왼쪽에서 열 때',
-    ask: '주문 목록에서 행을 클릭하면 오른쪽에서 side sheet를 열어 주문 상세를 보여 줘. 목록은 그대로 두고, X나 Esc로 닫게 해 줘.',
     rel: ['bottom-sheet', 'split-view', 'drawer', 'table'],
     parts: [
       ['.ss', 'Side sheet', '사이드 시트', 1, .5],
@@ -379,7 +374,6 @@
     aka: ['입력값 검사', '유효성 검사·입력 마스크', '유효성 검사', 'Input validation', '유효성 검사 메시지', '에러 메시지', '인라인 에러', '밸리데이션', '경고 문구', '오류 표시', '형식 검사'],
     find: '빨간 글씨 빨간 테두리 잘못 입력 형식 오류 입력 에러 표시',
     more: '입력값이 규칙에 맞지 않을 때, 그 칸 바로 아래에 무엇이 틀렸는지 보여 주는 문구\n## 사용\n- 형식이 정해진 칸(예: 이메일, 전화번호, 비밀번호)\n- 칸을 떠날 때(blur) 검사. 치는 동안 바로 빨간색을 띄우면 불안감을 줌\n## 효과\n- 빠른 수정: 제출한 뒤가 아니라 그 자리에서 고침\n- 위치 파악: 어느 칸이 틀렸는지 찾지 않아도 됨\n## 구현\n- 칸 테두리를 빨갛게, 아래에 오류 문구. 맞으면 초록 체크\n- helper text: 칸 아래 작은 도움말. 오류가 나면 그 자리를 오류 문구가 대신함\n- input mask: 입력하는 동안 형식을 자동으로 맞춤(예: 010-1234-5678, 1,000,000)\n## 대안\n- [[banner|배너]]: 폼 전체에 관한 오류\n- [[shake|흔들림 피드백]]: 틀렸음을 움직임으로 함께 알릴 때',
-    ask: '이메일 칸 아래에 helper text로 ‘로그인할 때 쓰는 주소예요’를 보여 줘. 칸에서 focus가 빠질 때 형식을 검사해 줘. 틀리면 테두리를 빨갛게 하고 그 자리에 inline validation error ‘올바른 이메일 형식이 아니에요’를 보여 줘. 휴대폰 번호 칸에는 input mask를 넣어 010-1234-5678 형식으로 맞춰 줘.',
     rel: ['text-field', 'otp', 'shake'],
     parts: [
       ['.s1 .fl', 'Input field', '입력칸', 1, .5],
@@ -390,14 +384,14 @@
     anat: {
       cols: [['유효성 검사', 'Inline validation', ['.s1']], ['입력 마스크', 'Input mask', ['.s3']]],
       html: '<div class="sp s1"><span class="lb">비밀번호</span><div class="fl"><span class="ph">비밀번호 입력</span></div><span class="hp">영문과 숫자를 섞어 8자 이상</span>' +
-        '<div class="s2"><span class="lb">이메일</span><div class="fl er"><span>hong@example</span></div><span class="msg">올바른 이메일 형식이 아니에요</span></div></div>' +
+        '<div class="s2"><span class="lb">이메일</span><div class="fl er"><span>user@example</span></div><span class="msg">올바른 이메일 형식이 아니에요</span></div></div>' +
         '<div class="sp s3"><span class="lb">휴대폰 번호</span><div class="fl"><span>010<b class="mk">-</b>1234-5678</span></div></div>',
       css: '$ .sp{width:180px}$ .s2{margin-top:18px}$ .er{border:1.5px solid var(--red)}$ .msg{display:block;margin-top:6px;font-size:11.5px;color:var(--red)}$ .mk{font-weight:400}$ .msg{transition:opacity .2s}$ .ok3{border:1.5px solid var(--grn)}',
       // 틀린 형식을 치면 빨간 오류 문구가 뜨고, 고치면 사라진다. 휴대폰 번호는 숫자만 쳐도 줄표가 저절로 들어간다
       init: S => { S.off('.s2 .fl', 'er'); S.txt('.s2 .fl span', ''); S.css('.s2 .msg', { opacity: 0 }); S.txt('.s3 .fl span', ''); },
       play: async S => {
         await S.tap('.s2 .fl', { nopress: true });
-        await S.type('.s2 .fl span', 'hong@example', 70);
+        await S.type('.s2 .fl span', 'user@example', 70);
         S.on('.s2 .fl', 'er'); S.css('.s2 .msg', { opacity: 1 }); await S.w(1000);
         await S.type('.s2 .fl span', '.com', 90);
         S.off('.s2 .fl', 'er'); S.css('.s2 .msg', { opacity: 0 }); S.on('.s2 .fl', 'ok3'); await S.w(600);
@@ -432,7 +426,7 @@
       play: async S => {
         await S.tap('.v1');
         S.on('.v1'); S.on('.te', 'caret');
-        await S.type('.te', 'hong@mail', 110);
+        await S.type('.te', 'user@mail', 110);
         await S.w(200);
         S.off('.v1'); S.on('.v1', 'err'); S.txt('.msg', '올바른 이메일 형식이 아니에요'); S.on('.msg', 'e');
         await S.w(1300);
@@ -464,7 +458,6 @@
     aka: ['툴팁·호버 카드', '툴팁', '툴팁 말풍선', '도움말 말풍선', '힌트', '마우스오버 설명'],
     find: '마우스 올리면 설명 말풍선 물음표 아이콘 설명 작은 검은 말풍선 이름에 마우스 올리면 프로필 카드',
     more: '마우스를 올리면 요소 옆에 떠서 그 요소를 설명하거나 미리 보여 주는 작은 상자\n## 사용\n- tooltip: 짧은 설명(예: 아이콘 버튼의 이름, ⓘ 아이콘의 뜻). 글자만\n- hover card: @이름·링크에 마우스를 올리고 잠시 기다리면 프로필 같은 미리보기\n## 효과\n- 화면 정리: 설명을 숨겨 두고 필요할 때만 보여 줌\n- 이동 없이 확인: 페이지를 열지 않고 내용을 미리 봄\n## 구현\n- tooltip은 마우스가 벗어나면 사라짐. 누를 것을 넣지 않음\n- hover card는 0.5초쯤 기다린 뒤 열고, 마우스를 카드로 옮겨도 닫히지 않음\n- 터치 화면에는 hover가 없어 중요한 정보를 넣지 않음\n## 대안\n- [[popover|팝오버]]: 눌러서 열고, 버튼·링크를 넣을 때\n- [[coachmark|코치마크]]: 처음 쓰는 사람에게 먼저 알려 줄 때',
-    ask: '수수료 옆에 ⓘ 아이콘을 넣어 줘. 마우스를 올리면 위쪽에 tooltip ‘결제 금액의 3%가 부과돼요’를 보여 줘. 댓글의 @이름에는 hover card를 넣어 줘. 마우스를 0.5초 올리면 프로필 사진, 이름, 소개, ‘팔로우’ 버튼을 보여 줘.',
     rel: ['popover', 'coachmark', 'avatar', 'icon-button'],
     parts: [
       ['.if', 'Trigger icon', '안내 아이콘', .5, 1],
@@ -479,7 +472,7 @@
       side: { 2: 't' },
       html: '<div class="sp ta"><div class="tt2">결제 금액의 3%가 부과돼요</div><span class="hstack">수수료 <span class="if">' + I.info + '</span></span></div>' +
         '<div class="sp tb"><span class="sh">' + I.share + '</span><div class="tt3">공유하기</div></div>' +
-        '<div class="sp hh"><p class="tx2"><span class="mt2">@이도윤</span> 님 시안 잘 봤어요.</p><div class="hc sf"><div class="between"><span class="av a3">이</span><span class="btn sm2">팔로우</span></div><b>이도윤</b><span class="cap">프로덕트 디자이너 · 서울</span></div></div>',
+        '<div class="sp hh"><p class="tx2"><span class="mt2">@user</span> 님 시안 잘 봤어요.</p><div class="hc sf"><div class="between"><span class="av a3">B</span><span class="btn sm2">팔로우</span></div><b>user</b><span class="cap">프로덕트 디자이너 · 서울</span></div></div>',
       css: '$ .ta{display:flex;flex-direction:column;align-items:flex-start}$ .tt2,$ .tt3{position:relative;padding:6px 10px;border-radius:6px;background:#1d2129;color:#fff;font-size:12px;white-space:nowrap}' +
         '$ .tt2{margin:0 0 8px 0}$ .tt2::after{content:"";position:absolute;left:44px;bottom:-4px;width:8px;height:8px;background:#1d2129;transform:rotate(45deg)}$ .if .ic{width:16px;height:16px;color:var(--mut)}' +
         '$ .tb{display:flex;flex-direction:column;align-items:center}$ .sh{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;background:var(--bg2)}$ .sh .ic{width:18px;height:18px}$ .tt3{margin-top:8px}$ .tt3::after{content:"";position:absolute;left:calc(50% - 4px);top:-4px;width:8px;height:8px;background:#1d2129;transform:rotate(45deg)}' +
@@ -504,11 +497,11 @@
     ],
     demo: {
       mouse: true,
-      html: '<div class="scr wide" style="height:184px"><div class="between"><b>주문서</b><span class="av a5 me2">홍</span></div>' +
+      html: '<div class="scr wide" style="height:184px"><div class="between"><b>주문서</b><span class="av a5 me2">U</span></div>' +
         '<div class="between mt12"><span class="hstack">수수료 <span class="if">' + I.info + '</span></span><b>1,500원</b></div><div class="between mt4"><span>총 결제 금액</span><b>51,500원</b></div>' +
-        '<div class="cm"><span class="av a2">김</span><p class="tx2"><span class="mn">@이도윤</span> 님 주소 확인 부탁해요.</p></div>' +
+        '<div class="cm"><span class="av a2">A</span><p class="tx2"><span class="mn">@user</span> 님 주소 확인 부탁해요.</p></div>' +
         '<div class="tt2">결제 금액의 3%가 부과돼요</div>' +
-        '<div class="hc"><div class="between"><span class="av a3">이</span><span class="btn sm2">팔로우</span></div><b>이도윤</b><span>프로덕트 디자이너 · 서울</span></div></div>',
+        '<div class="hc"><div class="between"><span class="av a3">B</span><span class="btn sm2">팔로우</span></div><b>user</b><span>프로덕트 디자이너 · 서울</span></div></div>',
       css: '$ .if{color:var(--mut);display:grid;place-items:center}$ .if .ic{width:14px;height:14px}$ .me2{width:28px;height:28px;transition:box-shadow .2s}$ .me2.on{box-shadow:0 0 0 3px var(--b2)}' +
         '$ .cm{display:flex;gap:8px;align-items:center;margin-top:14px;padding-top:10px;border-top:1px solid var(--ln)}$ .cm .av{width:22px;height:22px;font-size:9px;flex:none}$ .tx2{font-size:11px;margin:0}$ .mn{color:var(--b);font-weight:700;border-radius:3px;transition:background .15s}$ .mn.on{background:var(--b2)}' +
         '$ .tt2{position:absolute;background:#2b3038;color:#fff;font-size:10px;font-weight:600;padding:5px 8px;border-radius:7px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:all .15s;pointer-events:none;z-index:4}' +
@@ -545,7 +538,6 @@
     aka: ['팝오버 메뉴', '말풍선 팝업', '플라이아웃', 'Flyout'],
     find: '누르면 옆에 뜨는 작은 창 꼬리 달린 박스 말풍선 패널',
     more: '요소를 누르면 그 옆에 떠서, 버튼·링크·짧은 설정을 담는 작은 패널\n## 사용\n- 작은 설정이나 선택을 그 자리에서 바로 할 때(예: 정렬 방식, 내 계정 요약)\n- 설명에 링크나 버튼이 들어가야 할 때\n## 효과\n- 맥락 유지: [[modal|모달]]과 달리 뒤 화면을 막지 않아 하던 일이 보임\n- 위치 연결: 꼬리(arrow)로 어느 요소에서 나왔는지 알림\n## 구현\n- 누르면 열리고, 바깥을 누르거나 Esc로 닫힘\n- 화면 끝에 닿으면 반대쪽으로 뒤집어 띄움\n## 대안\n- [[tooltip|툴팁]]: 마우스를 올리면 보이는 짧은 설명\n- [[dropdown-menu|드롭다운 메뉴]]: 명령 목록만 담을 때',
-    ask: '필터 아이콘을 누르면 아래에 popover를 열어 줘. 안에 정렬 방식(최신순, 인기순, 가격 낮은 순)을 넣고, 바깥을 누르면 닫아 줘.',
     rel: ['tooltip', 'dropdown-menu', 'modal', 'account-menu'],
     parts: [
       ['.me2', 'Popover trigger', '팝오버를 여는 버튼', .5, 0],
@@ -562,9 +554,9 @@
       },
     },
     demo: {
-      html: '<div class="scr wide" style="height:184px"><div class="between"><b>주문서</b><span class="av a5 me2">홍</span></div>' +
+      html: '<div class="scr wide" style="height:184px"><div class="between"><b>주문서</b><span class="av a5 me2">U</span></div>' +
         '<div class="between mt12"><span>상품 금액</span><b>50,000원</b></div><div class="between mt4"><span>총 결제 금액</span><b>51,500원</b></div>' +
-        '<div class="po"><div class="hstack"><span class="av a5" style="width:26px;height:26px">홍</span><div><b>홍길동</b><div class="sm mut">내 계정</div></div></div><div class="ln2"></div><span class="it2">' + I.sliders + '설정</span><span class="it2 lo">로그아웃</span></div></div>',
+        '<div class="po"><div class="hstack"><span class="av a5" style="width:26px;height:26px">U</span><div><b>사용자</b><div class="sm mut">내 계정</div></div></div><div class="ln2"></div><span class="it2">' + I.sliders + '설정</span><span class="it2 lo">로그아웃</span></div></div>',
       css: '$ .me2{width:28px;height:28px;transition:box-shadow .2s}$ .me2.on{box-shadow:0 0 0 3px var(--b2)}' +
         '$ .po{position:absolute;right:10px;top:50px;width:130px;background:#fff;border-radius:11px;padding:9px;box-shadow:0 10px 26px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.05);z-index:4;opacity:0;transform:translateY(-6px);transition:all .2s;font-size:11px}' +
         '$ .po.on{opacity:1;transform:none}$ .po::before{content:"";position:absolute;right:14px;top:-5px;width:10px;height:10px;background:#fff;transform:rotate(45deg);box-shadow:-1px -1px 0 rgba(0,0,0,.05)}' +
@@ -587,7 +579,6 @@
     aka: ['온보딩 툴팁', '가이드 오버레이', '스포트라이트', '기능 안내', '튜토리얼 툴팁', 'Product Tour'],
     find: '처음 들어가면 나오는 사용법 안내 기능 강조 동그라미 화면 어둡고 한 부분만 밝게',
     more: '처음 쓰는 사람에게 기능의 위치를 알려 주려고, 화면을 어둡게 덮고 알려 줄 요소만 밝게 보여 주는 안내\n## 사용\n- 새 기능을 내놓았을 때, 처음 들어온 사람에게\n- 여러 단계로 이어지면 product tour\n## 효과\n- 주의 집중: 주변을 어둡게 해 한 곳만 보게 함(spotlight)\n- 학습: 실제 화면 위에서 위치를 알려 줘 기억하기 쉬움\n## 구현\n- 밝은 구멍(spotlight), 설명 말풍선, ‘1 / 3’ 단계 수, ‘다음’ 버튼\n- 언제든 건너뛰게 함. 단계가 많으면 끝까지 보지 않음\n## 대안\n- [[tooltip|툴팁]]: 사용자가 원할 때만 볼 설명\n- [[onboarding|온보딩]]: 앱을 쓰기 전에 몇 장으로 소개',
-    ask: '앱을 처음 열면 하단 ‘기록하기’ 버튼에 coach mark를 보여 줘. ‘다음’을 누르면 검색 버튼 안내로 넘어가게 해 줘.',
     rel: ['tooltip', 'onboarding', 'modal'],
     parts: [
       ['.spot', 'Spotlight', '강조 구멍', 1, .5],
@@ -636,7 +627,6 @@
     aka: ['배지', '카운트 뱃지', '알림 숫자', '닷', '레드닷', 'Notification Badge', 'Count badge', 'Notification dot'],
     find: '숫자 빨간 동그라미 알림 개수 아이콘 위 숫자 안 읽은 개수',
     more: '아이콘 오른쪽 위에 붙어, 확인하지 않은 새 소식이 있음을 알리는 작은 표시\n## 사용\n- notification badge(숫자): 개수가 중요할 때(예: 안 읽은 메시지 3개)\n- notification dot(점): 개수는 중요하지 않을 때. 한국 업계 이름 ‘레드닷’\n- ‘N’ 뱃지: 새로 생긴 항목\n## 효과\n- 확인 유도: 빨간 표시가 눈에 띄어 들어가 보게 함\n- 화면 절약: 숫자 하나로 상태를 알림\n## 구현\n- 숫자가 크면 ‘99+’\n- 사용자가 확인하면 없앰. 계속 남으면 무시하게 됨\n## 대안\n- [[tag|태그]]: 상태나 분류를 글자로 붙일 때',
-    ask: '하단 탭의 알림 아이콘에 notification badge를 달아 줘. 안 읽은 알림 개수를 보여 줘. 99개가 넘으면 ‘99+’로 보여 줘.',
     rel: ['tag', 'tab-bar', 'avatar'],
     parts: [
       ['.n', 'Notification badge', '숫자 뱃지', .5, 0],
