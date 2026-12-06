@@ -267,29 +267,31 @@
   });
 
   T(N, {
-    id: 'otp', ko: '인증번호 입력', en: 'OTP Input / PIN Input',
-    ai: 'OTP input',
-    desc: '숫자 한 자리씩 칸이 나뉜 인증 코드 입력',
-    aka: ['OTP 입력', 'PIN 입력', '코드 입력', '인증 코드 칸', '분할 입력칸'],
+    id: 'otp', ko: '비밀번호와 OTP', en: 'Password Field / OTP Input',
+    ai: 'Password field and OTP input',
+    desc: '글자를 점으로 가리는 비밀번호 칸과, 한 자리씩 칸이 나뉜 인증 코드 입력',
+    aka: ['인증번호 입력', '비밀번호 칸', '비밀번호 입력', '패스워드 필드', 'Password field', 'Password input', 'OTP 입력', 'PIN 입력', '코드 입력', '인증 코드 칸', '분할 입력칸'],
     find: '숫자 칸 6개 인증번호 문자 인증 코드 한칸씩 비밀번호 4자리',
-    more: '인증번호를 한 칸에 한 자리씩 받아요. 한 칸을 채우면 다음 칸으로 자동 이동해요. 다 채우면 자동으로 확인하는 경우가 많아요.',
-    ask: '문자 인증 화면에 6칸 OTP input을 만들어 줘. 한 자리를 입력하면 다음 칸으로 이동해 줘. 6칸을 다 채우면 자동으로 확인해 줘.',
-    rel: ['text-field', 'validation'],
+    more: 'Password field는 입력한 글자를 점(•)으로 가려요. 옆 사람이 볼 수 없게 하려는 것이에요. 눈 아이콘으로 잠깐 보이게 할 수 있어요(보기 토글과 지우기 버튼 카드 참고).\n\nOTP input은 인증번호를 한 칸에 한 자리씩 받아요. 한 칸을 채우면 다음 칸으로 자동 이동해요. 다 채우면 자동으로 확인하는 경우가 많아요.',
+    ask: '로그인 화면의 비밀번호 칸은 password field로 만들어 글자를 점으로 가려 줘. 문자 인증 화면에 6칸 OTP input을 만들어 줘. 한 자리를 입력하면 다음 칸으로 이동해 줘. 6칸을 다 채우면 자동으로 확인해 줘.',
+    rel: ['text-field', 'validation', 'password-toggle'],
     parts: [
+      ['.pw2', 'Password field', '비밀번호 칸', 1, .5],
       ['.s1 i:nth-child(1)', 'Digit box', '숫자 칸', .5, 0],
       ['.s1 i.cur', 'Active box', '지금 입력할 칸', .5, 1],
       ['.ok2', 'Success message', '완료 문구', 1, .5],
     ],
     anat: {
-      html: '<div class="sp s1"><div class="ot"><i>4</i><i>8</i><i>2</i><i class="cur"></i><i></i><i></i></div></div>' +
-        '<div class="sp"><div class="ot"><i>4</i><i>8</i><i>2</i><i>9</i><i>1</i><i>7</i></div><div class="ok2">' + I.check + '인증되었어요</div></div>',
-      css: '$ .ot{display:flex;gap:6px}$ .ot i{width:30px;height:40px;border:1px solid #d1d6db;border-radius:8px;background:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:17px}' +
+      cols: [['비밀번호', 'Password field', ['.s0']], ['OTP', 'OTP input', ['.s1', '.s2']]],
+      html: '<div class="sp s0"><b class="lb2">비밀번호</b><div class="pw2">••••••••</div></div><div class="sp s1"><div class="ot"><i>4</i><i>8</i><i>2</i><i class="cur"></i><i></i><i></i></div></div>' +
+        '<div class="sp s2"><div class="ot"><i>4</i><i>8</i><i>2</i><i>9</i><i>1</i><i>7</i></div><div class="ok2">' + I.check + '인증되었어요</div></div>',
+      css: '$ .lb2{display:block;font-size:12px;margin-bottom:6px}$ .pw2{width:180px;height:40px;padding:0 12px;border:1px solid #d1d6db;border-radius:8px;background:#fff;display:flex;align-items:center;font-size:15px;letter-spacing:2px}$ .ot{display:flex;gap:6px}$ .ot i{width:30px;height:40px;border:1px solid #d1d6db;border-radius:8px;background:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:17px}' +
         '$ .ot i.cur{border:1.5px solid var(--b)}$ .ot i.cur::after{content:"";width:1.5px;height:17px;background:var(--b)}' +
         '$ .ok2{transition:opacity .2s}$ .ot i{transition:border-color .15s}$ .ok2{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:10px;color:var(--grn);font-weight:700}$ .ok2 .ic{width:15px;height:15px}',
       // 숫자를 하나 치면 다음 칸으로 넘어간다. 다 채우면 완료 문구가 뜬다
       init: S => { S.qa('.ot i').forEach(i => { i.textContent = ''; i.classList.remove('cur'); }); S.css('.ok2', { opacity: 0 }); },
       play: async S => {
-        for (const sp of S.qa('.sp')) {
+        for (const sp of S.qa('.s1, .s2')) {
           const bs = sp.querySelectorAll('i');
           for (let k = 0; k < 6; k++) {
             bs.forEach((b, j) => b.classList.toggle('cur', j === k));
