@@ -1,21 +1,21 @@
-/* 사이트 디자인: Vapor UI 토큰 + 시안 B안. 규칙은 design.md.
- * 값은 Vapor UI 시맨틱 이름(주석)에서 가져왔다. 예시·그림(demos.css, .fig)은 이 값과 상관없이 늘 밝게 둔다. */
+/* 사이트 디자인. 규칙은 design.md.
+ * 예시·그림(demos.css, .fig)은 이 값과 상관없이 늘 밝게 둔다. */
 :root {
-  --page: #ffffff;        /* background-canvas-100 */
-  --card: #ffffff;        /* background-canvas-100 */
-  --stage: #f4f4f4;       /* background-canvas-200 */
-  --ink: #262626;         /* foreground-normal-200 */
-  --ink2: #4c4c4c;        /* foreground-normal-100 */
-  --mut: #5d5d5d;         /* foreground-hint-100 */
-  --line: #e1e1e1;        /* border-normal */
-  --line2: #a3a3a3;       /* gray-300: 마우스를 올린 카드 */
-  --blue: #2a72e5;        /* border-primary, background-primary-200 */
-  --blue-soft: #c6e6ff;   /* background-primary-100 */
-  --blue-ink: #0043b3;    /* foreground-primary-200 */
-  --link: #0957c8;        /* foreground-primary-100 */
-  --chip: #f4f4f4;        /* background-secondary-100 */
-  --contrast: #393939;    /* background-contrast-200: 토스트 */
-  --over: 38, 38, 38;     /* gray-900: 마우스·누름 덧칠 */
+  --page: #ffffff;
+  --card: #ffffff;
+  --stage: #f4f4f4;
+  --ink: #262626;
+  --ink2: #4c4c4c;
+  --mut: #5d5d5d;
+  --line: #e1e1e1;
+  --line2: #a3a3a3;  /* 마우스를 올린 카드 */
+  --blue: #2a72e5;
+  --blue-soft: #c6e6ff;
+  --blue-ink: #0043b3;
+  --link: #0957c8;
+  --chip: #f4f4f4;
+  --contrast: #393939;  /* 토스트 */
+  --over: 38, 38, 38;  /* 마우스·누름 덧칠 */
   --shadow-md: 0 4px 10px rgba(0, 0, 0, .2);
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --hh: 64px;             /* 위 막대 높이 */
