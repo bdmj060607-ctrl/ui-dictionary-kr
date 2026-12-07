@@ -114,7 +114,8 @@ header.top h1 a { text-decoration: none; }
 .nchip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* 몸통: 왼쪽 구분 사이드바 + 목록 */
-.shell { display: grid; grid-template-columns: 200px minmax(0, 1fr); }
+/* 사이드바를 왼쪽 끝에서 띄운다: 2560px 화면에서 300px, 600px에서 0, 그 사이는 비례 */
+.shell { display: grid; grid-template-columns: 200px minmax(0, 1fr); padding-left: clamp(0px, calc((100vw - 600px) * .153), 300px); }
 .side {
   position: sticky; top: var(--hh); align-self: start; height: calc(100vh - var(--hh)); overflow: auto;
   padding: 12px 8px 24px; border-right: 1px solid var(--line); background: var(--card); scrollbar-width: thin;
@@ -154,11 +155,11 @@ section.sec { padding-top: 32px; }
 .sec-hd + .sub-hd { margin-top: 0; }
 .grid + .smps { margin-top: 16px; }
 .smps {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); column-gap: 16px;
+  display: grid; grid-template-columns: minmax(0, 1fr);
 }
 .smp {
   display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 12px 6px 0;
-  border-bottom: 1px solid var(--line); color: var(--ink); transition: background .15s ease; cursor: default;
+  border-bottom: 1px solid var(--line); color: var(--ink); transition: background .15s ease; cursor: help;
 }
 .smp:hover { background: rgba(var(--over), .04); }
 .smp.flash { animation: rowflash 2.4s ease-out; }
@@ -169,6 +170,13 @@ section.sec { padding-top: 32px; }
 .smp-nm .cpt { font-weight: 500; }
 .smp-nm .cpt.en { font-size: 12px; color: var(--mut); font-weight: 400; }
 .smp-nm small { flex-basis: 100%; font-size: 12px; color: var(--mut); line-height: 18px; }
+/* 견본 설명 툴팁: 커서를 따라 움직인다 */
+.smp-tip {
+  position: fixed; left: 0; top: 0; z-index: 90; max-width: 280px; padding: 6px 10px; border-radius: 6px; pointer-events: none;
+  background: var(--ink); color: var(--card); font-size: 12px; line-height: 18px; opacity: 0; transition: opacity .12s ease;
+}
+.smp-tip.on { opacity: 1; }
+@media (hover: none) { .smp-tip { display: none; } }
 .smp:focus-within .smp-fig *, .smp:hover .smp-fig * { animation-play-state: running !important; }
 
 /* 카드: 그림 위, 이름 아래. 흰 면 + 1.4px 테두리, 그림 영역만 옅은 회색. 그림자 없음 */
@@ -337,7 +345,7 @@ body.locked { overflow: hidden; }
 @media (max-width: 600px) {
   :root { --hh: 56px; --page: var(--stage); }
   header.top { padding: 0 16px; gap: 12px; }
-  .shell { display: block; }
+  .shell { display: block; padding-left: 0; }
   .side { display: none; }
   .cats {
     display: flex; position: sticky; top: var(--hh); z-index: 35; gap: 4px; padding: 8px 12px 0; overflow-x: auto; scrollbar-width: none;

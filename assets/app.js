@@ -54,7 +54,7 @@
   /* 목록 보기: 그림 › 한국어 › 영어. 한국어·영어 글자를 누르면 각각 복사된다 */
   const cpt = (text, en) => '<button type="button" class="cpt' + (en ? ' en' : '') + '" data-copy="' + esc(text) + '">' + esc(text) + '</button>';
   function smpHTML(s, withCat) {
-    return '<div class="smp" data-sid="' + s.id + '" title="' + esc(s.desc) + '">' +
+    return '<div class="smp" data-sid="' + s.id + '" data-tip="' + esc(s.desc) + '">' +
       '<span class="smp-fig" aria-hidden="true">' + (s.svg || s.html) + '</span><span class="smp-nm">' + cpt(s.ko) + cpt(s.ai, 1) +
       (withCat ? smpCats(s).map(n => '<small>' + esc(n) + '</small>').join('') : '') + '</span></div>';
   }
@@ -1038,6 +1038,23 @@
     else if (!$('#detail').hidden) closeDetail();
   }
   window.addEventListener('hashchange', route);
+
+  /* 견본 설명 툴팁: 커서를 따라 움직인다. 마우스가 있는 기기에서만 */
+  const tip = document.createElement('div');
+  tip.className = 'smp-tip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip);
+  let tipRow = null;
+  document.addEventListener('mousemove', e => {
+    const row = e.target.closest && e.target.closest('.smp[data-tip]');
+    if (!row || !row.dataset.tip) { if (tipRow) { tip.classList.remove('on'); tipRow = null; } return; }
+    if (row !== tipRow) { tipRow = row; tip.textContent = row.dataset.tip; }
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = e.clientX + 14, y = e.clientY + 18;
+    if (x + w > innerWidth - 8) x = e.clientX - w - 14;
+    if (y + h > innerHeight - 8) y = e.clientY - h - 12;
+    tip.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    tip.classList.add('on');
+  }, { passive: true });
+  document.addEventListener('scroll', () => { if (tipRow) { tip.classList.remove('on'); tipRow = null; } }, { passive: true, capture: true });
 
   renderSections();
   route();
