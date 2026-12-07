@@ -18,6 +18,8 @@
   --over: 38, 38, 38;  /* 마우스·누름 덧칠 */
   --shadow-md: 0 4px 10px rgba(0, 0, 0, .2);
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --wrap: 1600px;
+  --gut: max(0px, (100vw - var(--wrap)) / 2);   /* 가운데 정렬한 몸통의 왼쪽 여백 */
   --hh: 64px;             /* 위 막대 높이 */
   color-scheme: light;
 }
@@ -59,10 +61,10 @@ button { font: inherit; color: inherit; }
 /* 위 막대: 이름 + 검색창 */
 header.top {
   position: sticky; top: 0; z-index: 40; height: var(--hh);
-  display: flex; align-items: center; gap: 16px; padding: 0 24px;
+  display: flex; align-items: center; gap: 16px; padding: 0 24px 0 calc(var(--gut) + 18px);
   background: var(--card); border-bottom: 1px solid var(--line);
 }
-header.top h1 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 800; letter-spacing: -0.3px; white-space: nowrap; }
+header.top h1 { flex: none; width: 190px; margin: 0; font-size: 16px; line-height: 24px; font-weight: 800; letter-spacing: -0.3px; white-space: nowrap; }
 header.top h1 a { text-decoration: none; }
 .search-box { position: relative; flex: 1; min-width: 0; max-width: 640px; }
 .search {
@@ -114,8 +116,8 @@ header.top h1 a { text-decoration: none; }
 .nchip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* 몸통: 왼쪽 구분 사이드바 + 목록 */
-/* 사이드바를 왼쪽 끝에서 띄운다: 2560px 화면에서 300px, 600px에서 0, 그 사이는 비례 */
-.shell { display: grid; grid-template-columns: 200px minmax(0, 1fr); padding-left: clamp(0px, calc((100vw - 600px) * .153), 300px); }
+/* 위 막대 내용·사이드바·목록을 최대 1600px 안에 두고 가운데 정렬한다. 넓은 화면에서 시선이 양 끝으로 퍼지지 않게 */
+.shell { display: grid; grid-template-columns: 200px minmax(0, 1fr); max-width: var(--wrap); margin: 0 auto; }
 .side {
   position: sticky; top: var(--hh); align-self: start; height: calc(100vh - var(--hh)); overflow: auto;
   padding: 12px 8px 24px; border-right: 1px solid var(--line); background: var(--card); scrollbar-width: thin;
@@ -331,6 +333,7 @@ body.locked { overflow: hidden; }
   body.split .fig .dm.ax { display: grid; grid-template-columns: repeat(var(--c, 3), auto); justify-content: center; justify-items: center; gap: 56px 40px; }
   body.split { padding-right: var(--pane); }
   body.split header.top { margin-right: calc(-1 * var(--pane)); }
+  body.split { --gut: max(0px, (100vw - var(--pane) - var(--wrap)) / 2); }
   body.split .sheet { inset: var(--hh) 0 0 auto; width: var(--pane); z-index: 30; display: block; padding: 0; }
   body.split .sheet-dim { display: none; }
   body.split .sheet-box {
@@ -345,7 +348,8 @@ body.locked { overflow: hidden; }
 @media (max-width: 600px) {
   :root { --hh: 56px; --page: var(--stage); }
   header.top { padding: 0 16px; gap: 12px; }
-  .shell { display: block; padding-left: 0; }
+  header.top h1 { width: auto; }
+  .shell { display: block; }
   .side { display: none; }
   .cats {
     display: flex; position: sticky; top: var(--hh); z-index: 35; gap: 4px; padding: 8px 12px 0; overflow-x: auto; scrollbar-width: none;
