@@ -117,7 +117,7 @@ header.top h1 a { text-decoration: none; }
 
 /* 몸통: 왼쪽 구분 사이드바 + 목록 */
 /* 위 막대 내용·사이드바·목록을 최대 1600px 안에 두고 가운데 정렬한다. 넓은 화면에서 시선이 양 끝으로 퍼지지 않게 */
-.shell { display: grid; grid-template-columns: 200px minmax(0, 1fr); max-width: var(--wrap); margin: 0 auto; }
+.shell { display: grid; grid-template-columns: 200px minmax(0, 1fr); max-width: var(--wrap); margin: 0 0 0 var(--gut); }
 .side {
   position: sticky; top: var(--hh); align-self: start; height: calc(100vh - var(--hh)); overflow: auto;
   padding: 12px 8px 24px; border-right: 1px solid var(--line); background: var(--card); scrollbar-width: thin;
@@ -150,7 +150,7 @@ section.sec { padding-top: 32px; }
 .sec-hd h2 { margin: 0; font-size: 18px; line-height: 26px; font-weight: 700; letter-spacing: -0.2px; display: flex; align-items: baseline; gap: 8px; }
 .sec-hd h2 code { color: var(--mut); font-size: 12px; font-weight: 400; }
 .sec-hd p { margin: 2px 0 0; color: var(--mut); font-size: 13px; line-height: 20px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 320px)); gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 320px)); gap: 16px; max-width: 992px; }
 
 /* 견본 (아이콘, 버튼): 목록 보기. 한국어·영어 이름 글자를 누르면 각각 복사된다. 흐림 없음 */
 .sub-hd { margin: 20px 0 8px; font-size: 14px; font-weight: 700; color: var(--ink2); }
@@ -324,7 +324,7 @@ body.locked .to-top { display: none; }
 body.locked { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
-  .card:not(.flash), .sheet-box, .sheet-dim, .toast, .side .ind, .cats .ind { animation: none !important; transition: none !important; }
+  .card:not(.flash), .toast, .side .ind, .cats .ind { animation: none !important; transition: none !important; }
 }
 
 /* 넓은 화면: 목록 왼쪽, 상세 오른쪽 분할 보기 (상세 660px) */
@@ -333,7 +333,14 @@ body.locked { overflow: hidden; }
   body.split .fig .dm.ax { display: grid; grid-template-columns: repeat(var(--c, 3), auto); justify-content: center; justify-items: center; gap: 56px 40px; }
   body.split { padding-right: var(--pane); }
   body.split header.top { margin-right: calc(-1 * var(--pane)); }
-  body.split { --gut: max(0px, (100vw - var(--pane) - var(--wrap)) / 2); }
+  /* 상세를 열면 목록은 남은 폭 안에서 왼쪽으로 조금만 옮긴다(2560px에서 사이드바 580px → 310px). 카드 폭과 한 줄 3개는 그대로 */
+  body.split { --gut: max(0px, (100vw - var(--pane) - 1280px) / 2); }
+  body.split .shell { max-width: none; margin: 0 0 0 var(--gut); transition: margin-left .25s ease; }
+  .shell { transition: margin-left .25s ease; }
+  body.split .sheet-box { animation: paneIn .25s ease; }
+  body.split .sheet.out .sheet-box { animation: paneOut .2s ease forwards; }
+  @keyframes paneIn { from { transform: translateX(100%); } }
+  @keyframes paneOut { to { transform: translateX(100%); } }
   body.split .sheet { inset: var(--hh) 0 0 auto; width: var(--pane); z-index: 30; display: block; padding: 0; }
   body.split .sheet-dim { display: none; }
   body.split .sheet-box {

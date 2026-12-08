@@ -954,8 +954,7 @@
     const wasSplit = document.body.classList.contains('split');
     // 닫을 때는 밀려 나간 뒤 숨긴다
     const hide = () => { $('#detail').classList.remove('out'); $('#detail').hidden = true; applyLayout(); };
-    if (still.matches) hide();
-    else { $('#detail').classList.add('out'); clearTimeout(closeT); closeT = setTimeout(hide, 200); }
+    { $('#detail').classList.add('out'); clearTimeout(closeT); closeT = setTimeout(hide, 200); }
     curId = null;
     applyLayout();
     renderRecent();
