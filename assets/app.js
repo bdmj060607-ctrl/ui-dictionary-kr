@@ -1056,6 +1056,12 @@
   }, { passive: true });
   document.addEventListener('scroll', () => { if (tipRow) { tip.classList.remove('on'); tipRow = null; } }, { passive: true, capture: true });
 
+  /* 스크롤 바 폭을 재서 --sb에 둔다. 100vw에는 스크롤 바가 들어 있어 가운데 정렬·분할 보기 폭이 어긋난다 */
+  const measureSb = () => document.documentElement.style.setProperty('--sb', (innerWidth - document.documentElement.clientWidth) + 'px');
+  window.addEventListener('resize', measureSb);
+  new ResizeObserver(measureSb).observe(document.body);
+
   renderSections();
   route();
+  measureSb();
 })();
