@@ -613,6 +613,7 @@
   /* 상세가 열려 있는 동안 화면 폭이 바뀌면 분할 보기와 겹쳐 보기를 바꾼다 */
   function applyLayout() {
     const open = !$('#detail').hidden;
+    if (!$('#detail').classList.contains('out')) document.body.classList.remove('leaving');
     document.body.classList.toggle('split', open && isSplit());
     document.body.classList.toggle('locked', open && !isSplit());
     $('.sheet-box').setAttribute('aria-modal', String(!isSplit()));
@@ -953,8 +954,8 @@
     stopFig();
     const wasSplit = document.body.classList.contains('split');
     // 닫을 때는 밀려 나간 뒤 숨긴다
-    const hide = () => { $('#detail').classList.remove('out'); $('#detail').hidden = true; applyLayout(); };
-    { $('#detail').classList.add('out'); clearTimeout(closeT); closeT = setTimeout(hide, 200); }
+    const hide = () => { document.body.classList.remove('leaving'); $('#detail').classList.remove('out'); $('#detail').hidden = true; applyLayout(); };
+    { if (wasSplit) document.body.classList.add('leaving'); $('#detail').classList.add('out'); clearTimeout(closeT); closeT = setTimeout(hide, 250); }
     curId = null;
     applyLayout();
     renderRecent();
