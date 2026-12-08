@@ -18,7 +18,7 @@
   --over: 38, 38, 38;  /* 마우스·누름 덧칠 */
   --shadow-md: 0 4px 10px rgba(0, 0, 0, .2);
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  --wrap: 1400px;
+  --wrap: 1240px;
   --gut: max(0px, (100vw - var(--wrap)) / 2);   /* 가운데 정렬한 몸통의 왼쪽 여백 */
   --hh: 64px;             /* 위 막대 높이 */
   color-scheme: light;
