@@ -1,7 +1,9 @@
-/* 구성 */
+/* 이동 구조 */
 (function () {
-  const N = 'structure';
+  const N = 'navigation';
 
+  const lab = t => '<div class="lb">' + t + '</div>';
+  const BASE = '$ .lb{font-size:11px;font-weight:700;color:#4e5968;margin-bottom:5px}$ .msg{font-size:10px;margin-top:5px;min-height:13px;transition:color .2s}';
   T(N, {
     id: 'tab-bar', ko: '탭바', en: 'Tab Bar / Bottom Navigation',
     ai: 'Bottom tab bar',
@@ -39,6 +41,7 @@
       },
     },
   });
+
 
   T(N, {
     id: 'tabs', ko: '상단 탭', en: 'Tabs / Segmented Control',
@@ -117,6 +120,7 @@
     },
   });
 
+
   T(N, {
     id: 'breadcrumb', ko: '브레드크럼', en: 'Breadcrumb',
     ai: 'Breadcrumbs',
@@ -164,6 +168,7 @@
       },
     },
   });
+
 
   T(N, {
     id: 'sticky-header', ko: '고정 헤더', en: 'Sticky Header / Collapsing Header',
@@ -239,6 +244,7 @@
     },
   });
 
+
   T(N, {
     id: 'hide-header', ko: '숨는 헤더', en: 'Hide-on-scroll Header',
     ai: 'Hide-on-scroll header',
@@ -289,6 +295,7 @@
       },
     },
   });
+
 
   T(N, {
     id: 'fab', ko: '플로팅 버튼', en: 'Floating Action Button / Chat Launcher',
@@ -358,6 +365,7 @@
     },
   });
 
+
   T(N, {
     id: 'back-to-top', ko: '맨 위로 버튼', en: 'Back to Top Button',
     ai: 'Back-to-top button',
@@ -394,6 +402,7 @@
       },
     },
   });
+
 
   T(N, {
     id: 'pagination', ko: '페이지네이션', en: 'Pagination / Load More',
@@ -470,6 +479,7 @@
     },
   });
 
+
   T(N, {
     id: 'infinite-scroll', ko: '무한 스크롤', en: 'Infinite Scroll',
     ai: 'Infinite scroll',
@@ -518,6 +528,419 @@
         await S.w(800);
         S.add(9, 13);
         await S.w(600); S.hide();
+      },
+    },
+  });
+
+  T(N, {
+    id: 'drill-down', ko: '드릴다운 메뉴', en: 'Drill-down Menu',
+    ai: 'Drill-down menu',
+    desc: '항목을 누르면 메뉴 전체가 다음 단계 목록으로 밀려 바뀌는 메뉴',
+    aka: ['단계 이동 메뉴', '슬라이드 메뉴', '계층 메뉴', 'Sliding Menu', 'Push Menu'],
+    find: '메뉴 누르면 옆으로 넘어가서 하위 목록 뒤로 버튼 모바일 카테고리 메뉴 단계별',
+    more: '항목을 누르면 지금 목록이 밀려나고 하위 목록이 들어오는 메뉴\n## 사용\n- 모바일처럼 좁은 화면의 여러 단계 메뉴(예: 설정, 분류)\n## 효과\n- 공간 절약: 한 번에 한 단계만 보여 줌\n## 구현\n- 맨 위 ‘‹ 뒤로’로 앞 단계\n- 들어갈 때 [[push|푸시]] 전환\n## 대안\n- [[dropdown-menu|드롭다운 메뉴]]의 submenu: 넓은 화면\n- [[cascader|캐스케이더]]: 값을 고를 때',
+    rel: ['dropdown-menu', 'drawer', 'push'],
+    parts: [
+      ['.lv2 .bk', 'Back button', '뒤로 버튼', 0, .5],
+      ['.lv1 .it:nth-child(3)', 'Menu item', '메뉴 항목', 0, .5],
+      ['.lv1 .it:nth-child(3) em', 'Chevron', '다음 단계 표시', 1, .5],
+    ],
+    anat: {
+      html: '<div class="sp lv lv1 sf"><div class="hh">카테고리</div><div class="it">의류<em>›</em></div><div class="it hv">신발<em>›</em></div><div class="it">가방<em>›</em></div></div>' +
+        '<div class="sp lv lv2 sf"><div class="hh bk">‹ 신발</div><div class="it">운동화</div><div class="it">구두</div><div class="it">샌들</div></div>',
+      css: '$ .lv{width:160px;overflow:hidden}$ .hh{padding:10px 12px;font-weight:700;border-bottom:1px solid var(--ln)}$ .it{display:flex;align-items:center;height:36px;padding:0 12px}$ .it+.it{border-top:1px solid var(--ln)}' +
+        '$ .it em{margin-left:auto;font-style:normal;color:var(--mut);font-size:15px}$ .it.hv{background:var(--bg2)}',
+      // 왼쪽(1단계)의 항목을 누르면 오른쪽에 다음 단계 목록이 밀려 들어온다. 왼쪽은 1단계 그대로 둔다
+      play: async S => {
+        const kids = () => S.qa('.lv2 > *');
+        const slide = (dir, out) => S.anim(out ? 240 : 300, t => kids().forEach(e => { e.style.transform = 'translateX(' + (out ? dir * t : dir * (1 - t)) * 100 + '%)'; }), out ? 'in' : 'out');
+        S.off('.lv1 .it:nth-child(3)', 'hv'); await S.w(500);
+        await S.tap('.lv1 .it:nth-child(3)'); S.on('.lv1 .it:nth-child(3)', 'hv');
+        await slide(-1, true); await slide(1, false); await S.w(1200);
+        S.hide(); await S.w(400);
+      },
+    },
+    demo: {
+      html: '<div class="phone"><div class="vp2"><div class="lv lv1"><div class="hh">카테고리</div><div class="it">의류<em>›</em></div><div class="it">신발<em>›</em></div><div class="it">가방<em>›</em></div><div class="it">액세서리<em>›</em></div></div>' +
+        '<div class="lv lv2"><div class="hh bk">‹ 신발</div><div class="it">운동화</div><div class="it">구두</div><div class="it">샌들</div><div class="it">부츠</div></div></div></div>',
+      css: '$ .vp2{position:absolute;inset:14px 0 0;overflow:hidden}$ .lv{position:absolute;inset:0;background:#fff;transition:transform .32s cubic-bezier(.3,.7,.2,1)}$ .lv2{transform:translateX(100%)}' +
+        '$ .vp2.dn .lv1{transform:translateX(-30%)}$ .vp2.dn .lv2{transform:none}' +
+        '$ .hh{padding:8px 10px;font-weight:800;font-size:12px}$ .bk{color:var(--b)}$ .it{display:flex;justify-content:space-between;padding:7px 10px;font-size:11px;font-weight:600;border-top:1px solid var(--ln)}$ .it em{font-style:normal;color:var(--mut)}',
+      play: async S => {
+        await S.tap('.lv1 .it:nth-child(3)'); S.on('.vp2', 'dn');
+        await S.w(1300);
+        await S.tap('.bk'); S.off('.vp2', 'dn');
+        await S.w(800); S.hide();
+      },
+    },
+  });
+
+  T(N, {
+    id: 'gnb', ko: 'GNB (글로벌 내비게이션)', en: 'Global Navigation Bar',
+    ai: 'Top navigation bar',
+    desc: '사이트 어디서나 맨 위에 보이는 주 메뉴',
+    aka: ['헤더 메뉴', '상단 메뉴', '메인 메뉴', '내비게이션 바', 'Navbar'],
+    find: '맨 위 메뉴 상단 메뉴 줄 홈페이지 위쪽 메뉴 헤더',
+    more: '모든 페이지 맨 위에 있는 사이트의 주 메뉴. 한국 업계 이름 GNB\n## 사용\n- 웹사이트 전체 이동\n- mega menu: 마우스를 올리면 넓은 패널에 하위 메뉴가 여러 열로. 하위 메뉴가 많은 쇼핑몰\n- floating navbar: 화면 끝에서 띄워 둥글게. 랜딩 페이지\n## 효과\n- 일관된 이동: 어느 페이지에서나 같은 자리\n## 구현\n- 왼쪽 로고, 가운데 메뉴, 오른쪽 검색·계정 아이콘\n- 지금 섹션 강조\n## 대안\n- [[lnb|LNB (로컬 내비게이션)]]: 한 섹션 안의 메뉴\n- [[drawer|내비게이션 드로어]]: 좁은 화면',
+    rel: ['lnb', 'sticky-header', 'account-menu'],
+    parts: [
+      ['.s1 .lg', 'Logo', '로고', 0, .5],
+      ['.s1 .mn span:nth-child(2)', 'Nav link', '메뉴', .5, 0],
+      ['.s1 .ind', 'Active indicator', '현재 위치 표시', 0, .5],
+      ['.s1 .ut', 'Utility icons', '검색·계정 아이콘', .5, 0],
+      ['.mm', 'Mega menu', '메가 메뉴', 1, .5],
+      ['.s2 .hd', 'Floating navbar', '플로팅 내비게이션 바', 1, .5],
+    ],
+    anat: {
+      side: { 2: 'l' },
+      html: '<div class="sp s1"><div class="hd sf"><i class="lg"></i><div class="mn"><span class="on">홈</span><span>쇼핑</span><span>고객센터</span><i class="ind"></i></div><span class="ut">' + I.search + I.user + '</span></div>' +
+        '<div class="mm sf"><div><b>패션</b><span>아우터</span><span>상의</span></div><div><b>뷰티</b><span>스킨케어</span><span>향수</span></div><div><b>리빙</b><span>가구</span><span>조명</span></div></div></div>' +
+        '<div class="sp s2 vp"><div class="hd sf"><i class="lg"></i><div class="mn"><span class="on">홈</span><span>쇼핑</span></div><span class="ut">' + I.user + '</span></div>' + [90,70,85,60,80].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div>',
+      css: '$ .s1{width:250px}$ .hd{display:flex;align-items:center;gap:10px;height:44px;padding:0 10px}$ .lg{flex:none;width:22px;height:22px;border-radius:6px;background:var(--ink)}' +
+        '$ .mn{position:relative;display:flex;gap:10px;font-size:12px;font-weight:600;color:#4e5968;align-self:stretch;align-items:center}$ .mn .on{color:var(--ink)}$ .ind{position:absolute;left:0;bottom:-1px;width:14px;height:2px;background:var(--ink)}' +
+        '$ .ut{margin-left:auto;display:flex;gap:6px}$ .ut .ic{width:16px;height:16px}' +
+        '$ .mm{margin-top:4px;display:flex;padding:12px;gap:8px}$ .mm div{flex:1;display:flex;flex-direction:column;gap:5px;font-size:12px;color:#4e5968}$ .mm b{color:var(--ink)}' +
+        '$ .s2{width:200px;height:150px;background:#fff}$ .s2 .hd{margin:10px 10px 16px;height:38px;border-radius:12px}',
+    },
+    merged: [
+      { id: 'megamenu', ko: '메가 메뉴', part: 'Mega menu',
+        aka: ['전체 메뉴', '풀다운 메가 메뉴', '카테고리 메뉴'],
+        find: '마우스 올리면 큰 메뉴판 여러 열 하위 카테고리 쇼핑몰 카테고리' },
+      { id: 'floating-navbar', ko: '플로팅 내비게이션 바', part: 'Floating navbar',
+        aka: ['플로팅 헤더', '알약형 내비게이션', 'Pill Navbar', 'Floating Header'],
+        find: '위에 떠 있는 둥근 메뉴 바 알약 모양 상단 메뉴 가장자리에서 떨어진 헤더' },
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="padding:0;height:176px"><div class="hd"><div class="lg"></div><div class="mn"><span>홈</span><span>쇼핑</span><span>이벤트</span><span>고객센터</span><i class="ind"></i></div>' + I.search + I.user + '</div>' +
+        '<div class="mm"><div><b>패션</b><span>아우터</span><span>상의</span><span>하의</span></div><div><b>뷰티</b><span>스킨케어</span><span>메이크업</span><span>향수</span></div><div><b>리빙</b><span>가구</span><span>조명</span><span>주방</span></div></div>' +
+        '<div class="bd"><div class="t1">이번 주 추천</div>' + H.lines([90, 70, 80]) + '</div></div>',
+      css: '$ .hd{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--ln);color:#4e5968;background:#fff;transition:all .3s}' +
+        '$ .hd.fl{margin:8px;border-bottom-color:transparent;border-radius:20px;padding:8px 12px;box-shadow:0 2px 10px rgba(20,30,60,.14)}' +
+        '$ .lg{width:18px;height:18px;border-radius:6px;background:var(--b);flex:none}' +
+        '$ .mn{display:flex;gap:11px;position:relative;flex:1}' +
+        '$ .mn span{font-weight:700;color:var(--mut);transition:color .2s;font-size:11.5px;white-space:nowrap}' +
+        '$ .mn span.on{color:var(--ink)}' +
+        '$ .ind{position:absolute;bottom:-13px;height:2.5px;border-radius:2px;background:var(--ink);transition:left .3s,width .3s}' +
+        '$ .mm{position:absolute;left:0;right:0;top:43px;background:#fff;display:flex;gap:6px;padding:12px 14px;box-shadow:0 10px 18px rgba(0,0,0,.1);clip-path:inset(0 0 100% 0);transition:clip-path .3s;z-index:3}' +
+        '$ .mm.on{clip-path:inset(0 0 -20px 0)}' +
+        '$ .mm div{flex:1;display:flex;flex-direction:column;gap:5px;font-size:11px;color:#4e5968}$ .mm b{color:var(--ink);font-size:12px}' +
+        '$ .bd{padding:14px}',
+      init: S => { S.on('.mn span:nth-child(1)'); S.place('.ind', '.mn span:nth-child(1)', { instant: true }); },
+      play: async S => {
+        const go = async n => { const s = '.mn span:nth-child(' + n + ')'; await S.to(s, { y: .7 }); S.off('.mn span'); S.on(s); S.place('.ind', s); };
+        await go(2); S.on('.mm'); await S.w(500);
+        await S.to('.mm div:nth-child(2) span:nth-of-type(2)', { d: 600 }); await S.w(700);
+        await go(3); S.off('.mm'); await S.w(600);
+        await go(4); await S.w(600);
+        await S.tap('.mn span:nth-child(4)');
+        S.hide();
+      },
+    },
+  });
+
+  T(N, {
+    id: 'lnb', ko: 'LNB (로컬 내비게이션)', en: 'Local Navigation Bar',
+    ai: 'Sidebar navigation',
+    desc: '한 섹션 안에서만 쓰는 하위 메뉴',
+    aka: ['사이드 메뉴', '서브 메뉴', '좌측 메뉴', 'SNB'],
+    find: '왼쪽 메뉴 옆 메뉴 마이페이지 메뉴 하위 메뉴',
+    more: '한 섹션 안의 세부 페이지를 오가는 세로 메뉴. 한국 업계 이름 LNB\n## 사용\n- 고객센터, 마이페이지, 문서처럼 한 섹션에 하위 페이지가 많은 곳\n## 효과\n- 섹션 안 이동: 같은 수준의 페이지를 한 번에\n- 현재 위치 확인: 지금 페이지가 강조됨\n## 구현\n- 보통 왼쪽 세로 목록\n## 대안\n- [[gnb|GNB (글로벌 내비게이션)]]: 사이트 전체 메뉴\n- [[breadcrumb|브레드크럼]]: 경로만 보여 줄 때',
+    rel: ['gnb', 'tabs', 'drawer'],
+    parts: [
+      ['.as', 'Sidebar', '옆 메뉴', 0, .6],
+      ['.hl', 'Active item', '고른 항목', .5, 0],
+      ['.mc', 'Content area', '내용 영역', 1, .5],
+    ],
+    anat: {
+      html: '<div class="sp bx sf"><div class="as"><span class="hl">주문 내역</span><span>쿠폰</span><span>포인트</span><span>회원 정보</span></div><div class="mc"><b>주문 내역</b>' + H.lines([90, 75, 85, 60]) + '</div></div>',
+      css: '$ .bx{display:flex;width:260px;height:160px;overflow:hidden}$ .as{width:96px;padding:6px;border-right:1px solid var(--ln);display:flex;flex-direction:column}' +
+        '$ .as span{height:30px;display:flex;align-items:center;padding:0 8px;border-radius:6px}$ .as .hl{background:var(--b2);color:var(--b);font-weight:700}$ .mc{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px}',
+    },
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide" style="padding:0"><div class="tp"><div class="lg"></div><span>마이페이지</span></div><div class="bx"><div class="as"><i class="hl"></i><span>주문 내역</span><span>쿠폰</span><span>포인트</span><span>회원 정보</span></div><div class="mc"><div class="t1 tt">주문 내역</div>' + H.lines([90, 75, 85, 60]) + '</div></div></div>',
+      css: '$ .tp{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ln);font-weight:700;font-size:11px;color:var(--mut)}' +
+        '$ .lg{width:14px;height:14px;border-radius:5px;background:var(--b)}' +
+        '$ .bx{display:flex}$ .as{width:92px;padding:8px;border-right:1px solid var(--ln);position:relative;display:flex;flex-direction:column;gap:2px}' +
+        '$ .as span{position:relative;padding:6px 8px;font-size:11px;font-weight:600;color:#4e5968;border-radius:7px;transition:color .2s}' +
+        '$ .as span.on{color:var(--b)}' +
+        '$ .hl{position:absolute;left:8px;right:8px;border-radius:7px;background:var(--b2);transition:top .3s,height .3s}' +
+        '$ .mc{flex:1;padding:12px}$ .tt{transition:opacity .2s}',
+      init: S => { S.on('.as span:nth-of-type(1)'); S.place('.hl', '.as span:nth-of-type(1)', { v: true, instant: true }); },
+      play: async S => {
+        for (const n of [2, 3, 1]) {
+          const s = '.as span:nth-of-type(' + n + ')';
+          await S.tap(s);
+          S.off('.as span'); S.on(s); S.place('.hl', s, { v: true });
+          S.css('.tt', { opacity: 0 }); await S.w(180);
+          S.txt('.tt', S.q(s).textContent); S.css('.tt', { opacity: 1 });
+          await S.w(800);
+        }
+        S.hide();
+      },
+    },
+  });
+
+  T(N, {
+    id: 'app-bar', ko: '상단 앱 바', en: 'Top App Bar / Navigation Bar',
+    ai: 'Top app bar',
+    desc: '화면 맨 위에서 뒤로 가기, 제목, 주요 버튼을 담는 줄',
+    aka: ['내비게이션 바', '툴바', '헤더', '타이틀 바', '앱 헤더'],
+    find: '화면 위 제목 줄 뒤로가기 화살표 위쪽 바 상단 제목',
+    more: '화면 맨 위의 줄. 왼쪽 뒤로 가기, 가운데 제목, 오른쪽 액션 아이콘\n## 사용\n- 모바일 앱의 거의 모든 화면\n- iOS 이름 navigation bar, Android 이름 top app bar(toolbar)\n## 효과\n- 현재 위치 확인: 제목으로 지금 화면을 앎\n- 빠른 뒤로: 늘 같은 자리의 뒤로 가기\n## 구현\n- 스크롤할 때 붙거나 숨거나 작아짐 → [[sticky-header|고정 헤더]], [[hide-header|숨는 헤더]]\n## 대안\n- [[gnb|GNB (글로벌 내비게이션)]]: 웹사이트',
+    rel: ['sticky-header', 'icon-button', 'tab-bar'],
+    parts: [
+      ['.ab', 'Top app bar', '상단 앱 바', .5, 1],
+      ['.bk', 'Back button', '뒤로 가기', 0, .5],
+      ['.ab b', 'Title', '제목', .5, 0],
+      ['.ab span:last-child', 'Action icon', '액션 아이콘', 1, .5],
+    ],
+    anat: {
+      side: { 2: 't' },
+      html: '<div class="sp"><div class="ab sf"><span class="bk">' + I.chevL + '</span><b>데님 재킷</b><span>' + I.share + '</span></div></div>',
+      css: '$ .sp{width:240px}$ .ab{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 10px}$ .ab span{width:24px;display:grid;place-items:center}$ .ab .ic{width:20px;height:20px}',
+    },
+    demo: {
+      html: '<div class="phone"><div class="stat"><span>9:41</span><span>●●●</span></div>' +
+        '<div class="v1"><div class="ab"><span></span><b>장바구니</b><span>' + I.search + '</span></div><div class="ct">' + H.rows([['데님 재킷', '59,000원', 'c3'], ['니트 머플러', '29,000원', 'c1'], ['가죽 장갑', '39,000원', 'c6'], ['울 양말', '9,000원', 'c2'], ['캔버스 백', '25,000원', 'c4']]) + '</div></div>' +
+        '<div class="v2"><div class="ab"><span class="bk">' + I.chevL + '</span><b>데님 재킷</b><span>' + I.share + '</span></div><div class="pg"><div class="im c3"></div><div class="t3 mt8">데님 재킷</div><div class="sm mut">59,000원</div></div></div></div>',
+      css: '$ .v1,$ .v2{position:absolute;top:14px;left:0;right:0;bottom:0;background:#fff;overflow:hidden;transition:transform .35s cubic-bezier(.3,.8,.3,1)}' +
+        '$ .v2{transform:translateX(100%);box-shadow:-6px 0 14px rgba(0,0,0,.08)}$ .on.v2{transform:none}$ .on.v1{transform:translateX(-30%)}' +
+        '$ .ab{display:flex;align-items:center;justify-content:space-between;height:30px;padding:0 6px;border-bottom:1px solid var(--ln);font-size:11px;background:#fff}' +
+        '$ .ab span{width:24px;height:24px;display:grid;place-items:center;border-radius:6px}$ .ab .ic{width:14px;height:14px}' +
+        '$ .ct{padding:4px 8px 8px}$ .pg{padding:8px}$ .row{padding:5px 6px}$ .th{width:22px;height:22px}$ .im{height:70px;border-radius:10px}',
+      play: async S => {
+        await S.w(400);
+        await S.tap('.v1 .row');
+        S.on('.v1'); S.on('.v2');
+        await S.w(1300);
+        await S.tap('.bk');
+        S.off('.v1'); S.off('.v2');
+        await S.w(700);
+        S.hide();
+      },
+    },
+  });
+
+  T(N, {
+    id: 'scrollspy', ko: '목차 하이라이트', en: 'Table of Contents / Scrollspy',
+    ai: 'Scrollspy table of contents',
+    desc: '스크롤 위치에 맞춰 옆 목차의 현재 항목이 강조됨',
+    aka: ['스크롤스파이', '목차', 'TOC', '앵커 메뉴', '플로팅 목차'],
+    find: '옆에 목차 읽는 위치 표시 스크롤 따라 목차 강조 문서 목차',
+    more: '긴 글 옆에 고정된 목차에서, 지금 읽는 섹션을 자동으로 강조하는 표시\n## 사용\n- 긴 문서, 도움말, 기술 블로그\n## 효과\n- 현재 위치 확인: 지금 어느 소제목을 읽는지 앎\n- 빠른 이동: 목차를 눌러 그 섹션으로\n## 구현\n- 섹션이 화면 위쪽에 닿을 때 강조를 바꿈(IntersectionObserver)\n## 대안\n- [[scroll-progress|스크롤 진행 바]]: 남은 분량만 보여 줄 때',
+    rel: ['sticky-header', 'scroll-progress', 'link'],
+    demo: {
+      html: '<div class="scr wide" style="padding:0;height:170px;display:flex"><div class="art"><div class="ct"><div class="h">1. 시작하기</div>' + H.lines([95, 80, 90, 60]) + '<div class="h">2. 설치</div>' + H.lines([90, 85, 70, 92]) + '<div class="h">3. 사용법</div>' + H.lines([88, 76, 94, 66, 80]) + '</div></div><div class="toc"><b>목차</b><span class="on">시작하기</span><span>설치</span><span>사용법</span></div></div>',
+      css: '$ .art{flex:1;overflow:hidden;padding:12px 12px 0;border-right:1px solid var(--ln)}$ .h{font-weight:800;font-size:12px;margin:12px 0 2px}$ .h:first-child{margin-top:0}' +
+        '$ .toc{width:86px;padding:12px 10px;display:flex;flex-direction:column;gap:6px;font-size:10px}$ .toc b{font-size:10px;color:var(--mut)}' +
+        '$ .toc span{color:var(--mut);font-weight:600;padding-left:7px;border-left:2px solid transparent;transition:all .2s}$ .toc span.on{color:var(--b);border-color:var(--b)}',
+      play: async S => {
+        const ct = S.q('.ct'), tocs = S.qa('.toc span'), hs = S.qa('.h');
+        const tops = hs.map(h => h.offsetTop - hs[0].offsetTop);
+        await S.to('.art', { y: .7 });
+        S.down();
+        let y = 0;
+        const go = async to => {
+          const y0 = y;
+          await S.anim(1100, t => {
+            y = y0 + (to - y0) * t;
+            ct.style.transform = 'translateY(' + -y + 'px)';
+            let k = 0; tops.forEach((tp, i) => { if (y >= tp - 20) k = i; });
+            tocs.forEach((e, i) => e.classList.toggle('on', i === k));
+          });
+        };
+        S.down(false);
+        await go(tops[1]); await S.w(500);
+        await go(tops[2]); await S.w(700);
+        await S.tap(tocs[0]);
+        await go(0);
+        S.hide();
+      },
+    },
+  });
+
+  T(N, {
+    id: 'floating-toolbar', ko: '플로팅 툴바', en: 'Floating Toolbar',
+    ai: 'Floating toolbar',
+    desc: '편집 화면 위에 떠 있는 도구 버튼 묶음',
+    aka: ['도구 막대', '툴 팔레트', '하단 툴바', 'Tool Palette', 'Dock'],
+    find: '그림판 도구 모음 떠있는 아이콘 묶음 펜 선택 도구 아래쪽 떠 있는 바',
+    more: '편집 화면 위에 도구 버튼을 한 줄로 띄워 둔 바\n## 사용\n- floating toolbar: 디자인 툴, 화이트보드\n- text selection toolbar(bubble menu): 글자를 고르면 그 위에 뜨는 서식 버튼(굵게, 기울임, 링크)\n## 효과\n- 작업 공간 확보: 고정된 큰 바 대신 작게 띄움\n- 맥락 맞춤: 선택한 글자 바로 위에 필요한 도구만\n## 구현\n- 고른 도구는 진하게, 묶음 사이는 세로선\n- bubble menu는 선택을 풀면 사라짐\n## 대안\n- [[gnb|GNB (글로벌 내비게이션)]]의 floating navbar: 도구가 아니라 페이지 이동',
+    rel: ['gnb', 'icon-button', 'tabs'],
+    parts: [
+      ['.tb2', 'Toolbar', '툴바', .5, 1],
+      ['.tl:nth-child(2)', 'Tool button', '도구 버튼', .5, 0],
+      ['.tl.on', 'Active tool', '고른 도구', 0, .5],
+      ['.sp2', 'Separator', '구분선', .5, 0],
+      ['.bm', 'Text selection toolbar', '선택 툴바', 1, .5],
+      ['.sel2', 'Text selection', '선택한 글자', .5, 1],
+    ],
+    anat: {
+      html: '<div class="sp"><div class="tb2 sf"><span class="tl on">' + I.arrowUp + '</span><span class="tl">' + I.edit + '</span><span class="tl">' + I.grid + '</span><span class="tl">T</span><i class="sp2"></i><span class="tl">' + I.trash + '</span></div></div>' +
+        '<div class="sp s2"><div class="bm"><span><b>B</b></span><span><i>I</i></span><span>' + I.link + '</span></div><div class="tx3"><span class="sel2">가입 절차</span> 줄이기</div></div>',
+      css: '$ .tb2{display:flex;align-items:center;gap:2px;padding:4px;border-radius:12px}$ .tl{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;font-weight:700;font-size:15px}$ .tl .ic{width:18px;height:18px}$ .tl.on{background:var(--b2);color:var(--b)}' +
+        '$ .sp2{width:1px;height:22px;background:#d1d6db;margin:0 3px}' +
+        '$ .s2{display:flex;flex-direction:column;align-items:flex-start}$ .bm{display:flex;gap:2px;padding:3px;border-radius:8px;background:#1d2129;color:#fff;margin-bottom:6px}$ .bm span{width:28px;height:26px;display:grid;place-items:center}$ .bm .ic{width:14px;height:14px}' +
+        '$ .tx3{font-size:16px;font-weight:600}$ .sel2{background:#cfe0ff}',
+    },
+    merged: [
+      { id: 'bubble-menu', ko: '선택 툴바', part: 'Text selection toolbar', en: 'Bubble menu',
+        aka: ['버블 메뉴', '플로팅 서식 툴바', '인라인 툴바', 'Selection Toolbar', 'Floating Format Bar'],
+        find: '글자 선택하면 위에 뜨는 굵게 기울임 링크 버튼 드래그하면 나타나는 툴바 노션' },
+    ],
+    demo: {
+      mouse: true,
+      html: '<div class="scr wide cv" style="height:170px;padding:0"><svg class="ink" viewBox="0 0 300 170"><path class="pth" d="M60 90 C 90 40, 130 40, 150 80 S 210 120, 240 60" fill="none" stroke="#191f28" stroke-width="3" stroke-linecap="round"/></svg><div class="sh"></div><div class="tx3"><span class="sel2">가입 절차</span> 줄이기</div>' +
+        '<div class="bm"><span><b>B</b></span><span><i>I</i></span><span>' + I.link + '</span></div>' +
+        '<div class="tb2"><span class="tl on">' + I.arrowUp + '</span><span class="tl">' + I.edit + '</span><span class="tl">' + I.grid + '</span><span class="tl">T</span><i class="sp2"></i><span class="tl">' + I.trash + '</span></div></div>',
+      css: '$ .cv{background:#fafbfc;background-image:radial-gradient(#dfe3e8 1px,transparent 1px);background-size:14px 14px}$ .ink{position:absolute;inset:0;width:100%;height:100%}' +
+        '$ .pth{stroke-dasharray:320;stroke-dashoffset:320}$ .sh{position:absolute;left:30px;top:24px;width:54px;height:38px;border-radius:8px;background:#e8f1fe;border:1.5px solid var(--b)}' +
+        '$ .tb2{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:4px;border-radius:12px;background:#fff;box-shadow:0 2px 12px rgba(20,30,60,.16)}' +
+        '$ .tl{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#4e5968;font-weight:700;font-size:13px;transition:all .2s}$ .tl:first-child .ic{transform:rotate(-30deg)}$ .tl .ic{width:14px;height:14px}$ .tl.on{background:var(--ink);color:#fff}' +
+        '$ .sp2{width:1px;height:18px;background:var(--ln);margin:0 3px}' +
+        '$ .tx3{position:absolute;right:22px;top:40px;font-size:11.5px;font-weight:600;color:#333d4b}$ .sel2.on{background:#cfe1fd}$ .sel2.bd{font-weight:900}' +
+        '$ .bm{position:absolute;right:40px;top:12px;display:flex;gap:1px;padding:3px;border-radius:8px;background:var(--ink);opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;pointer-events:none}$ .bm.on{opacity:1;transform:none;pointer-events:auto}' +
+        '$ .bm span{width:22px;height:20px;display:grid;place-items:center;border-radius:5px;color:#fff;font-size:11px}$ .bm span .ic{width:12px;height:12px}$ .bm span.hov{background:rgba(255,255,255,.18)}',
+      init: S => S.css('.pth', { strokeDashoffset: 320 }),
+      play: async S => {
+        await S.tap('.tl:nth-child(2)'); S.off('.tl'); S.on('.tl:nth-child(2)');
+        await S.toXY(60, 90, 500);
+        S.down();
+        await S.anim(1000, t => {
+          const p = S.q('.pth'), L = p.getTotalLength(), pt = p.getPointAtLength(L * t);
+          p.style.strokeDashoffset = 320 - L * t;
+          const R = S.q('.cv').getBoundingClientRect(), RR = S.root.getBoundingClientRect();
+          S._setPtr(pt.x * R.width / 300 + R.left - RR.left, pt.y * R.height / 170 + R.top - RR.top);
+        });
+        S.down(false);
+        await S.w(500);
+        await S.tap('.tl:nth-child(1)'); S.off('.tl'); S.on('.tl:nth-child(1)');
+        await S.w(400);
+        await S.to('.sel2', { x: 0, y: .5 }); S.down();
+        const a = S.pt('.sel2', 0, .5), b = S.pt('.sel2', 1, .5);
+        await S.anim(600, t => S._setPtr(a.x + (b.x - a.x) * t, a.y));
+        S.down(false); S.on('.sel2'); S.on('.bm');
+        await S.w(400);
+        await S.to('.bm span:nth-child(1)'); S.on('.bm span:nth-child(1)', 'hov'); await S.tap(null); S.on('.sel2', 'bd');
+        await S.w(700);
+        S.off('.bm span', 'hov'); S.off('.bm'); S.off('.sel2');
+        await S.w(700); S.off('.sel2', 'bd'); S.hide();
+      },
+    },
+  });
+
+  T(N, {
+    id: 'sticky-cta', ko: '하단 고정 버튼', en: 'Sticky CTA / Bottom Button Bar',
+    ai: 'Sticky bottom CTA',
+    desc: '스크롤해도 화면 아래에 붙어 있는 핵심 행동 버튼',
+    aka: ['하단 CTA', '플로팅 버튼 바', '고정 버튼', '바텀 버튼', '스티키 버튼'],
+    find: '화면 아래 고정된 구매 버튼 스크롤해도 아래 붙은 버튼 결제 버튼 하단',
+    more: '가장 중요한 버튼을 화면 아래에 고정해 언제든 누를 수 있게 하는 배치\n## 사용\n- 상품 상세의 ‘구매하기’, 폼의 ‘다음’처럼 화면의 목적이 하나일 때\n## 효과\n- 행동 유도: 스크롤해도 늘 보여 바로 누름\n- 엄지 접근성: 손가락이 닿기 쉬운 아래쪽\n## 구현\n- 버튼 위에 흰 그라데이션으로 내용을 자연스럽게 가림\n- [[home-indicator|홈 인디케이터]] 영역 위에 둠\n## 대안\n- [[fab|플로팅 버튼]]: 아이콘 하나로 충분할 때',
+    rel: ['sticky-header', 'button', 'fab'],
+    parts: [
+      ['.cta .btn', 'Sticky CTA button', '고정 버튼', 1, .5],
+      ['.fd', 'Fade overlay', '위쪽 흐림 배경', 0, .5],
+      ['.ct', 'Scrolling content', '스크롤되는 내용', 0, .3],
+    ],
+    anat: {
+      html: '<div class="sp vp"><div class="ct">' + [90,70,85,60,80,90,65,75,85,70].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><i class="fd"></i><div class="cta"><span class="ib">' + I.heart + '</span><span class="btn grow">구매하기</span></div></div>',
+      css: '$ .vp{width:170px;height:200px}$ .ct{padding-top:12px}$ .fd{position:absolute;left:0;right:0;bottom:52px;height:34px;background:linear-gradient(rgba(255,255,255,0),#fff)}' +
+        '$ .cta{z-index:2;position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px;background:#fff;border-top:1px solid var(--ln)}$ .ib{width:36px;height:36px;display:grid;place-items:center;border-radius:8px;border:1px solid #d1d6db}$ .ib .ic{width:17px;height:17px}$ .btn{height:36px;border-radius:8px}',
+      // 내용을 스크롤해도 아래 버튼 줄은 그 자리에 붙어 있다
+      play: async S => {
+        await S.to('.ct', { y: .5 }); S.down();
+        await S.anim(1400, t => S.css('.ct', { transform: 'translateY(' + (-90 * t) + 'px)' }));
+        S.down(false); await S.w(500); S.down();
+        await S.anim(900, t => S.css('.ct', { transform: 'translateY(' + (-90 + 90 * t) + 'px)' }));
+        S.down(false); S.hide(); await S.w(600);
+      },
+    },
+    demo: {
+      html: '<div class="phone"><div class="ct"><div class="th c4" style="width:100%;height:70px"></div><div class="t3 mt8">한라봉 선물세트</div><div class="sm mut">29,900원</div>' + H.lines([90, 80, 85, 70, 90, 60, 80, 75]) + '</div><div class="cta"><span class="ib">' + I.heart + '</span><button class="btn grow">구매하기</button></div></div>',
+      css: '$ .ct{padding:10px}$ .cta{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 8px;display:flex;gap:6px;background:linear-gradient(rgba(255,255,255,0),#fff 35%)}' +
+        '$ .ib{width:32px;height:32px;border-radius:9px;box-shadow:inset 0 0 0 1.5px var(--ln);display:grid;place-items:center;color:var(--mut)}$ .ib .ic{width:15px;height:15px}',
+      play: async S => {
+        const ct = S.q('.ct');
+        await S.to('.phone', { y: .4 });
+        await S.drag(0, -50, 1000, t => ct.style.transform = 'translateY(' + (-70 * t) + 'px)', 'out');
+        await S.w(400);
+        await S.tap('.cta .btn');
+        await S.w(300);
+        await S.to('.phone', { y: .3 });
+        await S.drag(0, 50, 800, t => ct.style.transform = 'translateY(' + (-70 + 70 * t) + 'px)', 'out');
+        S.hide();
+      },
+    },
+  });
+
+  T(N, {
+    id: 'drawer', ko: '내비게이션 드로어', en: 'Navigation Drawer',
+    ai: 'Navigation drawer',
+    desc: '옆에서 서랍처럼 밀려 나오는 메뉴 패널',
+    aka: ['사이드 메뉴', '사이드 드로어', '슬라이드 메뉴', '오프캔버스 메뉴', '전체 메뉴'],
+    find: '왼쪽에서 나오는 메뉴 옆에서 튀어나오는 메뉴 서랍 슬라이드 메뉴',
+    more: '평소에는 숨어 있다가 햄버거 버튼(≡)을 누르면 옆에서 나오는 메뉴 패널\n## 사용\n- 메뉴가 많지만 화면이 좁은 곳(모바일 웹, 반응형 사이트)\n## 효과\n- 화면 확보: 메뉴를 숨겨 내용 영역을 넓게 씀\n- 단점: 숨어 있어 메뉴를 덜 쓰게 됨\n## 구현\n- hamburger menu: 가로줄 세 개. 열리면 X로 바뀌기도 함\n- 뒤 화면은 backdrop으로 어둡게\n- 오른쪽에서 나오는 정보 패널은 [[side-sheet|사이드 시트]]\n## 대안\n- [[tab-bar|탭바]]: 주요 화면이 5개 이하일 때',
+    rel: ['bottom-sheet', 'gnb'],
+    parts: [
+      ['.mb', 'Hamburger button', '햄버거 버튼', .5, 0],
+      ['.dr', 'Drawer', '옆 서랍', 0, .5],
+      ['.s2 .dm2', 'Backdrop', '어두운 배경', 1, .5],
+    ],
+    anat: {
+      html: '<div class="sp"><span class="mb">' + I.menu + '</span></div>' +
+        '<div class="sp s2 vp"><div class="pg">' + [90,70,85,60,75].map(w => '<i class="ln2" style="width:' + w + '%"></i>').join('') + '</div><i class="dm2"></i><div class="dr"><div class="pf"><span class="av">' + I.home + '</span><b>메모장</b></div><span>' + I.home + '홈</span><span>' + I.bookmark + '저장함</span><span>' + I.bell + '알림</span><span>' + I.sliders + '설정</span></div></div>',
+      css: '$ .mb{width:40px;height:40px;display:grid;place-items:center;border-radius:8px;background:var(--bg2)}$ .mb .ic{width:22px;height:22px}' +
+        '$ .vp{width:180px;height:210px}$ .pg{padding-top:12px}$ .dr{position:absolute;left:0;top:0;bottom:0;width:122px;background:#fff;padding:12px 8px;display:flex;flex-direction:column;gap:2px}' +
+        '$ .pf{display:flex;align-items:center;gap:6px;padding-bottom:10px;margin-bottom:4px;border-bottom:1px solid var(--ln)}$ .pf .av{width:26px;height:26px;font-size:10px}' +
+        '$ .dr > span{display:flex;align-items:center;gap:8px;padding:6px 4px;font-size:12px}$ .dr .ic{width:15px;height:15px;color:var(--mut)}$ .dr{transition:transform .3s cubic-bezier(.2,.8,.3,1)}$ .dr.hz{transform:translateX(-102%)}$ .dm2{transition:opacity .3s}$ .dm2.hz{opacity:0}',
+      // 햄버거 버튼을 누르면 옆에서 서랍이 밀려 나오고 뒤가 어두워진다. 어두운 곳을 누르면 닫힌다
+      init: S => { S.on('.dr', 'hz'); S.on('.dm2', 'hz'); },
+      play: async S => {
+        await S.tap('.mb'); S.off('.dr', 'hz'); S.off('.dm2', 'hz'); await S.w(1200);
+        await S.tap('.s2 .dm2', { x: .85, y: .5 }); S.on('.dr', 'hz'); S.on('.dm2', 'hz'); S.hide(); await S.w(500);
+      },
+    },
+    demo: {
+      html: '<div class="phone"><div class="stat"><span>9:41</span><span>●●●</span></div><div class="hd"><span class="mb">' + I.menu + '</span><b>홈</b></div><div class="pg">' + H.lines([90, 70, 80, 60, 75]) + '</div><div class="dim"></div><div class="dr"><div class="pf"><div class="av">' + I.home + '</div><div><b>메모장</b><div class="sm mut">메모 24개</div></div></div><span>' + I.home + '홈</span><span>' + I.bookmark + '저장함</span><span>' + I.bell + '알림</span><span>' + I.sliders + '설정</span></div></div>',
+      css: '$ .hd{display:flex;gap:8px;align-items:center;padding:6px 10px;font-size:12px}$ .mb{width:24px;height:24px;display:grid;place-items:center;border-radius:6px}' +
+        '$ .pg{padding:4px 12px}' +
+        '$ .dr{position:absolute;top:0;bottom:0;left:0;width:78%;background:#fff;z-index:6;transform:translateX(-102%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding:22px 10px 10px;box-shadow:4px 0 18px rgba(0,0,0,.15)}' +
+        '$ .dr.on{transform:none}' +
+        '$ .pf{display:flex;gap:8px;align-items:center;padding:0 4px 10px;border-bottom:1px solid var(--ln);margin-bottom:6px;font-size:11px}$ .pf .av{width:26px;height:26px}' +
+        '$ .dr span{display:flex;gap:8px;align-items:center;padding:7px 6px;font-size:11px;font-weight:600;color:#333}$ .dr span .ic{width:14px;height:14px;color:var(--mut)}',
+      play: async S => {
+        await S.tap('.mb');
+        S.on('.dr'); S.on('.dim');
+        await S.w(1300);
+        await S.tap('.dim', { x: .9, y: .5, nopress: true });
+        S.off('.dr'); S.off('.dim');
+        await S.w(400);
+        S.hide();
+      },
+    },
+  });
+
+  T(N, {
+    id: 'footer', ko: '푸터', en: 'Footer',
+    ai: 'Footer',
+    desc: '페이지 맨 아래 회사 정보·약관·고객센터를 모아 둔 영역',
+    aka: ['하단 정보', '바닥글', '풋터', '사이트 하단', 'FNB'],
+    find: '맨 아래 회사 정보 사업자 정보 약관 개인정보 처리방침 고객센터 번호',
+    more: '페이지 맨 아래의 정보 영역\n## 사용\n- 모든 웹사이트. 한국 사이트에는 사업자 정보, 이용약관, 개인정보 처리방침, 고객센터 연락처가 거의 꼭 들어감\n## 효과\n- 신뢰: 회사 정보와 연락처를 공개\n- 보조 이동: 주 메뉴에 없는 페이지로 가는 길\n## 구현\n- 여러 열의 링크 묶음, 맨 아래 저작권 줄\n- [[infinite-scroll|무한 스크롤]]과 함께 쓰면 닿기 어려움\n## 대안\n- 없음',
+    rel: ['gnb', 'hero'],
+    demo: {
+      html: '<div class="scr wide" style="padding:0;height:170px"><div class="ct">' + '<div style="padding:12px"><b>오늘의 추천</b>' + H.lines([90, 75, 85, 60, 92, 70]) + '</div>' + '<div class="ft2"><div class="lk2"><b>이용약관</b><b>개인정보 처리방침</b><span>고객센터</span></div><div class="inf">(주)모노마켓 · 대표 김모노 · 사업자등록번호 123-45-67890<br>고객센터 1588-0000 (평일 9시~18시)</div><div class="cp3">© 2026 MONO MARKET</div></div></div></div>',
+      css: '$ .ct{transition:none}$ .ft2{background:#f7f8fa;border-top:1px solid var(--ln);padding:12px;font-size:9px;color:var(--mut)}$ .lk2{display:flex;gap:10px;font-size:10px;color:#4e5968;margin-bottom:6px}$ .lk2 b{color:var(--ink)}$ .inf{line-height:1.6}$ .cp3{margin-top:6px;font-weight:700}',
+      play: async S => {
+        const ct = S.q('.ct');
+        const H2 = ct.offsetHeight - S.q('.scr').offsetHeight;
+        await S.to('.scr', { y: .6 });
+        await S.drag(0, -50, 1100, t => ct.style.transform = 'translateY(' + (-H2 * t) + 'px)', 'out');
+        await S.w(1500);
+        await S.anim(500, t => ct.style.transform = 'translateY(' + (-H2 * (1 - t)) + 'px)');
+        S.hide();
       },
     },
   });
