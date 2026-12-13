@@ -2,6 +2,8 @@
 (function () {
   const N = 'indicator';
 
+  const lab = t => '<div class="lb">' + t + '</div>';
+  const BASE = '$ .lb{font-size:11px;font-weight:700;color:#4e5968;margin-bottom:5px}$ .msg{font-size:10px;margin-top:5px;min-height:13px;transition:color .2s}';
   T(N, {
     id: 'step-indicator', ko: '스텝 인디케이터', en: 'Stepper / Step Indicator',
     ai: 'Stepper',
@@ -9,7 +11,7 @@
     aka: ['스테퍼', '진행 단계', '프로그레스 스텝', '단계 표시', '위저드 단계'],
     find: '1단계 2단계 3단계 동그라미 숫자 선으로 연결 결제 단계 회원가입 단계',
     more: '여러 단계로 나뉜 과정에서 지금 몇 번째 단계인지 보여 주는 표시\n## 사용\n- 3~7단계로 나뉜 긴 입력 과정(예: 회원가입, 결제, 신청서)\n## 효과\n- 남은 양 예측: 끝까지 몇 단계 남았는지 알아 중간에 그만두는 비율을 줄임\n- 현재 위치 확인: 끝난 단계는 체크, 현재 단계는 강조색으로 구분\n## 구현\n- 단계 표시(번호·체크), 단계 이름, 단계 사이 연결선\n- 끝난 단계를 누르면 그 단계로 돌아가게 하기도 함\n## 대안\n- [[progress-bar|진행 바]]: 단계 이름이 필요 없을 때\n- 숫자를 올리고 내리는 quantity stepper와는 다른 것 → [[slider|스테퍼와 슬라이더]]',
-    rel: ['progress-bar', 'onboarding', 'slider'],
+    rel: ['progress-bar', 'slider'],
     parts: [
       ['.st:nth-child(1) i', 'Step marker', '단계 번호', .5, 0],
       ['.st:nth-child(1) span', 'Step label', '단계 이름', .5, 1],
@@ -45,14 +47,15 @@
     },
   });
 
+
   T(N, {
     id: 'page-indicator', ko: '페이지 인디케이터', en: 'Page Indicator / Pagination Dots',
     ai: 'Page indicator',
     desc: '여러 장 중 지금 몇 번째인지 보여 주는 점이나 숫자',
     aka: ['인디케이터', '도트 인디케이터', '페이지 컨트롤', '페이지 점', '캐러셀 점', 'Pagination dots', 'Page control'],
     find: '점 여러개 슬라이드 위치 동그라미 점 넘기기 몇번째 배너 점 1/5 숫자',
-    more: '여러 장을 옆으로 넘기는 화면에서 지금 몇 번째 장인지 알려 주는 점\n## 사용\n- [[carousel|캐러셀]], [[onboarding|온보딩]]처럼 장을 옆으로 넘기는 화면\n- 장 수가 적을 때(약 2~7장)\n## 효과\n- 전체 분량 암시: 점 개수로 장 수를 알림\n- 넘길 수 있음 암시: 점이 여러 개면 옆으로 [[swipe|스와이프]]할 수 있음을 앎\n## 구현\n- 지금 장의 점만 진하게 칠함\n- expanding dot: 지금 점을 옆으로 길게 늘림\n- 장이 많으면 점 대신 ‘2 / 5’ 숫자 표시\n- iOS 이름은 page control\n## 대안\n- [[story-bar|스토리 바]]: 장이 시간에 따라 저절로 넘어갈 때',
-    rel: ['carousel', 'step-indicator', 'onboarding', 'swipe'],
+    more: '여러 장을 옆으로 넘기는 화면에서 지금 몇 번째 장인지 알려 주는 점\n## 사용\n- [[carousel|캐러셀]], 온보딩처럼 장을 옆으로 넘기는 화면\n- 장 수가 적을 때(약 2~7장)\n## 효과\n- 전체 분량 암시: 점 개수로 장 수를 알림\n- 넘길 수 있음 암시: 점이 여러 개면 옆으로 [[swipe|스와이프]]할 수 있음을 앎\n## 구현\n- 지금 장의 점만 진하게 칠함\n- expanding dot: 지금 점을 옆으로 길게 늘림\n- 장이 많으면 점 대신 ‘2 / 5’ 숫자 표시\n- iOS 이름은 page control\n## 대안\n- [[story-bar|스토리 바]]: 장이 시간에 따라 저절로 넘어갈 때',
+    rel: ['carousel', 'step-indicator', 'swipe'],
     parts: [
       ['.s1 i.on', 'Active dot', '현재 점', .5, 1],
       ['.s1 i:nth-child(3)', 'Inactive dot', '나머지 점', .5, 1],
@@ -99,6 +102,7 @@
     },
   });
 
+
   T(N, {
     id: 'story-bar', ko: '스토리 바', en: 'Story Progress Bar',
     ai: 'Story progress bar',
@@ -143,6 +147,7 @@
     },
   });
 
+
   T(N, {
     id: 'scroll-progress', ko: '스크롤 진행 바', en: 'Scroll Progress Bar / Reading Progress',
     ai: 'Scroll progress bar',
@@ -182,6 +187,7 @@
     },
   });
 
+
   T(N, {
     id: 'progress-ring', ko: '원형 진행률', en: 'Progress Ring / Circular Progress',
     ai: 'Progress ring',
@@ -219,6 +225,7 @@
       },
     },
   });
+
 
   T(N, {
     id: 'strength-meter', ko: '강도 표시기', en: 'Password Strength Meter',
@@ -266,6 +273,7 @@
     },
   });
 
+
   T(N, {
     id: 'tab-indicator', ko: '탭 인디케이터', en: 'Tab Indicator',
     ai: 'Tab indicator',
@@ -306,6 +314,7 @@
     },
   });
 
+
   T(N, {
     id: 'home-indicator', ko: '홈 인디케이터', en: 'Home Indicator',
     ai: 'Home indicator',
@@ -339,6 +348,57 @@
         S.hide(); await S.w(1000);
         app.style.transform = ''; app.style.borderRadius = '';
         await S.anim(300, t => { app.style.opacity = t; });
+      },
+    },
+  });
+
+  T(N, {
+    id: 'badge', ko: '뱃지', en: 'Badge',
+    ai: 'Notification badge',
+    desc: '아이콘이나 항목 옆에 붙어 새 소식을 알리는 작은 숫자나 점',
+    aka: ['배지', '카운트 뱃지', '알림 숫자', '닷', '레드닷', 'Notification Badge', 'Count badge', 'Notification dot'],
+    find: '숫자 빨간 동그라미 알림 개수 아이콘 위 숫자 안 읽은 개수',
+    more: '아이콘 오른쪽 위에 붙어, 확인하지 않은 새 소식이 있음을 알리는 작은 표시\n## 사용\n- notification badge(숫자): 개수가 중요할 때(예: 안 읽은 메시지 3개)\n- notification dot(점): 개수는 중요하지 않을 때. 한국 업계 이름 ‘레드닷’\n- ‘N’ 뱃지: 새로 생긴 항목\n## 효과\n- 확인 유도: 빨간 표시가 눈에 띄어 들어가 보게 함\n- 화면 절약: 숫자 하나로 상태를 알림\n## 구현\n- 숫자가 크면 ‘99+’\n- 사용자가 확인하면 없앰. 계속 남으면 무시하게 됨\n## 대안\n- [[tag|태그]]: 상태나 분류를 글자로 붙일 때',
+    rel: ['tag', 'tab-bar'],
+    parts: [
+      ['.n', 'Notification badge', '숫자 뱃지', .5, 0],
+      ['.dot', 'Notification dot', '닷', 1, .5],
+      ['.nn', 'New badge (N)', 'N 표시', 1, .5],
+    ],
+    anat: {
+      cols: [['뱃지', 'Notification badge', ['.s1', '.s3']], ['닷', 'Notification dot', ['.s2']]],
+      html: '<div class="sp s1"><span class="b1">' + I.bell + '<i class="bdg n">2</i></span></div>' +
+        '<div class="sp ls sf s3"><div class="it">' + I.box + '<span class="grow">이벤트</span><i class="nn">N</i></div></div>' +
+        '<div class="sp ls sf s2"><div class="it">' + I.bell + '<span class="grow">공지사항</span><i class="dot"></i></div></div>',
+      css: '$ .b1{position:relative;display:block}$ .b1 > .ic{width:28px;height:28px}$ .b1 .bdg{position:absolute;right:-6px;top:-4px}' +
+        '$ .ls{width:170px;padding:4px 12px}$ .it{display:flex;align-items:center;gap:8px;height:36px}$ .it+.it{border-top:1px solid var(--ln)}$ .it .ic{width:16px;height:16px;color:var(--mut)}' +
+        '$ .dot{width:7px;height:7px;border-radius:50%;background:var(--red)}$ .nn{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:var(--red);width:16px;height:16px;border-radius:4px;display:grid;place-items:center}',
+    },
+    merged: [
+      { id: 'dot-badge', ko: '레드닷', part: 'Notification dot', en: 'Dot badge',
+        aka: ['닷 뱃지', 'N 표시', '새 소식 점', '빨간 점', '도트 인디케이터'],
+        find: '빨간 점 작은 점 새로운 것 있음 표시 N 표시 확인 안 한 것' },
+    ],
+    demo: {
+      html: '<div class="scr"><div class="ics"><span class="b1">' + I.bell + '<i class="bdg n">2</i></span><span>' + I.msg + '<i class="bdg">99+</i></span><span>' + I.cart + '<i class="bdg n2" style="background:var(--b)">1</i></span></div>' +
+        '<div class="it mt8">' + I.bell + '<span class="grow">공지사항</span><i class="dot"></i></div><div class="it">' + I.box + '<span class="grow">이벤트</span><i class="nn">N</i></div></div>',
+      css: '$ .ics{display:flex;justify-content:space-around}$ .ics span{position:relative;width:34px;height:34px;display:grid;place-items:center;color:#333}$ .ics .ic{width:22px;height:22px}' +
+        '$ .ics .bdg{position:absolute;top:0;left:20px;box-shadow:0 0 0 2px #fff}$ .bdg.bump{animation:bp .35s}@keyframes bp{40%{transform:scale(1.4)}}' +
+        '$ .it{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;font-weight:600;transition:background .15s}$ .it .ic{color:var(--mut);width:16px;height:16px}$ .it.pressed{background:var(--bg2)}' +
+        '$ .dot{width:7px;height:7px;border-radius:50%;background:var(--red);transition:transform .2s}$ .nn{width:15px;height:15px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:8px;font-weight:800;display:grid;place-items:center;transition:transform .2s}' +
+        '$ .gone{transform:scale(0)}',
+      play: async S => {
+        for (const v of ['3', '4', '5']) {
+          await S.w(700);
+          S.txt('.n', v); S.off('.n', 'bump'); void S.q('.n').offsetWidth; S.on('.n', 'bump');
+        }
+        await S.w(500);
+        await S.tap('.b1');
+        S.css('.n', { transform: 'scale(0)', transition: 'transform .2s' });
+        await S.w(600);
+        await S.tap('.it:nth-child(2)'); S.on('.dot', 'gone'); await S.w(700);
+        await S.tap('.it:nth-child(3)'); S.on('.nn', 'gone'); await S.w(800);
+        S.hide();
       },
     },
   });

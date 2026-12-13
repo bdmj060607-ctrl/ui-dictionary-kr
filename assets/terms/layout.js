@@ -2,6 +2,8 @@
 (function () {
   const N = 'layout';
 
+  const lab = t => '<div class="lb">' + t + '</div>';
+  const BASE = '$ .lb{font-size:11px;font-weight:700;color:#4e5968;margin-bottom:5px}$ .msg{font-size:10px;margin-top:5px;min-height:13px;transition:color .2s}';
   T(N, {
     id: 'list', ko: '리스트', en: 'List / List Item',
     ai: 'List view',
@@ -43,12 +45,13 @@
     },
   });
 
+
   T(N, {
     id: 'grid-view', ko: '그리드', en: 'Grid Layout / Layout Grid',
     ai: 'Grid layout',
     desc: '화면을 같은 너비의 열(컬럼)과 간격(거터), 바깥 여백(마진)으로 나눠 요소를 맞추는 틀',
-    aka: ['그리드 레이아웃', '레이아웃 그리드', '그리드 시스템', '12열 그리드', '컬럼 그리드', '그리드 뷰', '격자형', 'Layout grid', 'Column grid', 'Grid system', 'Grid view', '컬럼', '거터', '마진', 'Column', 'Gutter', 'Margin'],
-    find: '열 나누기 칸 맞추기 바둑판 2열 3열 12열 간격 양옆 여백 정렬 기준선',
+    aka: ['그리드 레이아웃', '레이아웃 그리드', '그리드 시스템', '12열 그리드', '컬럼 그리드', '그리드 뷰', '격자형', 'Layout grid', 'Column grid', 'Grid system', 'Grid view', '컬럼', 'Column'],
+    find: '열 나누기 칸 맞추기 바둑판 2열 3열 12열 정렬 기준선',
     more: '화면을 같은 너비의 세로 열로 나누고, 요소를 열에 맞춰 놓는 틀\n## 사용\n- 모든 화면 배치의 기준. 디자이너와 개발자가 간격을 맞추는 약속\n## 효과\n- 일관성: 화면마다 간격과 정렬이 같아짐\n- 반응형: 열 수만 바꿔 여러 화면 크기에 맞춤 → [[responsive|반응형 레이아웃]]\n## 구현\n- column(컬럼): 내용이 놓이는 열. 휴대폰 4열, 태블릿 8열, 데스크톱 12열\n- gutter(거터): 열과 열 사이 간격\n- margin(마진): 화면 가장자리와 첫 열 사이 바깥 여백\n- 요소는 열 몇 개에 걸쳐 놓임\n## 대안\n- 이 틀에 카드를 채우면 [[card-grid|카드 그리드]], 높이가 다르면 [[masonry|메이슨리]], 칸 크기를 섞으면 [[bento|벤토 그리드]]',
     rel: ['masonry', 'bento', 'card', 'responsive'],
     parts: [
@@ -75,11 +78,12 @@
     },
   });
 
+
   T(N, {
     id: 'card', ko: '카드', en: 'Card',
     ai: 'Card',
     desc: '사진·제목·설명을 하나의 상자로 묶은 단위',
-    aka: ['카드 UI', '카드형 레이아웃', '타일', '카드 컴포넌트', '패딩', 'Padding'],
+    aka: ['카드 UI', '카드형 레이아웃', '타일', '카드 컴포넌트'],
     find: '둥근 네모 박스 사진이랑 제목 묶음 그림자 있는 상자 상품 카드',
     more: '사진·제목·요약처럼 관련 정보를 한 덩어리로 묶은, 따로 떠 있는 상자\n## 사용\n- 사진과 글이 함께 있는 항목(예: 상품, 글, 숙소)\n- [[card-grid|카드 그리드]], 추천 영역, [[carousel|캐러셀]]\n## 효과\n- 묶음 인지: 상자 경계로 무엇이 한 항목인지 앎\n- 재사용: 같은 틀을 목록, 그리드, 추천 영역 어디서나 씀\n## 구현\n- 둥근 모서리, 옅은 그림자나 테두리. 카드 전체가 눌림\n- padding(패딩): 테두리와 안쪽 내용 사이 여백. 화면 안 카드끼리 같은 값으로 맞추면 가지런함\n## 대안\n- [[list|리스트]]: 글자 위주로 많은 항목을 훑을 때. 한 줄(cell)이 선으로 이어짐',
     rel: ['list', 'card-grid', 'grid-view', 'skeleton'],
@@ -107,6 +111,7 @@
       },
     },
   });
+
 
   T(N, {
     id: 'carousel', ko: '캐러셀', en: 'Carousel / Horizontal Scroll List',
@@ -194,6 +199,7 @@
     },
   });
 
+
   T(N, {
     id: 'table', ko: '테이블', en: 'Data Table',
     ai: 'Sortable data table',
@@ -258,6 +264,7 @@
     },
   });
 
+
   T(N, {
     id: 'masonry', ko: '메이슨리', en: 'Masonry Layout',
     ai: 'Masonry layout',
@@ -290,6 +297,7 @@
     },
   });
 
+
   T(N, {
     id: 'hero', ko: '히어로', en: 'Hero Section',
     ai: 'Hero section',
@@ -314,6 +322,7 @@
       rest: 0,
     },
   });
+
 
   T(N, {
     id: 'bento', ko: '벤토 그리드', en: 'Bento Grid',
@@ -346,6 +355,7 @@
     },
   });
 
+
   T(N, {
     id: 'card-grid', ko: '카드 그리드', en: 'Card Grid',
     ai: 'Card grid',
@@ -362,6 +372,7 @@
       play: async S => { S.qa('.k').forEach(e => e.classList.remove('on')); await S.w(300); for (const e of S.qa('.k')) { e.classList.add('on'); await S.w(160); } await S.w(1800); },
     },
   });
+
 
   T(N, {
     id: 'split-view', ko: '스플릿', en: 'Split View / Split Screen / Resizable Panes',
@@ -415,6 +426,7 @@
     },
   });
 
+
   T(N, {
     id: 'magazine', ko: '매거진', en: 'Magazine Layout',
     ai: 'Magazine layout',
@@ -431,6 +443,7 @@
       play: async S => { S.qa('.k').forEach(e => e.classList.remove('on')); await S.w(300); for (const e of S.qa('.k')) { e.classList.add('on'); await S.w(160); } await S.w(1800); },
     },
   });
+
 
   T(N, {
     id: 'dashboard', ko: '대시보드', en: 'Dashboard Layout',
@@ -450,6 +463,7 @@
     },
   });
 
+
   T(N, {
     id: 'z-pattern', ko: 'Z 패턴', en: 'Z-pattern Layout',
     ai: 'Z-pattern layout',
@@ -468,6 +482,7 @@
     },
   });
 
+
   T(N, {
     id: 'full-bleed', ko: '풀블리드', en: 'Full-bleed Layout',
     ai: 'Full-bleed layout',
@@ -485,6 +500,7 @@
     },
   });
 
+
   T(N, {
     id: 'sidebar-layout', ko: '사이드바 레이아웃', en: 'Sidebar Layout',
     ai: 'Sidebar layout',
@@ -499,6 +515,33 @@
         '$ .bk{background:#e9ecf0;border-radius:4px}$ .ln3{display:block;height:4px;border-radius:2px;background:#d1d6db;margin-top:4px}$ .k{opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}$ .k.on{opacity:1;transform:none}$.posed .k{opacity:1;transform:none;transition:none}' +
         '$ .sl{display:flex;height:100%}$ .sb3{width:86px;flex:none;padding:8px 7px;border-right:1px solid var(--ln);background:#f8f9fb;overflow:hidden;transition:width .35s}$ .sb3.mini{width:30px}$ .tg{display:grid;width:16px;height:16px;place-items:center;margin-bottom:8px;border-radius:4px}$ .tg.pressed{background:#e5e8eb}$ .sb3 .ic{width:12px;height:12px;flex:none;color:#6b7684}$ .sb3 span{display:flex;align-items:center;gap:6px;height:20px}$ .sb3 span .ln3{margin:0;flex:1;min-width:30px}$ .bd3{flex:1;padding:12px}',
       play: async S => { await S.w(700); await S.tap('.tg'); S.on('.sb3', 'mini'); await S.w(1300); await S.tap('.tg'); S.off('.sb3', 'mini'); await S.w(900); S.hide(); },
+    },
+  });
+
+  T(N, {
+    id: 'responsive', ko: '반응형 레이아웃', en: 'Responsive Layout',
+    ai: 'Responsive layout',
+    desc: '화면 너비에 따라 배치가 자동으로 바뀌는 구성',
+    aka: ['반응형 웹', '반응형 디자인', '브레이크포인트', '모바일 대응', '적응형 레이아웃'],
+    find: '화면 줄이면 배치가 바뀜 모바일 PC 다르게 3열에서 1열로 창 크기 따라',
+    more: '화면 너비에 따라 배치가 자동으로 바뀌는 방식\n## 사용\n- 휴대폰, 태블릿, 데스크톱에서 모두 쓰는 웹사이트\n## 효과\n- 하나로 모두: 사이트 하나로 모든 화면 크기에 맞춤\n## 구현\n- breakpoint: 배치가 바뀌는 너비 기준(예: 768px)\n- 넓으면 여러 열, 좁으면 한 열 → [[grid-view|그리드]]\n- 좁으면 메뉴를 [[drawer|내비게이션 드로어]]로\n## 대안\n- 적응형(adaptive): 화면 크기별로 따로 만든 화면',
+    rel: ['grid-view', 'drawer', 'split-view'],
+    demo: {
+      html: '<div class="rs2"><div class="win"><div class="hd5"><i></i><span class="mn2"><b></b><b></b><b></b></span><span class="hb2">' + I.menu + '</span></div><div class="gr"><i class="c1"></i><i class="c3"></i><i class="c2"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i></div></div><div class="bp">1280px</div></div>',
+      css: '$ .rs2{position:relative;width:min(92%,320px);height:180px;display:flex;flex-direction:column;align-items:center}$ .win{width:100%;height:150px;background:#fff;border-radius:10px;box-shadow:0 4px 14px rgba(30,40,70,.1);overflow:hidden;border-top:12px solid #e5e8eb}' +
+        '$ .hd5{display:flex;align-items:center;gap:6px;padding:6px 8px}$ .hd5>i{width:12px;height:12px;border-radius:4px;background:var(--b);margin-right:auto}$ .mn2{display:flex;gap:5px}$ .mn2 b{width:20px;height:5px;border-radius:3px;background:var(--ln)}$ .hb2{display:none}$ .hb2 .ic{width:13px;height:13px}' +
+        '$ .gr{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:0 8px}$ .gr i{height:44px;border-radius:6px}$ .win.m .gr{grid-template-columns:repeat(3,1fr)}$ .win.s .gr{grid-template-columns:repeat(2,1fr)}$ .win.s .mn2{display:none}$ .win.s .hb2{display:block}' +
+        '$ .bp{margin-top:6px;font-size:10px;font-weight:800;color:var(--b);font-family:ui-monospace,monospace}',
+      play: async S => {
+        const w = S.q('.win');
+        const full = S.q('.rs2').offsetWidth;
+        const set = f => { w.style.width = f * 100 + '%'; const px = Math.round(1280 * f); S.txt('.bp', px + 'px'); w.classList.toggle('m', px < 1024 && px >= 700); w.classList.toggle('s', px < 700); };
+        await S.to('.win', { x: 1, y: .5 });
+        await S.drag(-full * .55, 0, 1800, t => set(1 - .55 * t), 'lin');
+        await S.w(700);
+        await S.drag(full * .55, 0, 1200, t => set(.45 + .55 * t));
+        S.hide();
+      },
     },
   });
 })();

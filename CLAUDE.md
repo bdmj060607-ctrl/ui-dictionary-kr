@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로젝트
 
-한국어 UI 용어 사전. 웹·앱 UI 용어(현재 카드 160개와 견본 24개, 15개 구분)마다 JS로 반복 재생되는 예시가 붙어 있다. 게임 UI는 범위 밖이다. 사이트에서는 범주를 '구분'이라고 부른다. 구분 체계는 사용자가 정한 목록을 따른다(아래 '구분').
+한국어 UI 용어 사전. 웹·앱 UI 용어(현재 카드 166개와 견본 24개, 22개 구분)마다 JS로 반복 재생되는 예시가 붙어 있다. 게임 UI는 범위 밖이다. 사이트에서는 범주를 '구분'이라고 부른다. 구분 체계는 사용자가 정한 목록을 따른다(아래 '구분').
 사이트는 GitHub Pages(`main` 브랜치 루트)로 배포된다: https://bdmj060607-ctrl.github.io/ui-dictionary-kr/
 
 ## 명령
@@ -20,7 +20,7 @@ python3 -m http.server 8000        # http://localhost:8000 에서 확인
 ```sh
 node -e '
 global.window=global; const fs=require("fs");
-for (const f of ["icons.js","terms/_base.js","terms/loading.js","terms/indicator.js","terms/feedback.js","terms/gesture.js","terms/motion.js","terms/transition.js","terms/structure.js","terms/style.js","terms/text.js","terms/layout.js","terms/chart.js","terms/form.js","terms/etc.js","samples.js"]) eval(fs.readFileSync("assets/"+f,"utf8"));
+for (const f of ["icons.js","terms/_base.js","terms/loading.js","terms/indicator.js","terms/feedback.js","terms/overlay.js","terms/gesture.js","terms/motion.js","terms/transition.js","terms/navigation.js","terms/disclosure.js","terms/layout.js","terms/foundation.js","terms/spacing.js","terms/style.js","terms/text.js","terms/chart.js","terms/text-input.js","terms/selection.js","terms/special.js","terms/pattern.js","terms/etc.js","samples.js"]) eval(fs.readFileSync("assets/"+f,"utf8"));
 const ids=new Set(), dup=[]; TERMS.forEach(t=>{ if(ids.has(t.id)) dup.push(t.id); ids.add(t.id); });
 const bad=TERMS.flatMap(t=>(t.rel||[]).filter(r=>!ids.has(r)).map(r=>t.id+"->"+r));
 eval(fs.readFileSync("assets/poses.js","utf8"));
@@ -60,7 +60,7 @@ console.log(TERMS.length,"terms,",SAMPLES.length,"samples; dup:",dup,"; broken r
 
 ## 구분
 
-2026-12-06 사용자가 정한 구분 순서: 로딩, 인디케이터, 알림과 피드백, 제스처, 동작, 전환, 구성, 디자인 스타일, 아이콘(메뉴·공유), 텍스트 효과, 버튼, 레이아웃, 차트, 폼(2026-12-05 추가), 기타. 아이콘과 버튼은 카드 없이 견본만 둔다. 목록에 없는 카드는 '기타'에 둔다. 사용자 목록의 용어 중 아직 카드가 없는 것은 범주 파일에 `/* @slot <id> */` 자리 표시로 남아 있다.
+2026-12-13 사용자가 정한 구분 순서(UI Pattern Atlas 분류 일부 반영): 로딩, 인디케이터, 알림과 피드백, 오버레이, 제스처, 동작, 전환, 이동 구조(옛 '구성', 바·헤더·플로팅 버튼 포함), 콘텐츠 펼침, 레이아웃('화면 배치'로 바꾸지 않음), 디자인 기초, 여백과 간격, 디자인 스타일, 아이콘(메뉴·공유), 텍스트 효과, 버튼, 차트, 텍스트 입력(옛 '폼'), 선택 컨트롤, 특수 입력, UI 패턴(검색창·로그인 폼처럼 완성된 폼), 기타. 아이콘과 버튼은 카드 없이 견본만 둔다. 목록에 없는 카드는 '기타'에 둔다. 가격·결제·다크 패턴 같은 서비스별 화면 카드는 두지 않는다. 디자인 기초·여백과 간격 카드는 같은 화면에서 값 하나만 바꿔 보여 주는 예시(`CMP` 도우미)다.
 
 ## 배포와 캐시
 
